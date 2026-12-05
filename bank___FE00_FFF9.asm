@@ -106,18 +106,18 @@ C - - - - - 0x007E9A 01:FE8A: 09 02     ORA #con_prg_bank + $02
 C - - - - - 0x007E9C 01:FE8C: 85 FF     STA ram_prg_bank
 C - - - - - 0x007E9E 01:FE8E: 8D F8 FF  STA $FFF8
 - - - - - - 0x007EA1 01:FE91: AD A2 07  LDA ram_07A2_demo_number
-- - - - - - 0x007EA4 01:FE94: D0 0D     BNE bra_FEA3
+- - - - - - 0x007EA4 01:FE94: D0 0D     BNE bra_FEA3_clear_sfx
 - - - - - - 0x007EA6 01:FE96: AE 8F 07  LDX ram_sfx_2
-- - - - - - 0x007EA9 01:FE99: 10 05     BPL bra_FEA0
+- - - - - - 0x007EA9 01:FE99: 10 05     BPL bra_FEA0_play_sfx_2
 - - - - - - 0x007EAB 01:FE9B: AE 8E 07  LDX ram_sfx_1
-- - - - - - 0x007EAE 01:FE9E: 30 0B     BMI bra_FEAB
-bra_FEA0:
+- - - - - - 0x007EAE 01:FE9E: 30 0B     BMI bra_FEAB_update_music
+bra_FEA0_play_sfx_2:
 - - - - - - 0x007EB0 01:FEA0: 20 89 C2  JSR sub_out_0x014299_play_sfx
-bra_FEA3:
+bra_FEA3_clear_sfx:
 - - - - - - 0x007EB3 01:FEA3: A2 FF     LDX #$FF
 - - - - - - 0x007EB5 01:FEA5: 8E 8E 07  STX ram_sfx_1
 - - - - - - 0x007EB8 01:FEA8: 8E 8F 07  STX ram_sfx_2
-bra_FEAB:
+bra_FEAB_update_music:
 - - - - - - 0x007EBB 01:FEAB: 20 F4 C2  JSR sub_out_0x014304_update_music_driver
 ; A from 0x014E85
 - - - - - - 0x007EBE 01:FEAE: 8D 90 07  STA ram_0790_music_playing

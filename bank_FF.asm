@@ -547,7 +547,7 @@ ofs_out_0x01820A_15_find_special_block:
         ; 1 = 
 C - - - - - 0x01820A 06:81FA: A0 00     LDY #$00
 C - - - - - 0x01820C 06:81FC: B1 1A     LDA (ram_001A_temp),Y
-C - - - - - 0x01820E 06:81FE: F0 75     BEQ bra_8275
+C - - - - - 0x01820E 06:81FE: F0 75     BEQ bra_8275_not_found
 C - - - - - 0x018210 06:8200: 85 0D     STA ram_000D_temp
 C - - - - - 0x018212 06:8202: A9 80     LDA #$80
 C - - - - - 0x018214 06:8204: 85 0F     STA ram_000F_temp
@@ -560,35 +560,35 @@ C - - - - - 0x01821B 06:820B: C8        INY
 C - - - - - 0x01821C 06:820C: B1 1A     LDA (ram_001A_temp),Y
 C - - - - - 0x01821E 06:820E: 88        DEY
 C - - - - - 0x01821F 06:820F: C9 05     CMP #$05
-C - - - - - 0x018221 06:8211: D0 0E     BNE bra_8221
+C - - - - - 0x018221 06:8211: D0 0E     BNE bra_8221_check_vanishing
 C - - - - - 0x018223 06:8213: A5 0F     LDA ram_000F_temp
 C - - - - - 0x018225 06:8215: 46 0F     LSR ram_000F_temp
 C - - - - - 0x018227 06:8217: 2D 80 07  AND ram_0780_appeared_blocks
-C - - - - - 0x01822A 06:821A: D0 44     BNE bra_8260
+C - - - - - 0x01822A 06:821A: D0 44     BNE bra_8260_next_block
 C - - - - - 0x01822C 06:821C: AD 81 07  LDA ram_potion_flag_green
-C - - - - - 0x01822F 06:821F: D0 56     BNE bra_8277
-bra_8221:
+C - - - - - 0x01822F 06:821F: D0 56     BNE bra_8277_found
+bra_8221_check_vanishing:
 C - - - - - 0x018231 06:8221: C9 04     CMP #$04
-C - - - - - 0x018233 06:8223: D0 09     BNE bra_822E
+C - - - - - 0x018233 06:8223: D0 09     BNE bra_822E_check_position
 C - - - - - 0x018235 06:8225: A5 11     LDA ram_0011_temp
 C - - - - - 0x018237 06:8227: 46 11     LSR ram_0011_temp
 C - - - - - 0x018239 06:8229: 2D 9B 07  AND ram_079B_vanished_blocks
-C - - - - - 0x01823C 06:822C: D0 32     BNE bra_8260
-bra_822E:
+C - - - - - 0x01823C 06:822C: D0 32     BNE bra_8260_next_block
+bra_822E_check_position:
 C - - - - - 0x01823E 06:822E: 88        DEY
 C - - - - - 0x01823F 06:822F: B1 1A     LDA (ram_001A_temp),Y
 C - - - - - 0x018241 06:8231: 85 0E     STA ram_000E_temp
 C - - - - - 0x018243 06:8233: C8        INY
 C - - - - - 0x018244 06:8234: B1 1A     LDA (ram_001A_temp),Y
 C - - - - - 0x018246 06:8236: 24 10     BIT ram_0010_temp
-C - - - - - 0x018248 06:8238: 10 26     BPL bra_8260
+C - - - - - 0x018248 06:8238: 10 26     BPL bra_8260_next_block
 C - - - - - 0x01824A 06:823A: 0A        ASL
 C - - - - - 0x01824B 06:823B: 0A        ASL
 C - - - - - 0x01824C 06:823C: 0A        ASL
 C - - - - - 0x01824D 06:823D: 18        CLC
 C - - - - - 0x01824E 06:823E: 69 10     ADC #$10
 C - - - - - 0x018250 06:8240: D5 35     CMP ram_pos_Z_obj,X
-C - - - - - 0x018252 06:8242: D0 1C     BNE bra_8260
+C - - - - - 0x018252 06:8242: D0 1C     BNE bra_8260_next_block
 C - - - - - 0x018254 06:8244: A5 0E     LDA ram_000E_temp
 C - - - - - 0x018256 06:8246: 0A        ASL
 C - - - - - 0x018257 06:8247: 0A        ASL
@@ -596,36 +596,36 @@ C - - - - - 0x018258 06:8248: 0A        ASL
 C - - - - - 0x018259 06:8249: 0A        ASL
 C - - - - - 0x01825A 06:824A: 38        SEC
 C - - - - - 0x01825B 06:824B: F5 31     SBC ram_pos_Y_obj,X
-C - - - - - 0x01825D 06:824D: 10 11     BPL bra_8260
+C - - - - - 0x01825D 06:824D: 10 11     BPL bra_8260_next_block
 C - - - - - 0x01825F 06:824F: C9 E8     CMP #$E8
-C - - - - - 0x018261 06:8251: 90 0D     BCC bra_8260
+C - - - - - 0x018261 06:8251: 90 0D     BCC bra_8260_next_block
 C - - - - - 0x018263 06:8253: A5 0E     LDA ram_000E_temp
 C - - - - - 0x018265 06:8255: 29 F0     AND #$F0
 C - - - - - 0x018267 06:8257: 38        SEC
 C - - - - - 0x018268 06:8258: F5 2D     SBC ram_pos_X_obj,X
-C - - - - - 0x01826A 06:825A: 10 04     BPL bra_8260
+C - - - - - 0x01826A 06:825A: 10 04     BPL bra_8260_next_block
 C - - - - - 0x01826C 06:825C: C9 E8     CMP #$E8
-C - - - - - 0x01826E 06:825E: B0 17     BCS bra_8277
-bra_8260:
+C - - - - - 0x01826E 06:825E: B0 17     BCS bra_8277_found
+bra_8260_next_block:
 C - - - - - 0x018270 06:8260: C8        INY
 C - - - - - 0x018271 06:8261: B1 1A     LDA (ram_001A_temp),Y
 C - - - - - 0x018273 06:8263: C9 04     CMP #$04
-C - - - - - 0x018275 06:8265: D0 05     BNE bra_826C
+C - - - - - 0x018275 06:8265: D0 05     BNE bra_826C_skip_header
 C - - - - - 0x018277 06:8267: 98        TYA
 C - - - - - 0x018278 06:8268: 18        CLC
 C - - - - - 0x018279 06:8269: 69 18     ADC #$18
 C - - - - - 0x01827B 06:826B: A8        TAY
-bra_826C:
+bra_826C_skip_header:
 C - - - - - 0x01827C 06:826C: 98        TYA
 C - - - - - 0x01827D 06:826D: 18        CLC
 C - - - - - 0x01827E 06:826E: 69 0D     ADC #$0D
 C - - - - - 0x018280 06:8270: A8        TAY
 C - - - - - 0x018281 06:8271: C6 0D     DEC ram_000D_temp
 C - - - - - 0x018283 06:8273: D0 94     BNE bra_8209_loop
-bra_8275:
+bra_8275_not_found:
 C - - - - - 0x018285 06:8275: 18        CLC
 C - - - - - 0x018286 06:8276: 60        RTS
-bra_8277:
+bra_8277_found:
 C - - - - - 0x018287 06:8277: 38        SEC
 C - - - - - 0x018288 06:8278: 60        RTS
 
@@ -9211,7 +9211,7 @@ C - - - - - 0x01E608 07:E5F8: 85 26     STA ram_0026_temp
 C - - - - - 0x01E60A 07:E5FA: B9 5A E6  LDA tbl_E65A_climber_route_hi,Y
 C - - - - - 0x01E60D 07:E5FD: 85 27     STA ram_0027_temp
 C - - - - - 0x01E60F 07:E5FF: BC 64 07  LDY ram_0764_obj_route_step,X
-loc_E602:
+loc_E602_read_step:
 C D 3 - - - 0x01E612 07:E602: B1 26     LDA (ram_0026_temp),Y
 C - - - - - 0x01E614 07:E604: 2A        ROL
 C - - - - - 0x01E615 07:E605: 2A        ROL
@@ -9224,7 +9224,7 @@ C - - - - - 0x01E61F 07:E60F: 29 03     AND #$03
 C - - - - - 0x01E621 07:E611: C5 0D     CMP ram_000D_temp
 C - - - - - 0x01E623 07:E613: F0 04     BEQ bra_E619_same_direction
 C - - - - - 0x01E625 07:E615: C8        INY
-C - - - - - 0x01E626 07:E616: 4C 02 E6  JMP loc_E602
+C - - - - - 0x01E626 07:E616: 4C 02 E6  JMP loc_E602_read_step
 bra_E619_same_direction:
 C - - - - - 0x01E629 07:E619: B1 26     LDA (ram_0026_temp),Y
 C - - - - - 0x01E62B 07:E61B: 0A        ASL
@@ -9234,19 +9234,19 @@ C - - - - - 0x01E62E 07:E61E: 29 7F     AND #$7F
 C - - - - - 0x01E630 07:E620: 85 0D     STA ram_000D_temp
 C - - - - - 0x01E632 07:E622: B5 2D     LDA ram_pos_X_obj,X
 C - - - - - 0x01E634 07:E624: 28        PLP
-C - - - - - 0x01E635 07:E625: 30 02     BMI bra_E629
+C - - - - - 0x01E635 07:E625: 30 02     BMI bra_E629_compare_y
 C - - - - - 0x01E637 07:E627: B5 31     LDA ram_pos_Y_obj,X
-bra_E629:
+bra_E629_compare_y:
 C - - - - - 0x01E639 07:E629: 29 FC     AND #$FC
 C - - - - - 0x01E63B 07:E62B: C5 0D     CMP ram_000D_temp
 C - - - - - 0x01E63D 07:E62D: D0 18     BNE bra_E647_RTS
 C - - - - - 0x01E63F 07:E62F: C8        INY
 C - - - - - 0x01E640 07:E630: B1 26     LDA (ram_0026_temp),Y
 C - - - - - 0x01E642 07:E632: C9 FF     CMP #$FF
-C - - - - - 0x01E644 07:E634: D0 04     BNE bra_E63A
+C - - - - - 0x01E644 07:E634: D0 04     BNE bra_E63A_restart_route
 C - - - - - 0x01E646 07:E636: A0 00     LDY #$00
 C - - - - - 0x01E648 07:E638: B1 26     LDA (ram_0026_temp),Y
-bra_E63A:
+bra_E63A_restart_route:
 C - - - - - 0x01E64A 07:E63A: 2A        ROL
 C - - - - - 0x01E64B 07:E63B: 2A        ROL
 C - - - - - 0x01E64C 07:E63C: 2A        ROL

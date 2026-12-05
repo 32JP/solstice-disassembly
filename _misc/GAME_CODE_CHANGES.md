@@ -45,7 +45,7 @@ data). Keep it up to date whenever a patch is added, changed or removed.
   `.else`. The switches are in `bank_val.inc` (`; @soledit begin fix_switches`): `FIX_KEY_EXIT_TILES`,
   `FIX_SPECIAL_TIMING`; 1 = fixed code, 0 = original code. The export assembles the result and checks it is the ROM
   the editor saves, so the ca65 source and the patch bytes cannot drift apart unnoticed. In fix #2 the fixed code's
-  labels are `bra_8942_fix` / `bra_8965_fix` (the original lines keep `bra_8943` etc.).
+  labels are `bra_8942_fix` / `bra_8965_fix` (the original lines keep `bra_8943_check_reload` etc.).
 - Each patch is defined in `editor/src/core/patches.cpp` with its original and new bytes. The editor
   only applies a patch when every byte it touches still has the original value, so a modified
   disassembly is never overwritten blindly (Edit > Game fixes shows the state).

@@ -309,6 +309,11 @@ wall tile sets by the editor's names, cut-scene screens, palettes, portraits and
 (staff, lives, keys, item pictures, presents screen), item texts and pictures, title credit pages, scene sprites, and
 the 133 object sprite frames (`tbl_C040_sprite_frame_lo`). The frames were identified by drawing them: 16 x 24 pixels
 in 3 rows of four 8-byte streams; walking frames are base + direction x 2 or x 3. No address-only `_off` labels remain.
+
+**Branch and jump labels (2026-12-06):** `24_bank0_branches.txt` (339) and `25_other_branches.txt` (259) name every
+remaining `bra_XXXX`, `loc_XXXX` and `sub_XXXX` by what happens there, keeping the address. The music driver's labels
+are named by voice and role (`bra_C3E3_pulse_1_envelope`), matched across the six voice copies by their code. No
+address-only code or data labels remain in the disassembly. ROM unchanged.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
