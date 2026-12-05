@@ -208,6 +208,12 @@ the item picture and staff-pieces screen calls, palette fade in/out and stop mus
 on pulse 1, pulse 2, triangle, noise; effects on noise and pulse 1), each with its own byte reader and control-byte
 table: named the voice blocks, the six command tables, the song start tables per channel, the note period tables,
 and per voice the data pointer, note timer and on/off flag.
+**Area pass 8, NMI & bank switching (2026-12-05):** `11_nmi_and_bank_switching.txt`, 16 names: the seven NMI
+handlers (by what each one uploads), the sprite CHR upload and its flag, the con_bsw jump, the fixed-bank read
+helpers and the bank-switch save slots.
+**First round of area passes done (2026-12-05).** Counts after it: sub/loc/tbl labels with a name: bank 0 266,
+bank 1 30, bank 2 86, bank FF 8, fixed bank 7; still address-only: 129 / 13 / 48 / 5 / 0. RAM: 114 named, ~1,500
+address-only. Each pass lists what it left unnamed; a second round can take those and the RAM per subsystem.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
@@ -253,7 +259,7 @@ phase 2 → the rest of phase 3, alongside the small editor items. Reasons:
 - **Projection** (bank 0 `sub_ACA8_block_screen_position`): `col = 2(lo−hi) + tbl_C0FA_room_origin_column[size]`, `row = lo+hi + tbl_C113_room_origin_row[size] − z + 4`;
   object box `x = 8C+9+8(lo−hi)`, `y = 8R+28+4(lo+hi)−8z`.
 - **Tile solver:** the game passes each composited special-block tile (and disappearing blocks' after-tiles and
-  priorities) to the empty helper `sub_inc_0x007F0B` (`$FEFB`, called from `$A854/$A882/$A9A9/$AB64`) just before
+  priorities) to the empty helper `sub_inc_0x007F0B_bank_3_no_op` (`$FEFB`, called from `$A854/$A882/$A9A9/$AB64`) just before
   reading the stored byte; trapping it reproduces all 297 originals, but only with key-locked exits revealed (the
   renderer's private copy patches the exit-reveal table `$9D42` to status `$01`). Tile counter `ram_0000_t04` from
   `$81`, allocation `sub_AC01_allocate_chr_tile`, overflow check at `$A81B`; 127 block tiles (`$81–$FF`) per room.

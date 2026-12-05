@@ -2032,7 +2032,7 @@ bra_A5AA_loop:
 C D 1 - I - 0x0125BA 04:A5AA: A0 00     LDY #$00
 bra_A5AC_loop:
 C D 1 - I - 0x0125BC 04:A5AC: A9 03     LDA #con_prg_bank + $03
-C D 1 - I - 0x0125BE 04:A5AE: 20 21 FF  JSR sub_inc_0x007F31
+C D 1 - I - 0x0125BE 04:A5AE: 20 21 FF  JSR sub_inc_0x007F31_read_byte_from_bank
 C D 1 - I - 0x0125C1 04:A5B1: 8D 07 20  STA $2007
 C D 1 - I - 0x0125C4 04:A5B4: C8        INY
 C D 1 - I - 0x0125C5 04:A5B5: C0 10     CPY #$10
@@ -3262,7 +3262,7 @@ bra_B346_loop:
 C D 1 - I - 0x013356 04:B346: A0 00     LDY #$00
 bra_B348_loop:
 C D 1 - I - 0x013358 04:B348: A5 0D     LDA ram_000D_temp
-C D 1 - I - 0x01335A 04:B34A: 20 21 FF  JSR sub_inc_0x007F31
+C D 1 - I - 0x01335A 04:B34A: 20 21 FF  JSR sub_inc_0x007F31_read_byte_from_bank
 C D 1 - I - 0x01335D 04:B34D: 8D 07 20  STA $2007
 C D 1 - I - 0x013360 04:B350: C8        INY
 C D 1 - I - 0x013361 04:B351: C0 10     CPY #$10

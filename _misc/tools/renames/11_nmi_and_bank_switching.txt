@@ -1,0 +1,24 @@
+# Phase 3, area pass 8 (2026-12-05): NMI and bank switching.
+# The NMI (bank___FE00_FFF9.asm, the same in every bank) switches to bank 0 and runs the handler chosen by
+# ram_nmi_handler (set by sub_B6BF_wait_for_nmi from X), then plays sound and returns.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/11_nmi_and_bank_switching.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# NMI handlers (bank 0, tbl_out_0x003A91 / 3A98)
+bank_00.asm  ofs_nmi_handler_B8B5_00   ofs_nmi_handler_B8B5_00_sprites_only
+bank_00.asm  ofs_nmi_handler_B949_01   ofs_nmi_handler_B949_01_gameplay       # palette, sprites, sprite CHR
+bank_00.asm  ofs_nmi_handler_B8BD_02   ofs_nmi_handler_B8BD_02_tile_rows      # 5 rows of 10 tiles from $0300
+bank_00.asm  ofs_nmi_handler_B853_03   ofs_nmi_handler_B853_03_unused
+bank_00.asm  ofs_nmi_handler_B861_04   ofs_nmi_handler_B861_04_palette_and_sprites
+bank_00.asm  ofs_nmi_handler_B86C_05   ofs_nmi_handler_B86C_05_two_tiles      # ram_07A0/07A1 at $218D
+bank_00.asm  ofs_nmi_handler_B892_06   ofs_nmi_handler_B892_06_scroll         # vertical scroll ram_pos_Y_scroll
+bank_00.asm  sub_B979        sub_B979_write_sprite_chr               # $9D-$A4 / $CD-... to ($46/$47)
+bank_ram.inc  ram_07B7       ram_07B7_sprite_chr_ready
+
+# Fixed bank ($FE00-$FFF9)
+bank___FE00_FFF9.asm  sub_FE5C            sub_FE5C_jump_to_bank_routine     # pushes the con_bsw target
+bank___FE00_FFF9.asm  sub_inc_0x007EFA    sub_inc_0x007EFA_read_byte_from_block_data    # ($1A),Y in bank 3
+bank___FE00_FFF9.asm  sub_inc_0x007F20    sub_inc_0x007F20_read_byte_from_block_data_2  # the same code
+bank___FE00_FFF9.asm  sub_inc_0x007F31    sub_inc_0x007F31_read_byte_from_bank          # ($22),Y in bank A
+bank___FE00_FFF9.asm  sub_inc_0x007F0B    sub_inc_0x007F0B_bank_3_no_op     # keeps A; the editor's renderer stops here
+bank_ram.inc  ram_004A       ram_004A_bsw_save_A
+bank_ram.inc  ram_004B       ram_004B_bsw_save_Y

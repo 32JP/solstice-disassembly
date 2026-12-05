@@ -60,7 +60,7 @@ it depends on where the block is in the list, what it does, and the room's graph
 The main loop runs at 30 fps. In its first frame (bank 0 $8890-$896A) it moves everything, then
 waits for the sprite 0 hit ($8916; sprite 0 is the fixed sprite at X 64, Y 193, tile $FF, under
 the room), turns rendering off ($8922) and, with the screen blank below the room, does:
-    sub_B979, copy and hide sprites                       about 2,000 cycles
+    sub_B979_write_sprite_chr, copy and hide sprites                       about 2,000 cycles
     sub_9482_special_block_check: the special block check for Shadax           (bank 3 con_bsw_15, see above)
         - about 115 cycles for every block before the one he is on (the scan stops there;
           when he is on none it reads them all)

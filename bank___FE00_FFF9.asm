@@ -27,8 +27,8 @@ C - - - - - 0x007E33 01:FE23: 4C 00 80  JMP loc_out_0x000010_RESET
 
 
 sub_inc_0x007E36_prg_bankswitch:
-C - - - - - 0x007E36 01:FE26: 85 4A     STA ram_004A
-C - - - - - 0x007E38 01:FE28: 84 4B     STY ram_004B
+C - - - - - 0x007E36 01:FE26: 85 4A     STA ram_004A_bsw_save_A
+C - - - - - 0x007E38 01:FE28: 84 4B     STY ram_004B_bsw_save_Y
 ; calculate bankswitch index by reading a byte after JSR
 C - - - - - 0x007E3A 01:FE2A: 68        PLA
 C - - - - - 0x007E3B 01:FE2B: 85 48     STA ram_0048_temp
@@ -53,24 +53,24 @@ C - - - - - 0x007E54 01:FE44: 29 10     AND #$10
 C - - - - - 0x007E56 01:FE46: 19 7B FF  ORA tbl_FF7B_prg_bank,Y
 C - - - - - 0x007E59 01:FE49: 85 FF     STA ram_prg_bank
 C - - - - - 0x007E5B 01:FE4B: 8D F8 FF  STA $FFF8
-- - - - - - 0x007E5E 01:FE4E: 20 5C FE  JSR sub_FE5C
+- - - - - - 0x007E5E 01:FE4E: 20 5C FE  JSR sub_FE5C_jump_to_bank_routine
 ; bzk optimize, loading same A from 004A, see 0x007E74
-- - - - - - 0x007E61 01:FE51: 85 4A     STA ram_004A
+- - - - - - 0x007E61 01:FE51: 85 4A     STA ram_004A_bsw_save_A
 - - - - - - 0x007E63 01:FE53: 68        PLA
 - - - - - - 0x007E64 01:FE54: 85 FF     STA ram_prg_bank
 C - - - - - 0x007E66 01:FE56: 8D F8 FF  STA $FFF8
-C - - - - - 0x007E69 01:FE59: A5 4A     LDA ram_004A
+C - - - - - 0x007E69 01:FE59: A5 4A     LDA ram_004A_bsw_save_A
 C - - - - - 0x007E6B 01:FE5B: 60        RTS
 
 
 
-sub_FE5C:
+sub_FE5C_jump_to_bank_routine:
 - - - - - - 0x007E6C 01:FE5C: B9 7D FF  LDA tbl_FF7B_hi + $02,Y
 - - - - - - 0x007E6F 01:FE5F: 48        PHA
 - - - - - - 0x007E70 01:FE60: B9 7C FF  LDA tbl_FF7B_lo + $01,Y
 - - - - - - 0x007E73 01:FE63: 48        PHA
-- - - - - - 0x007E74 01:FE64: A5 4A     LDA ram_004A
-- - - - - - 0x007E76 01:FE66: A4 4B     LDY ram_004B
+- - - - - - 0x007E74 01:FE64: A5 4A     LDA ram_004A_bsw_save_A
+- - - - - - 0x007E76 01:FE66: A4 4B     LDY ram_004B_bsw_save_Y
 - - - - - - 0x007E78 01:FE68: 60        RTS
 
 
@@ -155,7 +155,7 @@ C - - - - - 0x007EF2 01:FEE2: 8D F8 FF  STA $FFF8
 
 
 
-sub_inc_0x007EFA:
+sub_inc_0x007EFA_read_byte_from_block_data:
 C - - - - - 0x007EFA 01:FEEA: A5 FF     LDA ram_prg_bank
 C - - - - - 0x007EFC 01:FEEC: 48        PHA
 C - - - - - 0x007EFD 01:FEED: 29 10     AND #$10
@@ -167,7 +167,7 @@ C - - - - - 0x007F03 01:FEF3: 8D F8 FF  STA $FFF8
 
 
 
-sub_inc_0x007F0B:
+sub_inc_0x007F0B_bank_3_no_op:
 C - - - - - 0x007F0B 01:FEFB: 85 4C     STA ram_save_A
 C - - - - - 0x007F0D 01:FEFD: A5 FF     LDA ram_prg_bank
 C - - - - - 0x007F0F 01:FEFF: 48        PHA
@@ -183,7 +183,7 @@ C - - - - - 0x007F16 01:FF06: 8D F8 FF  STA $FFF8
 
 
 
-sub_inc_0x007F20:
+sub_inc_0x007F20_read_byte_from_block_data_2:
 C - - - - - 0x007F20 01:FF10: A5 FF     LDA ram_prg_bank
 C - - - - - 0x007F22 01:FF12: 48        PHA
 C - - - - - 0x007F23 01:FF13: 29 10     AND #$10
@@ -194,7 +194,7 @@ C - - - - - 0x007F29 01:FF19: 8D F8 FF  STA $FFF8
 - - - - - - 0x007F2E 01:FF1E: 4C 42 FF  JMP loc_FF42_restore_prg_bank
 
 
-sub_inc_0x007F31:
+sub_inc_0x007F31_read_byte_from_bank:
 ; only used in bank 02
 - - - - - - 0x007F31 01:FF21: 85 4C     STA ram_save_A
 - - - - - - 0x007F33 01:FF23: A5 FF     LDA ram_prg_bank

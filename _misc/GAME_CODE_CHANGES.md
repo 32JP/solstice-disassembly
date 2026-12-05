@@ -173,7 +173,7 @@ same in both states for every key-locked room.
 
 The main loop runs at 30 fps. In its first frame (bank 0 `$8890`-`$896A`) it waits for the sprite 0
 hit just below the room (`$8916`), turns rendering off (`$8922`) and, while the screen is blank, runs
-`sub_B979`, copies and hides sprites, then the special block check for Shadax and its effect
+`sub_B979_write_sprite_chr`, copies and hides sprites, then the special block check for Shadax and its effect
 (`sub_9482_special_block_check`: bank 3 `con_bsw_15` walks the special block list until it finds his block, about 115
 cycles per block before it; an escalator then moves him), and the death / teleport step
 (`sub_9694_check_death_or_teleport`). Only then does it turn rendering back on with `$2006` = `$2340` (`$8959-$8969`).
@@ -214,7 +214,7 @@ The 57 bytes are three pieces, reordered from check, bonus, on to **bonus, on, c
 
 ```asm
 ; Special block check after the screen is back on -- see _misc/GAME_CODE_CHANGES.md #2
-; bank 0, $8931 (after INC ram_07B7 at $892E); same instructions, new order
+; bank 0, $8931 (after INC ram_07B7_sprite_chr_ready at $892E); same instructions, new order
     LDA ram_079C_picked_bonus                ; was at $8948: bonus/detonator flag (uses $2007),
     BEQ bra_8942                ;   still with the screen off
     SEC
@@ -284,7 +284,7 @@ demos the count is the same with and without the patch.
   copy* of the ROM. This never reaches a saved ROM.
 - **Shadax hidden in the editor:** outside room `$00` the renderer clears Shadax's object ID (`ram $073C`,
   slot 0) in its emulator while the captured frames run, so the game does not draw him. RAM only; never saved.
-- **Block tile numbers:** derived by trapping the game's empty helper `sub_inc_0x007F0B` ($FEFB) in the
+- **Block tile numbers:** derived by trapping the game's empty helper `sub_inc_0x007F0B_bank_3_no_op` ($FEFB) in the
   emulator; this changes room data only, not code.
 - **Clear all room data:** changes data and two operands, no instructions. Bank 0: `tbl_9D42_exit_rules` and `tbl_9DD3_object_rules`
   filled with `$FF` (no rules), staff check room operands at `$9D81` and `$9CEA` set to `$FF` (never matches), demo

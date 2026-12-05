@@ -933,7 +933,7 @@ C - - - - - 0x0084AF 02:849F: A8        TAY
 C - - - - - 0x0084B0 02:84A0: D0 D6     BNE bra_8478_loop
 bra_84A2:
 C - - - - - 0x0084B2 02:84A2: A9 01     LDA #$01
-C - - - - - 0x0084B4 02:84A4: 8D B7 07  STA ram_07B7
+C - - - - - 0x0084B4 02:84A4: 8D B7 07  STA ram_07B7_sprite_chr_ready
 C - - - - - 0x0084B7 02:84A7: 60        RTS
 
 
