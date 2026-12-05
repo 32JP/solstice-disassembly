@@ -244,7 +244,7 @@ C - - - - - 0x007F72 01:FF62: 60        RTS
 
 
 
-sub_inc_0x007F73:
+sub_inc_0x007F73_stop_music:
 C - - - - - 0x007F73 01:FF63: AD 90 07  LDA ram_0790_flag
 C - - - - - 0x007F76 01:FF66: F0 FA     BEQ bra_FF62_RTS
 C - - - - - 0x007F78 01:FF68: A5 FF     LDA ram_prg_bank
@@ -357,7 +357,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FD4 01:FFC4: C3 99     .word ofs_out_0x0119D3_18_load_font_tiles - $01
 ; 19 (4B)
 - D 3 - - - 0x007FD6 01:FFC6: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FD7 01:FFC7: 7C A5     .word ofs_out_0x01258C_19 - $01
+- - - - - - 0x007FD7 01:FFC7: 7C A5     .word ofs_out_0x01258C_19_draw_item_picture - $01
 ; 1A (4E)
 - D 3 - - - 0x007FD9 01:FFC9: 03        .byte con_prg_bank + $03   ; 
 - - - - - - 0x007FDA 01:FFCA: F2 E5     .word ofs_out_0x01E602_1A - $01
@@ -390,7 +390,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FF5 01:FFE5: C4 BC     .word ofs_out_0x00BCD4_23_draw_the_end_screen - $01
 ; 24 (6C)
 - D 3 - - - 0x007FF7 01:FFE7: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FF8 01:FFE8: E4 86     .word ofs_out_0x0106F4_24 - $01
+- - - - - - 0x007FF8 01:FFE8: E4 86     .word ofs_out_0x0106F4_24_draw_staff_pieces_screen - $01
 ; 25 (6F)
 - D 3 - - - 0x007FFA 01:FFEA: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FFB 01:FFEB: E7 BB     .word ofs_out_0x013BF7_25_enter_cheat - $01

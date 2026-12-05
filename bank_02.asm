@@ -9,12 +9,12 @@
 .export ofs_out_0x010080_0B_prepare_static_screen
 .export ofs_out_0x01035B_0F_draw_scroll_content_1
 .export ofs_out_0x0103BF_10_draw_scroll_content_2
-.export ofs_out_0x0106F4_24
+.export ofs_out_0x0106F4_24_draw_staff_pieces_screen
 .export ofs_out_0x010939_11
 .export ofs_out_0x0119D3_18_load_font_tiles
 .export ofs_out_0x0119E0_16_load_logo_tiles
 .export ofs_out_0x0119ED_17
-.export ofs_out_0x01258C_19
+.export ofs_out_0x01258C_19_draw_item_picture
 .export ofs_out_0x012632_1F_draw_title_credits
 .export ofs_out_0x012796_1C_draw_game_over_text
 .export ofs_out_0x01282E_1E_display_value
@@ -1261,8 +1261,8 @@ C - - - - - 0x0106F3 04:86E3: 60        RTS
 
 
 
-ofs_out_0x0106F4_24:
-; con_bsw_24
+ofs_out_0x0106F4_24_draw_staff_pieces_screen:
+; con_bsw_draw_staff_pieces_screen
 C - - - - - 0x0106F4 04:86E4: 20 7C 81  JSR sub_817C
 C - - - - - 0x0106F7 04:86E7: 20 DA 87  JSR sub_87DA
 C - - - - - 0x0106FA 04:86EA: A9 00     LDA #$00
@@ -2003,8 +2003,8 @@ tbl_9E7C:
 
 
 tbl_A57C:
-ofs_out_0x01258C_19:
-; con_bsw_19
+ofs_out_0x01258C_19_draw_item_picture:
+; con_bsw_draw_item_picture
 C D 1 - I - 0x01258C 04:A57C: 48        PHA
 C D 1 - I - 0x01258D 04:A57D: A0 00     LDY #$00
 C D 1 - I - 0x01258F 04:A57F: 8C 06 20  STY $2006

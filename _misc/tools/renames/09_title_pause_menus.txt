@@ -1,0 +1,27 @@
+# Phase 3, area pass 6 (2026-12-05): title, story, pause and the screens between games (bank 0 top level).
+# Flow from RESET: presents screen -> title (credits pages, demos) -> story -> play -> game over -> continue.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/09_title_pause_menus.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Top level
+bank_00.asm  sub_BCB0        sub_BCB0_presents_screen
+bank_00.asm  sub_BD0E        sub_BD0E_title_screen
+bank_00.asm  sub_BD14        sub_BD14_draw_title_screen
+bank_00.asm  sub_8500        sub_8500_story                       # the opening cut-scenes
+bank_00.asm  sub_858C        sub_858C_story_room_scene_1          # the intro room with sprites
+bank_00.asm  sub_8542        sub_8542_story_room_scene_2
+bank_00.asm  sub_843D        sub_843D_ending_room_scene
+bank_00.asm  sub_87E9        sub_87E9_play_game                   # until the lives run out
+bank_00.asm  sub_BA8F        sub_BA8F_start_demo                  # X = demo number
+
+# Screens during play
+bank_00.asm  loc_8B64        loc_8B64_pause_screen                # the scroll with the map of visited rooms
+bank_00.asm  loc_8AEB        loc_8AEB_item_message                # waits after the picture of a picked item
+bank_val.inc  con_bsw_19     con_bsw_draw_item_picture            # big picture + tbl_AA8A text
+bank_02.asm  ofs_out_0x01258C_19   ofs_out_0x01258C_19_draw_item_picture
+bank_val.inc  con_bsw_24     con_bsw_draw_staff_pieces_screen     # "all staff pieces collected"
+bank_02.asm  ofs_out_0x0106F4_24   ofs_out_0x0106F4_24_draw_staff_pieces_screen
+
+# Palette fades and sound
+bank_00.asm  sub_BFC7        sub_BFC7_fade_in                     # steps the palette buffer towards the target
+bank_00.asm  sub_BFF5        sub_BFF5_fade_out
+bank___FE00_FFF9.asm  sub_inc_0x007F73   sub_inc_0x007F73_stop_music

@@ -201,6 +201,9 @@ from the item screen, keeping its objects).
 (`con_bsw_*` and their routines: font, logo and presents tiles, game over text, title credits, "The end" screen,
 one ending-credits line), the cut-scene text drawer, the big letters, the static-screen sequence and its timing
 table, the ending credits scroll and the title page counter. The text tables were named in batch 01.
+**Area pass 6, title/pause/menus (2026-12-05):** `09_title_pause_menus.txt`, 18 names: the top-level flow (presents,
+title, story and its two room scenes, ending room scene, play, demo start), the pause screen, the item message,
+the item picture and staff-pieces screen calls, palette fade in/out and stop music.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

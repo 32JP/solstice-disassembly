@@ -59,7 +59,7 @@ than one frame per tick.
   command is read on the following tick. The second byte is not used.
 - $00 with a coordinate works like a direction that gives no buttons.
 - Every room entry (a new room, a restart after death, the end of an item's message) reads one more
-  command whose buttons are not used (loc_880A_start_room). Starting the demo reads the first one (sub_BA8F),
+  command whose buttons are not used (loc_880A_start_room). Starting the demo reads the first one (sub_BA8F_start_demo),
   which is why the demos start with two waits: the first is skipped.
 - $FF ends the demo (and Start on the controller). During a demo the jump height is always $5F (as with
   the magic boots).

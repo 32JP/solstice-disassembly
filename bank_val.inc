@@ -57,7 +57,7 @@ con_bsw_15                              = $15 * $03 ; 3F
 con_bsw_load_logo_tiles                              = $16 * $03 ; 42 
 con_bsw_17                              = $17 * $03 ; 45 
 con_bsw_load_font_tiles                              = $18 * $03 ; 48 
-con_bsw_19                              = $19 * $03 ; 4B 
+con_bsw_draw_item_picture                              = $19 * $03 ; 4B 
 con_bsw_1A                              = $1A * $03 ; 4E 
 con_bsw_load_presents_tiles                              = $1B * $03 ; 51 
 con_bsw_draw_game_over_text                              = $1C * $03 ; 54 
@@ -68,7 +68,7 @@ con_bsw_draw_static_screen              = $20 * $03 ; 60
 con_bsw_21                              = $21 * $03 ; 63 
 con_bsw_22                              = $22 * $03 ; 66 
 con_bsw_draw_the_end_screen                              = $23 * $03 ; 69 
-con_bsw_24                              = $24 * $03 ; 6C 
+con_bsw_draw_staff_pieces_screen                              = $24 * $03 ; 6C 
 con_bsw_enter_cheat                     = $25 * $03 ; 6F 
 con_bsw_draw_credits_line                              = $26 * $03 ; 72 
 

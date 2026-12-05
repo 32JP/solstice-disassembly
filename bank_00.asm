@@ -30,7 +30,7 @@ C - - - - - 0x00002B 00:801B: A2 FF     LDX #$FF
 C - - - - - 0x00002D 00:801D: 8E 8E 07  STX ram_sfx_1
 C - - - - - 0x000030 00:8020: 8E 8F 07  STX ram_sfx_2
 C - - - - - 0x000033 00:8023: 8D B2 07  STA ram_nmi_handler
-C - - - - - 0x000036 00:8026: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x000036 00:8026: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x000039 00:8029: A9 4C     LDA #$4C    ; JMP opcode
 C - - - - - 0x00003B 00:802B: 8D FD 07  STA ram_jmp_xxxx
 C - - - - - 0x00003E 00:802E: A9 69     LDA #< ofs_inc_0x007E79_NMI
@@ -62,15 +62,15 @@ C - - - - - 0x000062 00:8052: D0 03     BNE bra_8057_skip   ; jmp
 
 bra_8057_skip:
 C - - - - - 0x000067 00:8057: 20 15 BE  JSR sub_BE15_wait_1_frme
-C - - - - - 0x00006A 00:805A: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x00006A 00:805A: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x00006D 00:805D: A2 05     LDX #con_music_logo
 C - - - - - 0x00006F 00:805F: 20 4D FF  JSR sub_inc_0x007F5D_play_music
-C - - - - - 0x000072 00:8062: 20 B0 BC  JSR sub_BCB0
+C - - - - - 0x000072 00:8062: 20 B0 BC  JSR sub_BCB0_presents_screen
 C - - - - - 0x000075 00:8065: A9 05     LDA #$05
 C - - - - - 0x000077 00:8067: 8D A2 07  STA ram_07A2_demo_number
 C - - - - - 0x00007A 00:806A: A9 00     LDA #$00
 C - - - - - 0x00007C 00:806C: 8D A6 07  STA ram_07A6
-C - - - - - 0x00007F 00:806F: 20 0E BD  JSR sub_BD0E
+C - - - - - 0x00007F 00:806F: 20 0E BD  JSR sub_BD0E_title_screen
 C - - - - - 0x000082 00:8072: A9 00     LDA #$00
 C - - - - - 0x000084 00:8074: 8D A7 07  STA ram_07A7_title_page
 loc_8077:
@@ -89,7 +89,7 @@ C - - - - - 0x00009F 00:808F: D0 05     BNE bra_8096
 C - - - - - 0x0000A1 00:8091: A2 06     LDX #con_music_title
 C - - - - - 0x0000A3 00:8093: 20 4D FF  JSR sub_inc_0x007F5D_play_music
 bra_8096:
-C - - - - - 0x0000A6 00:8096: 20 0E BD  JSR sub_BD0E
+C - - - - - 0x0000A6 00:8096: 20 0E BD  JSR sub_BD0E_title_screen
 C - - - - - 0x0000A9 00:8099: AA        TAX
 C - - - - - 0x0000AA 00:809A: D0 1D     BNE bra_80B9
 C - - - - - 0x0000AC 00:809C: A9 01     LDA #$01
@@ -110,12 +110,12 @@ C - - - - - 0x0000C9 00:80B9: A9 00     LDA #$00
 C - - - - - 0x0000CB 00:80BB: 8D A6 07  STA ram_07A6
 C - - - - - 0x0000CE 00:80BE: 8D 95 07  STA ram_staff_pieces
 C - - - - - 0x0000D1 00:80C1: 20 15 BE  JSR sub_BE15_wait_1_frme
-C - - - - - 0x0000D4 00:80C4: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x0000D4 00:80C4: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x0000D7 00:80C7: A2 00     LDX #con_music_story
 C - - - - - 0x0000D9 00:80C9: 20 4D FF  JSR sub_inc_0x007F5D_play_music
 C - - - - - 0x0000DC 00:80CC: A9 03     LDA #$03
 C - - - - - 0x0000DE 00:80CE: 8D A9 07  STA ram_07A9
-C - - - - - 0x0000E1 00:80D1: 20 00 85  JSR sub_8500
+C - - - - - 0x0000E1 00:80D1: 20 00 85  JSR sub_8500_story
 C - - - - - 0x0000E4 00:80D4: A9 06     LDA #$06
 C - - - - - 0x0000E6 00:80D6: 8D A9 07  STA ram_07A9
 C - - - - - 0x0000E9 00:80D9: A9 00     LDA #$00
@@ -126,21 +126,21 @@ bra_80E3_loop:
 C - - - - - 0x0000F3 00:80E3: 20 15 BE  JSR sub_BE15_wait_1_frme
 C - - - - - 0x0000F6 00:80E6: CA        DEX
 C - - - - - 0x0000F7 00:80E7: D0 FA     BNE bra_80E3_loop
-C - - - - - 0x0000F9 00:80E9: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x0000F9 00:80E9: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x0000FC 00:80EC: 20 17 8D  JSR sub_8D17_set_default_player_stats
 loc_80EF_loop:
-C D 0 - - - 0x0000FF 00:80EF: 20 E9 87  JSR sub_87E9
+C D 0 - - - 0x0000FF 00:80EF: 20 E9 87  JSR sub_87E9_play_game
 C - - - - - 0x000102 00:80F2: C9 FE     CMP #$FE
 C - - - - - 0x000104 00:80F4: F0 64     BEQ bra_815A_FE
 C - - - - - 0x000106 00:80F6: A9 00     LDA #$00
 C - - - - - 0x000108 00:80F8: 8D 95 07  STA ram_staff_pieces
 C - - - - - 0x00010B 00:80FB: 20 15 BE  JSR sub_BE15_wait_1_frme
-C - - - - - 0x00010E 00:80FE: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x00010E 00:80FE: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x000111 00:8101: A2 02     LDX #con_music_game_over
 C - - - - - 0x000113 00:8103: 20 4D FF  JSR sub_inc_0x007F5D_play_music
 C - - - - - 0x000116 00:8106: 20 12 BF  JSR sub_BF12_game_over_screen
 C - - - - - 0x000119 00:8109: 20 15 BE  JSR sub_BE15_wait_1_frme
-C - - - - - 0x00011C 00:810C: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x00011C 00:810C: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x00011F 00:810F: A9 01     LDA #$01
 C - - - - - 0x000121 00:8111: 8D A7 07  STA ram_07A7_title_page
 C - - - - - 0x000124 00:8114: AD 9F 07  LDA ram_credits
@@ -149,7 +149,7 @@ C - - - - - 0x000127 00:8117: F0 29     BEQ bra_8142
 C - - - - - 0x000129 00:8119: 20 5E BF  JSR sub_BF5E_continue_screen
 C - - - - - 0x00012C 00:811C: 48        PHA
 C - - - - - 0x00012D 00:811D: 20 15 BE  JSR sub_BE15_wait_1_frme
-C - - - - - 0x000130 00:8120: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x000130 00:8120: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x000133 00:8123: 68        PLA
 C - - - - - 0x000134 00:8124: AA        TAX
 C - - - - - 0x000135 00:8125: F0 1B     BEQ bra_8142
@@ -187,11 +187,11 @@ C - - - - - 0x000169 00:8159: 60        RTS
 
 bra_815A_FE:
 C - - - - - 0x00016A 00:815A: 20 15 BE  JSR sub_BE15_wait_1_frme
-C - - - - - 0x00016D 00:815D: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x00016D 00:815D: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x000170 00:8160: A2 04     LDX #con_music_final
 C - - - - - 0x000172 00:8162: 20 4D FF  JSR sub_inc_0x007F5D_play_music
 C - - - - - 0x000175 00:8165: A0 04     LDY #$04
-C - - - - - 0x000177 00:8167: 20 3D 84  JSR sub_843D
+C - - - - - 0x000177 00:8167: 20 3D 84  JSR sub_843D_ending_room_scene
 C - - - - - 0x00017A 00:816A: A9 0D     LDA #$0D
 bra_816C_loop:
 C - - - - - 0x00017C 00:816C: 48        PHA
@@ -259,7 +259,7 @@ C - - - - - 0x0001EE 00:81DE: 20 F5 86  JSR sub_86F5_show_static_screen
 C - - - - - 0x0001F1 00:81E1: A2 07     LDX #$07
 C - - - - - 0x0001F3 00:81E3: 20 F5 86  JSR sub_86F5_show_static_screen
 C - - - - - 0x0001F6 00:81E6: A0 09     LDY #$09
-C - - - - - 0x0001F8 00:81E8: 20 3D 84  JSR sub_843D
+C - - - - - 0x0001F8 00:81E8: 20 3D 84  JSR sub_843D_ending_room_scene
 C - - - - - 0x0001FB 00:81EB: A2 14     LDX #$14
 bra_81ED_loop:
 C - - - - - 0x0001FD 00:81ED: 20 15 BE  JSR sub_BE15_wait_1_frme
@@ -289,7 +289,7 @@ C - - - - - 0x000226 00:8216: D0 FA     BNE bra_8212_loop
 C - - - - - 0x000228 00:8218: A2 08     LDX #$08
 C - - - - - 0x00022A 00:821A: 20 F5 86  JSR sub_86F5_show_static_screen
 C - - - - - 0x00022D 00:821D: A0 09     LDY #$09
-C - - - - - 0x00022F 00:821F: 20 3D 84  JSR sub_843D
+C - - - - - 0x00022F 00:821F: 20 3D 84  JSR sub_843D_ending_room_scene
 C - - - - - 0x000232 00:8222: A9 13     LDA #$13
 C - - - - - 0x000234 00:8224: 8D 1D 01  STA ram_buffer_palette + $1D
 C - - - - - 0x000237 00:8227: A9 20     LDA #$20
@@ -382,7 +382,7 @@ C - - - - - 0x0002E9 00:82D9: D0 C5     BNE bra_82A0_loop
 C - - - - - 0x0002EB 00:82DB: A2 09     LDX #$09
 C - - - - - 0x0002ED 00:82DD: 20 F5 86  JSR sub_86F5_show_static_screen
 C - - - - - 0x0002F0 00:82E0: A0 0E     LDY #$0E
-C - - - - - 0x0002F2 00:82E2: 20 3D 84  JSR sub_843D
+C - - - - - 0x0002F2 00:82E2: 20 3D 84  JSR sub_843D_ending_room_scene
 C - - - - - 0x0002F5 00:82E5: A2 00     LDX #$00
 C - - - - - 0x0002F7 00:82E7: A2 0F     LDX #$0F
 bra_82E9_loop:
@@ -430,7 +430,7 @@ bra_8334_loop:
 C - - - - - 0x000344 00:8334: 20 15 BE  JSR sub_BE15_wait_1_frme
 C - - - - - 0x000347 00:8337: CA        DEX
 C - - - - - 0x000348 00:8338: D0 FA     BNE bra_8334_loop
-C - - - - - 0x00034A 00:833A: 20 F5 BF  JSR sub_BFF5
+C - - - - - 0x00034A 00:833A: 20 F5 BF  JSR sub_BFF5_fade_out
 C - - - - - 0x00034D 00:833D: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x000350 00:8340: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 - D 0 - I - 0x000353 00:8343: 21        .byte con_bsw_prepare_static_screen
@@ -590,7 +590,7 @@ tbl_8414:
 
 
 
-sub_843D:
+sub_843D_ending_room_scene:
 C - - - - - 0x00044D 00:843D: 98        TYA
 C - - - - - 0x00044E 00:843E: 48        PHA
 C - - - - - 0x00044F 00:843F: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
@@ -770,8 +770,8 @@ tbl_84F1:
 
 
 
-sub_8500:
-C - - - - - 0x000510 00:8500: 20 8C 85  JSR sub_858C
+sub_8500_story:
+C - - - - - 0x000510 00:8500: 20 8C 85  JSR sub_858C_story_room_scene_1
 C - - - - - 0x000513 00:8503: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x000516 00:8506: AD A6 07  LDA ram_07A6
 C - - - - - 0x000519 00:8509: D0 36     BNE bra_8541_RTS
@@ -790,7 +790,7 @@ C - - - - - 0x00052F 00:851F: D0 20     BNE bra_8541_RTS
 C - - - - - 0x000531 00:8521: E8        INX
 C - - - - - 0x000532 00:8522: E0 03     CPX #$03
 C - - - - - 0x000534 00:8524: D0 EF     BNE bra_8515_loop
-C - - - - - 0x000536 00:8526: 20 42 85  JSR sub_8542
+C - - - - - 0x000536 00:8526: 20 42 85  JSR sub_8542_story_room_scene_2
 C - - - - - 0x000539 00:8529: AD A6 07  LDA ram_07A6
 C - - - - - 0x00053C 00:852C: D0 13     BNE bra_8541_RTS
 C - - - - - 0x00053E 00:852E: A2 03     LDX #$03
@@ -810,7 +810,7 @@ C - - - - - 0x000551 00:8541: 60        RTS
 
 
 
-sub_8542:
+sub_8542_story_room_scene_2:
 C - - - - - 0x000552 00:8542: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x000555 00:8545: 20 CD B6  JSR sub_B6CD_clear_nametables_and_hide_all_sprites
 C - - - - - 0x000558 00:8548: 20 3E A7  JSR sub_A73E_load_intro_room
@@ -844,7 +844,7 @@ C - - - - - 0x000599 00:8589: 4C D3 85  JMP loc_85D3
 
 
 
-sub_858C:
+sub_858C_story_room_scene_1:
 C - - - - - 0x00059C 00:858C: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x00059F 00:858F: 20 CD B6  JSR sub_B6CD_clear_nametables_and_hide_all_sprites
 C - - - - - 0x0005A2 00:8592: 20 3E A7  JSR sub_A73E_load_intro_room
@@ -929,7 +929,7 @@ C - - - - - 0x00063B 00:862B: AA        TAX
 C - - - - - 0x00063C 00:862C: D0 B7     BNE bra_85E5_loop
 bra_862E:
 ; bzk optimize, JMP
-C - - - - - 0x00063E 00:862E: 20 F5 BF  JSR sub_BFF5
+C - - - - - 0x00063E 00:862E: 20 F5 BF  JSR sub_BFF5_fade_out
 C - - - - - 0x000641 00:8631: 60        RTS
 
 
@@ -1187,7 +1187,7 @@ C - - - - - 0x00076E 00:875E: CA        DEX
 C - - - - - 0x00076F 00:875F: 10 FA     BPL bra_875B_loop
 C - - - - - 0x000771 00:8761: A2 01     LDX #$01
 C - - - - - 0x000773 00:8763: 20 BF B6  JSR sub_B6BF_wait_for_nmi
-C - - - - - 0x000776 00:8766: 20 C7 BF  JSR sub_BFC7
+C - - - - - 0x000776 00:8766: 20 C7 BF  JSR sub_BFC7_fade_in
 C - - - - - 0x000779 00:8769: A6 09     LDX ram_0009_t02_table_index
 C - - - - - 0x00077B 00:876B: BD BC 87  LDA tbl_87BC_screen_time,X
 C - - - - - 0x00077E 00:876E: 85 0E     STA ram_000E_temp
@@ -1221,7 +1221,7 @@ C - - - - - 0x0007B5 00:87A5: D0 04     BNE bra_87AB
 C - - - - - 0x0007B7 00:87A7: C6 0E     DEC ram_000E_temp
 C - - - - - 0x0007B9 00:87A9: D0 C5     BNE bra_8770
 bra_87AB:
-C - - - - - 0x0007BB 00:87AB: 20 F5 BF  JSR sub_BFF5
+C - - - - - 0x0007BB 00:87AB: 20 F5 BF  JSR sub_BFF5_fade_out
 C - - - - - 0x0007BE 00:87AE: A9 00     LDA #$00
 C - - - - - 0x0007C0 00:87B0: 8D A8 07  STA ram_07A8
 C - - - - - 0x0007C3 00:87B3: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
@@ -1267,8 +1267,8 @@ C - - - - - 0x0007F2 00:87E2: 60        RTS
 
 sub_87E3_gameplay_demos_in_intro:
 C - - - - - 0x0007F3 00:87E3: 20 6C BA  JSR sub_BA6C
-C - - - - - 0x0007F6 00:87E6: 20 8F BA  JSR sub_BA8F
-sub_87E9:
+C - - - - - 0x0007F6 00:87E6: 20 8F BA  JSR sub_BA8F_start_demo
+sub_87E9_play_game:
 C - - - - - 0x0007F9 00:87E9: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x0007FC 00:87EC: 20 7D 95  JSR sub_957D_use_credit
 C - - - - - 0x0007FF 00:87EF: A9 80     LDA #$80    ; set potion usage flag
@@ -1539,7 +1539,7 @@ bra_8A09:
 C - - - - - 0x000A19 00:8A09: 2C 6F 07  BIT ram_076F_flag
 C - - - - - 0x000A1C 00:8A0C: 70 05     BVS bra_8A13
 C - - - - - 0x000A1E 00:8A0E: 10 03     BPL bra_8A13
-C - - - - - 0x000A20 00:8A10: 4C 64 8B  JMP loc_8B64
+C - - - - - 0x000A20 00:8A10: 4C 64 8B  JMP loc_8B64_pause_screen
 bra_8A13:
 C - - - - - 0x000A23 00:8A13: 2C 70 07  BIT ram_0770
 C - - - - - 0x000A26 00:8A16: 70 05     BVS bra_8A1D_skip_drinking_potion
@@ -1553,7 +1553,7 @@ bra_8A25:
 C - - - - - 0x000A35 00:8A25: AD 38 07  LDA ram_obj_anim_id
 C - - - - - 0x000A38 00:8A28: C9 47     CMP #$47
 C - - - - - 0x000A3A 00:8A2A: B0 12     BCS bra_8A3E
-C - - - - - 0x000A3C 00:8A2C: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x000A3C 00:8A2C: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x000A3F 00:8A2F: A9 00     LDA #$00
 C - - - - - 0x000A41 00:8A31: 8D 98 07  STA ram_0798_counter
 C - - - - - 0x000A44 00:8A34: A9 05     LDA #con_sfx_death
@@ -1575,7 +1575,7 @@ bra_8A55:
 C - - - - - 0x000A65 00:8A55: AD 90 07  LDA ram_0790_flag
 C - - - - - 0x000A68 00:8A58: F0 00     BEQ bra_8A5A    ; bzk optimize, useless check
 bra_8A5A:
-C - - - - - 0x000A6A 00:8A5A: 20 F5 BF  JSR sub_BFF5
+C - - - - - 0x000A6A 00:8A5A: 20 F5 BF  JSR sub_BFF5_fade_out
 C - - - - - 0x000A6D 00:8A5D: CE 89 07  DEC ram_lives
 C - - - - - 0x000A70 00:8A60: 30 1A     BMI bra_8A7C_RTS
 C - - - - - 0x000A72 00:8A62: AD 92 07  LDA ram_copy_pos_X_obj
@@ -1622,7 +1622,7 @@ C - - - - - 0x000ABF 00:8AAF: 8A        TXA
 bra_8AB0:
 C - - - - - 0x000AC0 00:8AB0: 48        PHA
 C - - - - - 0x000AC1 00:8AB1: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000AC4 00:8AB4: 4B        .byte con_bsw_19
+- D 0 - I - 0x000AC4 00:8AB4: 4B        .byte con_bsw_draw_item_picture
 C - - - - - 0x000AC5 00:8AB5: AD 8A 07  LDA ram_078A
 C - - - - - 0x000AC8 00:8AB8: 38        SEC
 C - - - - - 0x000AC9 00:8AB9: E9 EB     SBC #$EB
@@ -1651,7 +1651,7 @@ C - - - - - 0x000AF3 00:8AE3: 8D 8A 07  STA ram_078A
 C - - - - - 0x000AF6 00:8AE6: 68        PLA
 C - - - - - 0x000AF7 00:8AE7: C9 1A     CMP #$1A
 C - - - - - 0x000AF9 00:8AE9: F0 28     BEQ bra_8B13
-loc_8AEB:
+loc_8AEB_item_message:
 C D 0 - - - 0x000AFB 00:8AEB: A2 08     LDX #con_sfx_pickup_bonus_item
 C - - - - - 0x000AFD 00:8AED: 8E 8F 07  STX ram_sfx_2
 C - - - - - 0x000B00 00:8AF0: A9 FF     LDA #$FF
@@ -1674,7 +1674,7 @@ C - - - - - 0x000B20 00:8B10: 4C 0A 88  JMP loc_880A_start_room
 bra_8B13:
 C - - - - - 0x000B23 00:8B13: 20 CD B6  JSR sub_B6CD_clear_nametables_and_hide_all_sprites
 C - - - - - 0x000B26 00:8B16: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000B29 00:8B19: 6C        .byte con_bsw_24
+- D 0 - I - 0x000B29 00:8B19: 6C        .byte con_bsw_draw_staff_pieces_screen
 C - - - - - 0x000B2A 00:8B1A: 20 C2 8C  JSR sub_8CC2_write_palette_to_buffer_2
 C - - - - - 0x000B2D 00:8B1D: A9 10     LDA #$10
 C - - - - - 0x000B2F 00:8B1F: 8D 01 01  STA ram_buffer_palette + $01
@@ -1684,7 +1684,7 @@ C - - - - - 0x000B37 00:8B27: A9 30     LDA #$30
 C - - - - - 0x000B39 00:8B29: 8D 03 01  STA ram_buffer_palette + $03
 C - - - - - 0x000B3C 00:8B2C: A2 02     LDX #$02
 C - - - - - 0x000B3E 00:8B2E: 20 BF B6  JSR sub_B6BF_wait_for_nmi
-C - - - - - 0x000B41 00:8B31: 4C EB 8A  JMP loc_8AEB
+C - - - - - 0x000B41 00:8B31: 4C EB 8A  JMP loc_8AEB_item_message
 
 
 
@@ -1729,7 +1729,7 @@ C - - - - - 0x000B73 00:8B63: 60        RTS
 
 
 
-loc_8B64:
+loc_8B64_pause_screen:
 C D 0 - - - 0x000B74 00:8B64: A9 00     LDA #$00
 C - - - - - 0x000B76 00:8B66: 8D E5 07  STA ram_07E5
 C - - - - - 0x000B79 00:8B69: 8D E6 07  STA ram_07E6
@@ -9907,7 +9907,7 @@ tbl_out_0x003A98_nmi_handler_hi:
 
 
 
-sub_BA8F:
+sub_BA8F_start_demo:
 C - - - - - 0x003A9F 00:BA8F: AE A2 07  LDX ram_07A2_demo_number
 C - - - - - 0x003AA2 00:BA92: BD B1 BA  LDA tbl_BAB2_demo_starting_room - $01,X
 C - - - - - 0x003AA5 00:BA95: 85 15     STA ram_current_room
@@ -10368,7 +10368,7 @@ tbl_BC90_title_palette_2:
 
 
 
-sub_BCB0:
+sub_BCB0_presents_screen:
 C - - - - - 0x003CC0 00:BCB0: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x003CC3 00:BCB3: A9 00     LDA #$00    ; con_tile_id + $00
 C - - - - - 0x003CC5 00:BCB5: 85 9E     STA ram_009E
@@ -10401,7 +10401,7 @@ bra_BCEB_loop:
 C - - - - - 0x003CFB 00:BCEB: 20 0D BE  JSR sub_BE0D_wait_2_frmes
 C - - - - - 0x003CFE 00:BCEE: 88        DEY
 C - - - - - 0x003CFF 00:BCEF: D0 FA     BNE bra_BCEB_loop
-C - - - - - 0x003D01 00:BCF1: 20 F5 BF  JSR sub_BFF5
+C - - - - - 0x003D01 00:BCF1: 20 F5 BF  JSR sub_BFF5_fade_out
 C - - - - - 0x003D04 00:BCF4: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x003D07 00:BCF7: A9 C8     LDA #$C8
 C - - - - - 0x003D09 00:BCF9: 8D 00 20  STA $2000
@@ -10411,7 +10411,7 @@ C - - - - - 0x003D0C 00:BCFC: 60        RTS
 ; bzk garbage
 - - - - - - 0x003D0D 00:BCFD: A9 03     LDA #$03
 - - - - - - 0x003D0F 00:BCFF: 8D A7 07  STA ram_07A7_title_page
-- - - - - - 0x003D12 00:BD02: 20 14 BD  JSR sub_BD14
+- - - - - - 0x003D12 00:BD02: 20 14 BD  JSR sub_BD14_draw_title_screen
 - - - - - - 0x003D15 00:BD05: 20 CF BD  JSR sub_BDCF
 - - - - - - 0x003D18 00:BD08: A9 00     LDA #$00
 - - - - - - 0x003D1A 00:BD0A: 8D A7 07  STA ram_07A7_title_page
@@ -10419,13 +10419,13 @@ C - - - - - 0x003D0C 00:BCFC: 60        RTS
 
 
 
-sub_BD0E:
-C - - - - - 0x003D1E 00:BD0E: 20 14 BD  JSR sub_BD14
+sub_BD0E_title_screen:
+C - - - - - 0x003D1E 00:BD0E: 20 14 BD  JSR sub_BD14_draw_title_screen
 C - - - - - 0x003D21 00:BD11: 4C CF BD  JMP loc_BDCF
 
 
 
-sub_BD14:
+sub_BD14_draw_title_screen:
 C - - - - - 0x003D24 00:BD14: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x003D27 00:BD17: A9 C8     LDA #$C8
 C - - - - - 0x003D29 00:BD19: 8D 00 20  STA $2000
@@ -10513,7 +10513,7 @@ C - - - - - 0x003DD4 00:BDC4: 10 FA     BPL bra_BDC0_loop
 C - - - - - 0x003DD6 00:BDC6: A2 01     LDX #$01
 C - - - - - 0x003DD8 00:BDC8: 20 BF B6  JSR sub_B6BF_wait_for_nmi
 ; bzk optimize, JMP
-C - - - - - 0x003DDB 00:BDCB: 20 C7 BF  JSR sub_BFC7
+C - - - - - 0x003DDB 00:BDCB: 20 C7 BF  JSR sub_BFC7_fade_in
 C - - - - - 0x003DDE 00:BDCE: 60        RTS
 
 
@@ -10545,7 +10545,7 @@ C - - - - - 0x003E06 00:BDF6: D0 D9     BNE bra_BDD1_loop
 C - - - - - 0x003E08 00:BDF8: A9 00     LDA #$00
 bra_BDFA_start_was_pressed:
 C - - - - - 0x003E0A 00:BDFA: 48        PHA
-C - - - - - 0x003E0B 00:BDFB: 20 F5 BF  JSR sub_BFF5
+C - - - - - 0x003E0B 00:BDFB: 20 F5 BF  JSR sub_BFF5_fade_out
 C - - - - - 0x003E0E 00:BDFE: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x003E11 00:BE01: A9 C8     LDA #$C8
 C - - - - - 0x003E13 00:BE03: 8D 00 20  STA $2000
@@ -10853,8 +10853,8 @@ C - - - - - 0x003F61 00:BF51: D0 F1     BNE bra_BF44_loop
 C - - - - - 0x003F63 00:BF53: A9 00     LDA #$00
 bra_BF55_something_was_pressed:
 C - - - - - 0x003F65 00:BF55: 48        PHA
-C - - - - - 0x003F66 00:BF56: 20 F5 BF  JSR sub_BFF5
-C - - - - - 0x003F69 00:BF59: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x003F66 00:BF56: 20 F5 BF  JSR sub_BFF5_fade_out
+C - - - - - 0x003F69 00:BF59: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x003F6C 00:BF5C: 68        PLA
 C - - - - - 0x003F6D 00:BF5D: 60        RTS
 
@@ -10872,7 +10872,7 @@ C - - - - - 0x003F7F 00:BF6F: A9 01     LDA #$01
 C - - - - - 0x003F81 00:BF71: 8D A1 07  STA ram_07A1_nmi_tile_2
 C - - - - - 0x003F84 00:BF74: A2 05     LDX #$05
 C - - - - - 0x003F86 00:BF76: 20 BF B6  JSR sub_B6BF_wait_for_nmi
-C - - - - - 0x003F89 00:BF79: 20 63 FF  JSR sub_inc_0x007F73
+C - - - - - 0x003F89 00:BF79: 20 63 FF  JSR sub_inc_0x007F73_stop_music
 C - - - - - 0x003F8C 00:BF7C: A2 03     LDX #con_music_continue
 C - - - - - 0x003F8E 00:BF7E: 20 4D FF  JSR sub_inc_0x007F5D_play_music
 C - - - - - 0x003F91 00:BF81: A2 30     LDX #< tbl_BC30_presents_palette_before
@@ -10902,7 +10902,7 @@ C - - - - - 0x003FBC 00:BFAC: D0 DA     BNE bra_BF88
 - - - - - - 0x003FC1 00:BFB1: A9 00     LDA #$00
 bra_BFB3_start_was_pressed:
 C - - - - - 0x003FC3 00:BFB3: 48        PHA
-C - - - - - 0x003FC4 00:BFB4: 20 F5 BF  JSR sub_BFF5
+C - - - - - 0x003FC4 00:BFB4: 20 F5 BF  JSR sub_BFF5_fade_out
 C - - - - - 0x003FC7 00:BFB7: 68        PLA
 C - - - - - 0x003FC8 00:BFB8: 60        RTS
 
@@ -10917,7 +10917,7 @@ C - - - - - 0x003FCF 00:BFBF: B1 0D     LDA (ram_000D_temp),Y
 C - - - - - 0x003FD1 00:BFC1: 99 80 03  STA ram_0380,Y
 C - - - - - 0x003FD4 00:BFC4: 88        DEY
 C - - - - - 0x003FD5 00:BFC5: 10 F8     BPL bra_BFBF_loop
-sub_BFC7:
+sub_BFC7_fade_in:
 C - - - - - 0x003FD7 00:BFC7: 20 28 C0  JSR sub_C028
 C - - - - - 0x003FDA 00:BFCA: A9 30     LDA #$30
 C - - - - - 0x003FDC 00:BFCC: 85 0D     STA ram_000D_temp
@@ -10951,7 +10951,7 @@ C - - - - - 0x004001 00:BFF1: 60        RTS
 
 
 
-sub_BFF5:
+sub_BFF5_fade_out:
 C - - - - - 0x004005 00:BFF5: A2 00     LDX #$00
 C - - - - - 0x004007 00:BFF7: 86 09     STX ram_0009_tFB_useless_00
 ; 
