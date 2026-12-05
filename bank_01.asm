@@ -1,3 +1,10 @@
+;; Bank 1: called through the bank switch (con_bsw_*).
+;;   - visited-room and picked-bonus flags (kept in spare CHR-RAM, read and written through the PPU)
+;;   - an off-screen copy of the room's 20 nametable rows (tiles at $0480, drawing depth at $05D4) and the tile
+;;     pixel masks (tbl_F0EB_tile_masks) the block builder uses to decide what covers what
+;;   - placing object sprites (con_bsw_place_object_sprite)
+;;   - the static screens: cut-scenes with portraits and text, "The end" screen and the ending credits
+
 .segment "BANK_01"
 .include "copy_bank_ram.inc"
 .include "copy_bank_val.inc"

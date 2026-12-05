@@ -1,3 +1,21 @@
+;; Bank 0 ($8000-$FFFF when bank 0 is mapped): the game logic. Always mapped while the game runs; the other banks
+;; are called through sub_inc_0x007E36_prg_bankswitch (see bank___FE00_FFF9.asm) and return here.
+;; Layout:
+;;   $8000  boot, presents / title / gameplay-demo loop, story and ending scenes
+;;   $87E3  starting a game, entering a room, the main loop (loc_884A_main_loop, once per frame)
+;;   $8B64  pause screen and its map
+;;   $92C3  potions, picking up and dropping, bonus items, special blocks, credits, death and teleporting
+;;   $9779  object sprites, draw order, carrying and pushing, collision
+;;   $9AA5  object setup per room, hidden objects, the per-frame object update and the enemy AIs
+;;   $A37C  movement and physics: moving one step, Shadax's controls, gravity, the solid-map checks
+;;   $A73E  the room loader: walls, floor, exits, blocks, CHR tile allocation
+;;   $B580  the solid map
+;;   $B6A7  PPU helpers, controller reading, the NMI handlers
+;;   $BA45  random numbers, gameplay demos
+;;   $BC0D  palettes and fades, presents / title / game over / continue screens
+;;   then tables (room graphics, palettes, the original object and exit tables) up to $FE00.
+;; Comments that start with ;; are ours (the editor project); bzk's own notes start with "; bzk".
+
 .segment "BANK_00"
 .include "copy_bank_ram.inc"
 .include "copy_bank_val.inc"
@@ -1265,6 +1283,9 @@ C - - - - - 0x0007F2 00:87E2: 60        RTS
 
 
 
+;; Starting a game (or a gameplay demo), (re)entering a room and the main loop. A room is entered at
+;; loc_880A_start_room; loc_884A_main_loop then runs once per frame until Shadax dies, leaves the room, teleports
+;; or pauses: read the buttons (or the demo's), move Shadax and the objects, check collisions, draw, wait for NMI.
 sub_87E3_gameplay_demos_in_intro:
 C - - - - - 0x0007F3 00:87E3: 20 6C BA  JSR sub_BA6C_seed_random
 C - - - - - 0x0007F6 00:87E6: 20 8F BA  JSR sub_BA8F_start_demo
@@ -1316,7 +1337,7 @@ C - - - - - 0x000853 00:8843: D0 05     BNE bra_884A
 C - - - - - 0x000855 00:8845: A2 01     LDX #con_music_gameplay
 C - - - - - 0x000857 00:8847: 20 4D FF  JSR sub_inc_0x007F5D_play_music
 bra_884A:
-loc_884A:
+loc_884A_main_loop:
 C D 0 - - - 0x00085A 00:884A: A9 00     LDA #$00
 C - - - - - 0x00085C 00:884C: 85 20     STA ram_nmi_counter
 C - - - - - 0x00085E 00:884E: AD 95 07  LDA ram_staff_pieces
@@ -1534,7 +1555,7 @@ bra_89FE:
 C - - - - - 0x000A0E 00:89FE: AD 99 07  LDA ram_0799_death_or_teleport
 C - - - - - 0x000A11 00:8A01: 0D 71 07  ORA ram_0771_block_change_timer
 C - - - - - 0x000A14 00:8A04: F0 03     BEQ bra_8A09
-C - - - - - 0x000A16 00:8A06: 4C 4A 88  JMP loc_884A
+C - - - - - 0x000A16 00:8A06: 4C 4A 88  JMP loc_884A_main_loop
 bra_8A09:
 C - - - - - 0x000A19 00:8A09: 2C 6F 07  BIT ram_076F_select_history
 C - - - - - 0x000A1C 00:8A0C: 70 05     BVS bra_8A13
@@ -1548,7 +1569,7 @@ C - - - - - 0x000A2A 00:8A1A: 20 C3 92  JSR sub_92C3_potion_drinking
 bra_8A1D_skip_drinking_potion:
 C - - - - - 0x000A2D 00:8A1D: AD 8A 07  LDA ram_078A_picked_item
 C - - - - - 0x000A30 00:8A20: D0 5B     BNE bra_8A7D
-C - - - - - 0x000A32 00:8A22: 4C 4A 88  JMP loc_884A
+C - - - - - 0x000A32 00:8A22: 4C 4A 88  JMP loc_884A_main_loop
 bra_8A25:
 C - - - - - 0x000A35 00:8A25: AD 38 07  LDA ram_obj_anim_id
 C - - - - - 0x000A38 00:8A28: C9 47     CMP #$47
@@ -1570,7 +1591,7 @@ C - - - - - 0x000A5B 00:8A4B: 29 03     AND #$03
 C - - - - - 0x000A5D 00:8A4D: D0 03     BNE bra_8A52
 C - - - - - 0x000A5F 00:8A4F: EE 38 07  INC ram_obj_anim_id
 bra_8A52:
-C - - - - - 0x000A62 00:8A52: 4C 4A 88  JMP loc_884A
+C - - - - - 0x000A62 00:8A52: 4C 4A 88  JMP loc_884A_main_loop
 bra_8A55:
 C - - - - - 0x000A65 00:8A55: AD 90 07  LDA ram_0790_music_playing
 C - - - - - 0x000A68 00:8A58: F0 00     BEQ bra_8A5A    ; bzk optimize, useless check
@@ -1729,6 +1750,11 @@ C - - - - - 0x000B73 00:8B63: 60        RTS
 
 
 
+;; Pause screen (Select). The room RAM is saved to CHR-RAM first (sub_8CD6_save_room_ram_to_chr), because the map
+;; is drawn with the same RAM: the solid map at $0300 holds the rooms already drawn. The map is a 64x64-pixel
+;; bitmap in CHR-RAM ($0C00, tiles $C0-$FF): room outlines are set in bit plane 0, floors and exits cleared in
+;; plane 1. sub_8EDE_draw_map_room draws a room and, through sub_9127_draw_map_neighbour, the rooms next to it
+;; (the OAM buffer is its stack). The scroll picture, counters and potion cursor are in bank 2.
 loc_8B64_pause_screen:
 C D 0 - - - 0x000B74 00:8B64: A9 00     LDA #$00
 C - - - - - 0x000B76 00:8B66: 8D E5 07  STA ram_07E5_sfx_noise_on
@@ -2897,6 +2923,9 @@ tbl_92BB_pixel_bits:
 
 
 
+;; Items and what happens to Shadax: drinking a potion (Start), picking up / dropping an object (B), the bonus
+;; items (keys, staff pieces, hat, boots, potions, credits), special blocks under Shadax, using a credit,
+;; death / teleport, and the changing blocks (sub_96DF_write_block_tiles writes their 12 tiles during NMI).
 sub_92C3_potion_drinking:
 C - - - - - 0x0012D3 00:92C3: AD 88 07  LDA ram_potion_id
 C - - - - - 0x0012D6 00:92C6: 30 46     BMI bra_930E_RTS    ; if was already used
@@ -3739,6 +3768,10 @@ C - - - - - 0x001788 00:9778: 60        RTS
 
 
 
+;; Objects on screen: 4 object slots (0 = Shadax), positions in ram_pos_X_obj / ram_pos_Y_obj /
+;; ram_pos_Z_obj ($2D/$31/$35, a byte per slot) and the per-object arrays at $0728-$0767. Sprites are placed
+;; by bank 1 (con_bsw_place_object_sprite) in the order of ram_0039_draw_order (sub_9916_sort_draw_order).
+;; Carrying and pushing after a move, and the object-object collision checks.
 sub_9779_display_object:
 C - - - - - 0x001789 00:9779: A2 03     LDX #$03    ; 4 objects
 loc_977B_loop:
@@ -4222,6 +4255,9 @@ C - - - - - 0x001AB4 00:9AA4: 60        RTS
 
 
 
+;; Objects per room: setting them up from the room data (sub_9AB4_prepare_room_object), the hidden-exit and
+;; hidden-object rules (tbl_9D42_exit_rules, tbl_9DD3_object_rules), the per-frame update
+;; (sub_9DF8_update_objects) and the handlers / enemy AIs, then the walk-animation setters.
 sub_9AA5_hide_all_objects:
 C - - - - - 0x001AB5 00:9AA5: A2 03     LDX #$03
 C - - - - - 0x001AB7 00:9AA7: A9 00     LDA #$00
@@ -6238,6 +6274,10 @@ C - - - - - 0x00238B 00:A37B: 60        RTS
 
 
 
+;; Movement and physics. Directions 0-3 are +Y, +X, -Y, -X. sub_A37C_move_object moves an object one step
+;; (C = moved), sub_A3E2_calculate_player_movement turns the buttons into Shadax's movement and jumps,
+;; sub_A4EF_object_gravity makes objects fall. The checks read the solid map at $0300: a byte per room cell,
+;; 16 per row, a bit per 8-unit Z level (sub_A54C_object_level_mask gives the bits an object covers).
 sub_A37C_move_object:
 C - - - - - 0x00238C 00:A37C: 48        PHA
 C - - - - - 0x00238D 00:A37D: BD 5C 07  LDA ram_obj_flags,X
@@ -6880,6 +6920,11 @@ C - - - - - 0x00274D 00:A73D: 60        RTS
 
 
 
+;; The room loader. sub_A754_load_room reads the room data (bank 3, through the $FE00 readers), then draws the
+;; walls, floor and exits, and builds the normal and special blocks. Block tiles are composed in CHR-RAM: each
+;; new 8x8 tile is compared with the ones already made (sub_ABCB_find_or_allocate_chr_tile) and reused or given
+;; the next free tile ($81-$FF, ram_0000_t04 counts). The editor's renderer runs this code; see
+;; _misc/documentation/room data.txt for the data format.
 sub_A73E_load_intro_room:
 C - - - - - 0x00274E 00:A73E: A9 6F     LDA #< tbl_0x01E57F_intro_cutscene_room_data
 C - - - - - 0x002750 00:A740: 85 16     STA ram_0016_temp
@@ -9143,6 +9188,8 @@ C - - - - - 0x00358F 00:B57F: 60        RTS
 
 
 
+;; The solid map ($0300): floor level everywhere and walls around the room at room start; blocks add their
+;; cells, and blocks that vanish or appear remove / add them during play.
 sub_B580_init_solid_map:
 C - - - - - 0x003590 00:B580: A0 00     LDY #$00
 C - - - - - 0x003592 00:B582: A9 01     LDA #$01
@@ -9366,6 +9413,9 @@ tbl_B698_level_bits:
 
 
 
+;; PPU helpers (palette buffer at $0100, OAM buffer at $0200), controller reading and the NMI handlers. The NMI
+;; (ofs_inc_0x007E79_NMI in the $FE00 block) maps bank 0 and jumps to handler ram_nmi_handler (0-6,
+;; tbl_out_0x003A91_nmi_handler_lo/hi).
 sub_B6A7_set_black_palette_and_wait:
 C - - - - - 0x0036B7 00:B6A7: A9 0F     LDA #$0F
 C - - - - - 0x0036B9 00:B6A9: 8D 10 01  STA ram_buffer_palette + $10
@@ -9850,6 +9900,8 @@ tbl_BA41_10:   ; bzk optimize, single byte
 
 
 
+;; Random numbers (ram_07AA_random, 4 bytes) and the gameplay demos played on the title screen
+;; (_misc/documentation/gameplay demos.txt).
 sub_BA45_random:
 C - - - - - 0x003A55 00:BA45: AD AA 07  LDA ram_07AA_random
 C - - - - - 0x003A58 00:BA48: 29 48     AND #$48
@@ -10276,6 +10328,7 @@ C - - - - - 0x003C1C 00:BC0C: 60        RTS
 
 
 
+;; Palettes, fades and the presents / title / game over / continue screens.
 sub_BC0D_write_palette_to_buffer_1:
 C - - - - - 0x003C1D 00:BC0D: A2 1F     LDX #$1F
 bra_BC0F_loop:

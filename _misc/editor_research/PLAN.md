@@ -296,6 +296,12 @@ effect) and voice that use it, found by following the references from each song'
 share all their parts (named `title`). The other address-only data labels are pointer-table targets named by
 table and index (`_off010` tilemaps, `_off011` item texts, `_off013` scene sprite frames, `_off014` item pictures in
 bank 2; `_off015` sprite frames in bank 1; `_off006`-`_off009` in bank 0).
+
+**Comments pass (2026-12-06):** our comments start with `;;` (bzk's notes are `; bzk` or plain `;`). Each bank file
+starts with an overview (bank 0 with a map of its sections by address), bank 0 has a header comment before each
+section (main loop, pause map, items, objects, movement, room loader, solid map, PPU/NMI, random/demos, screens),
+the `$FE00` block explains the shared bank-switch and NMI entry, and `bank_ram.inc` starts with a RAM map and notes
+the RAM at `$0772`-`$077F` that has two uses. `22_main_loop.txt` names `loc_884A_main_loop`. ROM unchanged.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

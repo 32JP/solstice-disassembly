@@ -1,0 +1,4 @@
+# Phase 3, comments pass (2026-12-05): the main loop's label, which the new section comments refer to.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/22_main_loop.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+bank_00.asm  loc_884A        loc_884A_main_loop                # once per frame while a room is played

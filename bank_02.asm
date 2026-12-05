@@ -1,3 +1,14 @@
+;; Bank 2: called through the bank switch (con_bsw_*).
+;;   $8000  hidden message (ASCII), the pause / game over scroll screen: picture, keys, lives, staff pieces,
+;;          potions, statistics, the potion cursor
+;;   $99C3  CHR data and its loaders: font, logo, item pictures and texts, title credits, game over / continue
+;;          texts, "presents" screen, story-scene sprites, the cheat code
+;;   $C1F6  the music and sound driver (6 voices: pulse 1, pulse 2, triangle and noise play music; sfx noise
+;;          and sfx pulse 1 play sound effects over them). Each voice runs its own copy of the driver code.
+;;          Song data is bytes $00-$7F (note, then length unless con_se_cb_fixed_length is set) and commands
+;;          $80-$94 (con_se_cb_* in bank_val.inc).
+;;   $D70B  song and sound-effect tables, then the song data (parts named by song and voice)
+
 .segment "BANK_02"
 .include "copy_bank_ram.inc"
 .include "copy_bank_val.inc"

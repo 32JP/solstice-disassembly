@@ -1,3 +1,9 @@
+;; $FE00-$FFF9 is in every bank (included by each bank file), so it works whichever bank is mapped:
+;;   - RESET, the NMI entry (maps bank 0 and jumps to the handler in ram_nmi_handler)
+;;   - sub_inc_0x007E36_prg_bankswitch: JSR to it with a con_bsw_* byte after the JSR; it maps the bank from
+;;     tbl_FF7B_prg_bank, calls the routine, maps the old bank back and returns after that byte
+;;   - room data readers for bank 3, and the music / sound-effect calls into bank 2
+;; Bank writes go to $FFF8 (mapper 7 / AxROM; bit 4 = which nametable is shown).
 ; bzk code must be placed at the same address in all banks
 
 

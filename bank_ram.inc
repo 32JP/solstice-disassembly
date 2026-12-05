@@ -1,3 +1,19 @@
+;; RAM map (our summary; bzk's notes follow, with the ROM file offsets that use each address):
+;;   $00-$1F   temporaries; $0A buttons, $15 current room, $1D/$1E room PPU address
+;;   $20-$47   NMI and frame counters, room size ($29-$2B), object positions X/Y/Z ($2D/$31/$35, 4 slots each),
+;;             draw order ($39), object height, sprite CHR upload address
+;;   $48-$9C   bank switch, sound driver pointers and per-voice variables
+;;   $9D-$FC   ram_009D_work_buffer: tile masks, CHR tiles being built ($BD, $CD), saved sprites
+;;   $0100     palette buffer; $0120-$01BF sound driver per-voice tables; the stack above them
+;;   $0200     OAM buffer
+;;   $0300     ram_0300_solid_map (a byte per room cell). Also used, while the room is not shown, by the pause
+;;             map (rooms drawn) and the story / ending scenes (sprite actors: X at $0300+, Y $0305+, ...)
+;;   $0380     tile mask index per CHR tile (bank 1); during the pause screen also statistics digits
+;;   $0400-$05FF  room-building work RAM; bank 1's room map copy at $0480 (tiles) and $05D4 (depths)
+;;   $0600     floor CHR tiles being built
+;;   $0728-$0767  per-object arrays (4 slots)
+;;   $0768-$07BC  game state (exits, carried object, potions, lives, keys, staff pieces, demos, ...)
+;;   $07BD-$07EC  sound driver: call stacks, voices on, repeat counts
 ; to the right are ROM File addresses of instructions which were using these RAM addresses
 
 
@@ -2436,6 +2452,9 @@ ram_076F_select_history                           = $076F ; 000025 0008B4 000A19
 ; 
 ram_0770_start_history                                = $0770 ; 000025 0007E3 0007E8 0008B8 000A23 013C02 013C08 
 ram_0771_block_change_timer                                = $0771 ; 000025 000A11 000EA2 0014B4 0014B9 0014F7 0014FC 0016FC 001766 00176B 00176E 
+;; $0772-$077F: while a room loads, the SW / SE exit states (and the SW exit's Z level at $0773); during play,
+;; the pending changing-block write: PPU address $0773/$0772 and 12 tiles from $0774, written by
+;; sub_96DF_write_block_tiles in the NMI. Several names for one RAM.
 ram_0772_SW_exit_state                                = $0772 ; 000025 0014BC 0014FF 0016FF 002A74 002CDF 002DC1 018289 0182FF 
 ram_0773                                = $0773 ; 000025 000EA5 0016EF 0016F9 001775 002A8C 002DC8 018306 
 ram_0774_SE_exit_state                                = $0774 ; 000025 001705 002AA2 002CDC 002D51 01830D 
