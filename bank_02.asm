@@ -3284,13 +3284,13 @@ ofs_out_0x013374_22_draw_scene_sprite:
 ; con_bsw_draw_scene_sprite
 C D 1 - I - 0x013374 04:B364: BD 00 03  LDA ram_0300_solid_map,X
 C D 1 - I - 0x013377 04:B367: 85 13     STA ram_0013_temp
-C D 1 - I - 0x013379 04:B369: BD 05 03  LDA ram_0305,X
+C D 1 - I - 0x013379 04:B369: BD 05 03  LDA ram_0305_scene_actor_y,X
 C D 1 - I - 0x01337C 04:B36C: 85 14     STA ram_0014_temp
-C D 1 - I - 0x01337E 04:B36E: BD 0A 03  LDA ram_030A,X
+C D 1 - I - 0x01337E 04:B36E: BD 0A 03  LDA ram_030A_scene_actor_attr,X
 C D 1 - I - 0x013381 04:B371: 85 0D     STA ram_000D_temp
-C D 1 - I - 0x013383 04:B373: BD 14 03  LDA ram_0314,X
+C D 1 - I - 0x013383 04:B373: BD 14 03  LDA ram_0314_scene_actor_mirror,X
 C D 1 - I - 0x013386 04:B376: 85 0F     STA ram_000F_temp
-C D 1 - I - 0x013388 04:B378: BD 0F 03  LDA ram_030F,X
+C D 1 - I - 0x013388 04:B378: BD 0F 03  LDA ram_030F_scene_actor_frame,X
 C D 1 - I - 0x01338B 04:B37B: A8        TAY
 C D 1 - I - 0x01338C 04:B37C: A6 00     LDX ram_0000_t01_oam_index
 C D 1 - I - 0x01338E 04:B37E: B9 FC BA  LDA tbl_BAFC_spr_data_lo,Y
@@ -3617,12 +3617,12 @@ C D 1 - I - 0x013BF8 04:BBE8: 48        PHA
 C D 1 - I - 0x013BF9 04:BBE9: A5 0A     LDA ram_buttons
 C D 1 - I - 0x013BFB 04:BBEB: 0A        ASL
 C D 1 - I - 0x013BFC 04:BBEC: 0A        ASL
-C D 1 - I - 0x013BFD 04:BBED: 6E 6E 07  ROR ram_076E_flag    ; B
+C D 1 - I - 0x013BFD 04:BBED: 6E 6E 07  ROR ram_076E_B_history    ; B
 C D 1 - I - 0x013C00 04:BBF0: 0A        ASL
 C D 1 - I - 0x013C01 04:BBF1: 0A        ASL
-C D 1 - I - 0x013C02 04:BBF2: 6E 70 07  ROR ram_0770    ; Start
+C D 1 - I - 0x013C02 04:BBF2: 6E 70 07  ROR ram_0770_start_history    ; Start
 C D 1 - I - 0x013C05 04:BBF5: AE BA 07  LDX ram_07BA    ; combination counter
-C D 1 - I - 0x013C08 04:BBF8: 2C 70 07  BIT ram_0770    ; Start
+C D 1 - I - 0x013C08 04:BBF8: 2C 70 07  BIT ram_0770_start_history    ; Start
 C D 1 - I - 0x013C0B 04:BBFB: 10 0B     BPL bra_BC08_start_not_pressed
 C D 1 - I - 0x013C0D 04:BBFD: 70 09     BVS bra_BC08_start_not_pressed
 C D 1 - I - 0x013C0F 04:BBFF: BD 3F BC  LDA tbl_BC3F_cheat_combination,X
@@ -3630,7 +3630,7 @@ C D 1 - I - 0x013C12 04:BC02: C9 01     CMP #$01
 C D 1 - I - 0x013C14 04:BC04: D0 31     BNE bra_BC37_incorret_input
 C D 1 - I - 0x013C16 04:BC06: F0 0C     BEQ bra_BC14_corret_input
 bra_BC08_start_not_pressed:
-C D 1 - I - 0x013C18 04:BC08: 2C 6E 07  BIT ram_076E_flag    ; B
+C D 1 - I - 0x013C18 04:BC08: 2C 6E 07  BIT ram_076E_B_history    ; B
 C D 1 - I - 0x013C1B 04:BC0B: 10 0A     BPL bra_BC17_B_not_pressed
 C D 1 - I - 0x013C1D 04:BC0D: 70 08     BVS bra_BC17_B_not_pressed
 C D 1 - I - 0x013C1F 04:BC0F: BD 3F BC  LDA tbl_BC3F_cheat_combination,X

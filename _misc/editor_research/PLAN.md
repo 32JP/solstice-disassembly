@@ -218,7 +218,7 @@ address-only. Each pass lists what it left unnamed; a second round can take thos
 and its init/set/clear routines and level tables (the pause screen reuses that RAM after `sub_8CD6` saves it to
 CHR-RAM), the wall and exit-door drawing helpers and tables, room start, the sprite CHR upload address, the random
 number seed, fade timing, the pause map's room drawer and the seven enemy walk-frame tables. Left: the pause map's
-line drawing (`sub_9127`-`sub_92AE`), the story/ending sprite scenes (`$83F1`-`$86D0`), `sub_B49E`, `sub_AE74`,
+line drawing (`$9127`-`$92AE`), the story/ending sprite scenes (`$83F1`-`$86D0`), `sub_B49E`, `sub_AE74`,
 `sub_AF64`, the floor-mask helpers `sub_B033`/`sub_B04B`, `sub_BE1F` and its tables, `$0380`, `ram_0748_obj_bump_count`.
 **Second round, batch 2 (2026-12-05):** `13_round2_bank_switched.txt`, 49 names: every remaining numbered
 bank-switched call except `con_bsw_17` (bzk: a broken loader). Bank 1 keeps an off-screen copy of the room's 20
@@ -233,6 +233,15 @@ logo, "presents", story-scene sprites), bank 3's copies of bank 0's block-positi
 and the RAM of bank 1's room map copy plus the objects' bump counter. The editor's tool windows (Extras, Edit text,
 demos, teleporters, rules) now open inside the app window when it is small (`ui::firstUseWindow`); before, the
 Extras window ran past the right edge at 1000×700.
+
+**Second round, batch 4 (2026-12-05):** `15_round2_map_and_scenes.txt`, 55 names. The pause map is a 64×64-pixel
+bitmap in CHR-RAM: `sub_9206_clear_map_chr` fills it, room outlines are set in bit plane 0 and floors and exits
+cleared in plane 1 (pixel, dot, square and diagonal-edge helpers), and `sub_9127_draw_map_neighbour` draws the next
+room by calling the room drawer again, up to 6 deep, with the OAM buffer as its stack. The story and ending room
+scenes move up to 5 sprite actors (X at `$0300`, then Y, attributes, frame, mirror, frame delay and steps left at
+`$0305`-`$031E`) from per-scene tables. Start skips the story (`sub_87C6_check_start_to_skip`,
+`ram_07A6_skip_scene`), except once all staff pieces are collected; `$076E`/`$076F`/`$0770` are the B, Select and
+Start press histories (bit 7 now, bit 6 last frame).
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

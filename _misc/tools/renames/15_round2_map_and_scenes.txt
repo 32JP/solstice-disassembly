@@ -1,0 +1,68 @@
+# Phase 3, second round, batch 4 (2026-12-05): pause screen map drawing, story/ending room scenes, button history.
+# The pause map is a 64x64-pixel bitmap in CHR-RAM ($0C00, 64 tiles; sub_9206 fills bit plane 1). Pixels are set in
+# plane 0 (room outlines, "dots" of 5 pixels) and cleared in plane 1 (room floors, exits). sub_9127 draws a
+# neighbouring room by calling sub_8EDE again (up to 6 deep); it saves the OAM buffer as its stack.
+# Story/ending scenes: up to 5 sprite "actors" in $0300+X (X), $0305 (Y), $030A (attributes), $030F (frame),
+# $0314 (mirrored), $0319 (frame delay), $031E (steps left).
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/15_round2_map_and_scenes.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Pause screen map (bank 0)
+bank_00.asm  sub_9206        sub_9206_clear_map_chr
+bank_00.asm  sub_922A        sub_922A_draw_map_line_right      # A pixels; the map frame
+bank_00.asm  sub_9235        sub_9235_draw_map_line_down
+bank_00.asm  sub_9127        sub_9127_draw_map_neighbour       # recursion, depth in ram_spr_A
+bank_00.asm  tbl_9117        tbl_9117_map_neighbour_offsets    # per exit
+bank_00.asm  sub_9175        sub_9175_draw_map_edge_down_right
+bank_00.asm  sub_9182        sub_9182_draw_map_edge_down_left
+bank_00.asm  sub_918F        sub_918F_draw_map_edge_up_right
+bank_00.asm  sub_919C        sub_919C_draw_map_edge_up_left
+bank_00.asm  sub_91A9        sub_91A9_clear_map_edge_down_right
+bank_00.asm  sub_91B6        sub_91B6_clear_map_edge_down_left
+bank_00.asm  sub_91C3        sub_91C3_clear_map_edge_up_right
+bank_00.asm  sub_91D0        sub_91D0_clear_map_edge_up_left
+bank_00.asm  sub_91DD        sub_91DD_clear_map_square         # 2x2 pixels
+bank_00.asm  sub_91EE        sub_91EE_draw_map_dot             # 5 pixels
+bank_00.asm  sub_9240        sub_9240_clear_map_pixel          # X, Y; plane at ram_000F_temp
+bank_00.asm  sub_925C        sub_925C_set_map_pixel
+bank_00.asm  sub_9276        sub_9276_map_pixel_address        # -> $26/$27, bit in ram_002C
+bank_00.asm  sub_92AE        sub_92AE_set_ppu_addr_from_0026
+bank_00.asm  tbl_92BB        tbl_92BB_pixel_bits
+
+# Story and ending room scenes (bank 0)
+bank_00.asm  sub_8493        sub_8493_draw_scene_sprites       # all actors, hides the other sprites
+bank_00.asm  sub_83F1        sub_83F1_set_ending_actor_frame   # actor 2, per credits line
+bank_00.asm  tbl_8414        tbl_8414_ending_actor_frames
+bank_00.asm  tbl_84B5        tbl_84B5_ending_actor_x           # 3 scenes x 5 actors
+bank_00.asm  tbl_84C4        tbl_84C4_ending_actor_y
+bank_00.asm  tbl_84D3        tbl_84D3_ending_actor_attr
+bank_00.asm  tbl_84E2        tbl_84E2_ending_actor_frame
+bank_00.asm  tbl_84F1        tbl_84F1_ending_actor_mirror
+bank_00.asm  loc_85D3        loc_85D3_run_story_scene
+bank_00.asm  sub_8632        sub_8632_move_scene_actor
+bank_00.asm  tbl_8680        tbl_8680_story_actor_dx           # 2 scenes x 5 actors
+bank_00.asm  tbl_868A        tbl_868A_story_actor_dy
+bank_00.asm  tbl_8694        tbl_8694_story_actor_frame_delay
+bank_00.asm  tbl_869E        tbl_869E_story_actor_frame_end
+bank_00.asm  tbl_86A3        tbl_86A3_story_actor_frame_loop
+bank_00.asm  tbl_86A8        tbl_86A8_story_1_actor_x
+bank_00.asm  tbl_86AD        tbl_86AD_story_1_actor_y
+bank_00.asm  tbl_86B2        tbl_86B2_story_actor_attr         # both scenes
+bank_00.asm  tbl_86B7        tbl_86B7_story_actor_frame
+bank_00.asm  tbl_86BC        tbl_86BC_story_actor_mirror
+bank_00.asm  tbl_86C1        tbl_86C1_story_1_actor_steps
+bank_00.asm  tbl_86C6        tbl_86C6_story_2_actor_x
+bank_00.asm  tbl_86CB        tbl_86CB_story_2_actor_y
+bank_00.asm  tbl_86D0        tbl_86D0_story_2_actor_steps
+bank_ram.inc  ram_0305       ram_0305_scene_actor_y            # X is at $0300 (ram_0300_solid_map)
+bank_ram.inc  ram_030A       ram_030A_scene_actor_attr
+bank_ram.inc  ram_030F       ram_030F_scene_actor_frame
+bank_ram.inc  ram_0314       ram_0314_scene_actor_mirror
+bank_ram.inc  ram_0319       ram_0319_scene_actor_delay
+bank_ram.inc  ram_031E       ram_031E_scene_actor_steps
+
+# Skipping the story; button presses (bit 7 = held now, bit 6 = held last frame)
+bank_00.asm  sub_87C6        sub_87C6_check_start_to_skip      # not once all staff pieces are collected
+bank_ram.inc  ram_07A6       ram_07A6_skip_scene
+bank_ram.inc  ram_076E_flag  ram_076E_B_history                # pick up / drop
+bank_ram.inc  ram_076F_flag  ram_076F_select_history           # pause screen
+bank_ram.inc  ram_0770       ram_0770_start_history            # drink potion, skip, cheat
