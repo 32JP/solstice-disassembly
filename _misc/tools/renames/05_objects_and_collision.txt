@@ -1,0 +1,37 @@
+# Phase 3, area pass 2 (2026-12-05): objects and collision (bank 0, $997E-$A6FA).
+# The per-object handlers (ofs_enemy_handler_XXXX_NN) already have comments; this names what they share.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/05_objects_and_collision.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Updating objects
+bank_00.asm  sub_9DF8        sub_9DF8_update_objects             # each frame: runs the handlers (some frames only)
+bank_00.asm  sub_9E92        sub_9E92_remove_object
+bank_00.asm  loc_9E92        loc_9E92_remove_object
+bank_00.asm  bra_9E92        bra_9E92_remove_object
+bank_00.asm  sub_997E        sub_997E_carry_and_push_objects     # after a move: objects on top ride along, others are pushed
+bank_00.asm  loc_997E        loc_997E_carry_and_push_objects
+bank_00.asm  sub_A37C        sub_A37C_move_object                # one step in direction A; C=1 moved, C=0 blocked
+bank_00.asm  sub_A4EF        sub_A4EF_object_gravity
+bank_00.asm  sub_A574        sub_A574_object_map_index           # X/Y -> index into the solid map at $0300
+bank_00.asm  sub_A6EF        sub_A6EF_check_solid_below
+bank_00.asm  sub_BA45        sub_BA45_random                     # shifts the random number in $07AA-$07AD
+
+# Shared movement code the handlers jump into
+bank_00.asm  loc_9FEF        loc_9FEF_wall_climber_ai            # turns at walls/blocks or climbs them
+bank_00.asm  bra_A046        bra_A046_up_down_ai                 # A = top Z, Y = bottom Z
+bank_00.asm  loc_A08D        loc_A08D_fall_when_stood_on
+bank_00.asm  loc_A1CC        loc_A1CC_back_and_forth_ai
+bank_00.asm  sub_A1CC        sub_A1CC_back_and_forth_ai
+bank_00.asm  sub_A1E1        sub_A1E1_turn_around
+
+# Per-object-ID tables (index = object ID - 1)
+bank_00.asm  tbl_9C21        tbl_9C21_climber_route              # $FF = not a climber
+bank_00.asm  tbl_9CA3        tbl_9CA3_object_height
+
+# RAM (bank_ram.inc)
+bank_ram.inc  ram_0041       ram_0041_obj_height
+bank_ram.inc  ram_0750_obj   ram_0750_obj_route_or_timer         # climbers: route; other handlers: a counter
+bank_ram.inc  ram_0764_obj   ram_0764_obj_route_step
+bank_ram.inc  ram_074C_obj   ram_074C_obj_push_direction         # $FF = not being pushed
+bank_ram.inc  ram_0760_obj   ram_0760_obj_pushed_direction       # crystal balls keep rolling this way
+bank_ram.inc  ram_076B       ram_076B_obj_under_player           # the object Shadax stands on (0 = none)
+bank_ram.inc  ram_0783       ram_0783_player_dying               # touched an enemy, large spikes, fell in a hole

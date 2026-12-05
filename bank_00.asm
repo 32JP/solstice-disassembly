@@ -157,7 +157,7 @@ C - - - - - 0x000137 00:8127: 20 45 81  JSR sub_8145_add_02_to_each_potion
 C - - - - - 0x00013A 00:812A: A9 03     LDA #$03    ; lives after continue
 C - - - - - 0x00013C 00:812C: 8D 89 07  STA ram_lives
 C - - - - - 0x00013F 00:812F: A9 00     LDA #$00
-C - - - - - 0x000141 00:8131: 8D 83 07  STA ram_0783
+C - - - - - 0x000141 00:8131: 8D 83 07  STA ram_0783_player_dying
 C - - - - - 0x000144 00:8134: 8D 96 07  STA ram_keys
 C - - - - - 0x000147 00:8137: 8D 95 07  STA ram_staff_pieces
 C - - - - - 0x00014A 00:813A: A9 57     LDA #$57
@@ -406,7 +406,7 @@ C - - - - - 0x000315 00:8305: 29 01     AND #$01
 C - - - - - 0x000317 00:8307: 8D 14 03  STA ram_0314
 C - - - - - 0x00031A 00:830A: 20 15 BE  JSR sub_BE15_wait_1_frme
 C - - - - - 0x00031D 00:830D: 20 93 84  JSR sub_8493
-C - - - - - 0x000320 00:8310: 20 45 BA  JSR sub_BA45
+C - - - - - 0x000320 00:8310: 20 45 BA  JSR sub_BA45_random
 C - - - - - 0x000323 00:8313: 29 10     AND #$10
 C - - - - - 0x000325 00:8315: F0 02     BEQ bra_8319
 C - - - - - 0x000327 00:8317: A9 3F     LDA #$3F
@@ -1349,9 +1349,9 @@ bra_887C:
 C - - - - - 0x00088C 00:887C: A5 35     LDA ram_pos_Z_obj
 C - - - - - 0x00088E 00:887E: C9 07     CMP #$07
 C - - - - - 0x000890 00:8880: B0 08     BCS bra_888A
-C - - - - - 0x000892 00:8882: AD 83 07  LDA ram_0783
+C - - - - - 0x000892 00:8882: AD 83 07  LDA ram_0783_player_dying
 C - - - - - 0x000895 00:8885: D0 03     BNE bra_888A
-C - - - - - 0x000897 00:8887: EE 83 07  INC ram_0783
+C - - - - - 0x000897 00:8887: EE 83 07  INC ram_0783_player_dying
 bra_888A:
 bra_888A_infinite_loop:
 C - - - - - 0x00089A 00:888A: A5 20     LDA ram_nmi_counter
@@ -1374,15 +1374,15 @@ C - - - - - 0x0008B7 00:88A7: 0A        ASL
 C - - - - - 0x0008B8 00:88A8: 6E 70 07  ROR ram_0770
 C - - - - - 0x0008BB 00:88AB: 20 4D 8B  JSR sub_8B4D
 C - - - - - 0x0008BE 00:88AE: A9 00     LDA #$00
-C - - - - - 0x0008C0 00:88B0: 8D 6B 07  STA ram_076B
-C - - - - - 0x0008C3 00:88B3: AD 83 07  LDA ram_0783
+C - - - - - 0x0008C0 00:88B0: 8D 6B 07  STA ram_076B_obj_under_player
+C - - - - - 0x0008C3 00:88B3: AD 83 07  LDA ram_0783_player_dying
 C - - - - - 0x0008C6 00:88B6: 0D 99 07  ORA ram_0799_death_or_teleport
 C - - - - - 0x0008C9 00:88B9: D0 45     BNE bra_8900
 C - - - - - 0x0008CB 00:88BB: 20 E2 A3  JSR sub_A3E2_calculate_player_movement
-C - - - - - 0x0008CE 00:88BE: 20 EF A4  JSR sub_A4EF
+C - - - - - 0x0008CE 00:88BE: 20 EF A4  JSR sub_A4EF_object_gravity
 C - - - - - 0x0008D1 00:88C1: A2 00     LDX #$00
-C - - - - - 0x0008D3 00:88C3: 20 7E 99  JSR sub_997E
-C - - - - - 0x0008D6 00:88C6: 20 F8 9D  JSR sub_9DF8
+C - - - - - 0x0008D3 00:88C3: 20 7E 99  JSR sub_997E_carry_and_push_objects
+C - - - - - 0x0008D6 00:88C6: 20 F8 9D  JSR sub_9DF8_update_objects
 C - - - - - 0x0008D9 00:88C9: A2 02     LDX #$02
 C - - - - - 0x0008DB 00:88CB: A0 03     LDY #$03
 C - - - - - 0x0008DD 00:88CD: 20 37 9A  JSR sub_9A37_get_collision_result
@@ -1402,7 +1402,7 @@ C - - - - - 0x0008FC 00:88EC: A2 00     LDX #$00
 C - - - - - 0x0008FE 00:88EE: A0 01     LDY #$01
 C - - - - - 0x000900 00:88F0: 20 37 9A  JSR sub_9A37_get_collision_result
 C - - - - - 0x000903 00:88F3: 18        CLC
-C - - - - - 0x000904 00:88F4: AD 6B 07  LDA ram_076B
+C - - - - - 0x000904 00:88F4: AD 6B 07  LDA ram_076B_obj_under_player
 C - - - - - 0x000907 00:88F7: F0 04     BEQ bra_88FD
 C - - - - - 0x000909 00:88F9: 8D 8D 07  STA ram_078D_index
 C - - - - - 0x00090C 00:88FC: 38        SEC
@@ -1520,7 +1520,7 @@ C - - - - - 0x0009ED 00:89DD: 8D 06 20  STA $2006
 C - - - - - 0x0009F0 00:89E0: A5 FE     LDA ram_for_2001
 C - - - - - 0x0009F2 00:89E2: 29 EF     AND #$EF
 C - - - - - 0x0009F4 00:89E4: 8D 01 20  STA $2001
-C - - - - - 0x0009F7 00:89E7: AD 83 07  LDA ram_0783
+C - - - - - 0x0009F7 00:89E7: AD 83 07  LDA ram_0783_player_dying
 C - - - - - 0x0009FA 00:89EA: D0 39     BNE bra_8A25
 C - - - - - 0x0009FC 00:89EC: AD 97 07  LDA ram_0797_counter
 C - - - - - 0x0009FF 00:89EF: F0 03     BEQ bra_89F4
@@ -2118,7 +2118,7 @@ C - - - - - 0x000E26 00:8E16: 8D 80 07  STA ram_0780
 C - - - - - 0x000E29 00:8E19: 8D 9B 07  STA ram_079B_bits
 C - - - - - 0x000E2C 00:8E1C: 8D 81 07  STA ram_potion_flag_green
 C - - - - - 0x000E2F 00:8E1F: 8D 82 07  STA ram_potion_flag_yellow
-C - - - - - 0x000E32 00:8E22: 8D 83 07  STA ram_0783
+C - - - - - 0x000E32 00:8E22: 8D 83 07  STA ram_0783_player_dying
 C - - - - - 0x000E35 00:8E25: 8D 9C 07  STA ram_079C_picked_bonus
 ; A = 00
 C - - - - - 0x000E38 00:8E28: A2 03     LDX #$03
@@ -2139,7 +2139,7 @@ C - - - - - 0x000E51 00:8E41: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 C - - - - - 0x000E55 00:8E45: A9 01     LDA #$01
 C - - - - - 0x000E57 00:8E47: 8D 3C 07  STA ram_obj_id
 C - - - - - 0x000E5A 00:8E4A: A9 17     LDA #$17
-C - - - - - 0x000E5C 00:8E4C: 85 41     STA ram_0041
+C - - - - - 0x000E5C 00:8E4C: 85 41     STA ram_0041_obj_height
 C - - - - - 0x000E5E 00:8E4E: A9 80     LDA #$80
 C - - - - - 0x000E60 00:8E50: 8D 40 07  STA ram_obj_direction_1
 C - - - - - 0x000E63 00:8E53: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
@@ -3001,7 +3001,7 @@ C - - - - - 0x001378 00:9368: A5 35     LDA ram_pos_Z_obj
 C - - - - - 0x00137A 00:936A: C9 6F     CMP #$6F
 C - - - - - 0x00137C 00:936C: B0 5F     BCS bra_93CD_RTS
 C - - - - - 0x00137E 00:936E: A2 00     LDX #$00
-C - - - - - 0x001380 00:9370: 20 74 A5  JSR sub_A574
+C - - - - - 0x001380 00:9370: 20 74 A5  JSR sub_A574_object_map_index
 C - - - - - 0x001383 00:9373: A5 35     LDA ram_pos_Z_obj
 C - - - - - 0x001385 00:9375: 18        CLC
 C - - - - - 0x001386 00:9376: 69 20     ADC #$20
@@ -3251,8 +3251,8 @@ sub_9482_special_block_check:
 ; bzk optimize, useless STX
 C - - - - - 0x001492 00:9482: 86 09     STX ram_0009_tFF_useless
 ; 
-C - - - - - 0x001494 00:9484: 20 74 A5  JSR sub_A574
-C - - - - - 0x001497 00:9487: 20 EF A6  JSR sub_A6EF
+C - - - - - 0x001494 00:9484: 20 74 A5  JSR sub_A574_object_map_index
+C - - - - - 0x001497 00:9487: 20 EF A6  JSR sub_A6EF_check_solid_below
 C - - - - - 0x00149A 00:948A: F0 02     BEQ bra_948E
 C - - - - - 0x00149C 00:948C: A9 FF     LDA #$FF
 bra_948E:
@@ -3293,7 +3293,7 @@ C - - - - - 0x0014D5 00:94C5: 68        PLA
 C - - - - - 0x0014D6 00:94C6: 90 19     BCC bra_94E1
 bra_94C8:
 C - - - - - 0x0014D8 00:94C8: 48        PHA
-C - - - - - 0x0014D9 00:94C9: 20 7C A3  JSR sub_A37C
+C - - - - - 0x0014D9 00:94C9: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x0014DC 00:94CC: A6 09     LDX ram_0009_t04_save_X
 C - - - - - 0x0014DE 00:94CE: 68        PLA
 C - - - - - 0x0014DF 00:94CF: A8        TAY
@@ -3301,7 +3301,7 @@ C - - - - - 0x0014E0 00:94D0: BD 44 07  LDA ram_obj_direction_2,X
 C - - - - - 0x0014E3 00:94D3: 48        PHA
 C - - - - - 0x0014E4 00:94D4: 98        TYA
 C - - - - - 0x0014E5 00:94D5: 9D 44 07  STA ram_obj_direction_2,X
-C - - - - - 0x0014E8 00:94D8: 20 7E 99  JSR sub_997E
+C - - - - - 0x0014E8 00:94D8: 20 7E 99  JSR sub_997E_carry_and_push_objects
 ; bzk optimize, useless STX
 C - - - - - 0x0014EB 00:94DB: 86 09     STX ram_0009_tFE_useless
 ; 
@@ -3328,7 +3328,7 @@ C - - - - - 0x00150D 00:94FD: C9 06     CMP #$06
 C - - - - - 0x00150F 00:94FF: D0 09     BNE bra_950A
 C - - - - - 0x001511 00:9501: E0 00     CPX #$00
 C - - - - - 0x001513 00:9503: D0 03     BNE bra_9508
-C - - - - - 0x001515 00:9505: EE 83 07  INC ram_0783
+C - - - - - 0x001515 00:9505: EE 83 07  INC ram_0783_player_dying
 bra_9508:
 C - - - - - 0x001518 00:9508: 18        CLC
 C - - - - - 0x001519 00:9509: 60        RTS
@@ -4042,25 +4042,25 @@ C - - - - - 0x00198D 00:997D: 60        RTS
 
 
 
-sub_997E:
-loc_997E:
+sub_997E_carry_and_push_objects:
+loc_997E_carry_and_push_objects:
 C D 0 - - - 0x00198E 00:997E: 8A        TXA
 C - - - - - 0x00198F 00:997F: 48        PHA
 C - - - - - 0x001990 00:9980: A9 03     LDA #$03
 C - - - - - 0x001992 00:9982: 85 11     STA ram_0011_temp
 C - - - - - 0x001994 00:9984: A9 FF     LDA #$FF
-C - - - - - 0x001996 00:9986: 8D 4C 07  STA ram_074C_obj
-C - - - - - 0x001999 00:9989: 8D 4D 07  STA ram_074C_obj + $01
-C - - - - - 0x00199C 00:998C: 8D 4E 07  STA ram_074C_obj + $02
-C - - - - - 0x00199F 00:998F: 8D 4F 07  STA ram_074C_obj + $03
+C - - - - - 0x001996 00:9986: 8D 4C 07  STA ram_074C_obj_push_direction
+C - - - - - 0x001999 00:9989: 8D 4D 07  STA ram_074C_obj_push_direction + $01
+C - - - - - 0x00199C 00:998C: 8D 4E 07  STA ram_074C_obj_push_direction + $02
+C - - - - - 0x00199F 00:998F: 8D 4F 07  STA ram_074C_obj_push_direction + $03
 C - - - - - 0x0019A2 00:9992: BD 44 07  LDA ram_obj_direction_2,X
-C - - - - - 0x0019A5 00:9995: 9D 4C 07  STA ram_074C_obj,X
+C - - - - - 0x0019A5 00:9995: 9D 4C 07  STA ram_074C_obj_push_direction,X
 loc_9998_loop:
 C D 0 - - - 0x0019A8 00:9998: 86 09     STX ram_0009_t05_obj_index
-C - - - - - 0x0019AA 00:999A: BD 4C 07  LDA ram_074C_obj,X
+C - - - - - 0x0019AA 00:999A: BD 4C 07  LDA ram_074C_obj_push_direction,X
 C - - - - - 0x0019AD 00:999D: 85 08     STA ram_0008_t02
 C - - - - - 0x0019AF 00:999F: A9 FF     LDA #$FF
-C - - - - - 0x0019B1 00:99A1: 9D 4C 07  STA ram_074C_obj,X
+C - - - - - 0x0019B1 00:99A1: 9D 4C 07  STA ram_074C_obj_push_direction,X
 C - - - - - 0x0019B4 00:99A4: A9 00     LDA #$00
 C - - - - - 0x0019B6 00:99A6: 85 10     STA ram_0010_temp
 C - - - - - 0x0019B8 00:99A8: AC AF 07  LDY ram_obj_counter
@@ -4076,10 +4076,10 @@ C - - - - - 0x0019C8 00:99B8: AA        TAX
 C - - - - - 0x0019C9 00:99B9: 48        PHA
 C - - - - - 0x0019CA 00:99BA: A5 08     LDA ram_0008_t02
 C - - - - - 0x0019CC 00:99BC: 30 0A     BMI bra_99C8
-C - - - - - 0x0019CE 00:99BE: 20 7C A3  JSR sub_A37C
+C - - - - - 0x0019CE 00:99BE: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x0019D1 00:99C1: 90 05     BCC bra_99C8
 C - - - - - 0x0019D3 00:99C3: A5 08     LDA ram_0008_t02
-C - - - - - 0x0019D5 00:99C5: 9D 4C 07  STA ram_074C_obj,X
+C - - - - - 0x0019D5 00:99C5: 9D 4C 07  STA ram_074C_obj_push_direction,X
 bra_99C8:
 C - - - - - 0x0019D8 00:99C8: 4C E1 99  JMP loc_99E1
 bra_99CB:
@@ -4088,11 +4088,11 @@ C - - - - - 0x0019DC 00:99CC: AA        TAX
 C - - - - - 0x0019DD 00:99CD: 48        PHA
 C - - - - - 0x0019DE 00:99CE: A5 08     LDA ram_0008_t02
 C - - - - - 0x0019E0 00:99D0: 30 0D     BMI bra_99DF
-C - - - - - 0x0019E2 00:99D2: 9D 60 07  STA ram_0760_obj,X
-C - - - - - 0x0019E5 00:99D5: 20 7C A3  JSR sub_A37C
+C - - - - - 0x0019E2 00:99D2: 9D 60 07  STA ram_0760_obj_pushed_direction,X
+C - - - - - 0x0019E5 00:99D5: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x0019E8 00:99D8: 90 05     BCC bra_99DF
 C - - - - - 0x0019EA 00:99DA: A5 08     LDA ram_0008_t02
-C - - - - - 0x0019EC 00:99DC: 9D 4C 07  STA ram_074C_obj,X
+C - - - - - 0x0019EC 00:99DC: 9D 4C 07  STA ram_074C_obj_push_direction,X
 bra_99DF:
 C - - - - - 0x0019EF 00:99DF: E6 10     INC ram_0010_temp
 loc_99E1:
@@ -4108,7 +4108,7 @@ C - - - - - 0x001A01 00:99F1: D0 07     BNE bra_99FA
 bra_99F3:
 C - - - - - 0x001A03 00:99F3: 29 40     AND #$40
 C - - - - - 0x001A05 00:99F5: F0 03     BEQ bra_99FA    ; if not enemy
-C - - - - - 0x001A07 00:99F7: EE 83 07  INC ram_0783
+C - - - - - 0x001A07 00:99F7: EE 83 07  INC ram_0783_player_dying
 bra_99FA:
 C - - - - - 0x001A0A 00:99FA: 88        DEY
 C - - - - - 0x001A0B 00:99FB: 10 AE     BPL bra_99AB_loop
@@ -4116,7 +4116,7 @@ C - - - - - 0x001A0D 00:99FD: A5 10     LDA ram_0010_temp
 C - - - - - 0x001A0F 00:99FF: F0 11     BEQ bra_9A12
 C - - - - - 0x001A11 00:9A01: A5 08     LDA ram_0008_t02
 C - - - - - 0x001A13 00:9A03: 49 02     EOR #$02
-C - - - - - 0x001A15 00:9A05: 20 7C A3  JSR sub_A37C
+C - - - - - 0x001A15 00:9A05: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x001A18 00:9A08: 90 08     BCC bra_9A12
 C - - - - - 0x001A1A 00:9A0A: FE 48 07  INC ram_0748_obj,X
 C - - - - - 0x001A1D 00:9A0D: BD 40 07  LDA ram_obj_direction_1,X
@@ -4126,7 +4126,7 @@ C - - - - - 0x001A22 00:9A12: C6 11     DEC ram_0011_temp
 C - - - - - 0x001A24 00:9A14: 30 0D     BMI bra_9A23
 C - - - - - 0x001A26 00:9A16: A2 03     LDX #$03
 bra_9A18_loop:
-C - - - - - 0x001A28 00:9A18: BD 4C 07  LDA ram_074C_obj,X
+C - - - - - 0x001A28 00:9A18: BD 4C 07  LDA ram_074C_obj_push_direction,X
 C - - - - - 0x001A2B 00:9A1B: 30 03     BMI bra_9A20
 C - - - - - 0x001A2D 00:9A1D: 4C 98 99  JMP loc_9998_loop
 bra_9A20:
@@ -4177,7 +4177,7 @@ C - - - - - 0x001A5E 00:9A4E: 90 51     BCC bra_9AA1_no_collision
 C - - - - - 0x001A60 00:9A50: C9 0E     CMP #$0E
 C - - - - - 0x001A62 00:9A52: B0 4D     BCS bra_9AA1_no_collision
 C - - - - - 0x001A64 00:9A54: B9 35 00  LDA ram_pos_Z_obj,Y
-C - - - - - 0x001A67 00:9A57: 79 41 00  ADC ram_0041,Y
+C - - - - - 0x001A67 00:9A57: 79 41 00  ADC ram_0041_obj_height,Y
 C - - - - - 0x001A6A 00:9A5A: 38        SEC
 C - - - - - 0x001A6B 00:9A5B: F5 35     SBC ram_pos_Z_obj,X
 C - - - - - 0x001A6D 00:9A5D: 90 42     BCC bra_9AA1_no_collision
@@ -4185,7 +4185,7 @@ C - - - - - 0x001A6F 00:9A5F: C9 06     CMP #$06
 C - - - - - 0x001A71 00:9A61: 90 3E     BCC bra_9AA1_no_collision
 C - - - - - 0x001A73 00:9A63: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x001A75 00:9A65: 18        CLC
-C - - - - - 0x001A76 00:9A66: 75 41     ADC ram_0041,X
+C - - - - - 0x001A76 00:9A66: 75 41     ADC ram_0041_obj_height,X
 C - - - - - 0x001A78 00:9A68: 38        SEC
 C - - - - - 0x001A79 00:9A69: F9 35 00  SBC ram_pos_Z_obj,Y
 C - - - - - 0x001A7C 00:9A6C: 90 33     BCC bra_9AA1_no_collision
@@ -4193,7 +4193,7 @@ C - - - - - 0x001A7E 00:9A6E: C9 06     CMP #$06
 C - - - - - 0x001A80 00:9A70: B0 2B     BCS bra_9A9D
 C - - - - - 0x001A82 00:9A72: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x001A84 00:9A74: 18        CLC
-C - - - - - 0x001A85 00:9A75: 75 41     ADC ram_0041,X
+C - - - - - 0x001A85 00:9A75: 75 41     ADC ram_0041_obj_height,X
 C - - - - - 0x001A87 00:9A77: 99 35 00  STA ram_pos_Z_obj,Y
 C - - - - - 0x001A8A 00:9A7A: A9 FF     LDA #$FF
 C - - - - - 0x001A8C 00:9A7C: 99 54 07  STA ram_gravity_hi,Y
@@ -4206,7 +4206,7 @@ C - - - - - 0x001A9D 00:9A8D: 09 20     ORA #$20
 C - - - - - 0x001A9F 00:9A8F: 9D 40 07  STA ram_obj_direction_1,X
 C - - - - - 0x001AA2 00:9A92: C0 00     CPY #$00
 C - - - - - 0x001AA4 00:9A94: D0 03     BNE bra_9A99
-C - - - - - 0x001AA6 00:9A96: 8E 6B 07  STX ram_076B
+C - - - - - 0x001AA6 00:9A96: 8E 6B 07  STX ram_076B_obj_under_player
 bra_9A99:
 C - - - - - 0x001AA9 00:9A99: 38        SEC
 C - - - - - 0x001AAA 00:9A9A: A9 01     LDA #$01
@@ -4259,20 +4259,20 @@ C - - - - - 0x001AED 00:9ADD: AE AF 07  LDX ram_obj_counter
 C - - - - - 0x001AF0 00:9AE0: E8        INX
 C - - - - - 0x001AF1 00:9AE1: A4 0D     LDY ram_000D_temp    ; object id
 C - - - - - 0x001AF3 00:9AE3: A9 00     LDA #$00
-C - - - - - 0x001AF5 00:9AE5: 9D 50 07  STA ram_0750_obj,X
-C - - - - - 0x001AF8 00:9AE8: 9D 4C 07  STA ram_074C_obj,X
+C - - - - - 0x001AF5 00:9AE5: 9D 50 07  STA ram_0750_obj_route_or_timer,X
+C - - - - - 0x001AF8 00:9AE8: 9D 4C 07  STA ram_074C_obj_push_direction,X
 C - - - - - 0x001AFB 00:9AEB: 9D 48 07  STA ram_0748_obj,X
 C - - - - - 0x001AFE 00:9AEE: A9 FF     LDA #$FF
-C - - - - - 0x001B00 00:9AF0: 9D 60 07  STA ram_0760_obj,X
+C - - - - - 0x001B00 00:9AF0: 9D 60 07  STA ram_0760_obj_pushed_direction,X
 C - - - - - 0x001B03 00:9AF3: 9D 54 07  STA ram_gravity_hi,X
 C - - - - - 0x001B06 00:9AF6: 9D 58 07  STA ram_gravity_lo,X
 C - - - - - 0x001B09 00:9AF9: A9 00     LDA #$00
-C - - - - - 0x001B0B 00:9AFB: 9D 64 07  STA ram_0764_obj,X
+C - - - - - 0x001B0B 00:9AFB: 9D 64 07  STA ram_0764_obj_route_step,X
 C - - - - - 0x001B0E 00:9AFE: A5 0D     LDA ram_000D_temp    ; object id
 C - - - - - 0x001B10 00:9B00: 30 08     BMI bra_9B0A
-C - - - - - 0x001B12 00:9B02: B9 20 9C  LDA tbl_9C21 - $01,Y
+C - - - - - 0x001B12 00:9B02: B9 20 9C  LDA tbl_9C21_climber_route - $01,Y
 C - - - - - 0x001B15 00:9B05: 30 03     BMI bra_9B0A
-C - - - - - 0x001B17 00:9B07: 9D 50 07  STA ram_0750_obj,X
+C - - - - - 0x001B17 00:9B07: 9D 50 07  STA ram_0750_obj_route_or_timer,X
 bra_9B0A:
 C - - - - - 0x001B1A 00:9B0A: A5 0D     LDA ram_000D_temp    ; object id
 C - - - - - 0x001B1C 00:9B0C: C9 C0     CMP #$C0
@@ -4344,9 +4344,9 @@ C - - - - - 0x001B86 00:9B76: B9 61 9C  LDA tbl_9C62_animation - $01,Y
 C - - - - - 0x001B89 00:9B79: 9D 38 07  STA ram_obj_anim_id,X
 C - - - - - 0x001B8C 00:9B7C: B9 DF 9B  LDA tbl_9BE0_flags - $01,Y
 C - - - - - 0x001B8F 00:9B7F: 9D 5C 07  STA ram_obj_flags,X
-C - - - - - 0x001B92 00:9B82: B9 A2 9C  LDA tbl_9CA3 - $01,Y
+C - - - - - 0x001B92 00:9B82: B9 A2 9C  LDA tbl_9CA3_object_height - $01,Y
 bra_9B85:
-C - - - - - 0x001B95 00:9B85: 95 41     STA ram_0041,X
+C - - - - - 0x001B95 00:9B85: 95 41     STA ram_0041_obj_height,X
 loc_9B87:
 C D 0 - - - 0x001B97 00:9B87: 8E AF 07  STX ram_obj_counter
 loc_9B8A:
@@ -4505,7 +4505,7 @@ tbl_9BE0_flags:
 
 
 
-tbl_9C21:
+tbl_9C21_climber_route:
 - D 0 - - - 0x001C31 00:9C21: FF        .byte $FF   ; 01 
 - D 0 - - - 0x001C32 00:9C22: FF        .byte $FF   ; 02 
 - D 0 - - - 0x001C33 00:9C23: FF        .byte $FF   ; 03 
@@ -4643,7 +4643,7 @@ tbl_9C62_animation:
 
 
 
-tbl_9CA3:
+tbl_9CA3_object_height:
 - D 0 - - - 0x001CB3 00:9CA3: 17        .byte $17   ; 01 
 - D 0 - - - 0x001CB4 00:9CA4: 17        .byte $17   ; 02 
 - D 0 - - - 0x001CB5 00:9CA5: 17        .byte $17   ; 03 
@@ -4904,7 +4904,7 @@ C - - - - - 0x001DC6 00:9DB6: A2 01     LDX #$01
 bra_9DB8_loop:
 C - - - - - 0x001DC8 00:9DB8: 66 0D     ROR ram_000D_temp
 C - - - - - 0x001DCA 00:9DBA: 90 03     BCC bra_9DBF
-C - - - - - 0x001DCC 00:9DBC: 20 92 9E  JSR sub_9E92
+C - - - - - 0x001DCC 00:9DBC: 20 92 9E  JSR sub_9E92_remove_object
 bra_9DBF:
 C - - - - - 0x001DCF 00:9DBF: E8        INX
 C - - - - - 0x001DD0 00:9DC0: E0 04     CPX #$04
@@ -5009,7 +5009,7 @@ tbl_9DD3_object_rules:
 
 
 
-sub_9DF8:
+sub_9DF8_update_objects:
 C - - - - - 0x001E08 00:9DF8: AE AF 07  LDX ram_obj_counter
 C - - - - - 0x001E0B 00:9DFB: F0 43     BEQ bra_9E40_RTS
 bra_9DFD_loop:
@@ -5032,7 +5032,7 @@ bra_9E1C:
 C - - - - - 0x001E2C 00:9E1C: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x001E2F 00:9E1F: 09 80     ORA #$80
 C - - - - - 0x001E31 00:9E21: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x001E34 00:9E24: 20 7E 99  JSR sub_997E
+C - - - - - 0x001E34 00:9E24: 20 7E 99  JSR sub_997E_carry_and_push_objects
 loc_9E27:
 C D 0 - - - 0x001E37 00:9E27: CA        DEX
 C - - - - - 0x001E38 00:9E28: D0 D3     BNE bra_9DFD_loop
@@ -5060,11 +5060,11 @@ C - - - - - 0x001E51 00:9E41: 20 82 94  JSR sub_9482_special_block_check
 C - - - - - 0x001E54 00:9E44: A9 80     LDA #$80
 C - - - - - 0x001E56 00:9E46: 9D 40 07  STA ram_obj_direction_1,X
 C - - - - - 0x001E59 00:9E49: 9D 44 07  STA ram_obj_direction_2,X
-C - - - - - 0x001E5C 00:9E4C: 20 74 A5  JSR sub_A574
-C - - - - - 0x001E5F 00:9E4F: 20 EF A4  JSR sub_A4EF
+C - - - - - 0x001E5C 00:9E4C: 20 74 A5  JSR sub_A574_object_map_index
+C - - - - - 0x001E5F 00:9E4F: 20 EF A4  JSR sub_A4EF_object_gravity
 C - - - - - 0x001E62 00:9E52: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x001E64 00:9E54: C9 07     CMP #$07
-C - - - - - 0x001E66 00:9E56: 90 3A     BCC bra_9E92
+C - - - - - 0x001E66 00:9E56: 90 3A     BCC bra_9E92_remove_object
 C - - - - - 0x001E68 00:9E58: BD 38 07  LDA ram_obj_anim_id,X
 C - - - - - 0x001E6B 00:9E5B: C9 7D     CMP #$7D
 C - - - - - 0x001E6D 00:9E5D: 90 04     BCC bra_9E63
@@ -5083,7 +5083,7 @@ C - - - - - 0x001E82 00:9E72: A9 23     LDA #$23
 bra_9E74:
 C - - - - - 0x001E84 00:9E74: 9D 38 07  STA ram_obj_anim_id,X
 bra_9E77:
-C - - - - - 0x001E87 00:9E77: 4C 7E 99  JMP loc_997E
+C - - - - - 0x001E87 00:9E77: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 bra_9E7A:
 C - - - - - 0x001E8A 00:9E7A: 18        CLC
 C - - - - - 0x001E8B 00:9E7B: 69 01     ADC #$01
@@ -5093,13 +5093,13 @@ C - - - - - 0x001E91 00:9E81: A9 7D     LDA #$7D
 bra_9E83:
 C - - - - - 0x001E93 00:9E83: 9D 38 07  STA ram_obj_anim_id,X
 C - - - - - 0x001E96 00:9E86: A9 0F     LDA #$0F
-C - - - - - 0x001E98 00:9E88: 95 41     STA ram_0041,X
+C - - - - - 0x001E98 00:9E88: 95 41     STA ram_0041_obj_height,X
 C - - - - - 0x001E9A 00:9E8A: A9 01     LDA #$01
-C - - - - - 0x001E9C 00:9E8C: 9D 50 07  STA ram_0750_obj,X
-C - - - - - 0x001E9F 00:9E8F: 4C 7E 99  JMP loc_997E
-bra_9E92:
-sub_9E92:
-loc_9E92:
+C - - - - - 0x001E9C 00:9E8C: 9D 50 07  STA ram_0750_obj_route_or_timer,X
+C - - - - - 0x001E9F 00:9E8F: 4C 7E 99  JMP loc_997E_carry_and_push_objects
+bra_9E92_remove_object:
+sub_9E92_remove_object:
+loc_9E92_remove_object:
 C - - - - - 0x001EA2 00:9E92: A9 00     LDA #$00
 C - - - - - 0x001EA4 00:9E94: 9D 3C 07  STA ram_obj_id,X
 C - - - - - 0x001EA7 00:9E97: 95 2D     STA ram_pos_X_obj,X
@@ -5264,14 +5264,14 @@ C - - - - - 0x001F3C 00:9F2C: F0 24     BEQ bra_9F52
 C - - - - - 0x001F3E 00:9F2E: BD 38 07  LDA ram_obj_anim_id,X
 C - - - - - 0x001F41 00:9F31: C9 5E     CMP #$5E
 C - - - - - 0x001F43 00:9F33: D0 1D     BNE bra_9F52
-C - - - - - 0x001F45 00:9F35: FE 50 07  INC ram_0750_obj,X
-C - - - - - 0x001F48 00:9F38: BD 50 07  LDA ram_0750_obj,X
+C - - - - - 0x001F45 00:9F35: FE 50 07  INC ram_0750_obj_route_or_timer,X
+C - - - - - 0x001F48 00:9F38: BD 50 07  LDA ram_0750_obj_route_or_timer,X
 C - - - - - 0x001F4B 00:9F3B: C9 03     CMP #$03
 C - - - - - 0x001F4D 00:9F3D: 90 13     BCC bra_9F52
 C - - - - - 0x001F4F 00:9F3F: A9 5F     LDA #$5F
 C - - - - - 0x001F51 00:9F41: 9D 38 07  STA ram_obj_anim_id,X
 C - - - - - 0x001F54 00:9F44: A9 07     LDA #$07
-C - - - - - 0x001F56 00:9F46: 95 41     STA ram_0041,X
+C - - - - - 0x001F56 00:9F46: 95 41     STA ram_0041_obj_height,X
 C - - - - - 0x001F58 00:9F48: A9 FE     LDA #$FE
 C - - - - - 0x001F5A 00:9F4A: 8D 9C 07  STA ram_079C_picked_bonus
 C - - - - - 0x001F5D 00:9F4D: A9 09     LDA #con_sfx_detonate
@@ -5282,7 +5282,7 @@ ofs_enemy_handler_9F52_2A:
 ; Triggered detonator #1/room E4
 C - - - - - 0x001F62 00:9F52: A9 80     LDA #$80
 C - - - - - 0x001F64 00:9F54: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x001F67 00:9F57: 4C 7E 99  JMP loc_997E
+C - - - - - 0x001F67 00:9F57: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5296,14 +5296,14 @@ C - - - - - 0x001F6F 00:9F5F: F0 24     BEQ bra_9F85
 C - - - - - 0x001F71 00:9F61: BD 38 07  LDA ram_obj_anim_id,X
 C - - - - - 0x001F74 00:9F64: C9 5E     CMP #$5E
 C - - - - - 0x001F76 00:9F66: D0 1D     BNE bra_9F85
-C - - - - - 0x001F78 00:9F68: FE 50 07  INC ram_0750_obj,X
-C - - - - - 0x001F7B 00:9F6B: BD 50 07  LDA ram_0750_obj,X
+C - - - - - 0x001F78 00:9F68: FE 50 07  INC ram_0750_obj_route_or_timer,X
+C - - - - - 0x001F7B 00:9F6B: BD 50 07  LDA ram_0750_obj_route_or_timer,X
 C - - - - - 0x001F7E 00:9F6E: C9 03     CMP #$03
 C - - - - - 0x001F80 00:9F70: 90 13     BCC bra_9F85
 C - - - - - 0x001F82 00:9F72: A9 5F     LDA #$5F
 C - - - - - 0x001F84 00:9F74: 9D 38 07  STA ram_obj_anim_id,X
 C - - - - - 0x001F87 00:9F77: A9 07     LDA #$07
-C - - - - - 0x001F89 00:9F79: 95 41     STA ram_0041,X
+C - - - - - 0x001F89 00:9F79: 95 41     STA ram_0041_obj_height,X
 C - - - - - 0x001F8B 00:9F7B: A9 FF     LDA #$FF
 C - - - - - 0x001F8D 00:9F7D: 8D 9C 07  STA ram_079C_picked_bonus
 C - - - - - 0x001F90 00:9F80: A9 09     LDA #con_sfx_detonate
@@ -5315,7 +5315,7 @@ ofs_enemy_handler_9F85_2C:
 ; bzk optimize, same as 0x001F62
 C - - - - - 0x001F95 00:9F85: A9 80     LDA #$80
 C - - - - - 0x001F97 00:9F87: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x001F9A 00:9F8A: 4C 7E 99  JMP loc_997E
+C - - - - - 0x001F9A 00:9F8A: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5329,14 +5329,14 @@ C - - - - - 0x001FA2 00:9F92: F0 24     BEQ bra_9FB8
 C - - - - - 0x001FA4 00:9F94: BD 38 07  LDA ram_obj_anim_id,X
 C - - - - - 0x001FA7 00:9F97: C9 5E     CMP #$5E
 C - - - - - 0x001FA9 00:9F99: D0 1D     BNE bra_9FB8
-C - - - - - 0x001FAB 00:9F9B: FE 50 07  INC ram_0750_obj,X
-C - - - - - 0x001FAE 00:9F9E: BD 50 07  LDA ram_0750_obj,X
+C - - - - - 0x001FAB 00:9F9B: FE 50 07  INC ram_0750_obj_route_or_timer,X
+C - - - - - 0x001FAE 00:9F9E: BD 50 07  LDA ram_0750_obj_route_or_timer,X
 C - - - - - 0x001FB1 00:9FA1: C9 03     CMP #$03
 C - - - - - 0x001FB3 00:9FA3: 90 13     BCC bra_9FB8
 C - - - - - 0x001FB5 00:9FA5: A9 5F     LDA #$5F
 C - - - - - 0x001FB7 00:9FA7: 9D 38 07  STA ram_obj_anim_id,X
 C - - - - - 0x001FBA 00:9FAA: A9 07     LDA #$07
-C - - - - - 0x001FBC 00:9FAC: 95 41     STA ram_0041,X
+C - - - - - 0x001FBC 00:9FAC: 95 41     STA ram_0041_obj_height,X
 C - - - - - 0x001FBE 00:9FAE: A9 FD     LDA #$FD
 C - - - - - 0x001FC0 00:9FB0: 8D 9C 07  STA ram_079C_picked_bonus
 C - - - - - 0x001FC3 00:9FB3: A9 09     LDA #con_sfx_detonate
@@ -5348,7 +5348,7 @@ ofs_enemy_handler_9FB8_2E:
 ; bzk optimize, same as 0x001F62
 C - - - - - 0x001FC8 00:9FB8: A9 80     LDA #$80
 C - - - - - 0x001FCA 00:9FBA: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x001FCD 00:9FBD: 4C 7E 99  JMP loc_997E
+C - - - - - 0x001FCD 00:9FBD: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5369,7 +5369,7 @@ C - - - - - 0x001FE2 00:9FD2: A9 58     LDA #$58
 bra_9FD4:
 C - - - - - 0x001FE4 00:9FD4: 9D 38 07  STA ram_obj_anim_id,X
 bra_9FD7:
-C - - - - - 0x001FE7 00:9FD7: 4C 7E 99  JMP loc_997E
+C - - - - - 0x001FE7 00:9FD7: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5377,7 +5377,7 @@ ofs_enemy_handler_9FDA_40:
 ; con_obj_id_40
 ; spider, that moves counter-clock wise and climbs up walls, only used in room DD
 C - - - - - 0x001FEA 00:9FDA: 20 E4 A2  JSR sub_A2E4_set_animation_4
-C - - - - - 0x001FED 00:9FDD: 4C EF 9F  JMP loc_9FEF
+C - - - - - 0x001FED 00:9FDD: 4C EF 9F  JMP loc_9FEF_wall_climber_ai
 
 
 
@@ -5394,7 +5394,7 @@ ofs_enemy_handler_9FE0_3A:
 ; Troll that moves counter-clock wise and climbs up walls, only used in room 8A
 ; lots of duplicates? Removed sprites, as these ID's feel little random?
 C - - - - - 0x001FF0 00:9FE0: 20 47 A3  JSR sub_A347_set_animation_7
-C - - - - - 0x001FF3 00:9FE3: 4C EF 9F  JMP loc_9FEF
+C - - - - - 0x001FF3 00:9FE3: 4C EF 9F  JMP loc_9FEF_wall_climber_ai
 
 
 
@@ -5415,7 +5415,7 @@ ofs_enemy_handler_9FE6_41:
 ; ghost that moves counter-clock wise and climbs up walls, only used in room AC
 ; also lots of removed sprites
 C - - - - - 0x001FF6 00:9FE6: 20 2D A3  JSR sub_A32D_set_animation_6
-C - - - - - 0x001FF9 00:9FE9: 4C EF 9F  JMP loc_9FEF
+C - - - - - 0x001FF9 00:9FE9: 4C EF 9F  JMP loc_9FEF_wall_climber_ai
 
 
 
@@ -5431,14 +5431,14 @@ ofs_enemy_handler_9FEC_3F:
 ; con_obj_id_3F
 ; skeleton that moves counter-clock wise and climbs up walls, only used in room AC
 C - - - - - 0x001FFC 00:9FEC: 20 0E A3  JSR sub_A30E_set_animation_5
-loc_9FEF:
+loc_9FEF_wall_climber_ai:
 ; AI for enemy that has gravity and moves in circles,
 ; and changes direction when it hits wall or block
 ; or climbs it, its odd
 C D 0 - - - 0x001FFF 00:9FEF: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 - D 0 - I - 0x002002 00:9FF2: 4E        .byte con_bsw_1A
 C - - - - - 0x002003 00:9FF3: BD 40 07  LDA ram_obj_direction_1,X
-C - - - - - 0x002006 00:9FF6: 20 7C A3  JSR sub_A37C
+C - - - - - 0x002006 00:9FF6: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x002009 00:9FF9: B0 0D     BCS bra_A008
 C - - - - - 0x00200B 00:9FFB: F6 35     INC ram_pos_Z_obj,X
 C - - - - - 0x00200D 00:9FFD: BD 40 07  LDA ram_obj_direction_1,X
@@ -5449,12 +5449,12 @@ bra_A008:
 C - - - - - 0x002018 00:A008: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x00201A 00:A00A: C9 09     CMP #$09
 C - - - - - 0x00201C 00:A00C: 90 06     BCC bra_A014
-C - - - - - 0x00201E 00:A00E: 20 74 A5  JSR sub_A574
-C - - - - - 0x002021 00:A011: 20 EF A4  JSR sub_A4EF
+C - - - - - 0x00201E 00:A00E: 20 74 A5  JSR sub_A574_object_map_index
+C - - - - - 0x002021 00:A011: 20 EF A4  JSR sub_A4EF_object_gravity
 bra_A014:
 loc_A014:
 ; bzk optimize, JMP
-C D 1 - - - 0x002024 00:A014: 20 7E 99  JSR sub_997E
+C D 1 - - - 0x002024 00:A014: 20 7E 99  JSR sub_997E_carry_and_push_objects
 C - - - - - 0x002027 00:A017: 60        RTS
 
 
@@ -5464,7 +5464,7 @@ ofs_enemy_handler_A018_14:
 ; spike ball
 C - - - - - 0x002028 00:A018: A9 24     LDA #$24
 C - - - - - 0x00202A 00:A01A: A0 10     LDY #$10
-C - - - - - 0x00202C 00:A01C: D0 28     BNE bra_A046    ; jmp
+C - - - - - 0x00202C 00:A01C: D0 28     BNE bra_A046_up_down_ai    ; jmp
 
 
 
@@ -5473,7 +5473,7 @@ ofs_enemy_handler_A01E_15:
 ; spike ball, but starts one block higher
 C - - - - - 0x00202E 00:A01E: A9 38     LDA #$38
 C - - - - - 0x002030 00:A020: A0 20     LDY #$20
-C - - - - - 0x002032 00:A022: D0 22     BNE bra_A046    ; jmp
+C - - - - - 0x002032 00:A022: D0 22     BNE bra_A046_up_down_ai    ; jmp
 
 
 
@@ -5482,7 +5482,7 @@ ofs_enemy_handler_A024_17:
 ; another spike ball
 C - - - - - 0x002034 00:A024: A9 20     LDA #$20
 C - - - - - 0x002036 00:A026: A0 10     LDY #$10
-C - - - - - 0x002038 00:A028: D0 1C     BNE bra_A046    ; jmp
+C - - - - - 0x002038 00:A028: D0 1C     BNE bra_A046_up_down_ai    ; jmp
 
 
 
@@ -5491,7 +5491,7 @@ ofs_enemy_handler_A02A_18:
 ; ...spike ball
 C - - - - - 0x00203A 00:A02A: A9 30     LDA #$30
 C - - - - - 0x00203C 00:A02C: A0 20     LDY #$20
-C - - - - - 0x00203E 00:A02E: D0 16     BNE bra_A046    ; jmp
+C - - - - - 0x00203E 00:A02E: D0 16     BNE bra_A046_up_down_ai    ; jmp
 
 
 
@@ -5500,7 +5500,7 @@ ofs_enemy_handler_A030_19:
 ; Yet another spike ball
 C - - - - - 0x002040 00:A030: A9 40     LDA #$40
 C - - - - - 0x002042 00:A032: A0 30     LDY #$30
-C - - - - - 0x002044 00:A034: D0 10     BNE bra_A046    ; jmp
+C - - - - - 0x002044 00:A034: D0 10     BNE bra_A046_up_down_ai    ; jmp
 
 
 
@@ -5509,7 +5509,7 @@ ofs_enemy_handler_A036_24:
 ; Z-moving block but doesnt go all the way to the celling (2 blocks less)
 C - - - - - 0x002046 00:A036: A9 2C     LDA #$2C
 C - - - - - 0x002048 00:A038: A0 14     LDY #$14
-C - - - - - 0x00204A 00:A03A: D0 0A     BNE bra_A046    ; jmp
+C - - - - - 0x00204A 00:A03A: D0 0A     BNE bra_A046_up_down_ai    ; jmp
 
 
 
@@ -5518,7 +5518,7 @@ ofs_enemy_handler_A03C_16:
 ; Z-moving block but doesnt go all the way to the celling (1 blocks less)
 C - - - - - 0x00204C 00:A03C: A9 2C     LDA #$2C
 C - - - - - 0x00204E 00:A03E: A0 08     LDY #$08
-C - - - - - 0x002050 00:A040: D0 04     BNE bra_A046    ; jmp
+C - - - - - 0x002050 00:A040: D0 04     BNE bra_A046_up_down_ai    ; jmp
 
 
 
@@ -5527,29 +5527,29 @@ ofs_enemy_handler_A042_08:
 ; Z-moving block, goes all way to the celling
 C - - - - - 0x002052 00:A042: A9 40     LDA #$40
 C - - - - - 0x002054 00:A044: A0 08     LDY #$08
-bra_A046:
+bra_A046_up_down_ai:
 C - - - - - 0x002056 00:A046: 85 0D     STA ram_000D_temp
 C - - - - - 0x002058 00:A048: 84 0E     STY ram_000E_temp
 C - - - - - 0x00205A 00:A04A: A9 80     LDA #$80
 C - - - - - 0x00205C 00:A04C: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x00205F 00:A04F: BD 50 07  LDA ram_0750_obj,X
+C - - - - - 0x00205F 00:A04F: BD 50 07  LDA ram_0750_obj_route_or_timer,X
 C - - - - - 0x002062 00:A052: 30 0B     BMI bra_A05F
 C - - - - - 0x002064 00:A054: F6 35     INC ram_pos_Z_obj,X
 C - - - - - 0x002066 00:A056: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x002068 00:A058: C5 0D     CMP ram_000D_temp
 C - - - - - 0x00206A 00:A05A: B0 0B     BCS bra_A067
-C - - - - - 0x00206C 00:A05C: 4C 7E 99  JMP loc_997E
+C - - - - - 0x00206C 00:A05C: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 bra_A05F:
 C - - - - - 0x00206F 00:A05F: D6 35     DEC ram_pos_Z_obj,X
 C - - - - - 0x002071 00:A061: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x002073 00:A063: C5 0E     CMP ram_000E_temp
 C - - - - - 0x002075 00:A065: B0 08     BCS bra_A06F
 bra_A067:
-C - - - - - 0x002077 00:A067: BD 50 07  LDA ram_0750_obj,X
+C - - - - - 0x002077 00:A067: BD 50 07  LDA ram_0750_obj_route_or_timer,X
 C - - - - - 0x00207A 00:A06A: 49 FF     EOR #$FF
-C - - - - - 0x00207C 00:A06C: 9D 50 07  STA ram_0750_obj,X
+C - - - - - 0x00207C 00:A06C: 9D 50 07  STA ram_0750_obj_route_or_timer,X
 bra_A06F:
-C - - - - - 0x00207F 00:A06F: 4C 7E 99  JMP loc_997E
+C - - - - - 0x00207F 00:A06F: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5559,29 +5559,29 @@ ofs_enemy_handler_A072_07:
 C - - - - - 0x002082 00:A072: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x002085 00:A075: 09 80     ORA #$80
 C - - - - - 0x002087 00:A077: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x00208A 00:A07A: 20 7E 99  JSR sub_997E
-C - - - - - 0x00208D 00:A07D: 4C 8D A0  JMP loc_A08D
+C - - - - - 0x00208A 00:A07A: 20 7E 99  JSR sub_997E_carry_and_push_objects
+C - - - - - 0x00208D 00:A07D: 4C 8D A0  JMP loc_A08D_fall_when_stood_on
 
 
 ofs_enemy_handler_A080_09:
 ; con_obj_id_09
 ; X/Y-moving thin platform that falls down when player stand on top of it
 ; bzk garbage
-- - - - - - 0x002090 00:A080: 20 CC A1  JSR sub_A1CC
-- - - - - - 0x002093 00:A083: DE 50 07  DEC ram_0750_obj,X
+- - - - - - 0x002090 00:A080: 20 CC A1  JSR sub_A1CC_back_and_forth_ai
+- - - - - - 0x002093 00:A083: DE 50 07  DEC ram_0750_obj_route_or_timer,X
 - - - - - - 0x002096 00:A086: 10 27     BPL bra_A0AF_RTS
 - - - - - - 0x002098 00:A088: A9 04     LDA #$04
-- - - - - - 0x00209A 00:A08A: 9D 50 07  STA ram_0750_obj,X
+- - - - - - 0x00209A 00:A08A: 9D 50 07  STA ram_0750_obj_route_or_timer,X
 
 
 
-loc_A08D:
+loc_A08D_fall_when_stood_on:
 ; makes block/platform fall down when player stand on it
 C D 1 - - - 0x00209D 00:A08D: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x0020A0 00:A090: 29 20     AND #$20
 C - - - - - 0x0020A2 00:A092: F0 1B     BEQ bra_A0AF_RTS
-C - - - - - 0x0020A4 00:A094: 20 74 A5  JSR sub_A574
-C - - - - - 0x0020A7 00:A097: 20 EF A6  JSR sub_A6EF
+C - - - - - 0x0020A4 00:A094: 20 74 A5  JSR sub_A574_object_map_index
+C - - - - - 0x0020A7 00:A097: 20 EF A6  JSR sub_A6EF_check_solid_below
 C - - - - - 0x0020AA 00:A09A: D0 13     BNE bra_A0AF_RTS
 C - - - - - 0x0020AC 00:A09C: D6 35     DEC ram_pos_Z_obj,X
 C - - - - - 0x0020AE 00:A09E: BD 40 07  LDA ram_obj_direction_1,X
@@ -5590,7 +5590,7 @@ C - - - - - 0x0020B3 00:A0A3: 9D 40 07  STA ram_obj_direction_1,X
 C - - - - - 0x0020B6 00:A0A6: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x0020B8 00:A0A8: C9 07     CMP #$07
 C - - - - - 0x0020BA 00:A0AA: B0 03     BCS bra_A0AF_RTS
-- - - - - - 0x0020BC 00:A0AC: 4C 92 9E  JMP loc_9E92
+- - - - - - 0x0020BC 00:A0AC: 4C 92 9E  JMP loc_9E92_remove_object
 bra_A0AF_RTS:
 C - - - - - 0x0020BF 00:A0AF: 60        RTS
 
@@ -5615,18 +5615,18 @@ C - - - - - 0x0020CC 00:A0BC: 09 80     ORA #$80
 C - - - - - 0x0020CE 00:A0BE: 9D 40 07  STA ram_obj_direction_1,X
 C - - - - - 0x0020D1 00:A0C1: BD 48 07  LDA ram_0748_obj,X
 C - - - - - 0x0020D4 00:A0C4: D0 0D     BNE bra_A0D3
-C - - - - - 0x0020D6 00:A0C6: BD 60 07  LDA ram_0760_obj,X
+C - - - - - 0x0020D6 00:A0C6: BD 60 07  LDA ram_0760_obj_pushed_direction,X
 C - - - - - 0x0020D9 00:A0C9: 30 12     BMI bra_A0DD
 C - - - - - 0x0020DB 00:A0CB: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x0020DE 00:A0CE: 20 7C A3  JSR sub_A37C
+C - - - - - 0x0020DE 00:A0CE: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x0020E1 00:A0D1: B0 0A     BCS bra_A0DD
 bra_A0D3:
 C - - - - - 0x0020E3 00:A0D3: A9 FF     LDA #$FF
-C - - - - - 0x0020E5 00:A0D5: 9D 60 07  STA ram_0760_obj,X
+C - - - - - 0x0020E5 00:A0D5: 9D 60 07  STA ram_0760_obj_pushed_direction,X
 C - - - - - 0x0020E8 00:A0D8: A9 00     LDA #$00
 C - - - - - 0x0020EA 00:A0DA: 9D 48 07  STA ram_0748_obj,X
 bra_A0DD:
-C - - - - - 0x0020ED 00:A0DD: 4C 7E 99  JMP loc_997E
+C - - - - - 0x0020ED 00:A0DD: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5693,7 +5693,7 @@ ofs_enemy_handler_A10A_36:
 ; Leg monster, moves back and forth
 ; bzk garbage
 - - - - - - 0x00211A 00:A10A: 20 96 A2  JSR sub_A296_set_animation_1
-- - - - - - 0x00211D 00:A10D: 4C CC A1  JMP loc_A1CC
+- - - - - - 0x00211D 00:A10D: 4C CC A1  JMP loc_A1CC_back_and_forth_ai
 
 
 
@@ -5701,7 +5701,7 @@ ofs_enemy_handler_A110_33:
 ; con_obj_id_33
 ; Tusk Demon, moves back and forth
 C - - - - - 0x002120 00:A110: 20 B0 A2  JSR sub_A2B0_set_animation_2
-C - - - - - 0x002123 00:A113: 4C CC A1  JMP loc_A1CC
+C - - - - - 0x002123 00:A113: 4C CC A1  JMP loc_A1CC_back_and_forth_ai
 
 
 
@@ -5709,7 +5709,7 @@ ofs_enemy_handler_A116_30:
 ; con_obj_id_30
 ; Worm, moves back and forth 
 C - - - - - 0x002126 00:A116: 20 CA A2  JSR sub_A2CA_set_animation_3
-C - - - - - 0x002129 00:A119: 4C CC A1  JMP loc_A1CC
+C - - - - - 0x002129 00:A119: 4C CC A1  JMP loc_A1CC_back_and_forth_ai
 
 
 
@@ -5718,7 +5718,7 @@ ofs_enemy_handler_A11C_27:
 ; spider, moves back and forth
 ; bzk garbage
 - - - - - - 0x00212C 00:A11C: 20 E4 A2  JSR sub_A2E4_set_animation_4
-- - - - - - 0x00212F 00:A11F: 4C CC A1  JMP loc_A1CC
+- - - - - - 0x00212F 00:A11F: 4C CC A1  JMP loc_A1CC_back_and_forth_ai
 
 
 
@@ -5726,7 +5726,7 @@ ofs_enemy_handler_A122_0C:
 ; con_obj_id_0C
 ; Ghost that moves back and forth 
 C - - - - - 0x002132 00:A122: 20 2D A3  JSR sub_A32D_set_animation_6
-C - - - - - 0x002135 00:A125: 4C CC A1  JMP loc_A1CC
+C - - - - - 0x002135 00:A125: 4C CC A1  JMP loc_A1CC_back_and_forth_ai
 
 
 
@@ -5735,7 +5735,7 @@ ofs_enemy_handler_A128_0D:
 ; Skeleton that moves back and forth 
 ; bzk garbage
 - - - - - - 0x002138 00:A128: 20 0E A3  JSR sub_A30E_set_animation_5
-- - - - - - 0x00213B 00:A12B: 4C CC A1  JMP loc_A1CC
+- - - - - - 0x00213B 00:A12B: 4C CC A1  JMP loc_A1CC_back_and_forth_ai
 
 
 
@@ -5803,17 +5803,17 @@ C - - - - - 0x002168 00:A158: 20 66 A3  JSR sub_A366_set_animation_8
 loc_A15B_chasing_ai:
 ; AI for enemy that chases the player
 C D 1 - - - 0x00216B 00:A15B: BD 40 07  LDA ram_obj_direction_1,X
-C - - - - - 0x00216E 00:A15E: 20 7C A3  JSR sub_A37C
+C - - - - - 0x00216E 00:A15E: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x002171 00:A161: A0 FF     LDY #$FF
 C - - - - - 0x002173 00:A163: B0 06     BCS bra_A16B
 C - - - - - 0x002175 00:A165: C8        INY
 C - - - - - 0x002176 00:A166: A9 00     LDA #$00
-C - - - - - 0x002178 00:A168: 9D 50 07  STA ram_0750_obj,X
+C - - - - - 0x002178 00:A168: 9D 50 07  STA ram_0750_obj_route_or_timer,X
 bra_A16B:
-C - - - - - 0x00217B 00:A16B: DE 50 07  DEC ram_0750_obj,X
+C - - - - - 0x00217B 00:A16B: DE 50 07  DEC ram_0750_obj_route_or_timer,X
 C - - - - - 0x00217E 00:A16E: 10 4A     BPL bra_A1BA
 C - - - - - 0x002180 00:A170: A9 0A     LDA #$0A
-C - - - - - 0x002182 00:A172: 9D 50 07  STA ram_0750_obj,X
+C - - - - - 0x002182 00:A172: 9D 50 07  STA ram_0750_obj_route_or_timer,X
 C - - - - - 0x002185 00:A175: B5 2D     LDA ram_pos_X_obj,X
 C - - - - - 0x002187 00:A177: 38        SEC
 C - - - - - 0x002188 00:A178: E5 2D     SBC ram_pos_X_obj
@@ -5846,7 +5846,7 @@ C - - - - - 0x0021B2 00:A1A2: 30 02     BMI bra_A1A6
 C - - - - - 0x0021B4 00:A1A4: A9 03     LDA #$03
 bra_A1A6:
 C - - - - - 0x0021B6 00:A1A6: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x0021B9 00:A1A9: 4C 7E 99  JMP loc_997E
+C - - - - - 0x0021B9 00:A1A9: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 bra_A1AC:
 C - - - - - 0x0021BC 00:A1AC: 98        TYA
 C - - - - - 0x0021BD 00:A1AD: 10 EF     BPL bra_A19E
@@ -5858,7 +5858,7 @@ C - - - - - 0x0021C5 00:A1B5: A9 02     LDA #$02
 bra_A1B7:
 C - - - - - 0x0021C7 00:A1B7: 9D 40 07  STA ram_obj_direction_1,X
 bra_A1BA:
-C - - - - - 0x0021CA 00:A1BA: 4C 7E 99  JMP loc_997E
+C - - - - - 0x0021CA 00:A1BA: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5871,7 +5871,7 @@ C - - - - - 0x0021CF 00:A1BF: 29 F8     AND #$F8
 C - - - - - 0x0021D1 00:A1C1: 18        CLC
 C - - - - - 0x0021D2 00:A1C2: 69 01     ADC #$01
 C - - - - - 0x0021D4 00:A1C4: 95 35     STA ram_pos_Z_obj,X
-C - - - - - 0x0021D6 00:A1C6: 4C CC A1  JMP loc_A1CC
+C - - - - - 0x0021D6 00:A1C6: 4C CC A1  JMP loc_A1CC_back_and_forth_ai
 
 
 
@@ -5879,20 +5879,20 @@ ofs_enemy_handler_A1C9_0E:
 ; con_obj_id_0E
 ; Troll that moves back and forth 
 C - - - - - 0x0021D9 00:A1C9: 20 47 A3  JSR sub_A347_set_animation_7
-loc_A1CC:
-sub_A1CC:
+loc_A1CC_back_and_forth_ai:
+sub_A1CC_back_and_forth_ai:
 ofs_enemy_handler_A1CC_06:
 ; con_obj_id_06
 C D 1 - - - 0x0021DC 00:A1CC: BD 40 07  LDA ram_obj_direction_1,X
-C - - - - - 0x0021DF 00:A1CF: 20 7C A3  JSR sub_A37C
+C - - - - - 0x0021DF 00:A1CF: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x0021E2 00:A1D2: B0 03     BCS bra_A1D7
-C - - - - - 0x0021E4 00:A1D4: 20 E1 A1  JSR sub_A1E1
+C - - - - - 0x0021E4 00:A1D4: 20 E1 A1  JSR sub_A1E1_turn_around
 bra_A1D7:
-C - - - - - 0x0021E7 00:A1D7: 20 7E 99  JSR sub_997E
+C - - - - - 0x0021E7 00:A1D7: 20 7E 99  JSR sub_997E_carry_and_push_objects
 C - - - - - 0x0021EA 00:A1DA: BD 48 07  LDA ram_0748_obj,X
 C - - - - - 0x0021ED 00:A1DD: C9 02     CMP #$02
 C - - - - - 0x0021EF 00:A1DF: 90 0D     BCC bra_A1EE_RTS
-sub_A1E1:
+sub_A1E1_turn_around:
 C - - - - - 0x0021F1 00:A1E1: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x0021F4 00:A1E4: 49 02     EOR #$02
 C - - - - - 0x0021F6 00:A1E6: 9D 40 07  STA ram_obj_direction_1,X
@@ -5910,7 +5910,7 @@ C - - - - - 0x0021FF 00:A1EF: 20 66 A3  JSR sub_A366_set_animation_8
 loc_A1F2_random_movement_ai:
 ; AI for enemies that move around randomly
 C D 1 - - - 0x002202 00:A1F2: BD 40 07  LDA ram_obj_direction_1,X
-C - - - - - 0x002205 00:A1F5: 20 7C A3  JSR sub_A37C
+C - - - - - 0x002205 00:A1F5: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x002208 00:A1F8: 90 13     BCC bra_A20D
 C - - - - - 0x00220A 00:A1FA: BD 48 07  LDA ram_0748_obj,X
 C - - - - - 0x00220D 00:A1FD: C9 0A     CMP #$0A
@@ -5919,10 +5919,10 @@ C - - - - - 0x002211 00:A201: A9 00     LDA #$00
 C - - - - - 0x002213 00:A203: 9D 48 07  STA ram_0748_obj,X
 C - - - - - 0x002216 00:A206: F0 05     BEQ bra_A20D    ; jmp
 bra_A208:
-C - - - - - 0x002218 00:A208: DE 50 07  DEC ram_0750_obj,X
+C - - - - - 0x002218 00:A208: DE 50 07  DEC ram_0750_obj_route_or_timer,X
 C - - - - - 0x00221B 00:A20B: 10 14     BPL bra_A221
 bra_A20D:
-C - - - - - 0x00221D 00:A20D: 20 45 BA  JSR sub_BA45
+C - - - - - 0x00221D 00:A20D: 20 45 BA  JSR sub_BA45_random
 C - - - - - 0x002220 00:A210: 48        PHA
 C - - - - - 0x002221 00:A211: 29 03     AND #$03
 C - - - - - 0x002223 00:A213: 9D 40 07  STA ram_obj_direction_1,X
@@ -5932,9 +5932,9 @@ C - - - - - 0x002228 00:A218: 4A        LSR
 C - - - - - 0x002229 00:A219: 29 0F     AND #$0F
 C - - - - - 0x00222B 00:A21B: 18        CLC
 C - - - - - 0x00222C 00:A21C: 69 07     ADC #$07
-C - - - - - 0x00222E 00:A21E: 9D 50 07  STA ram_0750_obj,X
+C - - - - - 0x00222E 00:A21E: 9D 50 07  STA ram_0750_obj_route_or_timer,X
 bra_A221:
-C - - - - - 0x002231 00:A221: 4C 7E 99  JMP loc_997E
+C - - - - - 0x002231 00:A221: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5950,7 +5950,7 @@ C - - - - - 0x00223C 00:A22C: 90 07     BCC bra_A235
 - - - - - - 0x002243 00:A233: F0 08     BEQ bra_A23D
 bra_A235:
 C - - - - - 0x002245 00:A235: BD 40 07  LDA ram_obj_direction_1,X
-C - - - - - 0x002248 00:A238: 20 7C A3  JSR sub_A37C
+C - - - - - 0x002248 00:A238: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x00224B 00:A23B: B0 0B     BCS bra_A248
 bra_A23D:
 C - - - - - 0x00224D 00:A23D: BD 40 07  LDA ram_obj_direction_1,X
@@ -5959,7 +5959,7 @@ C - - - - - 0x002251 00:A241: E9 01     SBC #$01
 C - - - - - 0x002253 00:A243: 29 03     AND #$03
 C - - - - - 0x002255 00:A245: 9D 40 07  STA ram_obj_direction_1,X
 bra_A248:
-C - - - - - 0x002258 00:A248: 4C 7E 99  JMP loc_997E
+C - - - - - 0x002258 00:A248: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5975,14 +5975,14 @@ C - - - - - 0x002263 00:A253: 90 07     BCC bra_A25C
 - - - - - - 0x00226A 00:A25A: F0 08     BEQ bra_A264
 bra_A25C:
 C - - - - - 0x00226C 00:A25C: BD 40 07  LDA ram_obj_direction_1,X
-C - - - - - 0x00226F 00:A25F: 20 7C A3  JSR sub_A37C
+C - - - - - 0x00226F 00:A25F: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x002272 00:A262: B0 08     BCS bra_A26C
 bra_A264:
-C - - - - - 0x002274 00:A264: 20 45 BA  JSR sub_BA45
+C - - - - - 0x002274 00:A264: 20 45 BA  JSR sub_BA45_random
 C - - - - - 0x002277 00:A267: 29 03     AND #$03
 C - - - - - 0x002279 00:A269: 9D 40 07  STA ram_obj_direction_1,X
 bra_A26C:
-C - - - - - 0x00227C 00:A26C: 4C 7E 99  JMP loc_997E
+C - - - - - 0x00227C 00:A26C: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -5998,7 +5998,7 @@ C - - - - - 0x00228B 00:A27B: 9D 48 07  STA ram_0748_obj,X
 C - - - - - 0x00228E 00:A27E: F0 08     BEQ bra_A288    ; jmp
 bra_A280:
 C - - - - - 0x002290 00:A280: BD 40 07  LDA ram_obj_direction_1,X
-C - - - - - 0x002293 00:A283: 20 7C A3  JSR sub_A37C
+C - - - - - 0x002293 00:A283: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x002296 00:A286: B0 0B     BCS bra_A293
 bra_A288:
 C - - - - - 0x002298 00:A288: BD 40 07  LDA ram_obj_direction_1,X
@@ -6007,7 +6007,7 @@ C - - - - - 0x00229C 00:A28C: 69 01     ADC #$01
 C - - - - - 0x00229E 00:A28E: 29 03     AND #$03
 C - - - - - 0x0022A0 00:A290: 9D 40 07  STA ram_obj_direction_1,X
 bra_A293:
-C - - - - - 0x0022A3 00:A293: 4C 7E 99  JMP loc_997E
+C - - - - - 0x0022A3 00:A293: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
 
 
@@ -6238,7 +6238,7 @@ C - - - - - 0x00238B 00:A37B: 60        RTS
 
 
 
-sub_A37C:
+sub_A37C_move_object:
 C - - - - - 0x00238C 00:A37C: 48        PHA
 C - - - - - 0x00238D 00:A37D: BD 5C 07  LDA ram_obj_flags,X
 C - - - - - 0x002390 00:A380: 30 F7     BMI bra_A379_object_frozen
@@ -6417,14 +6417,14 @@ C - - - - - 0x0024B5 00:A4A5: 18        CLC
 C - - - - - 0x0024B6 00:A4A6: 79 DA A4  ADC tbl_A4DA,Y
 C - - - - - 0x0024B9 00:A4A9: 8D 38 07  STA ram_obj_anim_id
 C - - - - - 0x0024BC 00:A4AC: A2 00     LDX #$00
-C - - - - - 0x0024BE 00:A4AE: 20 74 A5  JSR sub_A574
+C - - - - - 0x0024BE 00:A4AE: 20 74 A5  JSR sub_A574_object_map_index
 C - - - - - 0x0024C1 00:A4B1: 24 0B     BIT ram_copy_buttons
 C - - - - - 0x0024C3 00:A4B3: 10 1C     BPL bra_A4D1
 C - - - - - 0x0024C5 00:A4B5: 2C 54 07  BIT ram_gravity_hi
 C - - - - - 0x0024C8 00:A4B8: 10 17     BPL bra_A4D1
 C - - - - - 0x0024CA 00:A4BA: 2C 40 07  BIT ram_obj_direction_1
 C - - - - - 0x0024CD 00:A4BD: 70 0A     BVS bra_A4C9_start_jump
-C - - - - - 0x0024CF 00:A4BF: 20 EF A6  JSR sub_A6EF
+C - - - - - 0x0024CF 00:A4BF: 20 EF A6  JSR sub_A6EF_check_solid_below
 C - - - - - 0x0024D2 00:A4C2: F0 0D     BEQ bra_A4D1
 C - - - - - 0x0024D4 00:A4C4: 20 E1 A6  JSR sub_A6E1
 C - - - - - 0x0024D7 00:A4C7: D0 08     BNE bra_A4D1
@@ -6466,10 +6466,10 @@ C - - - - - 0x0024FD 00:A4ED: F0 0A     BEQ bra_A4F9    ; jmp
 
 
 
-sub_A4EF:
+sub_A4EF_object_gravity:
 C - - - - - 0x0024FF 00:A4EF: BD 54 07  LDA ram_gravity_hi,X
 C - - - - - 0x002502 00:A4F2: 10 EF     BPL bra_A4E3
-C - - - - - 0x002504 00:A4F4: 20 EF A6  JSR sub_A6EF
+C - - - - - 0x002504 00:A4F4: 20 EF A6  JSR sub_A6EF_check_solid_below
 C - - - - - 0x002507 00:A4F7: D0 32     BNE bra_A52B
 bra_A4F9:
 C - - - - - 0x002509 00:A4F9: BD 54 07  LDA ram_gravity_hi,X
@@ -6492,7 +6492,7 @@ C - - - - - 0x002527 00:A517: 7D 54 07  ADC ram_gravity_hi,X
 C - - - - - 0x00252A 00:A51A: 9D 58 07  STA ram_gravity_lo,X
 C - - - - - 0x00252D 00:A51D: B0 07     BCS bra_A526
 C - - - - - 0x00252F 00:A51F: D6 35     DEC ram_pos_Z_obj,X
-C - - - - - 0x002531 00:A521: 20 EF A6  JSR sub_A6EF
+C - - - - - 0x002531 00:A521: 20 EF A6  JSR sub_A6EF_check_solid_below
 C - - - - - 0x002534 00:A524: D0 05     BNE bra_A52B
 bra_A526:
 C - - - - - 0x002536 00:A526: C6 0F     DEC ram_000F_temp
@@ -6526,7 +6526,7 @@ tbl_A549:
 
 
 sub_A54C:
-C - - - - - 0x00255C 00:A54C: B5 41     LDA ram_0041,X
+C - - - - - 0x00255C 00:A54C: B5 41     LDA ram_0041_obj_height,X
 C - - - - - 0x00255E 00:A54E: 4A        LSR
 C - - - - - 0x00255F 00:A54F: 4A        LSR
 C - - - - - 0x002560 00:A550: 4A        LSR
@@ -6554,7 +6554,7 @@ C - - - - - 0x00257F 00:A56F: F0 03     BEQ bra_A574
 C - - - - - 0x002581 00:A571: 18        CLC
 C - - - - - 0x002582 00:A572: 10 F6     BPL bra_A56A_loop
 bra_A574:
-sub_A574:
+sub_A574_object_map_index:
 C - - - - - 0x002584 00:A574: B5 31     LDA ram_pos_Y_obj,X
 C - - - - - 0x002586 00:A576: 29 78     AND #$78
 C - - - - - 0x002588 00:A578: 0A        ASL
@@ -6806,7 +6806,7 @@ C - - - - - 0x0026FC 00:A6EC: 4C FA A6  JMP loc_A6FA
 
 
 
-sub_A6EF:
+sub_A6EF_check_solid_below:
 ; out
     ; Z
         ; 0 = 
@@ -9850,7 +9850,7 @@ tbl_BA41_10:   ; bzk optimize, single byte
 
 
 
-sub_BA45:
+sub_BA45_random:
 C - - - - - 0x003A55 00:BA45: AD AA 07  LDA ram_07AA
 C - - - - - 0x003A58 00:BA48: 29 48     AND #$48
 C - - - - - 0x003A5A 00:BA4A: 69 38     ADC #$38

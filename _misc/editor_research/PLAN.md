@@ -180,6 +180,12 @@ around them are named.
 allocation, the solid map, the graphics/origin tables and the RAM they use (room size, wall/floor bytes, block
 header, `ram_07B3-07B5` grid position). Not named yet: `$0300`/`$0380` (shared by several uses), the CHR tile
 work buffers `$9D-$D4`, `sub_B580` and `sub_B49E`.
+**Area pass 2, objects & collision (2026-12-05):** `05_objects_and_collision.txt`, 30 names: the per-frame object
+update, carry/push after a move, the one-step move (C = moved), gravity, the solid-map index and solid-below
+check, the shared handler AIs (wall climber, up/down, fall when stood on, back and forth), the climber-route and
+height tables, and the object RAM (height, route/timer, route step, push directions, object under Shadax,
+`ram_0783_player_dying`). The ~65 per-ID handlers keep their labels (they already have comments). Not named yet:
+the per-direction block checks `sub_A585`/`A5DB`/`A631`/`A687`, `sub_A54C`, `sub_A6FA`, `ram_0748_obj`.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

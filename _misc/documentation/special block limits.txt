@@ -64,7 +64,7 @@ the room), turns rendering off ($8922) and, with the screen blank below the room
     sub_9482_special_block_check: the special block check for Shadax           (bank 3 con_bsw_15, see above)
         - about 115 cycles for every block before the one he is on (the scan stops there;
           when he is on none it reads them all)
-        - an escalator then moves him (sub_A37C / sub_997E)       about 1,300 cycles
+        - an escalator then moves him (sub_A37C_move_object / sub_997E_carry_and_push_objects)       about 1,300 cycles
     sub_9694_check_death_or_teleport while he dies or teleports ($0799 set)         about 3,200-4,200 cycles
 and then turns rendering back on with $2006 = $2340 ($8967).
 All of that has to be done before the NMI at line 241: the NMI handler then runs in the middle

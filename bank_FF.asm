@@ -9199,12 +9199,12 @@ tbl_0x01E598_final_cutscene_room_data:
 
 ofs_out_0x01E602_1A:
 ; con_bsw_1A
-C - - - - - 0x01E602 07:E5F2: BC 50 07  LDY ram_0750_obj,X
+C - - - - - 0x01E602 07:E5F2: BC 50 07  LDY ram_0750_obj_route_or_timer,X
 C - - - - - 0x01E605 07:E5F5: B9 48 E6  LDA tbl_E648_climber_route_lo,Y
 C - - - - - 0x01E608 07:E5F8: 85 26     STA ram_0026_temp
 C - - - - - 0x01E60A 07:E5FA: B9 5A E6  LDA tbl_E65A_climber_route_hi,Y
 C - - - - - 0x01E60D 07:E5FD: 85 27     STA ram_0027_temp
-C - - - - - 0x01E60F 07:E5FF: BC 64 07  LDY ram_0764_obj,X
+C - - - - - 0x01E60F 07:E5FF: BC 64 07  LDY ram_0764_obj_route_step,X
 loc_E602:
 C D 3 - - - 0x01E612 07:E602: B1 26     LDA (ram_0026_temp),Y
 C - - - - - 0x01E614 07:E604: 2A        ROL
@@ -9248,7 +9248,7 @@ C - - - - - 0x01E64D 07:E63D: 2A        ROL
 C - - - - - 0x01E64E 07:E63E: 29 03     AND #$03
 C - - - - - 0x01E650 07:E640: 9D 40 07  STA ram_obj_direction_1,X
 C - - - - - 0x01E653 07:E643: 98        TYA
-C - - - - - 0x01E654 07:E644: 9D 64 07  STA ram_0764_obj,X
+C - - - - - 0x01E654 07:E644: 9D 64 07  STA ram_0764_obj_route_step,X
 bra_E647_RTS:
 C - - - - - 0x01E657 07:E647: 60        RTS
 

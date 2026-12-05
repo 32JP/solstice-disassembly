@@ -28,5 +28,5 @@ How it works
 - Against blocks he is 8 units wide: on an odd half-block position he touches two blocks, at 12 units from a
   block's middle he is clear of it.
 - Objects (sub_9A37): closer than 7 units on X and Y, so only on the same half-block position. Their heights are
-  in tbl_9CA3 (+1); IDs $80 and up are 8 units tall. An enemy there kills him on arrival.
+  in tbl_9CA3_object_height (+1); IDs $80 and up are 8 units tall. An enemy there kills him on arrival.
 - From Z $46 up he leaves through a ceiling exit at once ($9844), so arrival Z is limited to 7 ($40).

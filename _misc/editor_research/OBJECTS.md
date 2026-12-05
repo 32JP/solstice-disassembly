@@ -14,8 +14,8 @@ Object entry: `id, XY, dirZ, colour1, colour2` (`sub_9AB4_prepare_room_object`, 
 | Z (`ram_pos_Z_obj`) | low nibble of dirZ × 8 + 8 (one nibble = one block level = 8 px) |
 | direction | high nibble of dirZ (only bits 0-1 matter): 0 = SE (+low nibble), 1 = SW (+high nibble), 2 = NW, 3 = NE |
 
-Per-object tables indexed by ID-1 (IDs `$01-$41`): `tbl_9C21` (initial `ram_0750`, used as route index by
-climbers and as a timer otherwise), `tbl_9C62` (animation), `tbl_9BE0` (flags), `tbl_9CA3` (`ram_0041`).
+Per-object tables indexed by ID-1 (IDs `$01-$41`): `tbl_9C21_climber_route` (initial `ram_0750`, used as route index by
+climbers and as a timer otherwise), `tbl_9C62` (animation), `tbl_9BE0` (flags), `tbl_9CA3_object_height` (`ram_0041_obj_height`).
 Every placeable object was tested in an empty room: all load and show their sprites (graphics are not
 room-specific).
 
@@ -55,7 +55,7 @@ than `$18`. A mover placed outside its range first travels into it.
 ### Wall climbers: why some are "room XX only" / "odd"
 
 All climbers share four handlers (`$9FDA` spider, `$9FE0` troll, `$9FE6` ghost, `$9FEC` skeleton). The only
-difference between IDs is `tbl_9C21`, which selects one of 18 **waypoint routes** in bank FF
+difference between IDs is `tbl_9C21_climber_route`, which selects one of 18 **waypoint routes** in bank FF
 (`tbl_E648/E65A`, data at `$E66C-$E6E3`, code `ofs_out_0x01E602_1A`). A route entry is
 `direction (bits 6-5) | coordinate/4 (bits 4-0)`: the object walks in that direction until its X (SW/NE)
 or Y (SE/NW) equals the coordinate, then takes the next entry; `$FF` loops back. When it is blocked it
@@ -99,17 +99,17 @@ Each step (one handler run) first does that turn check and then moves 2 pixels, 
 - the starting position is checked before the first step, but after a turn the climber always moves
   once before the next check (a climber placed exactly on a turning point turns once, then walks on).
 
-Height (`$9FEF`): when the move is blocked (`sub_A37C`, carry clear) the climber does not move but
+Height (`$9FEF`): when the move is blocked (`sub_A37C_move_object`, carry clear) the climber does not move but
 `INC`s its Z, so it climbs straight up a block face 1 pixel per step until the way is clear. After a
-successful move it falls (`sub_A4EF`) when nothing is under it, accelerating (`ram_gravity_hi` -= 10 per
+successful move it falls (`sub_A4EF_object_gravity`) when nothing is under it, accelerating (`ram_gravity_hi` -= 10 per
 step, at most -100; 10 additions to `ram_gravity_lo` per step, one pixel down per borrow), so it walks
 off block edges in a curve (drops 0, 1, 1, 2, 2, 2, 3... pixels per step).
 
 Collision uses the room's collision map at `$0300` (16x16 cells of 8 pixels, one bit per Z level).
 In editor terms an object at game X/Y covers `[X-8, X)` x `[Y-8, Y)`, a block cell n covers
-`[16n, 16n+16)` and block level b covers game Z `[8b+8, 8b+16)`. Climbers are 3 levels tall (`tbl_9CA3`
+`[16n, 16n+16)` and block level b covers game Z `[8b+8, 8b+16)`. Climbers are 3 levels tall (`tbl_9CA3_object_height`
 = `$17` -> `tbl_A549` = `$07`); from Z `$38` up only level 6 is tested (`sub_A54C`). They stand on
-something only at whole levels below Z `$40` (`sub_A6EF`). Disappearing special blocks are solid for
+something only at whole levels below Z `$40` (`sub_A6EF_check_solid_below`). Disappearing special blocks are solid for
 them; appearing blocks are not there yet.
 
 The editor follows these rules to draw routes at the right height (`followClimberTerrain`), and the
@@ -147,7 +147,7 @@ and `$3F`. Credits `$EB-$F2` must be unique (each has one checkpoint entry).
 ## Objects hidden by keys, detonators and the staff (`sub_9D6F_hide_objects`, bank 0)
 
 Called from the room loader (`$A78E`) after the objects are loaded. The room's objects fill game slots
-1..n in room-data order (`sub_9AB4`), and hiding a slot clears its object ID (`sub_9E92`).
+1..n in room-data order (`sub_9AB4`), and hiding a slot clears its object ID (`sub_9E92_remove_object`).
 
 - Room `$E0` (operand of `CMP` at `$9D80`): every object is hidden until all five staff pieces
   (`ram_staff_pieces & $1F == $1F`) are collected.
@@ -178,7 +178,7 @@ Items in both tables are bonus IDs (the code subtracts `$C0` and checks the "pic
 spot (triggered first); `tbl_9DD3_object_rules` hides the triggered one until the detonator is triggered and the
 detonator after it.
 
-The tables are directly followed by code (`sub_9D6F_hide_objects`, `sub_9DF8`), so they cannot hold more entries
+The tables are directly followed by code (`sub_9D6F_hide_objects`, `sub_9DF8_update_objects`), so they cannot hold more entries
 than the original 11 and 9.
 
 ## In the editor
