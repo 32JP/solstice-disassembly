@@ -221,50 +221,50 @@ tbl_80C2_room_map_row_width:
 
 
 tbl_80D6_room_map_row_lo:
-- D 0 - - - 0x0080E6 02:80D6: 80        .byte < ( ram_0480         )    ; 00 0480
-- D 0 - - - 0x0080E7 02:80D7: 84        .byte < ( ram_0480 + $0004 )    ; 01 0484
-- D 0 - - - 0x0080E8 02:80D8: 88        .byte < ( ram_0480 + $0008 )    ; 02 0488
-- D 0 - - - 0x0080E9 02:80D9: 90        .byte < ( ram_0480 + $0010 )    ; 03 0490
-- D 0 - - - 0x0080EA 02:80DA: 9C        .byte < ( ram_0480 + $001C )    ; 04 049C
-- D 0 - - - 0x0080EB 02:80DB: AC        .byte < ( ram_0480 + $002C )    ; 05 04AC
-- D 0 - - - 0x0080EC 02:80DC: C0        .byte < ( ram_0480 + $0040 )    ; 06 04C0
-- D 0 - - - 0x0080ED 02:80DD: D8        .byte < ( ram_0480 + $0058 )    ; 07 04D8
-- D 0 - - - 0x0080EE 02:80DE: F0        .byte < ( ram_0480 + $0070 )    ; 08 04F0
-- D 0 - - - 0x0080EF 02:80DF: 08        .byte < ( ram_0480 + $0088 )    ; 09 0508
-- D 0 - - - 0x0080F0 02:80E0: 20        .byte < ( ram_0480 + $00A0 )    ; 0A 0520
-- D 0 - - - 0x0080F1 02:80E1: 38        .byte < ( ram_0480 + $00B8 )    ; 0B 0538
-- D 0 - - - 0x0080F2 02:80E2: 50        .byte < ( ram_0480 + $00D0 )    ; 0C 0550
-- D 0 - - - 0x0080F3 02:80E3: 68        .byte < ( ram_0480 + $00E8 )    ; 0D 0568
-- D 0 - - - 0x0080F4 02:80E4: 80        .byte < ( ram_0480 + $0100 )    ; 0E 0580
-- D 0 - - - 0x0080F5 02:80E5: 98        .byte < ( ram_0480 + $0118 )    ; 0F 0598
-- D 0 - - - 0x0080F6 02:80E6: AC        .byte < ( ram_0480 + $012C )    ; 10 05AC
-- D 0 - - - 0x0080F7 02:80E7: BC        .byte < ( ram_0480 + $013C )    ; 11 05BC
-- D 0 - - - 0x0080F8 02:80E8: C8        .byte < ( ram_0480 + $0148 )    ; 12 05C8
-- D 0 - - - 0x0080F9 02:80E9: D0        .byte < ( ram_0480 + $0150 )    ; 13 05D0
+- D 0 - - - 0x0080E6 02:80D6: 80        .byte < ( ram_0480_room_map_tiles         )    ; 00 0480
+- D 0 - - - 0x0080E7 02:80D7: 84        .byte < ( ram_0480_room_map_tiles + $0004 )    ; 01 0484
+- D 0 - - - 0x0080E8 02:80D8: 88        .byte < ( ram_0480_room_map_tiles + $0008 )    ; 02 0488
+- D 0 - - - 0x0080E9 02:80D9: 90        .byte < ( ram_0480_room_map_tiles + $0010 )    ; 03 0490
+- D 0 - - - 0x0080EA 02:80DA: 9C        .byte < ( ram_0480_room_map_tiles + $001C )    ; 04 049C
+- D 0 - - - 0x0080EB 02:80DB: AC        .byte < ( ram_0480_room_map_tiles + $002C )    ; 05 04AC
+- D 0 - - - 0x0080EC 02:80DC: C0        .byte < ( ram_0480_room_map_tiles + $0040 )    ; 06 04C0
+- D 0 - - - 0x0080ED 02:80DD: D8        .byte < ( ram_0480_room_map_tiles + $0058 )    ; 07 04D8
+- D 0 - - - 0x0080EE 02:80DE: F0        .byte < ( ram_0480_room_map_tiles + $0070 )    ; 08 04F0
+- D 0 - - - 0x0080EF 02:80DF: 08        .byte < ( ram_0480_room_map_tiles + $0088 )    ; 09 0508
+- D 0 - - - 0x0080F0 02:80E0: 20        .byte < ( ram_0480_room_map_tiles + $00A0 )    ; 0A 0520
+- D 0 - - - 0x0080F1 02:80E1: 38        .byte < ( ram_0480_room_map_tiles + $00B8 )    ; 0B 0538
+- D 0 - - - 0x0080F2 02:80E2: 50        .byte < ( ram_0480_room_map_tiles + $00D0 )    ; 0C 0550
+- D 0 - - - 0x0080F3 02:80E3: 68        .byte < ( ram_0480_room_map_tiles + $00E8 )    ; 0D 0568
+- D 0 - - - 0x0080F4 02:80E4: 80        .byte < ( ram_0480_room_map_tiles + $0100 )    ; 0E 0580
+- D 0 - - - 0x0080F5 02:80E5: 98        .byte < ( ram_0480_room_map_tiles + $0118 )    ; 0F 0598
+- D 0 - - - 0x0080F6 02:80E6: AC        .byte < ( ram_0480_room_map_tiles + $012C )    ; 10 05AC
+- D 0 - - - 0x0080F7 02:80E7: BC        .byte < ( ram_0480_room_map_tiles + $013C )    ; 11 05BC
+- D 0 - - - 0x0080F8 02:80E8: C8        .byte < ( ram_0480_room_map_tiles + $0148 )    ; 12 05C8
+- D 0 - - - 0x0080F9 02:80E9: D0        .byte < ( ram_0480_room_map_tiles + $0150 )    ; 13 05D0
 
 
 
 tbl_80EA_room_map_row_hi:
-- D 0 - - - 0x0080FA 02:80EA: 04        .byte > ( ram_0480         )    ; 00 0480
-- D 0 - - - 0x0080FB 02:80EB: 04        .byte > ( ram_0480 + $0004 )    ; 01 0484
-- D 0 - - - 0x0080FC 02:80EC: 04        .byte > ( ram_0480 + $0008 )    ; 02 0488
-- D 0 - - - 0x0080FD 02:80ED: 04        .byte > ( ram_0480 + $0010 )    ; 03 0490
-- D 0 - - - 0x0080FE 02:80EE: 04        .byte > ( ram_0480 + $001C )    ; 04 049C
-- D 0 - - - 0x0080FF 02:80EF: 04        .byte > ( ram_0480 + $002C )    ; 05 04AC
-- D 0 - - - 0x008100 02:80F0: 04        .byte > ( ram_0480 + $0040 )    ; 06 04C0
-- D 0 - - - 0x008101 02:80F1: 04        .byte > ( ram_0480 + $0058 )    ; 07 04D8
-- D 0 - - - 0x008102 02:80F2: 04        .byte > ( ram_0480 + $0070 )    ; 08 04F0
-- D 0 - - - 0x008103 02:80F3: 05        .byte > ( ram_0480 + $0088 )    ; 09 0508
-- D 0 - - - 0x008104 02:80F4: 05        .byte > ( ram_0480 + $00A0 )    ; 0A 0520
-- D 0 - - - 0x008105 02:80F5: 05        .byte > ( ram_0480 + $00B8 )    ; 0B 0538
-- D 0 - - - 0x008106 02:80F6: 05        .byte > ( ram_0480 + $00D0 )    ; 0C 0550
-- D 0 - - - 0x008107 02:80F7: 05        .byte > ( ram_0480 + $00E8 )    ; 0D 0568
-- D 0 - - - 0x008108 02:80F8: 05        .byte > ( ram_0480 + $0100 )    ; 0E 0580
-- D 0 - - - 0x008109 02:80F9: 05        .byte > ( ram_0480 + $0118 )    ; 0F 0598
-- D 0 - - - 0x00810A 02:80FA: 05        .byte > ( ram_0480 + $012C )    ; 10 05AC
-- D 0 - - - 0x00810B 02:80FB: 05        .byte > ( ram_0480 + $013C )    ; 11 05BC
-- D 0 - - - 0x00810C 02:80FC: 05        .byte > ( ram_0480 + $0148 )    ; 12 05C8
-- D 0 - - - 0x00810D 02:80FD: 05        .byte > ( ram_0480 + $0150 )    ; 13 05D0
+- D 0 - - - 0x0080FA 02:80EA: 04        .byte > ( ram_0480_room_map_tiles         )    ; 00 0480
+- D 0 - - - 0x0080FB 02:80EB: 04        .byte > ( ram_0480_room_map_tiles + $0004 )    ; 01 0484
+- D 0 - - - 0x0080FC 02:80EC: 04        .byte > ( ram_0480_room_map_tiles + $0008 )    ; 02 0488
+- D 0 - - - 0x0080FD 02:80ED: 04        .byte > ( ram_0480_room_map_tiles + $0010 )    ; 03 0490
+- D 0 - - - 0x0080FE 02:80EE: 04        .byte > ( ram_0480_room_map_tiles + $001C )    ; 04 049C
+- D 0 - - - 0x0080FF 02:80EF: 04        .byte > ( ram_0480_room_map_tiles + $002C )    ; 05 04AC
+- D 0 - - - 0x008100 02:80F0: 04        .byte > ( ram_0480_room_map_tiles + $0040 )    ; 06 04C0
+- D 0 - - - 0x008101 02:80F1: 04        .byte > ( ram_0480_room_map_tiles + $0058 )    ; 07 04D8
+- D 0 - - - 0x008102 02:80F2: 04        .byte > ( ram_0480_room_map_tiles + $0070 )    ; 08 04F0
+- D 0 - - - 0x008103 02:80F3: 05        .byte > ( ram_0480_room_map_tiles + $0088 )    ; 09 0508
+- D 0 - - - 0x008104 02:80F4: 05        .byte > ( ram_0480_room_map_tiles + $00A0 )    ; 0A 0520
+- D 0 - - - 0x008105 02:80F5: 05        .byte > ( ram_0480_room_map_tiles + $00B8 )    ; 0B 0538
+- D 0 - - - 0x008106 02:80F6: 05        .byte > ( ram_0480_room_map_tiles + $00D0 )    ; 0C 0550
+- D 0 - - - 0x008107 02:80F7: 05        .byte > ( ram_0480_room_map_tiles + $00E8 )    ; 0D 0568
+- D 0 - - - 0x008108 02:80F8: 05        .byte > ( ram_0480_room_map_tiles + $0100 )    ; 0E 0580
+- D 0 - - - 0x008109 02:80F9: 05        .byte > ( ram_0480_room_map_tiles + $0118 )    ; 0F 0598
+- D 0 - - - 0x00810A 02:80FA: 05        .byte > ( ram_0480_room_map_tiles + $012C )    ; 10 05AC
+- D 0 - - - 0x00810B 02:80FB: 05        .byte > ( ram_0480_room_map_tiles + $013C )    ; 11 05BC
+- D 0 - - - 0x00810C 02:80FC: 05        .byte > ( ram_0480_room_map_tiles + $0148 )    ; 12 05C8
+- D 0 - - - 0x00810D 02:80FD: 05        .byte > ( ram_0480_room_map_tiles + $0150 )    ; 13 05D0
 
 
 
@@ -617,10 +617,10 @@ C - - - - - 0x0082AD 02:829D: AA        TAX
 C - - - - - 0x0082AE 02:829E: B9 D6 80  LDA tbl_80D6_room_map_row_lo,Y
 ; 0480-05D3 + 0154 = 05D4-0727
 C - - - - - 0x0082B1 02:82A1: 38        SEC
-C - - - - - 0x0082B2 02:82A2: E9 AC     SBC #< ((ram_05D4 - ram_0480) ^ $FFFF + $01)
+C - - - - - 0x0082B2 02:82A2: E9 AC     SBC #< ((ram_05D4_room_map_depths - ram_0480_room_map_tiles) ^ $FFFF + $01)
 C - - - - - 0x0082B4 02:82A4: 85 26     STA ram_0026_temp
 C - - - - - 0x0082B6 02:82A6: B9 EA 80  LDA tbl_80EA_room_map_row_hi,Y
-C - - - - - 0x0082B9 02:82A9: E9 FE     SBC #> ((ram_05D4 - ram_0480) ^ $FFFF + $01)
+C - - - - - 0x0082B9 02:82A9: E9 FE     SBC #> ((ram_05D4_room_map_depths - ram_0480_room_map_tiles) ^ $FFFF + $01)
 C - - - - - 0x0082BB 02:82AB: 85 27     STA ram_0027_temp
 C - - - - - 0x0082BD 02:82AD: 8A        TXA
 C - - - - - 0x0082BE 02:82AE: A8        TAY

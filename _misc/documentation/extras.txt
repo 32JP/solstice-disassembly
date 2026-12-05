@@ -22,7 +22,7 @@ Misc. palettes (bank 0, 32 bytes each as written to $3F00-$3F1F; byte 16 mirrors
                       teleport magic (sprites).
 
 "CSG Imagesoft Inc. presents" screen (con_bsw_load_presents_tiles, bank 2 $B008)
-  Tiles: tbl_B058 = incbin/chr/02___B058_B2E7.chr, 41 tiles ($00-$28), uploaded to PPU $0000 (the routine
+  Tiles: tbl_B058_presents_chr = incbin/chr/02___B058_B2E7.chr, 41 tiles ($00-$28), uploaded to PPU $0000 (the routine
   goes on uploading up to $C047 because X is 0, a bug noted in the disassembly; tiles past $28 are code).
   Tilemaps via sub_8404_draw_tilemap (tables tbl_8452_tilemap_ppu_lo/tbl_849D_tilemap_ppu_hi, tbl_84E8_tilemap_data_lo/tbl_8533_tilemap_data_hi, width tbl_857E_tilemap_width,
   rows tbl_85C9, tile offset tbl_8614_tilemap_tile_offset, all 0 here):

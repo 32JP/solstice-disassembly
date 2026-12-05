@@ -8,7 +8,7 @@ Characters
 ----------
 Text table: "Solstice text table file.tbl" ($00 space, $01-$0A 0-9, $0B-$24 a-z, $25-$3E A-Z, $3F (c),
 $40 . $41 ! $42 opening quote $43 closing quote $44 ? $45 ,). The font is bank 2 $9A0C, $47 tiles
-(tbl_9A0C, loaded by con_bsw_load_font_tiles), one tile per character value. The routines add an offset to every
+(tbl_9A0C_font_chr, loaded by con_bsw_load_font_tiles), one tile per character value. The routines add an offset to every
 value, space included, to get the tile number:
   - cut-scenes, the "The end" screen, ending credits: +$01 (sub_870F_draw_text_lines / con_bsw_draw_credits_line)
   - title credits: +$70 (sub_A5E4 with A = $70)

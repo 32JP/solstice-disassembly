@@ -30,7 +30,7 @@
 ### Rendering is procedural (key finding for WYSIWYG)
 - Wall tiles are decompressed into RAM `$0200`, mirrored (`tbl_FD00_mirror`) for the NE wall, decorations OR'ed in, then uploaded to CHR-RAM.
 - Blocks are composited **in painter's order by read-modify-write of CHR-RAM** (`$2007` reads + mask/OR in `sub_A8E6_merge_special_block_tile`), allocating new tiles on the fly. This is why too many auto blocks "run out of tiles" and corrupt.
-- Block screen position (from `sub_8334`): `col = 2·(lo−hi) + tbl_8356[size]`, `row = lo + hi + tbl_836F[size] − z`, each block 4×3 tiles.
+- Block screen position (from `sub_8334_block_screen_position`): `col = 2·(lo−hi) + tbl_8356_room_origin_column[size]`, `row = lo + hi + tbl_836F_room_origin_row[size] − z`, each block 4×3 tiles.
 
 **Conclusion:** re-implementing the renderer by hand would be large and never quite exact. The editor should render rooms by **running the game's own room-build code in an embedded NES emulator core** and reading back nametable + CHR-RAM + palette + OAM. That gives pixel-exact results, including tile-overflow glitches, and makes in-editor play-testing almost free.
 
@@ -185,13 +185,13 @@ update, carry/push after a move, the one-step move (C = moved), gravity, the sol
 check, the shared handler AIs (wall climber, up/down, fall when stood on, back and forth), the climber-route and
 height tables, and the object RAM (height, route/timer, route step, push directions, object under Shadax,
 `ram_0783_player_dying`). The ~65 per-ID handlers keep their labels (they already have comments). Not named yet:
-the per-direction block checks `sub_A585`/`A5DB`/`A631`/`A687`, `sub_A54C`, `sub_A6FA`, `ram_0748_obj` (pass 3
+the per-direction block checks `sub_A585`/`A5DB`/`A631`/`A687`, `sub_A54C`, `sub_A6FA`, `ram_0748_obj_bump_count` (pass 3
 named all but the last).
 **Area pass 3, Shadax movement & physics (2026-12-05):** `06_movement_and_physics.txt`, 18 names: the four
 blocked-in-a-direction checks (directions 0-3 = +Y, +X, -Y, -X), the level mask, solid above/at Z/under an
 object, the walk animation tables and timer, the draw-order sort, and the intro/ending room loaders. Found:
 `$0772-$077F` (named for the SW/SE exit states at room load) is reused during play as a nametable update
-(`sub_96DF_write_block_tiles`). Still unnamed: `ram_0748_obj` (the other two in pass 4).
+(`sub_96DF_write_block_tiles`). Still unnamed: `ram_0748_obj_bump_count` (the other two in pass 4).
 **Area pass 4, keys/detonators/teleporters (2026-12-05):** `07_keys_teleporters_blocks.txt`, 12 names. The exit
 and object rules were already named and commented (batch 01). New: the special-block effects (teleporter branch,
 changing-block timer and update, vanished/appeared block bits per room), `sub_957D_use_credit` and the used-credit
@@ -219,13 +219,20 @@ and its init/set/clear routines and level tables (the pause screen reuses that R
 CHR-RAM), the wall and exit-door drawing helpers and tables, room start, the sprite CHR upload address, the random
 number seed, fade timing, the pause map's room drawer and the seven enemy walk-frame tables. Left: the pause map's
 line drawing (`sub_9127`-`sub_92AE`), the story/ending sprite scenes (`$83F1`-`$86D0`), `sub_B49E`, `sub_AE74`,
-`sub_AF64`, the floor-mask helpers `sub_B033`/`sub_B04B`, `sub_BE1F` and its tables, `$0380`, `ram_0748_obj`.
+`sub_AF64`, the floor-mask helpers `sub_B033`/`sub_B04B`, `sub_BE1F` and its tables, `$0380`, `ram_0748_obj_bump_count`.
 **Second round, batch 2 (2026-12-05):** `13_round2_bank_switched.txt`, 49 names: every remaining numbered
 bank-switched call except `con_bsw_17` (bzk: a broken loader). Bank 1 keeps an off-screen copy of the room's 20
 nametable rows (tiles from `$0480`, drawing depth from `$05D4`) and a library of 8-byte tile pixel masks
 (`tbl_F0EB_tile_masks`; `ram_0380_tile_mask_index` per CHR tile) that decide what covers what; also the object sprite
 placement, the potion cursor, the story/ending scene sprites, finding the special block under an object, redrawing a
 changing block and the climber route step.
+
+**Second round, batch 3 (2026-12-05):** `14_round2_screens_and_ram.txt`, 17 names: the pause screen's scroll
+picture and its counters (keys, lives, staff pieces, potions), the font loader and the CHR data in bank 2 (font,
+logo, "presents", story-scene sprites), bank 3's copies of bank 0's block-position helper and room-origin tables,
+and the RAM of bank 1's room map copy plus the objects' bump counter. The editor's tool windows (Extras, Edit text,
+demos, teleporters, rules) now open inside the app window when it is small (`ui::firstUseWindow`); before, the
+Extras window ran past the right edge at 1000×700.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

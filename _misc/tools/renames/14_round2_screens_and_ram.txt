@@ -1,0 +1,27 @@
+# Phase 3, second round, batch 3 (2026-12-05): pause screen drawing (bank 2), CHR data, bank 3 helpers, RAM.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/14_round2_screens_and_ram.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Pause screen / staff message (bank 2)
+bank_02.asm  sub_817C        sub_817C_draw_scroll_screen       # nametable tbl_8DC3 + attributes
+bank_02.asm  tbl_8DC3        tbl_8DC3_scroll_nametable
+bank_02.asm  sub_865F        sub_865F_draw_keys
+bank_02.asm  sub_86CC        sub_86CC_draw_lives
+bank_02.asm  sub_87DA        sub_87DA_draw_staff_pieces
+bank_02.asm  sub_8890        sub_8890_draw_potion_amounts
+
+# CHR data loaded by the bank-switched loaders (bank 2)
+bank_02.asm  sub_99C3        sub_99C3_load_font_tiles
+bank_02.asm  tbl_9A0C        tbl_9A0C_font_chr
+bank_02.asm  tbl_9E7C        tbl_9E7C_logo_chr
+bank_02.asm  tbl_B058        tbl_B058_presents_chr
+bank_02.asm  tbl_B3EC        tbl_B3EC_scene_sprite_chr
+
+# Bank 3 copies of bank 0 helpers (used by the changing-block redraw)
+bank_FF.asm  sub_8334        sub_8334_block_screen_position    # as sub_ACA8 in bank 0
+bank_FF.asm  tbl_8356        tbl_8356_room_origin_column       # as tbl_C0FA in bank 0
+bank_FF.asm  tbl_836F        tbl_836F_room_origin_row          # as tbl_C113 in bank 0
+
+# RAM
+bank_ram.inc  ram_0480       ram_0480_room_map_tiles           # bank 1's copy of the room's nametable rows
+bank_ram.inc  ram_05D4       ram_05D4_room_map_depths          # drawing depth per cell of that copy
+bank_ram.inc  ram_0748_obj   ram_0748_obj_bump_count           # times it bumped another object; handlers turn on it

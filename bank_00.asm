@@ -1961,13 +1961,13 @@ C - - - - - 0x000D02 00:8CF2: A0 00     LDY #$00
 bra_8CF4_loop:
 C - - - - - 0x000D04 00:8CF4: B9 00 03  LDA ram_0300_solid_map,Y
 C - - - - - 0x000D07 00:8CF7: 8D 07 20  STA $2007
-C - - - - - 0x000D0A 00:8CFA: B9 D4 05  LDA ram_05D4,Y
+C - - - - - 0x000D0A 00:8CFA: B9 D4 05  LDA ram_05D4_room_map_depths,Y
 C - - - - - 0x000D0D 00:8CFD: 8D 07 20  STA $2007
 C - - - - - 0x000D10 00:8D00: C8        INY
 C - - - - - 0x000D11 00:8D01: D0 F1     BNE bra_8CF4_loop
 C - - - - - 0x000D13 00:8D03: A0 53     LDY #$53
 bra_8D05_loop:
-C - - - - - 0x000D15 00:8D05: B9 D4 05  LDA ram_05D4,Y
+C - - - - - 0x000D15 00:8D05: B9 D4 05  LDA ram_05D4_room_map_depths,Y
 C - - - - - 0x000D18 00:8D08: 8D 07 20  STA $2007
 C - - - - - 0x000D1B 00:8D0B: 88        DEY
 C - - - - - 0x000D1C 00:8D0C: 10 F7     BPL bra_8D05_loop
@@ -2156,13 +2156,13 @@ bra_8E6B_loop:
 C - - - - - 0x000E7B 00:8E6B: AD 07 20  LDA $2007   ; actual read
 C - - - - - 0x000E7E 00:8E6E: 99 00 03  STA ram_0300_solid_map,Y
 C - - - - - 0x000E81 00:8E71: AD 07 20  LDA $2007
-C - - - - - 0x000E84 00:8E74: 99 D4 05  STA ram_05D4,Y
+C - - - - - 0x000E84 00:8E74: 99 D4 05  STA ram_05D4_room_map_depths,Y
 C - - - - - 0x000E87 00:8E77: C8        INY
 C - - - - - 0x000E88 00:8E78: D0 F1     BNE bra_8E6B_loop
 C - - - - - 0x000E8A 00:8E7A: A0 53     LDY #$53
 bra_8E7C_loop:
 C - - - - - 0x000E8C 00:8E7C: AD 07 20  LDA $2007
-C - - - - - 0x000E8F 00:8E7F: 99 D4 05  STA ram_05D4,Y
+C - - - - - 0x000E8F 00:8E7F: 99 D4 05  STA ram_05D4_room_map_depths,Y
 C - - - - - 0x000E92 00:8E82: 88        DEY
 C - - - - - 0x000E93 00:8E83: 10 F7     BPL bra_8E7C_loop
 C - - - - - 0x000E95 00:8E85: A9 00     LDA #con_prg_bank + $00
@@ -4118,7 +4118,7 @@ C - - - - - 0x001A11 00:9A01: A5 08     LDA ram_0008_t02
 C - - - - - 0x001A13 00:9A03: 49 02     EOR #$02
 C - - - - - 0x001A15 00:9A05: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x001A18 00:9A08: 90 08     BCC bra_9A12
-C - - - - - 0x001A1A 00:9A0A: FE 48 07  INC ram_0748_obj,X
+C - - - - - 0x001A1A 00:9A0A: FE 48 07  INC ram_0748_obj_bump_count,X
 C - - - - - 0x001A1D 00:9A0D: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x001A20 00:9A10: 85 12     STA ram_0012_temp
 bra_9A12:
@@ -4261,7 +4261,7 @@ C - - - - - 0x001AF1 00:9AE1: A4 0D     LDY ram_000D_temp    ; object id
 C - - - - - 0x001AF3 00:9AE3: A9 00     LDA #$00
 C - - - - - 0x001AF5 00:9AE5: 9D 50 07  STA ram_0750_obj_route_or_timer,X
 C - - - - - 0x001AF8 00:9AE8: 9D 4C 07  STA ram_074C_obj_push_direction,X
-C - - - - - 0x001AFB 00:9AEB: 9D 48 07  STA ram_0748_obj,X
+C - - - - - 0x001AFB 00:9AEB: 9D 48 07  STA ram_0748_obj_bump_count,X
 C - - - - - 0x001AFE 00:9AEE: A9 FF     LDA #$FF
 C - - - - - 0x001B00 00:9AF0: 9D 60 07  STA ram_0760_obj_pushed_direction,X
 C - - - - - 0x001B03 00:9AF3: 9D 54 07  STA ram_gravity_hi,X
@@ -5613,7 +5613,7 @@ ofs_enemy_handler_A0B9_13:
 C - - - - - 0x0020C9 00:A0B9: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x0020CC 00:A0BC: 09 80     ORA #$80
 C - - - - - 0x0020CE 00:A0BE: 9D 40 07  STA ram_obj_direction_1,X
-C - - - - - 0x0020D1 00:A0C1: BD 48 07  LDA ram_0748_obj,X
+C - - - - - 0x0020D1 00:A0C1: BD 48 07  LDA ram_0748_obj_bump_count,X
 C - - - - - 0x0020D4 00:A0C4: D0 0D     BNE bra_A0D3
 C - - - - - 0x0020D6 00:A0C6: BD 60 07  LDA ram_0760_obj_pushed_direction,X
 C - - - - - 0x0020D9 00:A0C9: 30 12     BMI bra_A0DD
@@ -5624,7 +5624,7 @@ bra_A0D3:
 C - - - - - 0x0020E3 00:A0D3: A9 FF     LDA #$FF
 C - - - - - 0x0020E5 00:A0D5: 9D 60 07  STA ram_0760_obj_pushed_direction,X
 C - - - - - 0x0020E8 00:A0D8: A9 00     LDA #$00
-C - - - - - 0x0020EA 00:A0DA: 9D 48 07  STA ram_0748_obj,X
+C - - - - - 0x0020EA 00:A0DA: 9D 48 07  STA ram_0748_obj_bump_count,X
 bra_A0DD:
 C - - - - - 0x0020ED 00:A0DD: 4C 7E 99  JMP loc_997E_carry_and_push_objects
 
@@ -5889,7 +5889,7 @@ C - - - - - 0x0021E2 00:A1D2: B0 03     BCS bra_A1D7
 C - - - - - 0x0021E4 00:A1D4: 20 E1 A1  JSR sub_A1E1_turn_around
 bra_A1D7:
 C - - - - - 0x0021E7 00:A1D7: 20 7E 99  JSR sub_997E_carry_and_push_objects
-C - - - - - 0x0021EA 00:A1DA: BD 48 07  LDA ram_0748_obj,X
+C - - - - - 0x0021EA 00:A1DA: BD 48 07  LDA ram_0748_obj_bump_count,X
 C - - - - - 0x0021ED 00:A1DD: C9 02     CMP #$02
 C - - - - - 0x0021EF 00:A1DF: 90 0D     BCC bra_A1EE_RTS
 sub_A1E1_turn_around:
@@ -5897,7 +5897,7 @@ C - - - - - 0x0021F1 00:A1E1: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x0021F4 00:A1E4: 49 02     EOR #$02
 C - - - - - 0x0021F6 00:A1E6: 9D 40 07  STA ram_obj_direction_1,X
 C - - - - - 0x0021F9 00:A1E9: A9 00     LDA #$00
-C - - - - - 0x0021FB 00:A1EB: 9D 48 07  STA ram_0748_obj,X
+C - - - - - 0x0021FB 00:A1EB: 9D 48 07  STA ram_0748_obj_bump_count,X
 bra_A1EE_RTS:
 C - - - - - 0x0021FE 00:A1EE: 60        RTS
 
@@ -5912,11 +5912,11 @@ loc_A1F2_random_movement_ai:
 C D 1 - - - 0x002202 00:A1F2: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x002205 00:A1F5: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x002208 00:A1F8: 90 13     BCC bra_A20D
-C - - - - - 0x00220A 00:A1FA: BD 48 07  LDA ram_0748_obj,X
+C - - - - - 0x00220A 00:A1FA: BD 48 07  LDA ram_0748_obj_bump_count,X
 C - - - - - 0x00220D 00:A1FD: C9 0A     CMP #$0A
 C - - - - - 0x00220F 00:A1FF: 90 07     BCC bra_A208
 C - - - - - 0x002211 00:A201: A9 00     LDA #$00
-C - - - - - 0x002213 00:A203: 9D 48 07  STA ram_0748_obj,X
+C - - - - - 0x002213 00:A203: 9D 48 07  STA ram_0748_obj_bump_count,X
 C - - - - - 0x002216 00:A206: F0 05     BEQ bra_A20D    ; jmp
 bra_A208:
 C - - - - - 0x002218 00:A208: DE 50 07  DEC ram_0750_obj_route_or_timer,X
@@ -5942,11 +5942,11 @@ ofs_enemy_handler_A224_02:
 ; con_obj_id_02
 ; Troll that moves in circles, but goes counter-clock wise
 C - - - - - 0x002234 00:A224: 20 47 A3  JSR sub_A347_set_animation_7
-C - - - - - 0x002237 00:A227: BD 48 07  LDA ram_0748_obj,X
+C - - - - - 0x002237 00:A227: BD 48 07  LDA ram_0748_obj_bump_count,X
 C - - - - - 0x00223A 00:A22A: C9 0A     CMP #$0A
 C - - - - - 0x00223C 00:A22C: 90 07     BCC bra_A235
 - - - - - - 0x00223E 00:A22E: A9 00     LDA #$00
-- - - - - - 0x002240 00:A230: 9D 48 07  STA ram_0748_obj,X
+- - - - - - 0x002240 00:A230: 9D 48 07  STA ram_0748_obj_bump_count,X
 - - - - - - 0x002243 00:A233: F0 08     BEQ bra_A23D
 bra_A235:
 C - - - - - 0x002245 00:A235: BD 40 07  LDA ram_obj_direction_1,X
@@ -5967,11 +5967,11 @@ ofs_enemy_handler_A24B_03:
 ; con_obj_id_03
 ; Troll that choses direction at random, only used in room 18
 C - - - - - 0x00225B 00:A24B: 20 47 A3  JSR sub_A347_set_animation_7
-C - - - - - 0x00225E 00:A24E: BD 48 07  LDA ram_0748_obj,X
+C - - - - - 0x00225E 00:A24E: BD 48 07  LDA ram_0748_obj_bump_count,X
 C - - - - - 0x002261 00:A251: C9 0A     CMP #$0A
 C - - - - - 0x002263 00:A253: 90 07     BCC bra_A25C
 - - - - - - 0x002265 00:A255: A9 00     LDA #$00
-- - - - - - 0x002267 00:A257: 9D 48 07  STA ram_0748_obj,X
+- - - - - - 0x002267 00:A257: 9D 48 07  STA ram_0748_obj_bump_count,X
 - - - - - - 0x00226A 00:A25A: F0 08     BEQ bra_A264
 bra_A25C:
 C - - - - - 0x00226C 00:A25C: BD 40 07  LDA ram_obj_direction_1,X
@@ -5990,11 +5990,11 @@ ofs_enemy_handler_A26F_01:
 ; con_obj_id_01
 ; Troll that moves in circles
 C - - - - - 0x00227F 00:A26F: 20 47 A3  JSR sub_A347_set_animation_7
-C - - - - - 0x002282 00:A272: BD 48 07  LDA ram_0748_obj,X
+C - - - - - 0x002282 00:A272: BD 48 07  LDA ram_0748_obj_bump_count,X
 C - - - - - 0x002285 00:A275: C9 0A     CMP #$0A
 C - - - - - 0x002287 00:A277: 90 07     BCC bra_A280
 C - - - - - 0x002289 00:A279: A9 00     LDA #$00
-C - - - - - 0x00228B 00:A27B: 9D 48 07  STA ram_0748_obj,X
+C - - - - - 0x00228B 00:A27B: 9D 48 07  STA ram_0748_obj_bump_count,X
 C - - - - - 0x00228E 00:A27E: F0 08     BEQ bra_A288    ; jmp
 bra_A280:
 C - - - - - 0x002290 00:A280: BD 40 07  LDA ram_obj_direction_1,X
@@ -7691,11 +7691,11 @@ C - - - - - 0x002C9D 00:AC8D: A9 00     LDA #$00
 C - - - - - 0x002C9F 00:AC8F: A8        TAY
 bra_AC90_loop:
 C - - - - - 0x002CA0 00:AC90: 99 00 04  STA ram_0400,Y  ; 0400-047F
-C - - - - - 0x002CA3 00:AC93: 99 D4 05  STA ram_05D4,Y
+C - - - - - 0x002CA3 00:AC93: 99 D4 05  STA ram_05D4_room_map_depths,Y
 C - - - - - 0x002CA6 00:AC96: C8        INY
 C - - - - - 0x002CA7 00:AC97: 10 F7     BPL bra_AC90_loop
 bra_AC99_loop:
-C - - - - - 0x002CA9 00:AC99: 99 D4 05  STA ram_05D4,Y
+C - - - - - 0x002CA9 00:AC99: 99 D4 05  STA ram_05D4_room_map_depths,Y
 C - - - - - 0x002CAC 00:AC9C: C8        INY
 C - - - - - 0x002CAD 00:AC9D: D0 FA     BNE bra_AC99_loop
 C - - - - - 0x002CAF 00:AC9F: A0 54     LDY #$54

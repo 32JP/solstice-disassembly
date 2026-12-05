@@ -43,7 +43,7 @@
 ofs_out_0x010080_0B_prepare_static_screen:
 ; con_bsw_prepare_static_screen
 ; pause, game over
-C - - - - - 0x010080 04:8070: 20 7C 81  JSR sub_817C
+C - - - - - 0x010080 04:8070: 20 7C 81  JSR sub_817C_draw_scroll_screen
 C - - - - - 0x010083 04:8073: A2 00     LDX #$00
 C - - - - - 0x010085 04:8075: 20 07 83  JSR sub_8307
 C - - - - - 0x010088 04:8078: A2 00     LDX #$00
@@ -54,10 +54,10 @@ C - - - - - 0x010092 04:8082: A2 02     LDX #$02
 C - - - - - 0x010094 04:8084: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x010097 04:8087: A2 03     LDX #$03
 C - - - - - 0x010099 04:8089: 20 04 84  JSR sub_8404_draw_tilemap
-C - - - - - 0x01009C 04:808C: 20 DA 87  JSR sub_87DA
-C - - - - - 0x01009F 04:808F: 20 5F 86  JSR sub_865F
-C - - - - - 0x0100A2 04:8092: 20 CC 86  JSR sub_86CC
-C - - - - - 0x0100A5 04:8095: 20 90 88  JSR sub_8890
+C - - - - - 0x01009C 04:808C: 20 DA 87  JSR sub_87DA_draw_staff_pieces
+C - - - - - 0x01009F 04:808F: 20 5F 86  JSR sub_865F_draw_keys
+C - - - - - 0x0100A2 04:8092: 20 CC 86  JSR sub_86CC_draw_lives
+C - - - - - 0x0100A5 04:8095: 20 90 88  JSR sub_8890_draw_potion_amounts
 C - - - - - 0x0100A8 04:8098: A2 04     LDX #$04
 C - - - - - 0x0100AA 04:809A: A0 00     LDY #$00
 bra_809C_loop:
@@ -180,14 +180,14 @@ C - - - - - 0x01018B 04:817B: 60        RTS
 
 
 
-sub_817C:
+sub_817C_draw_scroll_screen:
 C - - - - - 0x01018C 04:817C: A9 00     LDA #$00
 C - - - - - 0x01018E 04:817E: 8D 06 20  STA $2006
 C - - - - - 0x010191 04:8181: 8D 06 20  STA $2006
 C - - - - - 0x010194 04:8184: A0 00     LDY #$00
-C - - - - - 0x010196 04:8186: A9 C3     LDA #< tbl_8DC3
+C - - - - - 0x010196 04:8186: A9 C3     LDA #< tbl_8DC3_scroll_nametable
 C - - - - - 0x010198 04:8188: 85 22     STA ram_0022_temp
-C - - - - - 0x01019A 04:818A: A9 8D     LDA #> tbl_8DC3
+C - - - - - 0x01019A 04:818A: A9 8D     LDA #> tbl_8DC3_scroll_nametable
 C - - - - - 0x01019C 04:818C: 85 23     STA ram_0023_temp
 C - - - - - 0x01019E 04:818E: A2 0C     LDX #$0C
 bra_8190_loop:
@@ -210,7 +210,7 @@ C - - - - - 0x0101BF 04:81AF: E8        INX
 C - - - - - 0x0101C0 04:81B0: E0 40     CPX #$40
 C - - - - - 0x0101C2 04:81B2: D0 F5     BNE bra_81A9_loop
 ; bzk optimize, JMP
-C - - - - - 0x0101C4 04:81B4: 20 90 88  JSR sub_8890
+C - - - - - 0x0101C4 04:81B4: 20 90 88  JSR sub_8890_draw_potion_amounts
 C - - - - - 0x0101C7 04:81B7: 60        RTS
 
 
@@ -1170,7 +1170,7 @@ tbl_8614_tilemap_tile_offset:
 
 
 
-sub_865F:
+sub_865F_draw_keys:
 C - - - - - 0x01066F 04:865F: AD 96 07  LDA ram_keys
 C - - - - - 0x010672 04:8662: 85 0E     STA ram_000E_temp
 C - - - - - 0x010674 04:8664: A2 12     LDX #$12
@@ -1242,7 +1242,7 @@ tbl_86C8_spr_Y:
 
 
 
-sub_86CC:
+sub_86CC_draw_lives:
 C - - - - - 0x0106DC 04:86CC: AD 89 07  LDA ram_lives
 C - - - - - 0x0106DF 04:86CF: F0 12     BEQ bra_86E3_RTS
 C - - - - - 0x0106E1 04:86D1: C9 08     CMP #$08
@@ -1263,12 +1263,12 @@ C - - - - - 0x0106F3 04:86E3: 60        RTS
 
 ofs_out_0x0106F4_24_draw_staff_pieces_screen:
 ; con_bsw_draw_staff_pieces_screen
-C - - - - - 0x0106F4 04:86E4: 20 7C 81  JSR sub_817C
-C - - - - - 0x0106F7 04:86E7: 20 DA 87  JSR sub_87DA
+C - - - - - 0x0106F4 04:86E4: 20 7C 81  JSR sub_817C_draw_scroll_screen
+C - - - - - 0x0106F7 04:86E7: 20 DA 87  JSR sub_87DA_draw_staff_pieces
 C - - - - - 0x0106FA 04:86EA: A9 00     LDA #$00
 C - - - - - 0x0106FC 04:86EC: 8D 06 20  STA $2006
 C - - - - - 0x0106FF 04:86EF: 8D 06 20  STA $2006
-C - - - - - 0x010702 04:86F2: 20 C3 99  JSR sub_99C3
+C - - - - - 0x010702 04:86F2: 20 C3 99  JSR sub_99C3_load_font_tiles
 C - - - - - 0x010705 04:86F5: A9 00     LDA #$00
 C - - - - - 0x010707 04:86F7: 85 22     STA ram_0022_temp
 C - - - - - 0x010709 04:86F9: A9 20     LDA #$20
@@ -1378,7 +1378,7 @@ tbl_8786_staff_pieces_text:
 
 
 
-sub_87DA:
+sub_87DA_draw_staff_pieces:
 C - - - - - 0x0107EA 04:87DA: AD 95 07  LDA ram_staff_pieces
 C - - - - - 0x0107ED 04:87DD: 85 0E     STA ram_000E_temp
 C - - - - - 0x0107EF 04:87DF: A2 09     LDX #$09
@@ -1478,7 +1478,7 @@ tbl_8860_staff_pieces_spr_data:
 
 
 
-sub_8890:
+sub_8890_draw_potion_amounts:
 C - - - - - 0x0108A0 04:8890: A2 03     LDX #$03
 C - - - - - 0x0108A2 04:8892: A9 10     LDA #> $1010
 C - - - - - 0x0108A4 04:8894: 8D 06 20  STA $2006
@@ -1925,18 +1925,18 @@ _off010_8DB7_09:
 
 
 
-tbl_8DC3:
+tbl_8DC3_scroll_nametable:
     .incbin "incbin/chr/02___8DC3_99C2.chr"
 
 
 
-sub_99C3:
+sub_99C3_load_font_tiles:
 ofs_out_0x0119D3_18_load_font_tiles:
 ; con_bsw_load_font_tiles
 ; tiles for numbers and alphabet
-C - - - - - 0x0119D3 04:99C3: A9 0C     LDA #< tbl_9A0C
+C - - - - - 0x0119D3 04:99C3: A9 0C     LDA #< tbl_9A0C_font_chr
 C - - - - - 0x0119D5 04:99C5: 85 22     STA ram_0022_temp
-C - - - - - 0x0119D7 04:99C7: A9 9A     LDA #> tbl_9A0C
+C - - - - - 0x0119D7 04:99C7: A9 9A     LDA #> tbl_9A0C_font_chr
 C - - - - - 0x0119D9 04:99C9: 85 23     STA ram_0023_temp
 C - - - - - 0x0119DB 04:99CB: A2 48     LDX #$48    ; bzk bug, should be 47
 C - - - - - 0x0119DD 04:99CD: 4C F1 99  JMP loc_99F1_write_chr_to_ppu
@@ -1946,9 +1946,9 @@ C - - - - - 0x0119DD 04:99CD: 4C F1 99  JMP loc_99F1_write_chr_to_ppu
 ofs_out_0x0119E0_16_load_logo_tiles:
 ; con_bsw_load_logo_tiles
 ; tiles for SOLSTICE logo
-C - - - - - 0x0119E0 04:99D0: A9 7C     LDA #< tbl_9E7C
+C - - - - - 0x0119E0 04:99D0: A9 7C     LDA #< tbl_9E7C_logo_chr
 C - - - - - 0x0119E2 04:99D2: 85 22     STA ram_0022_temp
-C - - - - - 0x0119E4 04:99D4: A9 9E     LDA #> tbl_9E7C
+C - - - - - 0x0119E4 04:99D4: A9 9E     LDA #> tbl_9E7C_logo_chr
 C - - - - - 0x0119E6 04:99D6: 85 23     STA ram_0023_temp
 C - - - - - 0x0119E8 04:99D8: A2 70     LDX #$70    ; bzk bug, should be 6F
 C - - - - - 0x0119EA 04:99DA: 4C F1 99  JMP loc_99F1_write_chr_to_ppu
@@ -1992,12 +1992,12 @@ C - - - - - 0x011A1B 04:9A0B: 60        RTS
 
 
 
-tbl_9A0C:
+tbl_9A0C_font_chr:
     .incbin "incbin/chr/02___9A0C_9E7B.chr"
 
 
 
-tbl_9E7C:
+tbl_9E7C_logo_chr:
     .incbin "incbin/chr/02___9E7C_A57B.chr"
 
 
@@ -2009,7 +2009,7 @@ C D 1 - I - 0x01258C 04:A57C: 48        PHA
 C D 1 - I - 0x01258D 04:A57D: A0 00     LDY #$00
 C D 1 - I - 0x01258F 04:A57F: 8C 06 20  STY $2006
 C D 1 - I - 0x012592 04:A582: 8C 06 20  STY $2006
-C D 1 - I - 0x012595 04:A585: 20 C3 99  JSR sub_99C3
+C D 1 - I - 0x012595 04:A585: 20 C3 99  JSR sub_99C3_load_font_tiles
 C D 1 - I - 0x012598 04:A588: A9 02     LDA #> $0250
 C D 1 - I - 0x01259A 04:A58A: 8D 06 20  STA $2006
 C D 1 - I - 0x01259D 04:A58D: A9 50     LDA #< $0250
@@ -3170,9 +3170,9 @@ _off010_AF78_48:
 ofs_out_0x013018_1B_load_presents_tiles:
 ; con_bsw_load_presents_tiles
 ; tiles for CSG IMAGESOFT INC PRESENTS
-C D 1 - I - 0x013018 04:B008: A9 58     LDA #< tbl_B058
+C D 1 - I - 0x013018 04:B008: A9 58     LDA #< tbl_B058_presents_chr
 C D 1 - I - 0x01301A 04:B00A: 85 22     STA ram_0022_temp
-C D 1 - I - 0x01301C 04:B00C: A9 B0     LDA #> tbl_B058
+C D 1 - I - 0x01301C 04:B00C: A9 B0     LDA #> tbl_B058_presents_chr
 C D 1 - I - 0x01301E 04:B00E: 85 23     STA ram_0023_temp
 C D 1 - I - 0x013020 04:B010: A0 00     LDY #$00
 C D 1 - I - 0x013022 04:B012: 8C 06 20  STY $2006
@@ -3214,7 +3214,7 @@ C D 1 - I - 0x013067 04:B057: 60        RTS
 
 
 
-tbl_B058:
+tbl_B058_presents_chr:
     .incbin "incbin/chr/02___B058_B2E7.chr"
 
 
@@ -3238,9 +3238,9 @@ _off010_B318_4A:
 
 ofs_out_0x01332F_21_load_scene_sprite_tiles:
 ; con_bsw_load_scene_sprite_tiles
-C D 1 - I - 0x01332F 04:B31F: A9 EC     LDA #< tbl_B3EC
+C D 1 - I - 0x01332F 04:B31F: A9 EC     LDA #< tbl_B3EC_scene_sprite_chr
 C D 1 - I - 0x013331 04:B321: 85 22     STA ram_0022_temp
-C D 1 - I - 0x013333 04:B323: A9 B3     LDA #> tbl_B3EC
+C D 1 - I - 0x013333 04:B323: A9 B3     LDA #> tbl_B3EC_scene_sprite_chr
 C D 1 - I - 0x013335 04:B325: 85 23     STA ram_0023_temp
 C D 1 - I - 0x013337 04:B327: A9 10     LDA #> $1000
 C D 1 - I - 0x013339 04:B329: 8D 06 20  STA $2006
@@ -3355,7 +3355,7 @@ C D 1 - I - 0x0133FB 04:B3EB: 60        RTS
 
 
 
-tbl_B3EC:
+tbl_B3EC_scene_sprite_chr:
     .incbin "incbin/chr/02___B3EC_BAFB.chr"
 
 

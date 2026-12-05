@@ -653,7 +653,7 @@ C - - - - - 0x0182AD 06:829D: 85 22     STA ram_0022_temp
 C - - - - - 0x0182AF 06:829F: A5 1B     LDA ram_001B_temp
 C - - - - - 0x0182B1 06:82A1: 69 00     ADC #$00
 C - - - - - 0x0182B3 06:82A3: 85 23     STA ram_0023_temp
-C - - - - - 0x0182B5 06:82A5: 20 34 83  JSR sub_8334
+C - - - - - 0x0182B5 06:82A5: 20 34 83  JSR sub_8334_block_screen_position
 C - - - - - 0x0182B8 06:82A8: A0 00     LDY #$00
 bra_82AA_loop:
 C - - - - - 0x0182BA 06:82AA: A9 04     LDA #$04
@@ -743,20 +743,20 @@ C - - - - - 0x018343 06:8333: 60        RTS
 
 
 
-sub_8334:
+sub_8334_block_screen_position:
 C - - - - - 0x018344 06:8334: A4 29     LDY ram_0029_room_size
 C - - - - - 0x018346 06:8336: AD B4 07  LDA ram_07B4_map_y
 C - - - - - 0x018349 06:8339: 38        SEC
 C - - - - - 0x01834A 06:833A: ED B3 07  SBC ram_07B3_map_x
 C - - - - - 0x01834D 06:833D: 0A        ASL
 C - - - - - 0x01834E 06:833E: 18        CLC
-C - - - - - 0x01834F 06:833F: 79 56 83  ADC tbl_8356,Y
+C - - - - - 0x01834F 06:833F: 79 56 83  ADC tbl_8356_room_origin_column,Y
 C - - - - - 0x018352 06:8342: 85 13     STA ram_0013_temp
 C - - - - - 0x018354 06:8344: AD B4 07  LDA ram_07B4_map_y
 C - - - - - 0x018357 06:8347: 18        CLC
 C - - - - - 0x018358 06:8348: 6D B3 07  ADC ram_07B3_map_x
 C - - - - - 0x01835B 06:834B: 18        CLC
-C - - - - - 0x01835C 06:834C: 79 6F 83  ADC tbl_836F,Y
+C - - - - - 0x01835C 06:834C: 79 6F 83  ADC tbl_836F_room_origin_row,Y
 C - - - - - 0x01835F 06:834F: 38        SEC
 C - - - - - 0x018360 06:8350: ED B5 07  SBC ram_07B5_map_z
 C - - - - - 0x018363 06:8353: 85 14     STA ram_0014_temp
@@ -764,7 +764,7 @@ C - - - - - 0x018365 06:8355: 60        RTS
 
 
 
-tbl_8356:
+tbl_8356_room_origin_column:
 - D 0 - - - 0x018366 06:8356: 0E        .byte $0E   ; 00 
 - - - - - - 0x018367 06:8357: 10        .byte $10   ; 01 
 - - - - - - 0x018368 06:8358: 0C        .byte $0C   ; 02 
@@ -793,7 +793,7 @@ tbl_8356:
 
 
 
-tbl_836F:
+tbl_836F_room_origin_row:
 - D 0 - - - 0x01837F 06:836F: 05        .byte $05   ; 00 
 - - - - - - 0x018380 06:8370: 05        .byte $05   ; 01 
 - - - - - - 0x018381 06:8371: 06        .byte $06   ; 02 
