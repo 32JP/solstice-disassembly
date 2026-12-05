@@ -10001,30 +10001,30 @@ tbl_BAB9_demo_entry_exit:
 
 
 tbl_BAC0_demo_input_lo:
-- D 1 - - - 0x003AD0 00:BAC0: CE        .byte < _off001_BACE_01   ; 
-- D 1 - - - 0x003AD1 00:BAC1: F5        .byte < _off001_BAF5_02   ; 
-- D 1 - - - 0x003AD2 00:BAC2: 2A        .byte < _off001_BB2A_03   ; 
-- D 1 - - - 0x003AD3 00:BAC3: 49        .byte < _off001_BB49_04   ; 
-- D 1 - - - 0x003AD4 00:BAC4: 68        .byte < _off001_BB68_05   ; 
-- D 1 - - - 0x003AD5 00:BAC5: 91        .byte < _off001_BB91_06   ; 
-- - - - - - 0x003AD6 00:BAC6: CE        .byte < _off001_BACE_07   ; 
+- D 1 - - - 0x003AD0 00:BAC0: CE        .byte < _off001_BACE_01_demo_room_0A   ; 
+- D 1 - - - 0x003AD1 00:BAC1: F5        .byte < _off001_BAF5_02_demo_room_11   ; 
+- D 1 - - - 0x003AD2 00:BAC2: 2A        .byte < _off001_BB2A_03_demo_room_70   ; 
+- D 1 - - - 0x003AD3 00:BAC3: 49        .byte < _off001_BB49_04_demo_room_B8   ; 
+- D 1 - - - 0x003AD4 00:BAC4: 68        .byte < _off001_BB68_05_demo_room_2B   ; 
+- D 1 - - - 0x003AD5 00:BAC5: 91        .byte < _off001_BB91_06_demo_room_C5   ; 
+- - - - - - 0x003AD6 00:BAC6: CE        .byte < _off001_BACE_07_demo_unused   ; 
 
 
 
 tbl_BAC7_demo_input_hi:
-- D 1 - - - 0x003AD7 00:BAC7: BA        .byte > _off001_BACE_01   ; 
-- D 1 - - - 0x003AD8 00:BAC8: BA        .byte > _off001_BAF5_02   ; 
-- D 1 - - - 0x003AD9 00:BAC9: BB        .byte > _off001_BB2A_03   ; 
-- D 1 - - - 0x003ADA 00:BACA: BB        .byte > _off001_BB49_04   ; 
-- D 1 - - - 0x003ADB 00:BACB: BB        .byte > _off001_BB68_05   ; 
-- D 1 - - - 0x003ADC 00:BACC: BB        .byte > _off001_BB91_06   ; 
-- - - - - - 0x003ADD 00:BACD: BA        .byte > _off001_BACE_07   ; 
+- D 1 - - - 0x003AD7 00:BAC7: BA        .byte > _off001_BACE_01_demo_room_0A   ; 
+- D 1 - - - 0x003AD8 00:BAC8: BA        .byte > _off001_BAF5_02_demo_room_11   ; 
+- D 1 - - - 0x003AD9 00:BAC9: BB        .byte > _off001_BB2A_03_demo_room_70   ; 
+- D 1 - - - 0x003ADA 00:BACA: BB        .byte > _off001_BB49_04_demo_room_B8   ; 
+- D 1 - - - 0x003ADB 00:BACB: BB        .byte > _off001_BB68_05_demo_room_2B   ; 
+- D 1 - - - 0x003ADC 00:BACC: BB        .byte > _off001_BB91_06_demo_room_C5   ; 
+- - - - - - 0x003ADD 00:BACD: BA        .byte > _off001_BACE_07_demo_unused   ; 
 
 
 
 ; input data
-_off001_BACE_01:    ; room 0A main castle early room
-_off001_BACE_07:    ; unused, room FE
+_off001_BACE_01_demo_room_0A:    ; room 0A main castle early room
+_off001_BACE_07_demo_unused:    ; unused, room FE
 - D 1 - I - 0x003ADE 00:BACE: FE        .byte $FE   ; stop
 - D 1 - I - 0x003ADF 00:BACF: 0A        .byte $0A   ; for how long
 - D 1 - I - 0x003AE0 00:BAD0: FE        .byte $FE   ; stop
@@ -10067,7 +10067,7 @@ _off001_BACE_07:    ; unused, room FE
 
 
 
-_off001_BAF5_02:    ; room 11 main castle boots room
+_off001_BAF5_02_demo_room_11:    ; room 11 main castle boots room
 - D 1 - I - 0x003B05 00:BAF5: FE        .byte $FE   ; stop
 - D 1 - I - 0x003B06 00:BAF6: 0A        .byte $0A   ; for how long
 - D 1 - I - 0x003B07 00:BAF7: FE        .byte $FE   ; stop
@@ -10124,7 +10124,7 @@ _off001_BAF5_02:    ; room 11 main castle boots room
 
 
 
-_off001_BB2A_03:    ; room 70 caves of doomed souls
+_off001_BB2A_03_demo_room_70:    ; room 70 caves of doomed souls
 - D 1 - I - 0x003B3A 00:BB2A: FE        .byte $FE   ; stop
 - D 1 - I - 0x003B3B 00:BB2B: 01        .byte $01   ; for how long
 - D 1 - I - 0x003B3C 00:BB2C: FE        .byte $FE   ; stop
@@ -10159,7 +10159,7 @@ _off001_BB2A_03:    ; room 70 caves of doomed souls
 
 
 
-_off001_BB49_04:    ; room B8 gardens of pain 
+_off001_BB49_04_demo_room_B8:    ; room B8 gardens of pain 
 - D 1 - I - 0x003B59 00:BB49: FE        .byte $FE   ; stop
 - D 1 - I - 0x003B5A 00:BB4A: 01        .byte $01   ; for how long
 - D 1 - I - 0x003B5B 00:BB4B: FE        .byte $FE   ; stop
@@ -10194,7 +10194,7 @@ _off001_BB49_04:    ; room B8 gardens of pain
 
 
 
-_off001_BB68_05:    ; room 2B main castle, hidden blocks room
+_off001_BB68_05_demo_room_2B:    ; room 2B main castle, hidden blocks room
 - D 1 - I - 0x003B78 00:BB68: FE        .byte $FE   ; stop
 - D 1 - I - 0x003B79 00:BB69: 01        .byte $01   ; for how long
 - D 1 - I - 0x003B7A 00:BB6A: FE        .byte $FE   ; stop
@@ -10239,7 +10239,7 @@ _off001_BB68_05:    ; room 2B main castle, hidden blocks room
 
 
 
-_off001_BB91_06:    ; room C5 blood gardens
+_off001_BB91_06_demo_room_C5:    ; room C5 blood gardens
 - D 1 - I - 0x003BA1 00:BB91: FE        .byte $FE   ; stop
 - D 1 - I - 0x003BA2 00:BB92: 01        .byte $01   ; for how long
 - D 1 - I - 0x003BA3 00:BB93: FE        .byte $FE   ; stop
@@ -10408,7 +10408,7 @@ tbl_BC70_the_end_palette:
 
 tbl_BC90_title_palette_2:
 ; title screen palette screen 2 (copyright text)
-; the actual title screen is on bank_01 at "_off003_8B57_00:"
+; the actual title screen is on bank_01 at "_off003_8B57_00_title:"
 - D 1 - - - 0x003CA0 00:BC90: 0F        .byte $0F, $18, $28, $38   ; solstice logo
 - D 1 - - - 0x003CA4 00:BC94: 0F        .byte $0F, $14, $24, $34   ; first text row 
 - D 1 - - - 0x003CA8 00:BC98: 0F        .byte $0F, $19, $29, $39   ; second text row
@@ -11076,17 +11076,17 @@ C - - - - - 0x004069 01:C059: A9 00     LDA #$00
 C - - - - - 0x00406B 01:C05B: 85 24     STA ram_0024_temp
 C - - - - - 0x00406D 01:C05D: A9 02     LDA #$02
 C - - - - - 0x00406F 01:C05F: 85 25     STA ram_0025_temp
-C - - - - - 0x004071 01:C061: BD 28 D6  LDA tbl_D628_lo,X
+C - - - - - 0x004071 01:C061: BD 28 D6  LDA tbl_D628_wall_graphics_lo,X
 C - - - - - 0x004074 01:C064: 85 22     STA ram_0022_temp
-C - - - - - 0x004076 01:C066: BD 3F D6  LDA tbl_D63F_hi,X
+C - - - - - 0x004076 01:C066: BD 3F D6  LDA tbl_D63F_wall_graphics_hi,X
 C - - - - - 0x004079 01:C069: 85 23     STA ram_0023_temp
 C - - - - - 0x00407B 01:C06B: A0 00     LDY #$00
 C - - - - - 0x00407D 01:C06D: B1 22     LDA (ram_0022_temp),Y
 C - - - - - 0x00407F 01:C06F: C8        INY
 C - - - - - 0x004080 01:C070: AA        TAX
-C - - - - - 0x004081 01:C071: BD 18 D6  LDA tbl_D618_lo,X
+C - - - - - 0x004081 01:C071: BD 18 D6  LDA tbl_D618_wall_tile_set_lo,X
 C - - - - - 0x004084 01:C074: 85 E1     STA ram_00E1_wall_gfx_lo
-C - - - - - 0x004086 01:C076: BD 20 D6  LDA tbl_D620_hi,X
+C - - - - - 0x004086 01:C076: BD 20 D6  LDA tbl_D620_wall_tile_set_hi,X
 C - - - - - 0x004089 01:C079: 85 E2     STA ram_00E2_wall_gfx_hi
 C - - - - - 0x00408B 01:C07B: A2 34     LDX #$34
 bra_C07D_loop:
@@ -11139,76 +11139,76 @@ C - - - - - 0x0040CF 01:C0BF: 60        RTS
 
 
 tbl_C0C0_floor_graphics_lo:
-- D 2 - - - 0x0040D0 01:C0C0: 90        .byte < _off006_C190_00   ; 
-- D 2 - - - 0x0040D1 01:C0C1: 40        .byte < _off006_C240_01   ; 
-- D 2 - - - 0x0040D2 01:C0C2: F0        .byte < _off006_C2F0_02   ; 
-- D 2 - - - 0x0040D3 01:C0C3: A0        .byte < _off006_C3A0_03   ; 
-- D 2 - - - 0x0040D4 01:C0C4: 50        .byte < _off006_C450_04   ; 
-- D 2 - - - 0x0040D5 01:C0C5: 00        .byte < _off006_C500_05   ; 
-- D 2 - - - 0x0040D6 01:C0C6: B0        .byte < _off006_C5B0_06   ; 
-- D 2 - - - 0x0040D7 01:C0C7: 60        .byte < _off006_C660_07   ; 
-- D 2 - - - 0x0040D8 01:C0C8: 10        .byte < _off006_C710_08   ; 
-- D 2 - - - 0x0040D9 01:C0C9: C0        .byte < _off006_C7C0_09   ; 
-- D 2 - - - 0x0040DA 01:C0CA: 70        .byte < _off006_C870_0A   ; 
-- - - - - - 0x0040DB 01:C0CB: 20        .byte < _off006_C920_0B   ; 
+- D 2 - - - 0x0040D0 01:C0C0: 90        .byte < _off006_C190_00_basic_tiles   ; 
+- D 2 - - - 0x0040D1 01:C0C1: 40        .byte < _off006_C240_01_small_spikes   ; 
+- D 2 - - - 0x0040D2 01:C0C2: F0        .byte < _off006_C2F0_02_dithered_small_tiles   ; 
+- D 2 - - - 0x0040D3 01:C0C3: A0        .byte < _off006_C3A0_03_dot_pattern   ; 
+- D 2 - - - 0x0040D4 01:C0C4: 50        .byte < _off006_C450_04_dot_pattern_outline   ; 
+- D 2 - - - 0x0040D5 01:C0C5: 00        .byte < _off006_C500_05_rounded_edge_tiles   ; 
+- D 2 - - - 0x0040D6 01:C0C6: B0        .byte < _off006_C5B0_06_cave_dot_pattern   ; 
+- D 2 - - - 0x0040D7 01:C0C7: 60        .byte < _off006_C660_07_dithered_small_large_tiles   ; 
+- D 2 - - - 0x0040D8 01:C0C8: 10        .byte < _off006_C710_08_small_tiles   ; 
+- D 2 - - - 0x0040D9 01:C0C9: C0        .byte < _off006_C7C0_09_small_spikes_outline   ; 
+- D 2 - - - 0x0040DA 01:C0CA: 70        .byte < _off006_C870_0A_hole   ; 
+- - - - - - 0x0040DB 01:C0CB: 20        .byte < _off006_C920_0B_dot_pattern_outline_2   ; 
 
 
 
 tbl_C0CC_floor_graphics_hi:
-- D 2 - - - 0x0040DC 01:C0CC: C1        .byte > _off006_C190_00   ; 
-- D 2 - - - 0x0040DD 01:C0CD: C2        .byte > _off006_C240_01   ; 
-- D 2 - - - 0x0040DE 01:C0CE: C2        .byte > _off006_C2F0_02   ; 
-- D 2 - - - 0x0040DF 01:C0CF: C3        .byte > _off006_C3A0_03   ; 
-- D 2 - - - 0x0040E0 01:C0D0: C4        .byte > _off006_C450_04   ; 
-- D 2 - - - 0x0040E1 01:C0D1: C5        .byte > _off006_C500_05   ; 
-- D 2 - - - 0x0040E2 01:C0D2: C5        .byte > _off006_C5B0_06   ; 
-- D 2 - - - 0x0040E3 01:C0D3: C6        .byte > _off006_C660_07   ; 
-- D 2 - - - 0x0040E4 01:C0D4: C7        .byte > _off006_C710_08   ; 
-- D 2 - - - 0x0040E5 01:C0D5: C7        .byte > _off006_C7C0_09   ; 
-- D 2 - - - 0x0040E6 01:C0D6: C8        .byte > _off006_C870_0A   ; 
-- - - - - - 0x0040E7 01:C0D7: C9        .byte > _off006_C920_0B   ; 
+- D 2 - - - 0x0040DC 01:C0CC: C1        .byte > _off006_C190_00_basic_tiles   ; 
+- D 2 - - - 0x0040DD 01:C0CD: C2        .byte > _off006_C240_01_small_spikes   ; 
+- D 2 - - - 0x0040DE 01:C0CE: C2        .byte > _off006_C2F0_02_dithered_small_tiles   ; 
+- D 2 - - - 0x0040DF 01:C0CF: C3        .byte > _off006_C3A0_03_dot_pattern   ; 
+- D 2 - - - 0x0040E0 01:C0D0: C4        .byte > _off006_C450_04_dot_pattern_outline   ; 
+- D 2 - - - 0x0040E1 01:C0D1: C5        .byte > _off006_C500_05_rounded_edge_tiles   ; 
+- D 2 - - - 0x0040E2 01:C0D2: C5        .byte > _off006_C5B0_06_cave_dot_pattern   ; 
+- D 2 - - - 0x0040E3 01:C0D3: C6        .byte > _off006_C660_07_dithered_small_large_tiles   ; 
+- D 2 - - - 0x0040E4 01:C0D4: C7        .byte > _off006_C710_08_small_tiles   ; 
+- D 2 - - - 0x0040E5 01:C0D5: C7        .byte > _off006_C7C0_09_small_spikes_outline   ; 
+- D 2 - - - 0x0040E6 01:C0D6: C8        .byte > _off006_C870_0A_hole   ; 
+- - - - - - 0x0040E7 01:C0D7: C9        .byte > _off006_C920_0B_dot_pattern_outline_2   ; 
 
 
 
 tbl_C0D8_block_graphics_lo:
-- D 2 - - - 0x0040E8 01:C0D8: D0        .byte < _off007_C9D0_00   ; 
-- D 2 - - - 0x0040E9 01:C0D9: 9C        .byte < _off007_CA9C_01   ; 
-- D 2 - - - 0x0040EA 01:C0DA: 68        .byte < _off007_CB68_02   ; 
-- D 2 - - - 0x0040EB 01:C0DB: 34        .byte < _off007_CC34_03   ; 
-- D 2 - - - 0x0040EC 01:C0DC: 00        .byte < _off007_CD00_04   ; 
-- D 2 - - - 0x0040ED 01:C0DD: CC        .byte < _off007_CDCC_05   ; 
-- D 2 - - - 0x0040EE 01:C0DE: 98        .byte < _off007_CE98_06   ; 
-- - - - - - 0x0040EF 01:C0DF: 64        .byte < _off007_CF64_07   ; 
-- D 2 - - - 0x0040F0 01:C0E0: 64        .byte < _off007_CF64_08   ; 
-- D 2 - - - 0x0040F1 01:C0E1: 10        .byte < _off007_D010_09   ; 
-- D 2 - - - 0x0040F2 01:C0E2: DC        .byte < _off007_D0DC_0A   ; 
-- D 2 - - - 0x0040F3 01:C0E3: A8        .byte < _off007_D1A8_0B   ; 
-- D 2 - - - 0x0040F4 01:C0E4: 14        .byte < _off007_D214_0C   ; 
-- D 2 - - - 0x0040F5 01:C0E5: C0        .byte < _off007_D2C0_0D   ; 
-- D 2 - - - 0x0040F6 01:C0E6: 8C        .byte < _off007_D38C_0E   ; 
-- D 2 - - - 0x0040F7 01:C0E7: F8        .byte < _off007_D3F8_0F   ; 
-- D 2 - - - 0x0040F8 01:C0E8: C4        .byte < _off007_D4C4_10   ; 
+- D 2 - - - 0x0040E8 01:C0D8: D0        .byte < _off007_C9D0_00_square_block   ; 
+- D 2 - - - 0x0040E9 01:C0D9: 9C        .byte < _off007_CA9C_01_oreo_circle   ; 
+- D 2 - - - 0x0040EA 01:C0DA: 68        .byte < _off007_CB68_02_marshmallow_block   ; 
+- D 2 - - - 0x0040EB 01:C0DB: 34        .byte < _off007_CC34_03_escalator_NW_SW   ; 
+- D 2 - - - 0x0040EC 01:C0DC: 00        .byte < _off007_CD00_04_escalator_SW_NE   ; 
+- D 2 - - - 0x0040ED 01:C0DD: CC        .byte < _off007_CDCC_05_outline_block   ; 
+- D 2 - - - 0x0040EE 01:C0DE: 98        .byte < _off007_CE98_06_square_oreo_block   ; 
+- - - - - - 0x0040EF 01:C0DF: 64        .byte < _off007_CF64_07_square_fried_egg   ; 
+- D 2 - - - 0x0040F0 01:C0E0: 64        .byte < _off007_CF64_08_square_fried_egg_2   ; 
+- D 2 - - - 0x0040F1 01:C0E1: 10        .byte < _off007_D010_09_upside_down_fried_egg   ; 
+- D 2 - - - 0x0040F2 01:C0E2: DC        .byte < _off007_D0DC_0A_spikes   ; 
+- D 2 - - - 0x0040F3 01:C0E3: A8        .byte < _off007_D1A8_0B_chimney   ; 
+- D 2 - - - 0x0040F4 01:C0E4: 14        .byte < _off007_D214_0C_chimney_base   ; 
+- D 2 - - - 0x0040F5 01:C0E5: C0        .byte < _off007_D2C0_0D_cactus_base   ; 
+- D 2 - - - 0x0040F6 01:C0E6: 8C        .byte < _off007_D38C_0E_cactus_tip   ; 
+- D 2 - - - 0x0040F7 01:C0E7: F8        .byte < _off007_D3F8_0F_teleporter_top   ; 
+- D 2 - - - 0x0040F8 01:C0E8: C4        .byte < _off007_D4C4_10_teleporter_base   ; 
 
 
 
 tbl_C0E9_block_graphics_hi:
-- D 2 - - - 0x0040F9 01:C0E9: C9        .byte > _off007_C9D0_00   ; 
-- D 2 - - - 0x0040FA 01:C0EA: CA        .byte > _off007_CA9C_01   ; 
-- D 2 - - - 0x0040FB 01:C0EB: CB        .byte > _off007_CB68_02   ; 
-- D 2 - - - 0x0040FC 01:C0EC: CC        .byte > _off007_CC34_03   ; 
-- D 2 - - - 0x0040FD 01:C0ED: CD        .byte > _off007_CD00_04   ; 
-- D 2 - - - 0x0040FE 01:C0EE: CD        .byte > _off007_CDCC_05   ; 
-- D 2 - - - 0x0040FF 01:C0EF: CE        .byte > _off007_CE98_06   ; 
-- - - - - - 0x004100 01:C0F0: CF        .byte > _off007_CF64_07   ; 
-- D 2 - - - 0x004101 01:C0F1: CF        .byte > _off007_CF64_08   ; 
-- D 2 - - - 0x004102 01:C0F2: D0        .byte > _off007_D010_09   ; 
-- D 2 - - - 0x004103 01:C0F3: D0        .byte > _off007_D0DC_0A   ; 
-- D 2 - - - 0x004104 01:C0F4: D1        .byte > _off007_D1A8_0B   ; 
-- D 2 - - - 0x004105 01:C0F5: D2        .byte > _off007_D214_0C   ; 
-- D 2 - - - 0x004106 01:C0F6: D2        .byte > _off007_D2C0_0D   ; 
-- D 2 - - - 0x004107 01:C0F7: D3        .byte > _off007_D38C_0E   ; 
-- D 2 - - - 0x004108 01:C0F8: D3        .byte > _off007_D3F8_0F   ; 
-- D 2 - - - 0x004109 01:C0F9: D4        .byte > _off007_D4C4_10   ; 
+- D 2 - - - 0x0040F9 01:C0E9: C9        .byte > _off007_C9D0_00_square_block   ; 
+- D 2 - - - 0x0040FA 01:C0EA: CA        .byte > _off007_CA9C_01_oreo_circle   ; 
+- D 2 - - - 0x0040FB 01:C0EB: CB        .byte > _off007_CB68_02_marshmallow_block   ; 
+- D 2 - - - 0x0040FC 01:C0EC: CC        .byte > _off007_CC34_03_escalator_NW_SW   ; 
+- D 2 - - - 0x0040FD 01:C0ED: CD        .byte > _off007_CD00_04_escalator_SW_NE   ; 
+- D 2 - - - 0x0040FE 01:C0EE: CD        .byte > _off007_CDCC_05_outline_block   ; 
+- D 2 - - - 0x0040FF 01:C0EF: CE        .byte > _off007_CE98_06_square_oreo_block   ; 
+- - - - - - 0x004100 01:C0F0: CF        .byte > _off007_CF64_07_square_fried_egg   ; 
+- D 2 - - - 0x004101 01:C0F1: CF        .byte > _off007_CF64_08_square_fried_egg_2   ; 
+- D 2 - - - 0x004102 01:C0F2: D0        .byte > _off007_D010_09_upside_down_fried_egg   ; 
+- D 2 - - - 0x004103 01:C0F3: D0        .byte > _off007_D0DC_0A_spikes   ; 
+- D 2 - - - 0x004104 01:C0F4: D1        .byte > _off007_D1A8_0B_chimney   ; 
+- D 2 - - - 0x004105 01:C0F5: D2        .byte > _off007_D214_0C_chimney_base   ; 
+- D 2 - - - 0x004106 01:C0F6: D2        .byte > _off007_D2C0_0D_cactus_base   ; 
+- D 2 - - - 0x004107 01:C0F7: D3        .byte > _off007_D38C_0E_cactus_tip   ; 
+- D 2 - - - 0x004108 01:C0F8: D3        .byte > _off007_D3F8_0F_teleporter_top   ; 
+- D 2 - - - 0x004109 01:C0F9: D4        .byte > _off007_D4C4_10_teleporter_base   ; 
 
 
 
@@ -11377,7 +11377,7 @@ tbl_C12C_room_size_2:
 
 
 
-_off006_C190_00:
+_off006_C190_00_basic_tiles:
 - D 2 - I - 0x0041A0 01:C190: 00        .byte $00   ; 
 - D 2 - I - 0x0041A1 01:C191: 00        .byte $00   ; 
 - D 2 - I - 0x0041A2 01:C192: 00        .byte $00   ; 
@@ -11557,7 +11557,7 @@ _off006_C190_00:
 
 
 
-_off006_C240_01:
+_off006_C240_01_small_spikes:
 - D 2 - I - 0x004250 01:C240: 00        .byte $00   ; 
 - D 2 - I - 0x004251 01:C241: 00        .byte $00   ; 
 - D 2 - I - 0x004252 01:C242: 00        .byte $00   ; 
@@ -11737,7 +11737,7 @@ _off006_C240_01:
 
 
 
-_off006_C2F0_02:
+_off006_C2F0_02_dithered_small_tiles:
 - D 2 - I - 0x004300 01:C2F0: 00        .byte $00   ; 
 - D 2 - I - 0x004301 01:C2F1: 00        .byte $00   ; 
 - D 2 - I - 0x004302 01:C2F2: 00        .byte $00   ; 
@@ -11917,7 +11917,7 @@ _off006_C2F0_02:
 
 
 
-_off006_C3A0_03:
+_off006_C3A0_03_dot_pattern:
 - D 2 - I - 0x0043B0 01:C3A0: 00        .byte $00   ; 
 - D 2 - I - 0x0043B1 01:C3A1: 00        .byte $00   ; 
 - D 2 - I - 0x0043B2 01:C3A2: 00        .byte $00   ; 
@@ -12097,7 +12097,7 @@ _off006_C3A0_03:
 
 
 
-_off006_C450_04:
+_off006_C450_04_dot_pattern_outline:
 - D 2 - I - 0x004460 01:C450: 00        .byte $00   ; 
 - D 2 - I - 0x004461 01:C451: 00        .byte $00   ; 
 - D 2 - I - 0x004462 01:C452: 00        .byte $00   ; 
@@ -12277,7 +12277,7 @@ _off006_C450_04:
 
 
 
-_off006_C500_05:
+_off006_C500_05_rounded_edge_tiles:
 - D 2 - I - 0x004510 01:C500: 00        .byte $00   ; 
 - D 2 - I - 0x004511 01:C501: 00        .byte $00   ; 
 - D 2 - I - 0x004512 01:C502: 00        .byte $00   ; 
@@ -12457,7 +12457,7 @@ _off006_C500_05:
 
 
 
-_off006_C5B0_06:
+_off006_C5B0_06_cave_dot_pattern:
 - D 2 - I - 0x0045C0 01:C5B0: 00        .byte $00   ; 
 - D 2 - I - 0x0045C1 01:C5B1: 00        .byte $00   ; 
 - D 2 - I - 0x0045C2 01:C5B2: 00        .byte $00   ; 
@@ -12637,7 +12637,7 @@ _off006_C5B0_06:
 
 
 
-_off006_C660_07:
+_off006_C660_07_dithered_small_large_tiles:
 - D 2 - I - 0x004670 01:C660: 00        .byte $00   ; 
 - D 2 - I - 0x004671 01:C661: 00        .byte $00   ; 
 - D 2 - I - 0x004672 01:C662: 00        .byte $00   ; 
@@ -12817,7 +12817,7 @@ _off006_C660_07:
 
 
 
-_off006_C710_08:
+_off006_C710_08_small_tiles:
 - D 2 - I - 0x004720 01:C710: 00        .byte $00   ; 
 - D 2 - I - 0x004721 01:C711: 00        .byte $00   ; 
 - D 2 - I - 0x004722 01:C712: 00        .byte $00   ; 
@@ -12997,7 +12997,7 @@ _off006_C710_08:
 
 
 
-_off006_C7C0_09:
+_off006_C7C0_09_small_spikes_outline:
 - D 2 - I - 0x0047D0 01:C7C0: 00        .byte $00   ; 
 - D 2 - I - 0x0047D1 01:C7C1: 00        .byte $00   ; 
 - D 2 - I - 0x0047D2 01:C7C2: 00        .byte $00   ; 
@@ -13177,7 +13177,7 @@ _off006_C7C0_09:
 
 
 
-_off006_C870_0A:
+_off006_C870_0A_hole:
 - D 2 - I - 0x004880 01:C870: 00        .byte $00   ; 
 - D 2 - I - 0x004881 01:C871: 00        .byte $00   ; 
 - D 2 - I - 0x004882 01:C872: 00        .byte $00   ; 
@@ -13357,7 +13357,7 @@ _off006_C870_0A:
 
 
 
-_off006_C920_0B:
+_off006_C920_0B_dot_pattern_outline_2:
 - - - - - - 0x004930 01:C920: 00        .byte $00   ; 
 - - - - - - 0x004931 01:C921: 00        .byte $00   ; 
 - - - - - - 0x004932 01:C922: 00        .byte $00   ; 
@@ -13537,7 +13537,7 @@ _off006_C920_0B:
 
 
 
-_off007_C9D0_00:
+_off007_C9D0_00_square_block:
 - D 2 - I - 0x0049E0 01:C9D0: 02        .byte $02   ; 
 - D 2 - I - 0x0049E1 01:C9D1: 00        .byte $00   ; 
 - D 2 - I - 0x0049E2 01:C9D2: 00        .byte $00   ; 
@@ -13745,7 +13745,7 @@ _off007_C9D0_00:
 
 
 
-_off007_CA9C_01:
+_off007_CA9C_01_oreo_circle:
 - D 2 - I - 0x004AAC 01:CA9C: 0A        .byte $0A   ; 
 - D 2 - I - 0x004AAD 01:CA9D: 00        .byte $00   ; 
 - D 2 - I - 0x004AAE 01:CA9E: 00        .byte $00   ; 
@@ -13953,7 +13953,7 @@ _off007_CA9C_01:
 
 
 
-_off007_CB68_02:
+_off007_CB68_02_marshmallow_block:
 - D 2 - I - 0x004B78 01:CB68: 14        .byte $14   ; 
 - D 2 - I - 0x004B79 01:CB69: 00        .byte $00   ; 
 - D 2 - I - 0x004B7A 01:CB6A: 00        .byte $00   ; 
@@ -14161,7 +14161,7 @@ _off007_CB68_02:
 
 
 
-_off007_CC34_03:
+_off007_CC34_03_escalator_NW_SW:
 - D 2 - I - 0x004C44 01:CC34: 1E        .byte $1E   ; 
 - D 2 - I - 0x004C45 01:CC35: 00        .byte $00   ; 
 - D 2 - I - 0x004C46 01:CC36: 00        .byte $00   ; 
@@ -14369,7 +14369,7 @@ _off007_CC34_03:
 
 
 
-_off007_CD00_04:
+_off007_CD00_04_escalator_SW_NE:
 - D 2 - I - 0x004D10 01:CD00: 1E        .byte $1E   ; 
 - D 2 - I - 0x004D11 01:CD01: 00        .byte $00   ; 
 - D 2 - I - 0x004D12 01:CD02: 00        .byte $00   ; 
@@ -14577,7 +14577,7 @@ _off007_CD00_04:
 
 
 
-_off007_CDCC_05:
+_off007_CDCC_05_outline_block:
 - D 2 - I - 0x004DDC 01:CDCC: 28        .byte $28   ; 
 - D 2 - I - 0x004DDD 01:CDCD: 00        .byte $00   ; 
 - D 2 - I - 0x004DDE 01:CDCE: 00        .byte $00   ; 
@@ -14785,7 +14785,7 @@ _off007_CDCC_05:
 
 
 
-_off007_CE98_06:
+_off007_CE98_06_square_oreo_block:
 - D 2 - I - 0x004EA8 01:CE98: 02        .byte $02   ; 
 - D 2 - I - 0x004EA9 01:CE99: 00        .byte $00   ; 
 - D 2 - I - 0x004EAA 01:CE9A: 00        .byte $00   ; 
@@ -14993,8 +14993,8 @@ _off007_CE98_06:
 
 
 
-_off007_CF64_07:
-_off007_CF64_08:
+_off007_CF64_07_square_fried_egg:
+_off007_CF64_08_square_fried_egg_2:
 - D 2 - I - 0x004F74 01:CF64: 00        .byte $00   ; 
 - D 2 - I - 0x004F75 01:CF65: 3A        .byte $3A   ; 
 - D 2 - I - 0x004F76 01:CF66: 00        .byte $00   ; 
@@ -15170,7 +15170,7 @@ _off007_CF64_08:
 
 
 
-_off007_D010_09:
+_off007_D010_09_upside_down_fried_egg:
 - D 2 - I - 0x005020 01:D010: 02        .byte $02   ; 
 - D 2 - I - 0x005021 01:D011: 00        .byte $00   ; 
 - D 2 - I - 0x005022 01:D012: 00        .byte $00   ; 
@@ -15378,7 +15378,7 @@ _off007_D010_09:
 
 
 
-_off007_D0DC_0A:
+_off007_D0DC_0A_spikes:
 - D 2 - I - 0x0050EC 01:D0DC: 44        .byte $44   ; 
 - D 2 - I - 0x0050ED 01:D0DD: 00        .byte $00   ; 
 - D 2 - I - 0x0050EE 01:D0DE: 00        .byte $00   ; 
@@ -15586,7 +15586,7 @@ _off007_D0DC_0A:
 
 
 
-_off007_D1A8_0B:
+_off007_D1A8_0B_chimney:
 - D 2 - I - 0x0051B8 01:D1A8: 00        .byte $00   ; 
 - D 2 - I - 0x0051B9 01:D1A9: 4A        .byte $4A   ; 
 - D 2 - I - 0x0051BA 01:D1AA: 00        .byte $00   ; 
@@ -15698,7 +15698,7 @@ _off007_D1A8_0B:
 
 
 
-_off007_D214_0C:
+_off007_D214_0C_chimney_base:
 - D 2 - I - 0x005224 01:D214: 00        .byte $00   ; 
 - D 2 - I - 0x005225 01:D215: 50        .byte $50   ; 
 - D 2 - I - 0x005226 01:D216: 03        .byte $03   ; 
@@ -15874,7 +15874,7 @@ _off007_D214_0C:
 
 
 
-_off007_D2C0_0D:
+_off007_D2C0_0D_cactus_base:
 - D 2 - I - 0x0052D0 01:D2C0: 54        .byte $54   ; 
 - D 2 - I - 0x0052D1 01:D2C1: 00        .byte $00   ; 
 - D 2 - I - 0x0052D2 01:D2C2: 00        .byte $00   ; 
@@ -16082,7 +16082,7 @@ _off007_D2C0_0D:
 
 
 
-_off007_D38C_0E:
+_off007_D38C_0E_cactus_tip:
 - D 2 - I - 0x00539C 01:D38C: 00        .byte $00   ; 
 - D 2 - I - 0x00539D 01:D38D: 5D        .byte $5D   ; 
 - D 2 - I - 0x00539E 01:D38E: 00        .byte $00   ; 
@@ -16194,7 +16194,7 @@ _off007_D38C_0E:
 
 
 
-_off007_D3F8_0F:
+_off007_D3F8_0F_teleporter_top:
 - D 2 - I - 0x005408 01:D3F8: 63        .byte $63   ; 
 - D 2 - I - 0x005409 01:D3F9: 00        .byte $00   ; 
 - D 2 - I - 0x00540A 01:D3FA: 00        .byte $00   ; 
@@ -16402,7 +16402,7 @@ _off007_D3F8_0F:
 
 
 
-_off007_D4C4_10:
+_off007_D4C4_10_teleporter_base:
 - D 2 - I - 0x0054D4 01:D4C4: 34        .byte $34   ; 
 - D 2 - I - 0x0054D5 01:D4C5: 00        .byte $00   ; 
 - D 2 - I - 0x0054D6 01:D4C6: 00        .byte $00   ; 
@@ -16760,85 +16760,85 @@ tbl_D5D4_SW_exit_graphics:
 
 
 
-tbl_D618_lo:
-- D 2 - - - 0x005628 01:D618: 19        .byte < _off009_DB19_00   ; 
-- D 2 - - - 0x005629 01:D619: D9        .byte < _off009_DED9_01   ; 
-- D 2 - - - 0x00562A 01:D61A: 99        .byte < _off009_E399_02   ; 
-- D 2 - - - 0x00562B 01:D61B: 79        .byte < _off009_E879_03   ; 
-- D 2 - - - 0x00562C 01:D61C: 39        .byte < _off009_EC39_04   ; 
-- D 2 - - - 0x00562D 01:D61D: A9        .byte < _off009_EFA9_05   ; 
-- D 2 - - - 0x00562E 01:D61E: 29        .byte < _off009_F429_06   ; 
-- D 2 - - - 0x00562F 01:D61F: 79        .byte < _off009_F979_07   ; 
+tbl_D618_wall_tile_set_lo:
+- D 2 - - - 0x005628 01:D618: 19        .byte < _off009_DB19_00_main_castle_1_tiles   ; 
+- D 2 - - - 0x005629 01:D619: D9        .byte < _off009_DED9_01_caves_tiles   ; 
+- D 2 - - - 0x00562A 01:D61A: 99        .byte < _off009_E399_02_wood_tiles   ; 
+- D 2 - - - 0x00562B 01:D61B: 79        .byte < _off009_E879_03_castle_walls_tiles   ; 
+- D 2 - - - 0x00562C 01:D61C: 39        .byte < _off009_EC39_04_blood_gardens_tiles   ; 
+- D 2 - - - 0x00562D 01:D61D: A9        .byte < _off009_EFA9_05_main_castle_2_tiles   ; 
+- D 2 - - - 0x00562E 01:D61E: 29        .byte < _off009_F429_06_stonehenge_tiles   ; 
+- D 2 - - - 0x00562F 01:D61F: 79        .byte < _off009_F979_07_gardens_of_pain_tiles   ; 
 
 
 
-tbl_D620_hi:
-- D 2 - - - 0x005630 01:D620: DB        .byte > _off009_DB19_00   ; 
-- D 2 - - - 0x005631 01:D621: DE        .byte > _off009_DED9_01   ; 
-- D 2 - - - 0x005632 01:D622: E3        .byte > _off009_E399_02   ; 
-- D 2 - - - 0x005633 01:D623: E8        .byte > _off009_E879_03   ; 
-- D 2 - - - 0x005634 01:D624: EC        .byte > _off009_EC39_04   ; 
-- D 2 - - - 0x005635 01:D625: EF        .byte > _off009_EFA9_05   ; 
-- D 2 - - - 0x005636 01:D626: F4        .byte > _off009_F429_06   ; 
-- D 2 - - - 0x005637 01:D627: F9        .byte > _off009_F979_07   ; 
+tbl_D620_wall_tile_set_hi:
+- D 2 - - - 0x005630 01:D620: DB        .byte > _off009_DB19_00_main_castle_1_tiles   ; 
+- D 2 - - - 0x005631 01:D621: DE        .byte > _off009_DED9_01_caves_tiles   ; 
+- D 2 - - - 0x005632 01:D622: E3        .byte > _off009_E399_02_wood_tiles   ; 
+- D 2 - - - 0x005633 01:D623: E8        .byte > _off009_E879_03_castle_walls_tiles   ; 
+- D 2 - - - 0x005634 01:D624: EC        .byte > _off009_EC39_04_blood_gardens_tiles   ; 
+- D 2 - - - 0x005635 01:D625: EF        .byte > _off009_EFA9_05_main_castle_2_tiles   ; 
+- D 2 - - - 0x005636 01:D626: F4        .byte > _off009_F429_06_stonehenge_tiles   ; 
+- D 2 - - - 0x005637 01:D627: F9        .byte > _off009_F979_07_gardens_of_pain_tiles   ; 
 
 
 
-tbl_D628_lo:
-- D 2 - - - 0x005638 01:D628: 56        .byte < _off008_D656_00   ; 
-- D 2 - - - 0x005639 01:D629: 8B        .byte < _off008_D68B_01   ; 
-- D 2 - - - 0x00563A 01:D62A: C0        .byte < _off008_D6C0_02   ; 
-- D 2 - - - 0x00563B 01:D62B: F5        .byte < _off008_D6F5_03   ; 
-- D 2 - - - 0x00563C 01:D62C: 2A        .byte < _off008_D72A_04   ; 
-- D 2 - - - 0x00563D 01:D62D: 5F        .byte < _off008_D75F_05   ; 
-- D 2 - - - 0x00563E 01:D62E: 94        .byte < _off008_D794_06   ; 
-- D 2 - - - 0x00563F 01:D62F: C9        .byte < _off008_D7C9_07   ; 
-- D 2 - - - 0x005640 01:D630: FE        .byte < _off008_D7FE_08   ; 
-- D 2 - - - 0x005641 01:D631: 33        .byte < _off008_D833_09   ; 
-- D 2 - - - 0x005642 01:D632: 68        .byte < _off008_D868_0A   ; 
-- - - - - - 0x005643 01:D633: 9D        .byte < _off008_D89D_0B   ; 
-- D 2 - - - 0x005644 01:D634: D2        .byte < _off008_D8D2_0C   ; 
-- D 2 - - - 0x005645 01:D635: 07        .byte < _off008_D907_0D   ; 
-- D 2 - - - 0x005646 01:D636: 3C        .byte < _off008_D93C_0E   ; 
-- D 2 - - - 0x005647 01:D637: 71        .byte < _off008_D971_0F   ; 
-- D 2 - - - 0x005648 01:D638: A6        .byte < _off008_D9A6_10   ; 
-- D 2 - - - 0x005649 01:D639: DB        .byte < _off008_D9DB_11   ; 
-- D 2 - - - 0x00564A 01:D63A: 10        .byte < _off008_DA10_12   ; 
-- - - - - - 0x00564B 01:D63B: 45        .byte < _off008_DA45_13   ; 
-- D 2 - - - 0x00564C 01:D63C: 7A        .byte < _off008_DA7A_14   ; 
-- D 2 - - - 0x00564D 01:D63D: AF        .byte < _off008_DAAF_15   ; 
-- D 2 - - - 0x00564E 01:D63E: E4        .byte < _off008_DAE4_16   ; 
+tbl_D628_wall_graphics_lo:
+- D 2 - - - 0x005638 01:D628: 56        .byte < _off008_D656_00_main_castle_1   ; 
+- D 2 - - - 0x005639 01:D629: 8B        .byte < _off008_D68B_01_main_castle_1_alt   ; 
+- D 2 - - - 0x00563A 01:D62A: C0        .byte < _off008_D6C0_02_caves   ; 
+- D 2 - - - 0x00563B 01:D62B: F5        .byte < _off008_D6F5_03_wood   ; 
+- D 2 - - - 0x00563C 01:D62C: 2A        .byte < _off008_D72A_04_castle_walls_odd_shading   ; 
+- D 2 - - - 0x00563D 01:D62D: 5F        .byte < _off008_D75F_05_castle_walls   ; 
+- D 2 - - - 0x00563E 01:D62E: 94        .byte < _off008_D794_06_blood_gardens   ; 
+- D 2 - - - 0x00563F 01:D62F: C9        .byte < _off008_D7C9_07_main_castle_2   ; 
+- D 2 - - - 0x005640 01:D630: FE        .byte < _off008_D7FE_08_stonehenge   ; 
+- D 2 - - - 0x005641 01:D631: 33        .byte < _off008_D833_09_stonehenge_taller   ; 
+- D 2 - - - 0x005642 01:D632: 68        .byte < _off008_D868_0A_stonehenge_middle   ; 
+- - - - - - 0x005643 01:D633: 9D        .byte < _off008_D89D_0B_stonehenge_lower   ; 
+- D 2 - - - 0x005644 01:D634: D2        .byte < _off008_D8D2_0C_gardens_of_pain_cut_trees   ; 
+- D 2 - - - 0x005645 01:D635: 07        .byte < _off008_D907_0D_gardens_of_pain_trees   ; 
+- D 2 - - - 0x005646 01:D636: 3C        .byte < _off008_D93C_0E_gardens_of_pain_trees_taller   ; 
+- D 2 - - - 0x005647 01:D637: 71        .byte < _off008_D971_0F_caves_tall   ; 
+- D 2 - - - 0x005648 01:D638: A6        .byte < _off008_D9A6_10_caves_tall_2   ; 
+- D 2 - - - 0x005649 01:D639: DB        .byte < _off008_D9DB_11_caves_tall_3   ; 
+- D 2 - - - 0x00564A 01:D63A: 10        .byte < _off008_DA10_12_main_castle_2_later   ; 
+- - - - - - 0x00564B 01:D63B: 45        .byte < _off008_DA45_13_main_castle_2_later_2   ; 
+- D 2 - - - 0x00564C 01:D63C: 7A        .byte < _off008_DA7A_14_blood_gardens_2   ; 
+- D 2 - - - 0x00564D 01:D63D: AF        .byte < _off008_DAAF_15_blood_gardens_tall   ; 
+- D 2 - - - 0x00564E 01:D63E: E4        .byte < _off008_DAE4_16_gardens_of_pain_wood_tall   ; 
 
 
 
-tbl_D63F_hi:
-- D 2 - - - 0x00564F 01:D63F: D6        .byte > _off008_D656_00   ; 
-- D 2 - - - 0x005650 01:D640: D6        .byte > _off008_D68B_01   ; 
-- D 2 - - - 0x005651 01:D641: D6        .byte > _off008_D6C0_02   ; 
-- D 2 - - - 0x005652 01:D642: D6        .byte > _off008_D6F5_03   ; 
-- D 2 - - - 0x005653 01:D643: D7        .byte > _off008_D72A_04   ; 
-- D 2 - - - 0x005654 01:D644: D7        .byte > _off008_D75F_05   ; 
-- D 2 - - - 0x005655 01:D645: D7        .byte > _off008_D794_06   ; 
-- D 2 - - - 0x005656 01:D646: D7        .byte > _off008_D7C9_07   ; 
-- D 2 - - - 0x005657 01:D647: D7        .byte > _off008_D7FE_08   ; 
-- D 2 - - - 0x005658 01:D648: D8        .byte > _off008_D833_09   ; 
-- D 2 - - - 0x005659 01:D649: D8        .byte > _off008_D868_0A   ; 
-- - - - - - 0x00565A 01:D64A: D8        .byte > _off008_D89D_0B   ; 
-- D 2 - - - 0x00565B 01:D64B: D8        .byte > _off008_D8D2_0C   ; 
-- D 2 - - - 0x00565C 01:D64C: D9        .byte > _off008_D907_0D   ; 
-- D 2 - - - 0x00565D 01:D64D: D9        .byte > _off008_D93C_0E   ; 
-- D 2 - - - 0x00565E 01:D64E: D9        .byte > _off008_D971_0F   ; 
-- D 2 - - - 0x00565F 01:D64F: D9        .byte > _off008_D9A6_10   ; 
-- D 2 - - - 0x005660 01:D650: D9        .byte > _off008_D9DB_11   ; 
-- D 2 - - - 0x005661 01:D651: DA        .byte > _off008_DA10_12   ; 
-- - - - - - 0x005662 01:D652: DA        .byte > _off008_DA45_13   ; 
-- D 2 - - - 0x005663 01:D653: DA        .byte > _off008_DA7A_14   ; 
-- D 2 - - - 0x005664 01:D654: DA        .byte > _off008_DAAF_15   ; 
-- D 2 - - - 0x005665 01:D655: DA        .byte > _off008_DAE4_16   ; 
+tbl_D63F_wall_graphics_hi:
+- D 2 - - - 0x00564F 01:D63F: D6        .byte > _off008_D656_00_main_castle_1   ; 
+- D 2 - - - 0x005650 01:D640: D6        .byte > _off008_D68B_01_main_castle_1_alt   ; 
+- D 2 - - - 0x005651 01:D641: D6        .byte > _off008_D6C0_02_caves   ; 
+- D 2 - - - 0x005652 01:D642: D6        .byte > _off008_D6F5_03_wood   ; 
+- D 2 - - - 0x005653 01:D643: D7        .byte > _off008_D72A_04_castle_walls_odd_shading   ; 
+- D 2 - - - 0x005654 01:D644: D7        .byte > _off008_D75F_05_castle_walls   ; 
+- D 2 - - - 0x005655 01:D645: D7        .byte > _off008_D794_06_blood_gardens   ; 
+- D 2 - - - 0x005656 01:D646: D7        .byte > _off008_D7C9_07_main_castle_2   ; 
+- D 2 - - - 0x005657 01:D647: D7        .byte > _off008_D7FE_08_stonehenge   ; 
+- D 2 - - - 0x005658 01:D648: D8        .byte > _off008_D833_09_stonehenge_taller   ; 
+- D 2 - - - 0x005659 01:D649: D8        .byte > _off008_D868_0A_stonehenge_middle   ; 
+- - - - - - 0x00565A 01:D64A: D8        .byte > _off008_D89D_0B_stonehenge_lower   ; 
+- D 2 - - - 0x00565B 01:D64B: D8        .byte > _off008_D8D2_0C_gardens_of_pain_cut_trees   ; 
+- D 2 - - - 0x00565C 01:D64C: D9        .byte > _off008_D907_0D_gardens_of_pain_trees   ; 
+- D 2 - - - 0x00565D 01:D64D: D9        .byte > _off008_D93C_0E_gardens_of_pain_trees_taller   ; 
+- D 2 - - - 0x00565E 01:D64E: D9        .byte > _off008_D971_0F_caves_tall   ; 
+- D 2 - - - 0x00565F 01:D64F: D9        .byte > _off008_D9A6_10_caves_tall_2   ; 
+- D 2 - - - 0x005660 01:D650: D9        .byte > _off008_D9DB_11_caves_tall_3   ; 
+- D 2 - - - 0x005661 01:D651: DA        .byte > _off008_DA10_12_main_castle_2_later   ; 
+- - - - - - 0x005662 01:D652: DA        .byte > _off008_DA45_13_main_castle_2_later_2   ; 
+- D 2 - - - 0x005663 01:D653: DA        .byte > _off008_DA7A_14_blood_gardens_2   ; 
+- D 2 - - - 0x005664 01:D654: DA        .byte > _off008_DAAF_15_blood_gardens_tall   ; 
+- D 2 - - - 0x005665 01:D655: DA        .byte > _off008_DAE4_16_gardens_of_pain_wood_tall   ; 
 
 
 
-_off008_D656_00:
+_off008_D656_00_main_castle_1:
 - D 2 - I - 0x005666 01:D656: 00        .byte $00   ; 
 - D 2 - I - 0x005667 01:D657: 00        .byte $00   ; 
 - D 2 - I - 0x005668 01:D658: 01        .byte $01   ; 
@@ -16895,7 +16895,7 @@ _off008_D656_00:
 
 
 
-_off008_D68B_01:
+_off008_D68B_01_main_castle_1_alt:
 - D 2 - I - 0x00569B 01:D68B: 00        .byte $00   ; 
 - D 2 - I - 0x00569C 01:D68C: 00        .byte $00   ; 
 - D 2 - I - 0x00569D 01:D68D: 01        .byte $01   ; 
@@ -16952,7 +16952,7 @@ _off008_D68B_01:
 
 
 
-_off008_D6C0_02:
+_off008_D6C0_02_caves:
 - D 2 - I - 0x0056D0 01:D6C0: 01        .byte $01   ; 
 - D 2 - I - 0x0056D1 01:D6C1: 00        .byte $00   ; 
 - D 2 - I - 0x0056D2 01:D6C2: 01        .byte $01   ; 
@@ -17009,7 +17009,7 @@ _off008_D6C0_02:
 
 
 
-_off008_D6F5_03:
+_off008_D6F5_03_wood:
 - D 2 - I - 0x005705 01:D6F5: 02        .byte $02   ; 
 - D 2 - I - 0x005706 01:D6F6: 00        .byte $00   ; 
 - D 2 - I - 0x005707 01:D6F7: 01        .byte $01   ; 
@@ -17066,7 +17066,7 @@ _off008_D6F5_03:
 
 
 
-_off008_D72A_04:
+_off008_D72A_04_castle_walls_odd_shading:
 - D 2 - I - 0x00573A 01:D72A: 03        .byte $03   ; 
 - D 2 - I - 0x00573B 01:D72B: 00        .byte $00   ; 
 - D 2 - I - 0x00573C 01:D72C: 01        .byte $01   ; 
@@ -17123,7 +17123,7 @@ _off008_D72A_04:
 
 
 
-_off008_D75F_05:
+_off008_D75F_05_castle_walls:
 - D 2 - I - 0x00576F 01:D75F: 03        .byte $03   ; 
 - D 2 - I - 0x005770 01:D760: 2E        .byte $2E   ; 
 - D 2 - I - 0x005771 01:D761: 2F        .byte $2F   ; 
@@ -17180,7 +17180,7 @@ _off008_D75F_05:
 
 
 
-_off008_D794_06:
+_off008_D794_06_blood_gardens:
 - D 2 - I - 0x0057A4 01:D794: 04        .byte $04   ; 
 - D 2 - I - 0x0057A5 01:D795: 00        .byte $00   ; 
 - D 2 - I - 0x0057A6 01:D796: 01        .byte $01   ; 
@@ -17237,7 +17237,7 @@ _off008_D794_06:
 
 
 
-_off008_D7C9_07:
+_off008_D7C9_07_main_castle_2:
 - D 2 - I - 0x0057D9 01:D7C9: 05        .byte $05   ; 
 - D 2 - I - 0x0057DA 01:D7CA: 00        .byte $00   ; 
 - D 2 - I - 0x0057DB 01:D7CB: 01        .byte $01   ; 
@@ -17294,7 +17294,7 @@ _off008_D7C9_07:
 
 
 
-_off008_D7FE_08:
+_off008_D7FE_08_stonehenge:
 - D 2 - I - 0x00580E 01:D7FE: 06        .byte $06   ; 
 - D 2 - I - 0x00580F 01:D7FF: 00        .byte $00   ; 
 - D 2 - I - 0x005810 01:D800: 01        .byte $01   ; 
@@ -17351,7 +17351,7 @@ _off008_D7FE_08:
 
 
 
-_off008_D833_09:
+_off008_D833_09_stonehenge_taller:
 - D 2 - I - 0x005843 01:D833: 06        .byte $06   ; 
 - D 2 - I - 0x005844 01:D834: 24        .byte $24   ; 
 - D 2 - I - 0x005845 01:D835: 24        .byte $24   ; 
@@ -17408,7 +17408,7 @@ _off008_D833_09:
 
 
 
-_off008_D868_0A:
+_off008_D868_0A_stonehenge_middle:
 - D 2 - I - 0x005878 01:D868: 06        .byte $06   ; 
 - D 2 - I - 0x005879 01:D869: 24        .byte $24   ; 
 - D 2 - I - 0x00587A 01:D86A: 24        .byte $24   ; 
@@ -17465,7 +17465,7 @@ _off008_D868_0A:
 
 
 
-_off008_D89D_0B:
+_off008_D89D_0B_stonehenge_lower:
 - - - - - - 0x0058AD 01:D89D: 06        .byte $06   ; 
 - - - - - - 0x0058AE 01:D89E: 24        .byte $24   ; 
 - - - - - - 0x0058AF 01:D89F: 24        .byte $24   ; 
@@ -17522,7 +17522,7 @@ _off008_D89D_0B:
 
 
 
-_off008_D8D2_0C:
+_off008_D8D2_0C_gardens_of_pain_cut_trees:
 - D 2 - I - 0x0058E2 01:D8D2: 07        .byte $07   ; 
 - D 2 - I - 0x0058E3 01:D8D3: 00        .byte $00   ; 
 - D 2 - I - 0x0058E4 01:D8D4: 01        .byte $01   ; 
@@ -17579,7 +17579,7 @@ _off008_D8D2_0C:
 
 
 
-_off008_D907_0D:
+_off008_D907_0D_gardens_of_pain_trees:
 - D 2 - I - 0x005917 01:D907: 07        .byte $07   ; 
 - D 2 - I - 0x005918 01:D908: 23        .byte $23   ; 
 - D 2 - I - 0x005919 01:D909: 24        .byte $24   ; 
@@ -17636,7 +17636,7 @@ _off008_D907_0D:
 
 
 
-_off008_D93C_0E:
+_off008_D93C_0E_gardens_of_pain_trees_taller:
 - D 2 - I - 0x00594C 01:D93C: 07        .byte $07   ; 
 - D 2 - I - 0x00594D 01:D93D: 23        .byte $23   ; 
 - D 2 - I - 0x00594E 01:D93E: 24        .byte $24   ; 
@@ -17693,7 +17693,7 @@ _off008_D93C_0E:
 
 
 
-_off008_D971_0F:
+_off008_D971_0F_caves_tall:
 - D 2 - I - 0x005981 01:D971: 01        .byte $01   ; 
 - D 2 - I - 0x005982 01:D972: 2C        .byte $2C   ; 
 - D 2 - I - 0x005983 01:D973: 20        .byte $20   ; 
@@ -17750,7 +17750,7 @@ _off008_D971_0F:
 
 
 
-_off008_D9A6_10:
+_off008_D9A6_10_caves_tall_2:
 - D 2 - I - 0x0059B6 01:D9A6: 01        .byte $01   ; 
 - D 2 - I - 0x0059B7 01:D9A7: 2C        .byte $2C   ; 
 - D 2 - I - 0x0059B8 01:D9A8: 3C        .byte $3C   ; 
@@ -17807,7 +17807,7 @@ _off008_D9A6_10:
 
 
 
-_off008_D9DB_11:
+_off008_D9DB_11_caves_tall_3:
 - D 2 - I - 0x0059EB 01:D9DB: 01        .byte $01   ; 
 - D 2 - I - 0x0059EC 01:D9DC: 2C        .byte $2C   ; 
 - D 2 - I - 0x0059ED 01:D9DD: 3C        .byte $3C   ; 
@@ -17864,7 +17864,7 @@ _off008_D9DB_11:
 
 
 
-_off008_DA10_12:
+_off008_DA10_12_main_castle_2_later:
 - D 2 - I - 0x005A20 01:DA10: 05        .byte $05   ; 
 - D 2 - I - 0x005A21 01:DA11: 2B        .byte $2B   ; 
 - D 2 - I - 0x005A22 01:DA12: 2C        .byte $2C   ; 
@@ -17921,7 +17921,7 @@ _off008_DA10_12:
 
 
 
-_off008_DA45_13:
+_off008_DA45_13_main_castle_2_later_2:
 - - - - - - 0x005A55 01:DA45: 05        .byte $05   ; 
 - - - - - - 0x005A56 01:DA46: 2B        .byte $2B   ; 
 - - - - - - 0x005A57 01:DA47: 2C        .byte $2C   ; 
@@ -17978,7 +17978,7 @@ _off008_DA45_13:
 
 
 
-_off008_DA7A_14:
+_off008_DA7A_14_blood_gardens_2:
 - D 2 - I - 0x005A8A 01:DA7A: 04        .byte $04   ; 
 - D 2 - I - 0x005A8B 01:DA7B: 00        .byte $00   ; 
 - D 2 - I - 0x005A8C 01:DA7C: 01        .byte $01   ; 
@@ -18035,7 +18035,7 @@ _off008_DA7A_14:
 
 
 
-_off008_DAAF_15:
+_off008_DAAF_15_blood_gardens_tall:
 - D 2 - I - 0x005ABF 01:DAAF: 04        .byte $04   ; 
 - D 2 - I - 0x005AC0 01:DAB0: 00        .byte $00   ; 
 - D 2 - I - 0x005AC1 01:DAB1: 01        .byte $01   ; 
@@ -18092,7 +18092,7 @@ _off008_DAAF_15:
 
 
 
-_off008_DAE4_16:
+_off008_DAE4_16_gardens_of_pain_wood_tall:
 - D 2 - I - 0x005AF4 01:DAE4: 02        .byte $02   ; 
 - D 2 - I - 0x005AF5 01:DAE5: 00        .byte $00   ; 
 - D 2 - I - 0x005AF6 01:DAE6: 01        .byte $01   ; 
@@ -18149,7 +18149,7 @@ _off008_DAE4_16:
 
 
 
-_off009_DB19_00:
+_off009_DB19_00_main_castle_1_tiles:
 - D 2 - I - 0x005B29 01:DB19: 00        .byte $00   ; 
 - D 2 - I - 0x005B2A 01:DB1A: 00        .byte $00   ; 
 - D 2 - I - 0x005B2B 01:DB1B: 00        .byte $00   ; 
@@ -19113,7 +19113,7 @@ _off009_DB19_00:
 
 
 
-_off009_DED9_01:
+_off009_DED9_01_caves_tiles:
 - D 2 - I - 0x005EE9 01:DED9: 00        .byte $00   ; 
 - D 2 - I - 0x005EEA 01:DEDA: 00        .byte $00   ; 
 - D 2 - I - 0x005EEB 01:DEDB: 00        .byte $00   ; 
@@ -20333,7 +20333,7 @@ _off009_DED9_01:
 
 
 
-_off009_E399_02:
+_off009_E399_02_wood_tiles:
 - D 3 - I - 0x0063A9 01:E399: 00        .byte $00   ; 
 - D 3 - I - 0x0063AA 01:E39A: 00        .byte $00   ; 
 - D 3 - I - 0x0063AB 01:E39B: 00        .byte $00   ; 
@@ -21585,7 +21585,7 @@ _off009_E399_02:
 
 
 
-_off009_E879_03:
+_off009_E879_03_castle_walls_tiles:
 - D 3 - I - 0x006889 01:E879: 00        .byte $00   ; 
 - D 3 - I - 0x00688A 01:E87A: 00        .byte $00   ; 
 - D 3 - I - 0x00688B 01:E87B: 00        .byte $00   ; 
@@ -22549,7 +22549,7 @@ _off009_E879_03:
 
 
 
-_off009_EC39_04:
+_off009_EC39_04_blood_gardens_tiles:
 - D 3 - I - 0x006C49 01:EC39: 00        .byte $00   ; 
 - D 3 - I - 0x006C4A 01:EC3A: 00        .byte $00   ; 
 - D 3 - I - 0x006C4B 01:EC3B: 00        .byte $00   ; 
@@ -23433,7 +23433,7 @@ _off009_EC39_04:
 
 
 
-_off009_EFA9_05:
+_off009_EFA9_05_main_castle_2_tiles:
 - D 3 - I - 0x006FB9 01:EFA9: 00        .byte $00   ; 
 - D 3 - I - 0x006FBA 01:EFAA: 00        .byte $00   ; 
 - D 3 - I - 0x006FBB 01:EFAB: 00        .byte $00   ; 
@@ -24589,7 +24589,7 @@ _off009_EFA9_05:
 
 
 
-_off009_F429_06:
+_off009_F429_06_stonehenge_tiles:
 - D 3 - I - 0x007439 01:F429: 00        .byte $00   ; 
 - D 3 - I - 0x00743A 01:F42A: 00        .byte $00   ; 
 - D 3 - I - 0x00743B 01:F42B: 00        .byte $00   ; 
@@ -25953,7 +25953,7 @@ _off009_F429_06:
 
 
 
-_off009_F979_07:
+_off009_F979_07_gardens_of_pain_tiles:
 - D 3 - I - 0x007989 01:F979: 00        .byte $00   ; 
 - D 3 - I - 0x00798A 01:F97A: 00        .byte $00   ; 
 - D 3 - I - 0x00798B 01:F97B: 00        .byte $00   ; 

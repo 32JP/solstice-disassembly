@@ -25,7 +25,7 @@ data). Keep it up to date whenever a patch is added, changed or removed.
   Extras (Tools > Extras; addresses in `documentation/extras.txt`): bank 0 palettes `tbl_B7D9_palette_1` (only
   Shadax's sprite palette is edited), `tbl_B7F9_palette_2` (pause menu), `tbl_86D5_intro_ending_room_palette` (intro & ending rooms),
   `tbl_BC30_presents_palette_before` and `tbl_BC50_presents_palette_after` (presents screen; `tbl_BC30_presents_palette_before` is also the game over and continue palette); bank 2 the
-  presents screen tilemaps `_off010_B2E8_49` (`$B2E8-$B317`) and `_off010_B318_4A` (`$B318-$B31D`) and the cheat
+  presents screen tilemaps `_off010_B2E8_49_presents_company` (`$B2E8-$B317`) and `_off010_B318_4A_presents_word` (`$B318-$B31D`) and the cheat
   sequence `tbl_BC3F_cheat_combination` (`$BC3F`, up to 64 entries; unused entries up to `$BC7E` are `$FF`, which
   the original already has there).
 - **Operands of existing instructions** the editor rewrites (values only, the code is unchanged):

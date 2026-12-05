@@ -302,6 +302,13 @@ starts with an overview (bank 0 with a map of its sections by address), bank 0 h
 section (main loop, pause map, items, objects, movement, room loader, solid map, PPU/NMI, random/demos, screens),
 the `$FE00` block explains the shared bank-switch and NMI entry, and `bank_ram.inc` starts with a RAM map and notes
 the RAM at `$0772`-`$077F` that has two uses. `22_main_loop.txt` names `loc_884A_main_loop`. ROM unchanged.
+
+**Pointer-table data (2026-12-06):** `23_pointer_table_data.txt`, 450 names: every `_offNNN_ADDR_II` label keeps
+its table, address and index and gets what the entry is: demos by starting room, floor / block / wall graphics and
+wall tile sets by the editor's names, cut-scene screens, palettes, portraits and CHR, the pause-screen tilemaps
+(staff, lives, keys, item pictures, presents screen), item texts and pictures, title credit pages, scene sprites, and
+the 133 object sprite frames (`tbl_C040_sprite_frame_lo`). The frames were identified by drawing them: 16 x 24 pixels
+in 3 rows of four 8-byte streams; walking frames are base + direction x 2 or x 3. No address-only `_off` labels remain.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

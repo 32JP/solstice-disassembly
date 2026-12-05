@@ -813,9 +813,9 @@ C - - - - - 0x0083E1 02:83D1: 30 03     BMI bra_83D6
 C - - - - - 0x0083E3 02:83D3: 4C 47 83  JMP loc_8347_loop
 bra_83D6:
 C - - - - - 0x0083E6 02:83D6: A6 10     LDX ram_0010_temp
-C - - - - - 0x0083E8 02:83D8: BC C5 C0  LDY tbl_C0C5_hi,X
+C - - - - - 0x0083E8 02:83D8: BC C5 C0  LDY tbl_C0C5_sprite_frame_hi,X
 C - - - - - 0x0083EB 02:83DB: 84 23     STY ram_0023_temp
-C - - - - - 0x0083ED 02:83DD: BD 40 C0  LDA tbl_C040_lo,X
+C - - - - - 0x0083ED 02:83DD: BD 40 C0  LDA tbl_C040_sprite_frame_lo,X
 C - - - - - 0x0083F0 02:83E0: 85 22     STA ram_0022_temp
 C - - - - - 0x0083F2 02:83E2: 18        CLC
 C - - - - - 0x0083F3 02:83E3: 69 08     ADC #$08
@@ -1385,120 +1385,120 @@ tbl_876B_ppu_hi:
 
 
 tbl_8776_chr_lo:
-- D 0 - - - 0x008786 02:8776: B8        .byte < _off005_ABB8_00   ; 
-- D 0 - - - 0x008787 02:8777: C5        .byte < _off005_92C5_02   ; 
-- D 0 - - - 0x008788 02:8778: 9F        .byte < _off005_9F9F_04   ; 
-- D 0 - - - 0x008789 02:8779: 77        .byte < _off005_8B77_06   ; 
-- D 0 - - - 0x00878A 02:877A: 9F        .byte < _off005_9F9F_08   ; 
-- D 0 - - - 0x00878B 02:877B: 77        .byte < _off005_8B77_0A   ; 
-- D 0 - - - 0x00878C 02:877C: C5        .byte < _off005_92C5_0C   ; 
-- D 0 - - - 0x00878D 02:877D: 77        .byte < _off005_8B77_0E   ; 
-- D 0 - - - 0x00878E 02:877E: 9F        .byte < _off005_9F9F_10   ; 
-- D 0 - - - 0x00878F 02:877F: 90        .byte < _off005_A890_12   ; 
+- D 0 - - - 0x008786 02:8776: B8        .byte < _off005_ABB8_00_title   ; 
+- D 0 - - - 0x008787 02:8777: C5        .byte < _off005_92C5_02_princess   ; 
+- D 0 - - - 0x008788 02:8778: 9F        .byte < _off005_9F9F_04_shadax   ; 
+- D 0 - - - 0x008789 02:8779: 77        .byte < _off005_8B77_06_morbius   ; 
+- D 0 - - - 0x00878A 02:877A: 9F        .byte < _off005_9F9F_08_shadax   ; 
+- D 0 - - - 0x00878B 02:877B: 77        .byte < _off005_8B77_0A_morbius   ; 
+- D 0 - - - 0x00878C 02:877C: C5        .byte < _off005_92C5_0C_princess   ; 
+- D 0 - - - 0x00878D 02:877D: 77        .byte < _off005_8B77_0E_morbius   ; 
+- D 0 - - - 0x00878E 02:877E: 9F        .byte < _off005_9F9F_10_shadax   ; 
+- D 0 - - - 0x00878F 02:877F: 90        .byte < _off005_A890_12_morbius_defeated   ; 
 
 
 
 tbl_8780_chr_hi:
-- D 0 - - - 0x008790 02:8780: AB        .byte > _off005_ABB8_00   ; 
-- D 0 - - - 0x008791 02:8781: 92        .byte > _off005_92C5_02   ; 
-- D 0 - - - 0x008792 02:8782: 9F        .byte > _off005_9F9F_04   ; 
-- D 0 - - - 0x008793 02:8783: 8B        .byte > _off005_8B77_06   ; 
-- D 0 - - - 0x008794 02:8784: 9F        .byte > _off005_9F9F_08   ; 
-- D 0 - - - 0x008795 02:8785: 8B        .byte > _off005_8B77_0A   ; 
-- D 0 - - - 0x008796 02:8786: 92        .byte > _off005_92C5_0C   ; 
-- D 0 - - - 0x008797 02:8787: 8B        .byte > _off005_8B77_0E   ; 
-- D 0 - - - 0x008798 02:8788: 9F        .byte > _off005_9F9F_10   ; 
-- D 0 - - - 0x008799 02:8789: A8        .byte > _off005_A890_12   ; 
+- D 0 - - - 0x008790 02:8780: AB        .byte > _off005_ABB8_00_title   ; 
+- D 0 - - - 0x008791 02:8781: 92        .byte > _off005_92C5_02_princess   ; 
+- D 0 - - - 0x008792 02:8782: 9F        .byte > _off005_9F9F_04_shadax   ; 
+- D 0 - - - 0x008793 02:8783: 8B        .byte > _off005_8B77_06_morbius   ; 
+- D 0 - - - 0x008794 02:8784: 9F        .byte > _off005_9F9F_08_shadax   ; 
+- D 0 - - - 0x008795 02:8785: 8B        .byte > _off005_8B77_0A_morbius   ; 
+- D 0 - - - 0x008796 02:8786: 92        .byte > _off005_92C5_0C_princess   ; 
+- D 0 - - - 0x008797 02:8787: 8B        .byte > _off005_8B77_0E_morbius   ; 
+- D 0 - - - 0x008798 02:8788: 9F        .byte > _off005_9F9F_10_shadax   ; 
+- D 0 - - - 0x008799 02:8789: A8        .byte > _off005_A890_12_morbius_defeated   ; 
 
 
 
 tbl_878A_screen_data_lo:
-- D 0 - - - 0x00879A 02:878A: 08        .byte < _off004_B908_00   ; 
-- D 0 - - - 0x00879B 02:878B: 25        .byte < _off004_9D25_02   ; 
-- D 0 - - - 0x00879C 02:878C: 8F        .byte < _off004_A78F_04   ; 
-- D 0 - - - 0x00879D 02:878D: F7        .byte < _off004_91F7_06   ; 
-- D 0 - - - 0x00879E 02:878E: 8F        .byte < _off004_A78F_08   ; 
-- D 0 - - - 0x00879F 02:878F: F7        .byte < _off004_91F7_0A   ; 
-- D 0 - - - 0x0087A0 02:8790: 2D        .byte < _off004_9E2D_0C   ; 
-- D 0 - - - 0x0087A1 02:8791: F7        .byte < _off004_91F7_0E   ; 
-- D 0 - - - 0x0087A2 02:8792: 8F        .byte < _off004_A78F_10   ; 
-- D 0 - - - 0x0087A3 02:8793: 20        .byte < _off004_AB20_12   ; 
+- D 0 - - - 0x00879A 02:878A: 08        .byte < _off004_B908_00_title   ; 
+- D 0 - - - 0x00879B 02:878B: 25        .byte < _off004_9D25_02_princess_intro   ; 
+- D 0 - - - 0x00879C 02:878C: 8F        .byte < _off004_A78F_04_shadax   ; 
+- D 0 - - - 0x00879D 02:878D: F7        .byte < _off004_91F7_06_morbius   ; 
+- D 0 - - - 0x00879E 02:878E: 8F        .byte < _off004_A78F_08_shadax   ; 
+- D 0 - - - 0x00879F 02:878F: F7        .byte < _off004_91F7_0A_morbius   ; 
+- D 0 - - - 0x0087A0 02:8790: 2D        .byte < _off004_9E2D_0C_princess_ending   ; 
+- D 0 - - - 0x0087A1 02:8791: F7        .byte < _off004_91F7_0E_morbius   ; 
+- D 0 - - - 0x0087A2 02:8792: 8F        .byte < _off004_A78F_10_shadax   ; 
+- D 0 - - - 0x0087A3 02:8793: 20        .byte < _off004_AB20_12_morbius_defeated   ; 
 
 
 
 tbl_8794_screen_data_hi:
-- D 0 - - - 0x0087A4 02:8794: B9        .byte > _off004_B908_00   ; 
-- D 0 - - - 0x0087A5 02:8795: 9D        .byte > _off004_9D25_02   ; 
-- D 0 - - - 0x0087A6 02:8796: A7        .byte > _off004_A78F_04   ; 
-- D 0 - - - 0x0087A7 02:8797: 91        .byte > _off004_91F7_06   ; 
-- D 0 - - - 0x0087A8 02:8798: A7        .byte > _off004_A78F_08   ; 
-- D 0 - - - 0x0087A9 02:8799: 91        .byte > _off004_91F7_0A   ; 
-- D 0 - - - 0x0087AA 02:879A: 9E        .byte > _off004_9E2D_0C   ; 
-- D 0 - - - 0x0087AB 02:879B: 91        .byte > _off004_91F7_0E   ; 
-- D 0 - - - 0x0087AC 02:879C: A7        .byte > _off004_A78F_10   ; 
-- D 0 - - - 0x0087AD 02:879D: AB        .byte > _off004_AB20_12   ; 
+- D 0 - - - 0x0087A4 02:8794: B9        .byte > _off004_B908_00_title   ; 
+- D 0 - - - 0x0087A5 02:8795: 9D        .byte > _off004_9D25_02_princess_intro   ; 
+- D 0 - - - 0x0087A6 02:8796: A7        .byte > _off004_A78F_04_shadax   ; 
+- D 0 - - - 0x0087A7 02:8797: 91        .byte > _off004_91F7_06_morbius   ; 
+- D 0 - - - 0x0087A8 02:8798: A7        .byte > _off004_A78F_08_shadax   ; 
+- D 0 - - - 0x0087A9 02:8799: 91        .byte > _off004_91F7_0A_morbius   ; 
+- D 0 - - - 0x0087AA 02:879A: 9E        .byte > _off004_9E2D_0C_princess_ending   ; 
+- D 0 - - - 0x0087AB 02:879B: 91        .byte > _off004_91F7_0E_morbius   ; 
+- D 0 - - - 0x0087AC 02:879C: A7        .byte > _off004_A78F_10_shadax   ; 
+- D 0 - - - 0x0087AD 02:879D: AB        .byte > _off004_AB20_12_morbius_defeated   ; 
 
 
 
 tbl_879E_cutscene_palette_lo:
-- D 0 - - - 0x0087AE 02:879E: 57        .byte < _off003_8B57_00   ; 
-- D 0 - - - 0x0087AF 02:879F: F7        .byte < _off003_8AF7_02   ; 
-- D 0 - - - 0x0087B0 02:87A0: 37        .byte < _off003_8B37_04   ; 
-- D 0 - - - 0x0087B1 02:87A1: D7        .byte < _off003_8AD7_06   ; 
-- D 0 - - - 0x0087B2 02:87A2: 37        .byte < _off003_8B37_08   ; 
-- D 0 - - - 0x0087B3 02:87A3: D7        .byte < _off003_8AD7_0A   ; 
-- D 0 - - - 0x0087B4 02:87A4: 17        .byte < _off003_8B17_0C   ; 
-- D 0 - - - 0x0087B5 02:87A5: D7        .byte < _off003_8AD7_0E   ; 
-- D 0 - - - 0x0087B6 02:87A6: 37        .byte < _off003_8B37_10   ; 
-- D 0 - - - 0x0087B7 02:87A7: D7        .byte < _off003_8AD7_12   ; 
+- D 0 - - - 0x0087AE 02:879E: 57        .byte < _off003_8B57_00_title   ; 
+- D 0 - - - 0x0087AF 02:879F: F7        .byte < _off003_8AF7_02_princess_intro   ; 
+- D 0 - - - 0x0087B0 02:87A0: 37        .byte < _off003_8B37_04_shadax   ; 
+- D 0 - - - 0x0087B1 02:87A1: D7        .byte < _off003_8AD7_06_morbius   ; 
+- D 0 - - - 0x0087B2 02:87A2: 37        .byte < _off003_8B37_08_shadax   ; 
+- D 0 - - - 0x0087B3 02:87A3: D7        .byte < _off003_8AD7_0A_morbius   ; 
+- D 0 - - - 0x0087B4 02:87A4: 17        .byte < _off003_8B17_0C_princess_ending   ; 
+- D 0 - - - 0x0087B5 02:87A5: D7        .byte < _off003_8AD7_0E_morbius   ; 
+- D 0 - - - 0x0087B6 02:87A6: 37        .byte < _off003_8B37_10_shadax   ; 
+- D 0 - - - 0x0087B7 02:87A7: D7        .byte < _off003_8AD7_12_morbius   ; 
 
 
 
 tbl_87A8_cutscene_palette_hi:
-- D 0 - - - 0x0087B8 02:87A8: 8B        .byte > _off003_8B57_00   ; 
-- D 0 - - - 0x0087B9 02:87A9: 8A        .byte > _off003_8AF7_02   ; 
-- D 0 - - - 0x0087BA 02:87AA: 8B        .byte > _off003_8B37_04   ; 
-- D 0 - - - 0x0087BB 02:87AB: 8A        .byte > _off003_8AD7_06   ; 
-- D 0 - - - 0x0087BC 02:87AC: 8B        .byte > _off003_8B37_08   ; 
-- D 0 - - - 0x0087BD 02:87AD: 8A        .byte > _off003_8AD7_0A   ; 
-- D 0 - - - 0x0087BE 02:87AE: 8B        .byte > _off003_8B17_0C   ; 
-- D 0 - - - 0x0087BF 02:87AF: 8A        .byte > _off003_8AD7_0E   ; 
-- D 0 - - - 0x0087C0 02:87B0: 8B        .byte > _off003_8B37_10   ; 
-- D 0 - - - 0x0087C1 02:87B1: 8A        .byte > _off003_8AD7_12   ; 
+- D 0 - - - 0x0087B8 02:87A8: 8B        .byte > _off003_8B57_00_title   ; 
+- D 0 - - - 0x0087B9 02:87A9: 8A        .byte > _off003_8AF7_02_princess_intro   ; 
+- D 0 - - - 0x0087BA 02:87AA: 8B        .byte > _off003_8B37_04_shadax   ; 
+- D 0 - - - 0x0087BB 02:87AB: 8A        .byte > _off003_8AD7_06_morbius   ; 
+- D 0 - - - 0x0087BC 02:87AC: 8B        .byte > _off003_8B37_08_shadax   ; 
+- D 0 - - - 0x0087BD 02:87AD: 8A        .byte > _off003_8AD7_0A_morbius   ; 
+- D 0 - - - 0x0087BE 02:87AE: 8B        .byte > _off003_8B17_0C_princess_ending   ; 
+- D 0 - - - 0x0087BF 02:87AF: 8A        .byte > _off003_8AD7_0E_morbius   ; 
+- D 0 - - - 0x0087C0 02:87B0: 8B        .byte > _off003_8B37_10_shadax   ; 
+- D 0 - - - 0x0087C1 02:87B1: 8A        .byte > _off003_8AD7_12_morbius   ; 
 
 
 
 tbl_87B2_cutscene_text_lo:
-- D 0 - - - 0x0087C2 02:87B2: 92        .byte < _off002_8A92_00   ; 
-- D 0 - - - 0x0087C3 02:87B3: 5C        .byte < _off002_885C_02   ; 
-- D 0 - - - 0x0087C4 02:87B4: C8        .byte < _off002_88C8_04   ; 
-- D 0 - - - 0x0087C5 02:87B5: C6        .byte < _off002_87C6_06   ; 
-- D 0 - - - 0x0087C6 02:87B6: 03        .byte < _off002_8903_08   ; 
-- D 0 - - - 0x0087C7 02:87B7: 42        .byte < _off002_8942_0A   ; 
-- D 0 - - - 0x0087C8 02:87B8: 96        .byte < _off002_8896_0C   ; 
-- D 0 - - - 0x0087C9 02:87B9: 09        .byte < _off002_8809_0E   ; 
-- D 0 - - - 0x0087CA 02:87BA: 37        .byte < _off002_8A37_10   ; 
-- D 0 - - - 0x0087CB 02:87BB: 03        .byte < _off002_8A03_12   ; 
+- D 0 - - - 0x0087C2 02:87B2: 92        .byte < _off002_8A92_00_title   ; 
+- D 0 - - - 0x0087C3 02:87B3: 5C        .byte < _off002_885C_02_intro_princess   ; 
+- D 0 - - - 0x0087C4 02:87B4: C8        .byte < _off002_88C8_04_intro_shadax_1   ; 
+- D 0 - - - 0x0087C5 02:87B5: C6        .byte < _off002_87C6_06_intro_morbius_1   ; 
+- D 0 - - - 0x0087C6 02:87B6: 03        .byte < _off002_8903_08_intro_shadax_2   ; 
+- D 0 - - - 0x0087C7 02:87B7: 42        .byte < _off002_8942_0A_intro_morbius_2   ; 
+- D 0 - - - 0x0087C8 02:87B8: 96        .byte < _off002_8896_0C_ending_princess   ; 
+- D 0 - - - 0x0087C9 02:87B9: 09        .byte < _off002_8809_0E_ending_morbius_1   ; 
+- D 0 - - - 0x0087CA 02:87BA: 37        .byte < _off002_8A37_10_ending_shadax   ; 
+- D 0 - - - 0x0087CB 02:87BB: 03        .byte < _off002_8A03_12_ending_morbius_2   ; 
 
 
 
 tbl_87BC_cutscene_text_hi:
-- D 0 - - - 0x0087CC 02:87BC: 8A        .byte > _off002_8A92_00   ; 
-- D 0 - - - 0x0087CD 02:87BD: 88        .byte > _off002_885C_02   ; 
-- D 0 - - - 0x0087CE 02:87BE: 88        .byte > _off002_88C8_04   ; 
-- D 0 - - - 0x0087CF 02:87BF: 87        .byte > _off002_87C6_06   ; 
-- D 0 - - - 0x0087D0 02:87C0: 89        .byte > _off002_8903_08   ; 
-- D 0 - - - 0x0087D1 02:87C1: 89        .byte > _off002_8942_0A   ; 
-- D 0 - - - 0x0087D2 02:87C2: 88        .byte > _off002_8896_0C   ; 
-- D 0 - - - 0x0087D3 02:87C3: 88        .byte > _off002_8809_0E   ; 
-- D 0 - - - 0x0087D4 02:87C4: 8A        .byte > _off002_8A37_10   ; 
-- D 0 - - - 0x0087D5 02:87C5: 8A        .byte > _off002_8A03_12   ; 
+- D 0 - - - 0x0087CC 02:87BC: 8A        .byte > _off002_8A92_00_title   ; 
+- D 0 - - - 0x0087CD 02:87BD: 88        .byte > _off002_885C_02_intro_princess   ; 
+- D 0 - - - 0x0087CE 02:87BE: 88        .byte > _off002_88C8_04_intro_shadax_1   ; 
+- D 0 - - - 0x0087CF 02:87BF: 87        .byte > _off002_87C6_06_intro_morbius_1   ; 
+- D 0 - - - 0x0087D0 02:87C0: 89        .byte > _off002_8903_08_intro_shadax_2   ; 
+- D 0 - - - 0x0087D1 02:87C1: 89        .byte > _off002_8942_0A_intro_morbius_2   ; 
+- D 0 - - - 0x0087D2 02:87C2: 88        .byte > _off002_8896_0C_ending_princess   ; 
+- D 0 - - - 0x0087D3 02:87C3: 88        .byte > _off002_8809_0E_ending_morbius_1   ; 
+- D 0 - - - 0x0087D4 02:87C4: 8A        .byte > _off002_8A37_10_ending_shadax   ; 
+- D 0 - - - 0x0087D5 02:87C5: 8A        .byte > _off002_8A03_12_ending_morbius_2   ; 
 
 ; text for intro & ending
 
 
 ; intro, Morbius
-_off002_87C6_06:
+_off002_87C6_06_intro_morbius_1:
 - D 0 - I - 0x0087D6 02:87C6: FE        .byte $FE   ; line break 
 - D 0 - I - 0x0087D7 02:87C7: 43 22     .word $2243    ; position
 ; “Princess Eleanor is MINE.”
@@ -1516,7 +1516,7 @@ _off002_87C6_06:
 
 
 ; ending, Morbius
-_off002_8809_0E:
+_off002_8809_0E_ending_morbius_1:
 - D 0 - I - 0x008819 02:8809: FE        .byte $FE   ; line break
 - D 0 - I - 0x00881A 02:880A: 45 22     .word $2245 ; position
 ; “Too late Shadax! The
@@ -1540,7 +1540,7 @@ _off002_8809_0E:
 
 
 ; intro, Princess
-_off002_885C_02:
+_off002_885C_02_intro_princess:
 - D 0 - I - 0x00886C 02:885C: FE        .byte $FE   ; line break
 - D 0 - I - 0x00886D 02:885D: 45 22     .word $2245 ; postion
 ; Princess
@@ -1559,7 +1559,7 @@ _off002_885C_02:
 
 
 ; ending, princess
-_off002_8896_0C:
+_off002_8896_0C_ending_princess:
 - D 0 - I - 0x0088A6 02:8896: FE        .byte $FE   ; line break 
 - D 0 - I - 0x0088A7 02:8897: 49 22     .word $2249 ; position
 ; “Shadax!!”
@@ -1577,7 +1577,7 @@ _off002_8896_0C:
 
 
 ; intro, Shadax
-_off002_88C8_04:
+_off002_88C8_04_intro_shadax_1:
 - D 0 - I - 0x0088D8 02:88C8: FE        .byte $FE   ; line break 
 - D 0 - I - 0x0088D9 02:88C9: 46 22     .word $2246 ; position
 ; “Princess Eleanor!”
@@ -1594,7 +1594,7 @@ _off002_88C8_04:
 - D 0 - I - 0x008912 02:8902: FF        .byte $FF   ; 
 
 ; intro, Shadax
-_off002_8903_08:
+_off002_8903_08_intro_shadax_2:
 - D 0 - I - 0x008913 02:8903: FE        .byte $FE   ; line break 
 - D 0 - I - 0x008914 02:8904: 44 22     .word $2244 ; position
 ; “Morbius! Release her!”
@@ -1613,7 +1613,7 @@ _off002_8903_08:
 
 
 ; intro, Morbius
-_off002_8942_0A:
+_off002_8942_0A_intro_morbius_2:
 - D 0 - I - 0x008952 02:8942: FE        .byte $FE   ; line break 
 - D 0 - I - 0x008953 02:8943: 45 22     .word $2245 ; position
 ; “Ha! Ha! She is to lose”
@@ -1670,7 +1670,7 @@ _off002_8942_0A:
 - D 0 - I - 0x008A12 02:8A02: FF        .byte $FF   ; end
 
 ; ending, Morbius
-_off002_8A03_12:
+_off002_8A03_12_ending_morbius_2:
 - D 0 - I - 0x008A13 02:8A03: FE        .byte $FE   ; line break
 - D 0 - I - 0x008A14 02:8A04: 48 22     .word $2248 ; position
 ; “No....NO!!”
@@ -1688,7 +1688,7 @@ _off002_8A03_12:
 - D 0 - I - 0x008A46 02:8A36: FF        .byte $FF   ; end
 
 ; ending, Shadax
-_off002_8A37_10:
+_off002_8A37_10_ending_shadax:
 - D 0 - I - 0x008A47 02:8A37: FE        .byte $FE   ; line break
 - D 0 - I - 0x008A48 02:8A38: 46 22     .word $2246 ; position
 ; “No Morbius! For I
@@ -1719,7 +1719,7 @@ _off002_8A37_10:
 
 
 ; Attribute Table for title screen logo & Shadax 
-_off002_8A92_00:
+_off002_8A92_00_title:
 - D 0 - I - 0x008AA2 02:8A92: FE        .byte $FE   ; line break
 - D 0 - I - 0x008AA3 02:8A93: C0 23     .word $23C0 ; position
 - D 0 - I - 0x008AA5 02:8A95: FD        .byte $FD   ; 
@@ -1736,10 +1736,10 @@ _off002_8A92_00:
 ; palettes for intro cutscene portaits:
 
 ; Morbius, intro
-_off003_8AD7_06:
-_off003_8AD7_0A:
-_off003_8AD7_0E:
-_off003_8AD7_12:
+_off003_8AD7_06_morbius:
+_off003_8AD7_0A_morbius:
+_off003_8AD7_0E_morbius:
+_off003_8AD7_12_morbius:
 - D 0 - I - 0x008AE7 02:8AD7: 0F        .byte $0F, $17, $27, $36   ; hand & face
 - D 0 - I - 0x008AEB 02:8ADB: 0F        .byte $0F, $00, $10, $20   ; text & border
 - D 0 - I - 0x008AEF 02:8ADF: 0F        .byte $0F, $0F, $0F, $0F   ; blank
@@ -1752,7 +1752,7 @@ _off003_8AD7_12:
 
 
 ; Prinsess & demons, intro
-_off003_8AF7_02:
+_off003_8AF7_02_princess_intro:
 - D 0 - I - 0x008B07 02:8AF7: 0F        .byte $0F, $20, $1C, $36   ; clothes & skin
 - D 0 - I - 0x008B0B 02:8AFB: 0F        .byte $0F, $00, $10, $20   ; Text & border
 - D 0 - I - 0x008B0F 02:8AFF: 0F        .byte $0F, $28, $17, $06   ; Princess hair
@@ -1765,7 +1765,7 @@ _off003_8AF7_02:
 
 
 ; princess, ending
-_off003_8B17_0C:
+_off003_8B17_0C_princess_ending:
 - D 0 - I - 0x008B27 02:8B17: 0F        .byte $0F, $20, $1C, $36   ; clothes & skin
 - D 0 - I - 0x008B2B 02:8B1B: 0F        .byte $0F, $00, $10, $20   ; text & border
 - D 0 - I - 0x008B2F 02:8B1F: 0F        .byte $0F, $19, $2B, $36   ; breen blocks & skin
@@ -1778,9 +1778,9 @@ _off003_8B17_0C:
 
 
 ; Shadax
-_off003_8B37_04:
-_off003_8B37_08:
-_off003_8B37_10:
+_off003_8B37_04_shadax:
+_off003_8B37_08_shadax:
+_off003_8B37_10_shadax:
 - D 0 - I - 0x008B47 02:8B37: 0F        .byte $0F, $21, $11, $01   ; hat & moon
 - D 0 - I - 0x008B4B 02:8B3B: 0F        .byte $0F, $00, $10, $20   ; text & border
 - D 0 - I - 0x008B4F 02:8B3F: 0F        .byte $0F, $21, $26, $01   ; face & hat
@@ -1792,7 +1792,7 @@ _off003_8B37_10:
 - D 0 - I - 0x008B63 02:8B53: 0F        .byte $0F, $01, $20, $0F   ; eyes, moon overlay
 
 ; title screen palette
-_off003_8B57_00:
+_off003_8B57_00_title:
 - D 0 - I - 0x008B67 02:8B57: 0F        .byte $0F, $18, $28, $38   ; Soltice logo
 - D 0 - I - 0x008B6B 02:8B5B: 0F        .byte $0F, $02, $12, $22   ; Shadax
 - D 0 - I - 0x008B6F 02:8B5F: 0F        .byte $0F, $02, $14, $24   ; Blocks & border
@@ -1805,16 +1805,16 @@ _off003_8B57_00:
 
 
 
-_off005_8B77_06:
-_off005_8B77_0A:
-_off005_8B77_0E:
+_off005_8B77_06_morbius:
+_off005_8B77_0A_morbius:
+_off005_8B77_0E_morbius:
     .incbin "incbin/chr/01___8B77_91F6.chr"
 
 
 
-_off004_91F7_06:
-_off004_91F7_0A:
-_off004_91F7_0E:
+_off004_91F7_06_morbius:
+_off004_91F7_0A_morbius:
+_off004_91F7_0E_morbius:
 - D 0 - I - 0x009207 02:91F7: 08        .byte $08   ; 
 - D 0 - I - 0x009208 02:91F8: 06        .byte $06   ; 
 
@@ -1933,13 +1933,13 @@ off_92BA_04:
 
 
 
-_off005_92C5_02:
-_off005_92C5_0C:
+_off005_92C5_02_princess:
+_off005_92C5_0C_princess:
     .incbin "incbin/chr/01___92C5_9D24.chr"
 
 
 
-_off004_9D25_02:
+_off004_9D25_02_princess_intro:
 - D 0 - I - 0x009D35 02:9D25: 08        .byte $08   ; 
 - D 0 - I - 0x009D36 02:9D26: 06        .byte $06   ; 
 
@@ -2131,7 +2131,7 @@ off_9E24_09:
 
 
 
-_off004_9E2D_0C:
+_off004_9E2D_0C_princess_ending:
 - D 0 - I - 0x009E3D 02:9E2D: 08        .byte $08   ; 
 - D 0 - I - 0x009E3E 02:9E2E: 06        .byte $06   ; 
 
@@ -2450,16 +2450,16 @@ off_9F99_10:
 
 
 
-_off005_9F9F_04:
-_off005_9F9F_08:
-_off005_9F9F_10:
+_off005_9F9F_04_shadax:
+_off005_9F9F_08_shadax:
+_off005_9F9F_10_shadax:
     .incbin "incbin/chr/01___9F9F_A78E.chr"
 
 
 
-_off004_A78F_04:
-_off004_A78F_08:
-_off004_A78F_10:
+_off004_A78F_04_shadax:
+_off004_A78F_08_shadax:
+_off004_A78F_10_shadax:
 - D 1 - I - 0x00A79F 02:A78F: 08        .byte $08   ; 
 - D 1 - I - 0x00A7A0 02:A790: 06        .byte $06   ; 
 
@@ -2638,12 +2638,12 @@ off_A889_07:
 
 
 
-_off005_A890_12:
+_off005_A890_12_morbius_defeated:
     .incbin "incbin/chr/01___A890_AB1F.chr"
 
 
 
-_off004_AB20_12:
+_off004_AB20_12_morbius_defeated:
 - D 1 - I - 0x00AB30 02:AB20: 08        .byte $08   ; 
 - D 1 - I - 0x00AB31 02:AB21: 06        .byte $06   ; 
 
@@ -2702,12 +2702,12 @@ off_ABB1_02:
 
 
 
-_off005_ABB8_00:
+_off005_ABB8_00_title:
     .incbin "incbin/chr/01___ABB8_B907.chr"
 
 
 
-_off004_B908_00:
+_off004_B908_00_title:
 - D 1 - I - 0x00B918 02:B908: 06        .byte $06   ; 
 - D 1 - I - 0x00B919 02:B909: 0A        .byte $0A   ; 
 
@@ -3209,666 +3209,666 @@ tbl_0x00BE86_ending_credits:
 
 
 
-tbl_C040_lo:
-- D 2 - - - 0x00C050 03:C040: 6A        .byte < _off015_C26A_00
-- D 2 - - - 0x00C051 03:C041: CA        .byte < _off015_C2CA_01
-- D 2 - - - 0x00C052 03:C042: 2A        .byte < _off015_C32A_02
-- D 2 - - - 0x00C053 03:C043: 4A        .byte < _off015_C14A_03
-- D 2 - - - 0x00C054 03:C044: AA        .byte < _off015_C1AA_04
-- D 2 - - - 0x00C055 03:C045: 0A        .byte < _off015_C20A_05
-- D 2 - - - 0x00C056 03:C046: AA        .byte < _off015_C4AA_06
-- D 2 - - - 0x00C057 03:C047: 0A        .byte < _off015_C50A_07
-- D 2 - - - 0x00C058 03:C048: 6A        .byte < _off015_C56A_08
-- D 2 - - - 0x00C059 03:C049: 8A        .byte < _off015_C38A_09
-- D 2 - - - 0x00C05A 03:C04A: EA        .byte < _off015_C3EA_0A
-- D 2 - - - 0x00C05B 03:C04B: 4A        .byte < _off015_C44A_0B
-- D 2 - - - 0x00C05C 03:C04C: CA        .byte < _off015_C5CA_0C
-- D 2 - - - 0x00C05D 03:C04D: 2A        .byte < _off015_C62A_0D
-- D 2 - - - 0x00C05E 03:C04E: 8A        .byte < _off015_C68A_0E
-- D 2 - - - 0x00C05F 03:C04F: EA        .byte < _off015_C6EA_0F
-- D 2 - - - 0x00C060 03:C050: 4A        .byte < _off015_C74A_10
-- D 2 - - - 0x00C061 03:C051: AA        .byte < _off015_C7AA_11
-- D 2 - - - 0x00C062 03:C052: 0A        .byte < _off015_C80A_12
-- D 2 - - - 0x00C063 03:C053: 6A        .byte < _off015_C86A_13
-- D 2 - - - 0x00C064 03:C054: CA        .byte < _off015_C8CA_14
-- D 2 - - - 0x00C065 03:C055: 2A        .byte < _off015_C92A_15
-- D 2 - - - 0x00C066 03:C056: 8A        .byte < _off015_C98A_16
-- D 2 - - - 0x00C067 03:C057: EA        .byte < _off015_C9EA_17
-- D 2 - - - 0x00C068 03:C058: 4A        .byte < _off015_CA4A_18
-- D 2 - - - 0x00C069 03:C059: AA        .byte < _off015_CAAA_19
-- D 2 - - - 0x00C06A 03:C05A: 0A        .byte < _off015_CB0A_1A
-- D 2 - - - 0x00C06B 03:C05B: 6A        .byte < _off015_CB6A_1B
-- D 2 - - - 0x00C06C 03:C05C: CA        .byte < _off015_CBCA_1C
-- D 2 - - - 0x00C06D 03:C05D: 2A        .byte < _off015_CC2A_1D
-- D 2 - - - 0x00C06E 03:C05E: 8A        .byte < _off015_CC8A_1E
-- D 2 - - - 0x00C06F 03:C05F: EA        .byte < _off015_CCEA_1F
-- D 2 - - - 0x00C070 03:C060: 4A        .byte < _off015_CD4A_20
-- D 2 - - - 0x00C071 03:C061: AA        .byte < _off015_CDAA_21
-- D 2 - - - 0x00C072 03:C062: 0A        .byte < _off015_CE0A_22
-- D 2 - - - 0x00C073 03:C063: AA        .byte < _off015_D6AA_23
-- D 2 - - - 0x00C074 03:C064: 0A        .byte < _off015_D70A_24
-- D 2 - - - 0x00C075 03:C065: 6A        .byte < _off015_D76A_25
-- D 2 - - - 0x00C076 03:C066: CA        .byte < _off015_D7CA_26
-- D 2 - - - 0x00C077 03:C067: 6A        .byte < _off015_CE6A_27
-- D 2 - - - 0x00C078 03:C068: CA        .byte < _off015_CECA_28
-- D 2 - - - 0x00C079 03:C069: 2A        .byte < _off015_CF2A_29
-- D 2 - - - 0x00C07A 03:C06A: 8A        .byte < _off015_CF8A_2A
-- D 2 - - - 0x00C07B 03:C06B: EA        .byte < _off015_CFEA_2B
-- D 2 - - - 0x00C07C 03:C06C: 4A        .byte < _off015_D04A_2C
-- D 2 - - - 0x00C07D 03:C06D: AA        .byte < _off015_D0AA_2D
-- D 2 - - - 0x00C07E 03:C06E: 0A        .byte < _off015_D10A_2E
-- D 2 - - - 0x00C07F 03:C06F: 6A        .byte < _off015_D16A_2F
-- D 2 - - - 0x00C080 03:C070: CA        .byte < _off015_D1CA_30
-- D 2 - - - 0x00C081 03:C071: 2A        .byte < _off015_D22A_31
-- D 2 - - - 0x00C082 03:C072: 8A        .byte < _off015_D28A_32
-- D 2 - - - 0x00C083 03:C073: EA        .byte < _off015_D2EA_33
-- D 2 - - - 0x00C084 03:C074: 4A        .byte < _off015_D34A_34
-- D 2 - - - 0x00C085 03:C075: AA        .byte < _off015_D3AA_35
-- D 2 - - - 0x00C086 03:C076: 0A        .byte < _off015_D40A_36
-- D 2 - - - 0x00C087 03:C077: 6A        .byte < _off015_D46A_37
-- D 2 - - - 0x00C088 03:C078: CA        .byte < _off015_D4CA_38
-- D 2 - - - 0x00C089 03:C079: 2A        .byte < _off015_D52A_39
-- D 2 - - - 0x00C08A 03:C07A: 8A        .byte < _off015_D58A_3A
-- D 2 - - - 0x00C08B 03:C07B: EA        .byte < _off015_D5EA_3B
-- D 2 - - - 0x00C08C 03:C07C: 4A        .byte < _off015_D64A_3C
-- D 2 - - - 0x00C08D 03:C07D: 2A        .byte < _off015_D82A_3D
-- D 2 - - - 0x00C08E 03:C07E: 8A        .byte < _off015_D88A_3E
-- D 2 - - - 0x00C08F 03:C07F: EA        .byte < _off015_D8EA_3F
-- D 2 - - - 0x00C090 03:C080: 4A        .byte < _off015_D94A_40
-- D 2 - - - 0x00C091 03:C081: AA        .byte < _off015_D9AA_41
-- D 2 - - - 0x00C092 03:C082: 0A        .byte < _off015_DA0A_42
-- D 2 - - - 0x00C093 03:C083: 6A        .byte < _off015_DA6A_43
-- D 2 - - - 0x00C094 03:C084: CA        .byte < _off015_DACA_44
-- D 2 - - - 0x00C095 03:C085: 2A        .byte < _off015_DB2A_45
-- D 2 - - - 0x00C096 03:C086: 8A        .byte < _off015_DB8A_46
-- D 2 - - - 0x00C097 03:C087: EA        .byte < _off015_DBEA_47
-- D 2 - - - 0x00C098 03:C088: EA        .byte < _off015_DBEA_48
-- D 2 - - - 0x00C099 03:C089: EA        .byte < _off015_DBEA_49
-- D 2 - - - 0x00C09A 03:C08A: 4A        .byte < _off015_DC4A_4A
-- D 2 - - - 0x00C09B 03:C08B: AA        .byte < _off015_DCAA_4B
-- D 2 - - - 0x00C09C 03:C08C: 0A        .byte < _off015_DD0A_4C
-- D 2 - - - 0x00C09D 03:C08D: 6A        .byte < _off015_DD6A_4D
-- D 2 - - - 0x00C09E 03:C08E: CA        .byte < _off015_DDCA_4E
-- D 2 - - - 0x00C09F 03:C08F: 2A        .byte < _off015_DE2A_4F
-- D 2 - - - 0x00C0A0 03:C090: 8A        .byte < _off015_DE8A_50
-- D 2 - - - 0x00C0A1 03:C091: EA        .byte < _off015_DEEA_51
-- D 2 - - - 0x00C0A2 03:C092: 4A        .byte < _off015_DF4A_52
-- D 2 - - - 0x00C0A3 03:C093: AA        .byte < _off015_DFAA_53
-- D 2 - - - 0x00C0A4 03:C094: AA        .byte < _off015_DFAA_54
-- D 2 - - - 0x00C0A5 03:C095: AA        .byte < _off015_DFAA_55
-- D 2 - - - 0x00C0A6 03:C096: AA        .byte < _off015_DFAA_56
-- D 2 - - - 0x00C0A7 03:C097: AA        .byte < _off015_DFAA_57
-- D 2 - - - 0x00C0A8 03:C098: 0A        .byte < _off015_E00A_58
-- D 2 - - - 0x00C0A9 03:C099: 6A        .byte < _off015_E06A_59
-- D 2 - - - 0x00C0AA 03:C09A: CA        .byte < _off015_E0CA_5A
-- D 2 - - - 0x00C0AB 03:C09B: 2A        .byte < _off015_E12A_5B
-- D 2 - - - 0x00C0AC 03:C09C: 8A        .byte < _off015_E18A_5C
-- D 2 - - - 0x00C0AD 03:C09D: EA        .byte < _off015_E1EA_5D
-- D 2 - - - 0x00C0AE 03:C09E: 4A        .byte < _off015_E24A_5E
-- D 2 - - - 0x00C0AF 03:C09F: AA        .byte < _off015_E2AA_5F
-- D 2 - - - 0x00C0B0 03:C0A0: 0A        .byte < _off015_E30A_60
-- D 2 - - - 0x00C0B1 03:C0A1: 6A        .byte < _off015_E36A_61
-- D 2 - - - 0x00C0B2 03:C0A2: CA        .byte < _off015_E3CA_62
-- D 2 - - - 0x00C0B3 03:C0A3: 2A        .byte < _off015_E42A_63
-- D 2 - - - 0x00C0B4 03:C0A4: 8A        .byte < _off015_E48A_64
-- D 2 - - - 0x00C0B5 03:C0A5: EA        .byte < _off015_E4EA_65
-- D 2 - - - 0x00C0B6 03:C0A6: 4A        .byte < _off015_E54A_66
-- D 2 - - - 0x00C0B7 03:C0A7: AA        .byte < _off015_E5AA_67
-- D 2 - - - 0x00C0B8 03:C0A8: 0A        .byte < _off015_E60A_68
-- D 2 - - - 0x00C0B9 03:C0A9: 6A        .byte < _off015_E66A_69
-- D 2 - - - 0x00C0BA 03:C0AA: CA        .byte < _off015_E6CA_6A
-- D 2 - - - 0x00C0BB 03:C0AB: 2A        .byte < _off015_E72A_6B
-- D 2 - - - 0x00C0BC 03:C0AC: 8A        .byte < _off015_E78A_6C
-- D 2 - - - 0x00C0BD 03:C0AD: EA        .byte < _off015_E7EA_6D
-- D 2 - - - 0x00C0BE 03:C0AE: 4A        .byte < _off015_E84A_6E
-- D 2 - - - 0x00C0BF 03:C0AF: AA        .byte < _off015_E8AA_6F
-- D 2 - - - 0x00C0C0 03:C0B0: 0A        .byte < _off015_E90A_70
-- D 2 - - - 0x00C0C1 03:C0B1: 6A        .byte < _off015_E96A_71
-- D 2 - - - 0x00C0C2 03:C0B2: CA        .byte < _off015_E9CA_72
-- D 2 - - - 0x00C0C3 03:C0B3: 2A        .byte < _off015_EA2A_73
-- D 2 - - - 0x00C0C4 03:C0B4: 8A        .byte < _off015_EA8A_74
-- D 2 - - - 0x00C0C5 03:C0B5: EA        .byte < _off015_EAEA_75
-- D 2 - - - 0x00C0C6 03:C0B6: 4A        .byte < _off015_EB4A_76
-- D 2 - - - 0x00C0C7 03:C0B7: AA        .byte < _off015_EBAA_77
-- D 2 - - - 0x00C0C8 03:C0B8: 0A        .byte < _off015_EC0A_78
-- D 2 - - - 0x00C0C9 03:C0B9: 6A        .byte < _off015_EC6A_79
-- D 2 - - - 0x00C0CA 03:C0BA: CA        .byte < _off015_ECCA_7A
-- D 2 - - - 0x00C0CB 03:C0BB: 2A        .byte < _off015_ED2A_7B
-- D 2 - - - 0x00C0CC 03:C0BC: 8A        .byte < _off015_ED8A_7C
-- D 2 - - - 0x00C0CD 03:C0BD: EA        .byte < _off015_EDEA_7D
-- D 2 - - - 0x00C0CE 03:C0BE: 4A        .byte < _off015_EE4A_7E
-- D 2 - - - 0x00C0CF 03:C0BF: AA        .byte < _off015_EEAA_7F
-- D 2 - - - 0x00C0D0 03:C0C0: 0A        .byte < _off015_EF0A_80
-- D 2 - - - 0x00C0D1 03:C0C1: 6A        .byte < _off015_EF6A_81
-- D 2 - - - 0x00C0D2 03:C0C2: CA        .byte < _off015_EFCA_82
-- D 2 - - - 0x00C0D3 03:C0C3: 2A        .byte < _off015_F02A_83
-- D 2 - - - 0x00C0D4 03:C0C4: 8A        .byte < _off015_F08A_84
+tbl_C040_sprite_frame_lo:
+- D 2 - - - 0x00C050 03:C040: 6A        .byte < _off015_C26A_00_shadax_Y_plus_1
+- D 2 - - - 0x00C051 03:C041: CA        .byte < _off015_C2CA_01_shadax_Y_plus_2
+- D 2 - - - 0x00C052 03:C042: 2A        .byte < _off015_C32A_02_shadax_Y_plus_3
+- D 2 - - - 0x00C053 03:C043: 4A        .byte < _off015_C14A_03_shadax_Y_minus_1
+- D 2 - - - 0x00C054 03:C044: AA        .byte < _off015_C1AA_04_shadax_Y_minus_2
+- D 2 - - - 0x00C055 03:C045: 0A        .byte < _off015_C20A_05_shadax_Y_minus_3
+- D 2 - - - 0x00C056 03:C046: AA        .byte < _off015_C4AA_06_shadax_X_plus_1
+- D 2 - - - 0x00C057 03:C047: 0A        .byte < _off015_C50A_07_shadax_X_plus_2
+- D 2 - - - 0x00C058 03:C048: 6A        .byte < _off015_C56A_08_shadax_X_plus_3
+- D 2 - - - 0x00C059 03:C049: 8A        .byte < _off015_C38A_09_shadax_X_minus_1
+- D 2 - - - 0x00C05A 03:C04A: EA        .byte < _off015_C3EA_0A_shadax_X_minus_2
+- D 2 - - - 0x00C05B 03:C04B: 4A        .byte < _off015_C44A_0B_shadax_X_minus_3
+- D 2 - - - 0x00C05C 03:C04C: CA        .byte < _off015_C5CA_0C_troll_Y_plus_1
+- D 2 - - - 0x00C05D 03:C04D: 2A        .byte < _off015_C62A_0D_troll_Y_plus_2
+- D 2 - - - 0x00C05E 03:C04E: 8A        .byte < _off015_C68A_0E_troll_Y_plus_3
+- D 2 - - - 0x00C05F 03:C04F: EA        .byte < _off015_C6EA_0F_troll_X_plus_1
+- D 2 - - - 0x00C060 03:C050: 4A        .byte < _off015_C74A_10_troll_X_plus_2
+- D 2 - - - 0x00C061 03:C051: AA        .byte < _off015_C7AA_11_troll_X_plus_3
+- D 2 - - - 0x00C062 03:C052: 0A        .byte < _off015_C80A_12_troll_Y_minus_1
+- D 2 - - - 0x00C063 03:C053: 6A        .byte < _off015_C86A_13_troll_Y_minus_2
+- D 2 - - - 0x00C064 03:C054: CA        .byte < _off015_C8CA_14_troll_Y_minus_3
+- D 2 - - - 0x00C065 03:C055: 2A        .byte < _off015_C92A_15_troll_X_minus_1
+- D 2 - - - 0x00C066 03:C056: 8A        .byte < _off015_C98A_16_troll_X_minus_2
+- D 2 - - - 0x00C067 03:C057: EA        .byte < _off015_C9EA_17_troll_X_minus_3
+- D 2 - - - 0x00C068 03:C058: 4A        .byte < _off015_CA4A_18_slime_ball_1
+- D 2 - - - 0x00C069 03:C059: AA        .byte < _off015_CAAA_19_slime_ball_2
+- D 2 - - - 0x00C06A 03:C05A: 0A        .byte < _off015_CB0A_1A_slime_ball_3
+- D 2 - - - 0x00C06B 03:C05B: 6A        .byte < _off015_CB6A_1B_layered_block
+- D 2 - - - 0x00C06C 03:C05C: CA        .byte < _off015_CBCA_1C_potion_2
+- D 2 - - - 0x00C06D 03:C05D: 2A        .byte < _off015_CC2A_1D_potion_1
+- D 2 - - - 0x00C06E 03:C05E: 8A        .byte < _off015_CC8A_1E_square_block
+- D 2 - - - 0x00C06F 03:C05F: EA        .byte < _off015_CCEA_1F_thin_platform
+- D 2 - - - 0x00C070 03:C060: 4A        .byte < _off015_CD4A_20_hat
+- D 2 - - - 0x00C071 03:C061: AA        .byte < _off015_CDAA_21_magic_boots
+- D 2 - - - 0x00C072 03:C062: 0A        .byte < _off015_CE0A_22_key
+- D 2 - - - 0x00C073 03:C063: AA        .byte < _off015_D6AA_23_staff_piece_1
+- D 2 - - - 0x00C074 03:C064: 0A        .byte < _off015_D70A_24_staff_piece_2
+- D 2 - - - 0x00C075 03:C065: 6A        .byte < _off015_D76A_25_staff_piece_3
+- D 2 - - - 0x00C076 03:C066: CA        .byte < _off015_D7CA_26_staff_piece_4
+- D 2 - - - 0x00C077 03:C067: 6A        .byte < _off015_CE6A_27_bowl_block
+- D 2 - - - 0x00C078 03:C068: CA        .byte < _off015_CECA_28_hollow_block
+- D 2 - - - 0x00C079 03:C069: 2A        .byte < _off015_CF2A_29_ghost_Y_plus_1
+- D 2 - - - 0x00C07A 03:C06A: 8A        .byte < _off015_CF8A_2A_ghost_Y_plus_2
+- D 2 - - - 0x00C07B 03:C06B: EA        .byte < _off015_CFEA_2B_ghost_X_plus_1
+- D 2 - - - 0x00C07C 03:C06C: 4A        .byte < _off015_D04A_2C_ghost_X_plus_2
+- D 2 - - - 0x00C07D 03:C06D: AA        .byte < _off015_D0AA_2D_ghost_Y_minus_1
+- D 2 - - - 0x00C07E 03:C06E: 0A        .byte < _off015_D10A_2E_ghost_Y_minus_2
+- D 2 - - - 0x00C07F 03:C06F: 6A        .byte < _off015_D16A_2F_ghost_X_minus_1
+- D 2 - - - 0x00C080 03:C070: CA        .byte < _off015_D1CA_30_ghost_X_minus_2
+- D 2 - - - 0x00C081 03:C071: 2A        .byte < _off015_D22A_31_skeleton_Y_plus_1
+- D 2 - - - 0x00C082 03:C072: 8A        .byte < _off015_D28A_32_skeleton_Y_plus_2
+- D 2 - - - 0x00C083 03:C073: EA        .byte < _off015_D2EA_33_skeleton_Y_plus_3
+- D 2 - - - 0x00C084 03:C074: 4A        .byte < _off015_D34A_34_skeleton_X_plus_1
+- D 2 - - - 0x00C085 03:C075: AA        .byte < _off015_D3AA_35_skeleton_X_plus_2
+- D 2 - - - 0x00C086 03:C076: 0A        .byte < _off015_D40A_36_skeleton_X_plus_3
+- D 2 - - - 0x00C087 03:C077: 6A        .byte < _off015_D46A_37_skeleton_Y_minus_1
+- D 2 - - - 0x00C088 03:C078: CA        .byte < _off015_D4CA_38_skeleton_Y_minus_2
+- D 2 - - - 0x00C089 03:C079: 2A        .byte < _off015_D52A_39_skeleton_Y_minus_3
+- D 2 - - - 0x00C08A 03:C07A: 8A        .byte < _off015_D58A_3A_skeleton_X_minus_1
+- D 2 - - - 0x00C08B 03:C07B: EA        .byte < _off015_D5EA_3B_skeleton_X_minus_2
+- D 2 - - - 0x00C08C 03:C07C: 4A        .byte < _off015_D64A_3C_skeleton_X_minus_3
+- D 2 - - - 0x00C08D 03:C07D: 2A        .byte < _off015_D82A_3D_crystal_ball
+- D 2 - - - 0x00C08E 03:C07E: 8A        .byte < _off015_D88A_3E_spike_ball
+- D 2 - - - 0x00C08F 03:C07F: EA        .byte < _off015_D8EA_3F_leg_monster_Y_plus_1
+- D 2 - - - 0x00C090 03:C080: 4A        .byte < _off015_D94A_40_leg_monster_Y_plus_2
+- D 2 - - - 0x00C091 03:C081: AA        .byte < _off015_D9AA_41_leg_monster_X_plus_1
+- D 2 - - - 0x00C092 03:C082: 0A        .byte < _off015_DA0A_42_leg_monster_X_plus_2
+- D 2 - - - 0x00C093 03:C083: 6A        .byte < _off015_DA6A_43_leg_monster_Y_minus_1
+- D 2 - - - 0x00C094 03:C084: CA        .byte < _off015_DACA_44_leg_monster_Y_minus_2
+- D 2 - - - 0x00C095 03:C085: 2A        .byte < _off015_DB2A_45_leg_monster_X_minus_1
+- D 2 - - - 0x00C096 03:C086: 8A        .byte < _off015_DB8A_46_leg_monster_X_minus_2
+- D 2 - - - 0x00C097 03:C087: EA        .byte < _off015_DBEA_47_shadax_death_1
+- D 2 - - - 0x00C098 03:C088: EA        .byte < _off015_DBEA_48_shadax_death_2
+- D 2 - - - 0x00C099 03:C089: EA        .byte < _off015_DBEA_49_shadax_death_3
+- D 2 - - - 0x00C09A 03:C08A: 4A        .byte < _off015_DC4A_4A_shadax_death_4
+- D 2 - - - 0x00C09B 03:C08B: AA        .byte < _off015_DCAA_4B_shadax_death_5
+- D 2 - - - 0x00C09C 03:C08C: 0A        .byte < _off015_DD0A_4C_shadax_death_6
+- D 2 - - - 0x00C09D 03:C08D: 6A        .byte < _off015_DD6A_4D_shadax_death_7
+- D 2 - - - 0x00C09E 03:C08E: CA        .byte < _off015_DDCA_4E_shadax_death_8
+- D 2 - - - 0x00C09F 03:C08F: 2A        .byte < _off015_DE2A_4F_shadax_death_9
+- D 2 - - - 0x00C0A0 03:C090: 8A        .byte < _off015_DE8A_50_shadax_death_10
+- D 2 - - - 0x00C0A1 03:C091: EA        .byte < _off015_DEEA_51_shadax_death_11
+- D 2 - - - 0x00C0A2 03:C092: 4A        .byte < _off015_DF4A_52_shadax_death_12
+- D 2 - - - 0x00C0A3 03:C093: AA        .byte < _off015_DFAA_53_shadax_death_13
+- D 2 - - - 0x00C0A4 03:C094: AA        .byte < _off015_DFAA_54_shadax_death_14
+- D 2 - - - 0x00C0A5 03:C095: AA        .byte < _off015_DFAA_55_shadax_death_15
+- D 2 - - - 0x00C0A6 03:C096: AA        .byte < _off015_DFAA_56_shadax_death_16
+- D 2 - - - 0x00C0A7 03:C097: AA        .byte < _off015_DFAA_57_shadax_death_17
+- D 2 - - - 0x00C0A8 03:C098: 0A        .byte < _off015_E00A_58_bomb_1
+- D 2 - - - 0x00C0A9 03:C099: 6A        .byte < _off015_E06A_59_bomb_2
+- D 2 - - - 0x00C0AA 03:C09A: CA        .byte < _off015_E0CA_5A_bomb_3
+- D 2 - - - 0x00C0AB 03:C09B: 2A        .byte < _off015_E12A_5B_bomb_4
+- D 2 - - - 0x00C0AC 03:C09C: 8A        .byte < _off015_E18A_5C_bomb_5
+- D 2 - - - 0x00C0AD 03:C09D: EA        .byte < _off015_E1EA_5D_bomb_6
+- D 2 - - - 0x00C0AE 03:C09E: 4A        .byte < _off015_E24A_5E_detonator
+- D 2 - - - 0x00C0AF 03:C09F: AA        .byte < _off015_E2AA_5F_detonator_used
+- D 2 - - - 0x00C0B0 03:C0A0: 0A        .byte < _off015_E30A_60_spider_Y_plus_1
+- D 2 - - - 0x00C0B1 03:C0A1: 6A        .byte < _off015_E36A_61_spider_Y_plus_2
+- D 2 - - - 0x00C0B2 03:C0A2: CA        .byte < _off015_E3CA_62_spider_Y_plus_3
+- D 2 - - - 0x00C0B3 03:C0A3: 2A        .byte < _off015_E42A_63_spider_X_plus_1
+- D 2 - - - 0x00C0B4 03:C0A4: 8A        .byte < _off015_E48A_64_spider_X_plus_2
+- D 2 - - - 0x00C0B5 03:C0A5: EA        .byte < _off015_E4EA_65_spider_X_plus_3
+- D 2 - - - 0x00C0B6 03:C0A6: 4A        .byte < _off015_E54A_66_spider_Y_minus_1
+- D 2 - - - 0x00C0B7 03:C0A7: AA        .byte < _off015_E5AA_67_spider_Y_minus_2
+- D 2 - - - 0x00C0B8 03:C0A8: 0A        .byte < _off015_E60A_68_spider_Y_minus_3
+- D 2 - - - 0x00C0B9 03:C0A9: 6A        .byte < _off015_E66A_69_spider_X_minus_1
+- D 2 - - - 0x00C0BA 03:C0AA: CA        .byte < _off015_E6CA_6A_spider_X_minus_2
+- D 2 - - - 0x00C0BB 03:C0AB: 2A        .byte < _off015_E72A_6B_spider_X_minus_3
+- D 2 - - - 0x00C0BC 03:C0AC: 8A        .byte < _off015_E78A_6C_worm_Y_plus_1
+- D 2 - - - 0x00C0BD 03:C0AD: EA        .byte < _off015_E7EA_6D_worm_Y_plus_2
+- D 2 - - - 0x00C0BE 03:C0AE: 4A        .byte < _off015_E84A_6E_worm_X_plus_1
+- D 2 - - - 0x00C0BF 03:C0AF: AA        .byte < _off015_E8AA_6F_worm_X_plus_2
+- D 2 - - - 0x00C0C0 03:C0B0: 0A        .byte < _off015_E90A_70_worm_Y_minus_1
+- D 2 - - - 0x00C0C1 03:C0B1: 6A        .byte < _off015_E96A_71_worm_Y_minus_2
+- D 2 - - - 0x00C0C2 03:C0B2: CA        .byte < _off015_E9CA_72_worm_X_minus_1
+- D 2 - - - 0x00C0C3 03:C0B3: 2A        .byte < _off015_EA2A_73_worm_X_minus_2
+- D 2 - - - 0x00C0C4 03:C0B4: 8A        .byte < _off015_EA8A_74_tusk_demon_Y_plus_1
+- D 2 - - - 0x00C0C5 03:C0B5: EA        .byte < _off015_EAEA_75_tusk_demon_Y_plus_2
+- D 2 - - - 0x00C0C6 03:C0B6: 4A        .byte < _off015_EB4A_76_tusk_demon_X_plus_1
+- D 2 - - - 0x00C0C7 03:C0B7: AA        .byte < _off015_EBAA_77_tusk_demon_X_plus_2
+- D 2 - - - 0x00C0C8 03:C0B8: 0A        .byte < _off015_EC0A_78_tusk_demon_Y_minus_1
+- D 2 - - - 0x00C0C9 03:C0B9: 6A        .byte < _off015_EC6A_79_tusk_demon_Y_minus_2
+- D 2 - - - 0x00C0CA 03:C0BA: CA        .byte < _off015_ECCA_7A_tusk_demon_X_minus_1
+- D 2 - - - 0x00C0CB 03:C0BB: 2A        .byte < _off015_ED2A_7B_tusk_demon_X_minus_2
+- D 2 - - - 0x00C0CC 03:C0BC: 8A        .byte < _off015_ED8A_7C_drum_block
+- D 2 - - - 0x00C0CD 03:C0BD: EA        .byte < _off015_EDEA_7D_credit_1
+- D 2 - - - 0x00C0CE 03:C0BE: 4A        .byte < _off015_EE4A_7E_credit_2
+- D 2 - - - 0x00C0CF 03:C0BF: AA        .byte < _off015_EEAA_7F_credit_3
+- D 2 - - - 0x00C0D0 03:C0C0: 0A        .byte < _off015_EF0A_80_credit_4
+- D 2 - - - 0x00C0D1 03:C0C1: 6A        .byte < _off015_EF6A_81_credit_5
+- D 2 - - - 0x00C0D2 03:C0C2: CA        .byte < _off015_EFCA_82_credit_6
+- D 2 - - - 0x00C0D3 03:C0C3: 2A        .byte < _off015_F02A_83_credit_7
+- D 2 - - - 0x00C0D4 03:C0C4: 8A        .byte < _off015_F08A_84_credit_8
 
 
 
-tbl_C0C5_hi:
-- D 2 - - - 0x00C0D5 03:C0C5: C2        .byte > _off015_C26A_00
-- D 2 - - - 0x00C0D6 03:C0C6: C2        .byte > _off015_C2CA_01
-- D 2 - - - 0x00C0D7 03:C0C7: C3        .byte > _off015_C32A_02
-- D 2 - - - 0x00C0D8 03:C0C8: C1        .byte > _off015_C14A_03
-- D 2 - - - 0x00C0D9 03:C0C9: C1        .byte > _off015_C1AA_04
-- D 2 - - - 0x00C0DA 03:C0CA: C2        .byte > _off015_C20A_05
-- D 2 - - - 0x00C0DB 03:C0CB: C4        .byte > _off015_C4AA_06
-- D 2 - - - 0x00C0DC 03:C0CC: C5        .byte > _off015_C50A_07
-- D 2 - - - 0x00C0DD 03:C0CD: C5        .byte > _off015_C56A_08
-- D 2 - - - 0x00C0DE 03:C0CE: C3        .byte > _off015_C38A_09
-- D 2 - - - 0x00C0DF 03:C0CF: C3        .byte > _off015_C3EA_0A
-- D 2 - - - 0x00C0E0 03:C0D0: C4        .byte > _off015_C44A_0B
-- D 2 - - - 0x00C0E1 03:C0D1: C5        .byte > _off015_C5CA_0C
-- D 2 - - - 0x00C0E2 03:C0D2: C6        .byte > _off015_C62A_0D
-- D 2 - - - 0x00C0E3 03:C0D3: C6        .byte > _off015_C68A_0E
-- D 2 - - - 0x00C0E4 03:C0D4: C6        .byte > _off015_C6EA_0F
-- D 2 - - - 0x00C0E5 03:C0D5: C7        .byte > _off015_C74A_10
-- D 2 - - - 0x00C0E6 03:C0D6: C7        .byte > _off015_C7AA_11
-- D 2 - - - 0x00C0E7 03:C0D7: C8        .byte > _off015_C80A_12
-- D 2 - - - 0x00C0E8 03:C0D8: C8        .byte > _off015_C86A_13
-- D 2 - - - 0x00C0E9 03:C0D9: C8        .byte > _off015_C8CA_14
-- D 2 - - - 0x00C0EA 03:C0DA: C9        .byte > _off015_C92A_15
-- D 2 - - - 0x00C0EB 03:C0DB: C9        .byte > _off015_C98A_16
-- D 2 - - - 0x00C0EC 03:C0DC: C9        .byte > _off015_C9EA_17
-- D 2 - - - 0x00C0ED 03:C0DD: CA        .byte > _off015_CA4A_18
-- D 2 - - - 0x00C0EE 03:C0DE: CA        .byte > _off015_CAAA_19
-- D 2 - - - 0x00C0EF 03:C0DF: CB        .byte > _off015_CB0A_1A
-- D 2 - - - 0x00C0F0 03:C0E0: CB        .byte > _off015_CB6A_1B
-- D 2 - - - 0x00C0F1 03:C0E1: CB        .byte > _off015_CBCA_1C
-- D 2 - - - 0x00C0F2 03:C0E2: CC        .byte > _off015_CC2A_1D
-- D 2 - - - 0x00C0F3 03:C0E3: CC        .byte > _off015_CC8A_1E
-- D 2 - - - 0x00C0F4 03:C0E4: CC        .byte > _off015_CCEA_1F
-- D 2 - - - 0x00C0F5 03:C0E5: CD        .byte > _off015_CD4A_20
-- D 2 - - - 0x00C0F6 03:C0E6: CD        .byte > _off015_CDAA_21
-- D 2 - - - 0x00C0F7 03:C0E7: CE        .byte > _off015_CE0A_22
-- D 2 - - - 0x00C0F8 03:C0E8: D6        .byte > _off015_D6AA_23
-- D 2 - - - 0x00C0F9 03:C0E9: D7        .byte > _off015_D70A_24
-- D 2 - - - 0x00C0FA 03:C0EA: D7        .byte > _off015_D76A_25
-- D 2 - - - 0x00C0FB 03:C0EB: D7        .byte > _off015_D7CA_26
-- D 2 - - - 0x00C0FC 03:C0EC: CE        .byte > _off015_CE6A_27
-- D 2 - - - 0x00C0FD 03:C0ED: CE        .byte > _off015_CECA_28
-- D 2 - - - 0x00C0FE 03:C0EE: CF        .byte > _off015_CF2A_29
-- D 2 - - - 0x00C0FF 03:C0EF: CF        .byte > _off015_CF8A_2A
-- D 2 - - - 0x00C100 03:C0F0: CF        .byte > _off015_CFEA_2B
-- D 2 - - - 0x00C101 03:C0F1: D0        .byte > _off015_D04A_2C
-- D 2 - - - 0x00C102 03:C0F2: D0        .byte > _off015_D0AA_2D
-- D 2 - - - 0x00C103 03:C0F3: D1        .byte > _off015_D10A_2E
-- D 2 - - - 0x00C104 03:C0F4: D1        .byte > _off015_D16A_2F
-- D 2 - - - 0x00C105 03:C0F5: D1        .byte > _off015_D1CA_30
-- D 2 - - - 0x00C106 03:C0F6: D2        .byte > _off015_D22A_31
-- D 2 - - - 0x00C107 03:C0F7: D2        .byte > _off015_D28A_32
-- D 2 - - - 0x00C108 03:C0F8: D2        .byte > _off015_D2EA_33
-- D 2 - - - 0x00C109 03:C0F9: D3        .byte > _off015_D34A_34
-- D 2 - - - 0x00C10A 03:C0FA: D3        .byte > _off015_D3AA_35
-- D 2 - - - 0x00C10B 03:C0FB: D4        .byte > _off015_D40A_36
-- D 2 - - - 0x00C10C 03:C0FC: D4        .byte > _off015_D46A_37
-- D 2 - - - 0x00C10D 03:C0FD: D4        .byte > _off015_D4CA_38
-- D 2 - - - 0x00C10E 03:C0FE: D5        .byte > _off015_D52A_39
-- D 2 - - - 0x00C10F 03:C0FF: D5        .byte > _off015_D58A_3A
-- D 2 - - - 0x00C110 03:C100: D5        .byte > _off015_D5EA_3B
-- D 2 - - - 0x00C111 03:C101: D6        .byte > _off015_D64A_3C
-- D 2 - - - 0x00C112 03:C102: D8        .byte > _off015_D82A_3D
-- D 2 - - - 0x00C113 03:C103: D8        .byte > _off015_D88A_3E
-- D 2 - - - 0x00C114 03:C104: D8        .byte > _off015_D8EA_3F
-- D 2 - - - 0x00C115 03:C105: D9        .byte > _off015_D94A_40
-- D 2 - - - 0x00C116 03:C106: D9        .byte > _off015_D9AA_41
-- D 2 - - - 0x00C117 03:C107: DA        .byte > _off015_DA0A_42
-- D 2 - - - 0x00C118 03:C108: DA        .byte > _off015_DA6A_43
-- D 2 - - - 0x00C119 03:C109: DA        .byte > _off015_DACA_44
-- D 2 - - - 0x00C11A 03:C10A: DB        .byte > _off015_DB2A_45
-- D 2 - - - 0x00C11B 03:C10B: DB        .byte > _off015_DB8A_46
-- D 2 - - - 0x00C11C 03:C10C: DB        .byte > _off015_DBEA_47
-- D 2 - - - 0x00C11D 03:C10D: DB        .byte > _off015_DBEA_48
-- D 2 - - - 0x00C11E 03:C10E: DB        .byte > _off015_DBEA_49
-- D 2 - - - 0x00C11F 03:C10F: DC        .byte > _off015_DC4A_4A
-- D 2 - - - 0x00C120 03:C110: DC        .byte > _off015_DCAA_4B
-- D 2 - - - 0x00C121 03:C111: DD        .byte > _off015_DD0A_4C
-- D 2 - - - 0x00C122 03:C112: DD        .byte > _off015_DD6A_4D
-- D 2 - - - 0x00C123 03:C113: DD        .byte > _off015_DDCA_4E
-- D 2 - - - 0x00C124 03:C114: DE        .byte > _off015_DE2A_4F
-- D 2 - - - 0x00C125 03:C115: DE        .byte > _off015_DE8A_50
-- D 2 - - - 0x00C126 03:C116: DE        .byte > _off015_DEEA_51
-- D 2 - - - 0x00C127 03:C117: DF        .byte > _off015_DF4A_52
-- D 2 - - - 0x00C128 03:C118: DF        .byte > _off015_DFAA_53
-- D 2 - - - 0x00C129 03:C119: DF        .byte > _off015_DFAA_54
-- D 2 - - - 0x00C12A 03:C11A: DF        .byte > _off015_DFAA_55
-- D 2 - - - 0x00C12B 03:C11B: DF        .byte > _off015_DFAA_56
-- D 2 - - - 0x00C12C 03:C11C: DF        .byte > _off015_DFAA_57
-- D 2 - - - 0x00C12D 03:C11D: E0        .byte > _off015_E00A_58
-- D 2 - - - 0x00C12E 03:C11E: E0        .byte > _off015_E06A_59
-- D 2 - - - 0x00C12F 03:C11F: E0        .byte > _off015_E0CA_5A
-- D 2 - - - 0x00C130 03:C120: E1        .byte > _off015_E12A_5B
-- D 2 - - - 0x00C131 03:C121: E1        .byte > _off015_E18A_5C
-- D 2 - - - 0x00C132 03:C122: E1        .byte > _off015_E1EA_5D
-- D 2 - - - 0x00C133 03:C123: E2        .byte > _off015_E24A_5E
-- D 2 - - - 0x00C134 03:C124: E2        .byte > _off015_E2AA_5F
-- D 2 - - - 0x00C135 03:C125: E3        .byte > _off015_E30A_60
-- D 2 - - - 0x00C136 03:C126: E3        .byte > _off015_E36A_61
-- D 2 - - - 0x00C137 03:C127: E3        .byte > _off015_E3CA_62
-- D 2 - - - 0x00C138 03:C128: E4        .byte > _off015_E42A_63
-- D 2 - - - 0x00C139 03:C129: E4        .byte > _off015_E48A_64
-- D 2 - - - 0x00C13A 03:C12A: E4        .byte > _off015_E4EA_65
-- D 2 - - - 0x00C13B 03:C12B: E5        .byte > _off015_E54A_66
-- D 2 - - - 0x00C13C 03:C12C: E5        .byte > _off015_E5AA_67
-- D 2 - - - 0x00C13D 03:C12D: E6        .byte > _off015_E60A_68
-- D 2 - - - 0x00C13E 03:C12E: E6        .byte > _off015_E66A_69
-- D 2 - - - 0x00C13F 03:C12F: E6        .byte > _off015_E6CA_6A
-- D 2 - - - 0x00C140 03:C130: E7        .byte > _off015_E72A_6B
-- D 2 - - - 0x00C141 03:C131: E7        .byte > _off015_E78A_6C
-- D 2 - - - 0x00C142 03:C132: E7        .byte > _off015_E7EA_6D
-- D 2 - - - 0x00C143 03:C133: E8        .byte > _off015_E84A_6E
-- D 2 - - - 0x00C144 03:C134: E8        .byte > _off015_E8AA_6F
-- D 2 - - - 0x00C145 03:C135: E9        .byte > _off015_E90A_70
-- D 2 - - - 0x00C146 03:C136: E9        .byte > _off015_E96A_71
-- D 2 - - - 0x00C147 03:C137: E9        .byte > _off015_E9CA_72
-- D 2 - - - 0x00C148 03:C138: EA        .byte > _off015_EA2A_73
-- D 2 - - - 0x00C149 03:C139: EA        .byte > _off015_EA8A_74
-- D 2 - - - 0x00C14A 03:C13A: EA        .byte > _off015_EAEA_75
-- D 2 - - - 0x00C14B 03:C13B: EB        .byte > _off015_EB4A_76
-- D 2 - - - 0x00C14C 03:C13C: EB        .byte > _off015_EBAA_77
-- D 2 - - - 0x00C14D 03:C13D: EC        .byte > _off015_EC0A_78
-- D 2 - - - 0x00C14E 03:C13E: EC        .byte > _off015_EC6A_79
-- D 2 - - - 0x00C14F 03:C13F: EC        .byte > _off015_ECCA_7A
-- D 2 - - - 0x00C150 03:C140: ED        .byte > _off015_ED2A_7B
-- D 2 - - - 0x00C151 03:C141: ED        .byte > _off015_ED8A_7C
-- D 2 - - - 0x00C152 03:C142: ED        .byte > _off015_EDEA_7D
-- D 2 - - - 0x00C153 03:C143: EE        .byte > _off015_EE4A_7E
-- D 2 - - - 0x00C154 03:C144: EE        .byte > _off015_EEAA_7F
-- D 2 - - - 0x00C155 03:C145: EF        .byte > _off015_EF0A_80
-- D 2 - - - 0x00C156 03:C146: EF        .byte > _off015_EF6A_81
-- D 2 - - - 0x00C157 03:C147: EF        .byte > _off015_EFCA_82
-- D 2 - - - 0x00C158 03:C148: F0        .byte > _off015_F02A_83
-- D 2 - - - 0x00C159 03:C149: F0        .byte > _off015_F08A_84
+tbl_C0C5_sprite_frame_hi:
+- D 2 - - - 0x00C0D5 03:C0C5: C2        .byte > _off015_C26A_00_shadax_Y_plus_1
+- D 2 - - - 0x00C0D6 03:C0C6: C2        .byte > _off015_C2CA_01_shadax_Y_plus_2
+- D 2 - - - 0x00C0D7 03:C0C7: C3        .byte > _off015_C32A_02_shadax_Y_plus_3
+- D 2 - - - 0x00C0D8 03:C0C8: C1        .byte > _off015_C14A_03_shadax_Y_minus_1
+- D 2 - - - 0x00C0D9 03:C0C9: C1        .byte > _off015_C1AA_04_shadax_Y_minus_2
+- D 2 - - - 0x00C0DA 03:C0CA: C2        .byte > _off015_C20A_05_shadax_Y_minus_3
+- D 2 - - - 0x00C0DB 03:C0CB: C4        .byte > _off015_C4AA_06_shadax_X_plus_1
+- D 2 - - - 0x00C0DC 03:C0CC: C5        .byte > _off015_C50A_07_shadax_X_plus_2
+- D 2 - - - 0x00C0DD 03:C0CD: C5        .byte > _off015_C56A_08_shadax_X_plus_3
+- D 2 - - - 0x00C0DE 03:C0CE: C3        .byte > _off015_C38A_09_shadax_X_minus_1
+- D 2 - - - 0x00C0DF 03:C0CF: C3        .byte > _off015_C3EA_0A_shadax_X_minus_2
+- D 2 - - - 0x00C0E0 03:C0D0: C4        .byte > _off015_C44A_0B_shadax_X_minus_3
+- D 2 - - - 0x00C0E1 03:C0D1: C5        .byte > _off015_C5CA_0C_troll_Y_plus_1
+- D 2 - - - 0x00C0E2 03:C0D2: C6        .byte > _off015_C62A_0D_troll_Y_plus_2
+- D 2 - - - 0x00C0E3 03:C0D3: C6        .byte > _off015_C68A_0E_troll_Y_plus_3
+- D 2 - - - 0x00C0E4 03:C0D4: C6        .byte > _off015_C6EA_0F_troll_X_plus_1
+- D 2 - - - 0x00C0E5 03:C0D5: C7        .byte > _off015_C74A_10_troll_X_plus_2
+- D 2 - - - 0x00C0E6 03:C0D6: C7        .byte > _off015_C7AA_11_troll_X_plus_3
+- D 2 - - - 0x00C0E7 03:C0D7: C8        .byte > _off015_C80A_12_troll_Y_minus_1
+- D 2 - - - 0x00C0E8 03:C0D8: C8        .byte > _off015_C86A_13_troll_Y_minus_2
+- D 2 - - - 0x00C0E9 03:C0D9: C8        .byte > _off015_C8CA_14_troll_Y_minus_3
+- D 2 - - - 0x00C0EA 03:C0DA: C9        .byte > _off015_C92A_15_troll_X_minus_1
+- D 2 - - - 0x00C0EB 03:C0DB: C9        .byte > _off015_C98A_16_troll_X_minus_2
+- D 2 - - - 0x00C0EC 03:C0DC: C9        .byte > _off015_C9EA_17_troll_X_minus_3
+- D 2 - - - 0x00C0ED 03:C0DD: CA        .byte > _off015_CA4A_18_slime_ball_1
+- D 2 - - - 0x00C0EE 03:C0DE: CA        .byte > _off015_CAAA_19_slime_ball_2
+- D 2 - - - 0x00C0EF 03:C0DF: CB        .byte > _off015_CB0A_1A_slime_ball_3
+- D 2 - - - 0x00C0F0 03:C0E0: CB        .byte > _off015_CB6A_1B_layered_block
+- D 2 - - - 0x00C0F1 03:C0E1: CB        .byte > _off015_CBCA_1C_potion_2
+- D 2 - - - 0x00C0F2 03:C0E2: CC        .byte > _off015_CC2A_1D_potion_1
+- D 2 - - - 0x00C0F3 03:C0E3: CC        .byte > _off015_CC8A_1E_square_block
+- D 2 - - - 0x00C0F4 03:C0E4: CC        .byte > _off015_CCEA_1F_thin_platform
+- D 2 - - - 0x00C0F5 03:C0E5: CD        .byte > _off015_CD4A_20_hat
+- D 2 - - - 0x00C0F6 03:C0E6: CD        .byte > _off015_CDAA_21_magic_boots
+- D 2 - - - 0x00C0F7 03:C0E7: CE        .byte > _off015_CE0A_22_key
+- D 2 - - - 0x00C0F8 03:C0E8: D6        .byte > _off015_D6AA_23_staff_piece_1
+- D 2 - - - 0x00C0F9 03:C0E9: D7        .byte > _off015_D70A_24_staff_piece_2
+- D 2 - - - 0x00C0FA 03:C0EA: D7        .byte > _off015_D76A_25_staff_piece_3
+- D 2 - - - 0x00C0FB 03:C0EB: D7        .byte > _off015_D7CA_26_staff_piece_4
+- D 2 - - - 0x00C0FC 03:C0EC: CE        .byte > _off015_CE6A_27_bowl_block
+- D 2 - - - 0x00C0FD 03:C0ED: CE        .byte > _off015_CECA_28_hollow_block
+- D 2 - - - 0x00C0FE 03:C0EE: CF        .byte > _off015_CF2A_29_ghost_Y_plus_1
+- D 2 - - - 0x00C0FF 03:C0EF: CF        .byte > _off015_CF8A_2A_ghost_Y_plus_2
+- D 2 - - - 0x00C100 03:C0F0: CF        .byte > _off015_CFEA_2B_ghost_X_plus_1
+- D 2 - - - 0x00C101 03:C0F1: D0        .byte > _off015_D04A_2C_ghost_X_plus_2
+- D 2 - - - 0x00C102 03:C0F2: D0        .byte > _off015_D0AA_2D_ghost_Y_minus_1
+- D 2 - - - 0x00C103 03:C0F3: D1        .byte > _off015_D10A_2E_ghost_Y_minus_2
+- D 2 - - - 0x00C104 03:C0F4: D1        .byte > _off015_D16A_2F_ghost_X_minus_1
+- D 2 - - - 0x00C105 03:C0F5: D1        .byte > _off015_D1CA_30_ghost_X_minus_2
+- D 2 - - - 0x00C106 03:C0F6: D2        .byte > _off015_D22A_31_skeleton_Y_plus_1
+- D 2 - - - 0x00C107 03:C0F7: D2        .byte > _off015_D28A_32_skeleton_Y_plus_2
+- D 2 - - - 0x00C108 03:C0F8: D2        .byte > _off015_D2EA_33_skeleton_Y_plus_3
+- D 2 - - - 0x00C109 03:C0F9: D3        .byte > _off015_D34A_34_skeleton_X_plus_1
+- D 2 - - - 0x00C10A 03:C0FA: D3        .byte > _off015_D3AA_35_skeleton_X_plus_2
+- D 2 - - - 0x00C10B 03:C0FB: D4        .byte > _off015_D40A_36_skeleton_X_plus_3
+- D 2 - - - 0x00C10C 03:C0FC: D4        .byte > _off015_D46A_37_skeleton_Y_minus_1
+- D 2 - - - 0x00C10D 03:C0FD: D4        .byte > _off015_D4CA_38_skeleton_Y_minus_2
+- D 2 - - - 0x00C10E 03:C0FE: D5        .byte > _off015_D52A_39_skeleton_Y_minus_3
+- D 2 - - - 0x00C10F 03:C0FF: D5        .byte > _off015_D58A_3A_skeleton_X_minus_1
+- D 2 - - - 0x00C110 03:C100: D5        .byte > _off015_D5EA_3B_skeleton_X_minus_2
+- D 2 - - - 0x00C111 03:C101: D6        .byte > _off015_D64A_3C_skeleton_X_minus_3
+- D 2 - - - 0x00C112 03:C102: D8        .byte > _off015_D82A_3D_crystal_ball
+- D 2 - - - 0x00C113 03:C103: D8        .byte > _off015_D88A_3E_spike_ball
+- D 2 - - - 0x00C114 03:C104: D8        .byte > _off015_D8EA_3F_leg_monster_Y_plus_1
+- D 2 - - - 0x00C115 03:C105: D9        .byte > _off015_D94A_40_leg_monster_Y_plus_2
+- D 2 - - - 0x00C116 03:C106: D9        .byte > _off015_D9AA_41_leg_monster_X_plus_1
+- D 2 - - - 0x00C117 03:C107: DA        .byte > _off015_DA0A_42_leg_monster_X_plus_2
+- D 2 - - - 0x00C118 03:C108: DA        .byte > _off015_DA6A_43_leg_monster_Y_minus_1
+- D 2 - - - 0x00C119 03:C109: DA        .byte > _off015_DACA_44_leg_monster_Y_minus_2
+- D 2 - - - 0x00C11A 03:C10A: DB        .byte > _off015_DB2A_45_leg_monster_X_minus_1
+- D 2 - - - 0x00C11B 03:C10B: DB        .byte > _off015_DB8A_46_leg_monster_X_minus_2
+- D 2 - - - 0x00C11C 03:C10C: DB        .byte > _off015_DBEA_47_shadax_death_1
+- D 2 - - - 0x00C11D 03:C10D: DB        .byte > _off015_DBEA_48_shadax_death_2
+- D 2 - - - 0x00C11E 03:C10E: DB        .byte > _off015_DBEA_49_shadax_death_3
+- D 2 - - - 0x00C11F 03:C10F: DC        .byte > _off015_DC4A_4A_shadax_death_4
+- D 2 - - - 0x00C120 03:C110: DC        .byte > _off015_DCAA_4B_shadax_death_5
+- D 2 - - - 0x00C121 03:C111: DD        .byte > _off015_DD0A_4C_shadax_death_6
+- D 2 - - - 0x00C122 03:C112: DD        .byte > _off015_DD6A_4D_shadax_death_7
+- D 2 - - - 0x00C123 03:C113: DD        .byte > _off015_DDCA_4E_shadax_death_8
+- D 2 - - - 0x00C124 03:C114: DE        .byte > _off015_DE2A_4F_shadax_death_9
+- D 2 - - - 0x00C125 03:C115: DE        .byte > _off015_DE8A_50_shadax_death_10
+- D 2 - - - 0x00C126 03:C116: DE        .byte > _off015_DEEA_51_shadax_death_11
+- D 2 - - - 0x00C127 03:C117: DF        .byte > _off015_DF4A_52_shadax_death_12
+- D 2 - - - 0x00C128 03:C118: DF        .byte > _off015_DFAA_53_shadax_death_13
+- D 2 - - - 0x00C129 03:C119: DF        .byte > _off015_DFAA_54_shadax_death_14
+- D 2 - - - 0x00C12A 03:C11A: DF        .byte > _off015_DFAA_55_shadax_death_15
+- D 2 - - - 0x00C12B 03:C11B: DF        .byte > _off015_DFAA_56_shadax_death_16
+- D 2 - - - 0x00C12C 03:C11C: DF        .byte > _off015_DFAA_57_shadax_death_17
+- D 2 - - - 0x00C12D 03:C11D: E0        .byte > _off015_E00A_58_bomb_1
+- D 2 - - - 0x00C12E 03:C11E: E0        .byte > _off015_E06A_59_bomb_2
+- D 2 - - - 0x00C12F 03:C11F: E0        .byte > _off015_E0CA_5A_bomb_3
+- D 2 - - - 0x00C130 03:C120: E1        .byte > _off015_E12A_5B_bomb_4
+- D 2 - - - 0x00C131 03:C121: E1        .byte > _off015_E18A_5C_bomb_5
+- D 2 - - - 0x00C132 03:C122: E1        .byte > _off015_E1EA_5D_bomb_6
+- D 2 - - - 0x00C133 03:C123: E2        .byte > _off015_E24A_5E_detonator
+- D 2 - - - 0x00C134 03:C124: E2        .byte > _off015_E2AA_5F_detonator_used
+- D 2 - - - 0x00C135 03:C125: E3        .byte > _off015_E30A_60_spider_Y_plus_1
+- D 2 - - - 0x00C136 03:C126: E3        .byte > _off015_E36A_61_spider_Y_plus_2
+- D 2 - - - 0x00C137 03:C127: E3        .byte > _off015_E3CA_62_spider_Y_plus_3
+- D 2 - - - 0x00C138 03:C128: E4        .byte > _off015_E42A_63_spider_X_plus_1
+- D 2 - - - 0x00C139 03:C129: E4        .byte > _off015_E48A_64_spider_X_plus_2
+- D 2 - - - 0x00C13A 03:C12A: E4        .byte > _off015_E4EA_65_spider_X_plus_3
+- D 2 - - - 0x00C13B 03:C12B: E5        .byte > _off015_E54A_66_spider_Y_minus_1
+- D 2 - - - 0x00C13C 03:C12C: E5        .byte > _off015_E5AA_67_spider_Y_minus_2
+- D 2 - - - 0x00C13D 03:C12D: E6        .byte > _off015_E60A_68_spider_Y_minus_3
+- D 2 - - - 0x00C13E 03:C12E: E6        .byte > _off015_E66A_69_spider_X_minus_1
+- D 2 - - - 0x00C13F 03:C12F: E6        .byte > _off015_E6CA_6A_spider_X_minus_2
+- D 2 - - - 0x00C140 03:C130: E7        .byte > _off015_E72A_6B_spider_X_minus_3
+- D 2 - - - 0x00C141 03:C131: E7        .byte > _off015_E78A_6C_worm_Y_plus_1
+- D 2 - - - 0x00C142 03:C132: E7        .byte > _off015_E7EA_6D_worm_Y_plus_2
+- D 2 - - - 0x00C143 03:C133: E8        .byte > _off015_E84A_6E_worm_X_plus_1
+- D 2 - - - 0x00C144 03:C134: E8        .byte > _off015_E8AA_6F_worm_X_plus_2
+- D 2 - - - 0x00C145 03:C135: E9        .byte > _off015_E90A_70_worm_Y_minus_1
+- D 2 - - - 0x00C146 03:C136: E9        .byte > _off015_E96A_71_worm_Y_minus_2
+- D 2 - - - 0x00C147 03:C137: E9        .byte > _off015_E9CA_72_worm_X_minus_1
+- D 2 - - - 0x00C148 03:C138: EA        .byte > _off015_EA2A_73_worm_X_minus_2
+- D 2 - - - 0x00C149 03:C139: EA        .byte > _off015_EA8A_74_tusk_demon_Y_plus_1
+- D 2 - - - 0x00C14A 03:C13A: EA        .byte > _off015_EAEA_75_tusk_demon_Y_plus_2
+- D 2 - - - 0x00C14B 03:C13B: EB        .byte > _off015_EB4A_76_tusk_demon_X_plus_1
+- D 2 - - - 0x00C14C 03:C13C: EB        .byte > _off015_EBAA_77_tusk_demon_X_plus_2
+- D 2 - - - 0x00C14D 03:C13D: EC        .byte > _off015_EC0A_78_tusk_demon_Y_minus_1
+- D 2 - - - 0x00C14E 03:C13E: EC        .byte > _off015_EC6A_79_tusk_demon_Y_minus_2
+- D 2 - - - 0x00C14F 03:C13F: EC        .byte > _off015_ECCA_7A_tusk_demon_X_minus_1
+- D 2 - - - 0x00C150 03:C140: ED        .byte > _off015_ED2A_7B_tusk_demon_X_minus_2
+- D 2 - - - 0x00C151 03:C141: ED        .byte > _off015_ED8A_7C_drum_block
+- D 2 - - - 0x00C152 03:C142: ED        .byte > _off015_EDEA_7D_credit_1
+- D 2 - - - 0x00C153 03:C143: EE        .byte > _off015_EE4A_7E_credit_2
+- D 2 - - - 0x00C154 03:C144: EE        .byte > _off015_EEAA_7F_credit_3
+- D 2 - - - 0x00C155 03:C145: EF        .byte > _off015_EF0A_80_credit_4
+- D 2 - - - 0x00C156 03:C146: EF        .byte > _off015_EF6A_81_credit_5
+- D 2 - - - 0x00C157 03:C147: EF        .byte > _off015_EFCA_82_credit_6
+- D 2 - - - 0x00C158 03:C148: F0        .byte > _off015_F02A_83_credit_7
+- D 2 - - - 0x00C159 03:C149: F0        .byte > _off015_F08A_84_credit_8
 
 
 
-_off015_C14A_03:
+_off015_C14A_03_shadax_Y_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0000, $60
 
-_off015_C1AA_04:
+_off015_C1AA_04_shadax_Y_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0060, $60
 
-_off015_C20A_05:
+_off015_C20A_05_shadax_Y_minus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $00C0, $60
 
-_off015_C26A_00:
+_off015_C26A_00_shadax_Y_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0120, $60
 
-_off015_C2CA_01:
+_off015_C2CA_01_shadax_Y_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0180, $60
 
-_off015_C32A_02:
+_off015_C32A_02_shadax_Y_plus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $01E0, $60
 
-_off015_C38A_09:
+_off015_C38A_09_shadax_X_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0240, $60
 
-_off015_C3EA_0A:
+_off015_C3EA_0A_shadax_X_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $02A0, $60
 
-_off015_C44A_0B:
+_off015_C44A_0B_shadax_X_minus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0300, $60
 
 tbl_0x00C4BA:
-_off015_C4AA_06:
+_off015_C4AA_06_shadax_X_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0360, $60
 
-_off015_C50A_07:
+_off015_C50A_07_shadax_X_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $03C0, $60
 
-_off015_C56A_08:
+_off015_C56A_08_shadax_X_plus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0420, $60
 
-_off015_C5CA_0C:
+_off015_C5CA_0C_troll_Y_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0480, $60
 
-_off015_C62A_0D:
+_off015_C62A_0D_troll_Y_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $04E0, $60
 
-_off015_C68A_0E:
+_off015_C68A_0E_troll_Y_plus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0540, $60
 
-_off015_C6EA_0F:
+_off015_C6EA_0F_troll_X_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $05A0, $60
 
-_off015_C74A_10:
+_off015_C74A_10_troll_X_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0600, $60
 
-_off015_C7AA_11:
+_off015_C7AA_11_troll_X_plus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0660, $60
 
-_off015_C80A_12:
+_off015_C80A_12_troll_Y_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $06C0, $60
 
-_off015_C86A_13:
+_off015_C86A_13_troll_Y_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0720, $60
 
-_off015_C8CA_14:
+_off015_C8CA_14_troll_Y_minus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0780, $60
 
-_off015_C92A_15:
+_off015_C92A_15_troll_X_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $07E0, $60
 
-_off015_C98A_16:
+_off015_C98A_16_troll_X_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0840, $60
 
-_off015_C9EA_17:
+_off015_C9EA_17_troll_X_minus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $08A0, $60
 
-_off015_CA4A_18:
+_off015_CA4A_18_slime_ball_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0900, $60
 
-_off015_CAAA_19:
+_off015_CAAA_19_slime_ball_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0960, $60
 
-_off015_CB0A_1A:
+_off015_CB0A_1A_slime_ball_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $09C0, $60
 
-_off015_CB6A_1B:
+_off015_CB6A_1B_layered_block:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0A20, $60
 
-_off015_CBCA_1C:
+_off015_CBCA_1C_potion_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0A80, $60
 
-_off015_CC2A_1D:
+_off015_CC2A_1D_potion_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0AE0, $60
 
-_off015_CC8A_1E:
+_off015_CC8A_1E_square_block:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0B40, $60
 
-_off015_CCEA_1F:
+_off015_CCEA_1F_thin_platform:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0BA0, $60
 
-_off015_CD4A_20:
+_off015_CD4A_20_hat:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0C00, $60
 
-_off015_CDAA_21:
+_off015_CDAA_21_magic_boots:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0C60, $60
 
-_off015_CE0A_22:
+_off015_CE0A_22_key:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0CC0, $60
 
-_off015_CE6A_27:
+_off015_CE6A_27_bowl_block:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0D20, $60
 
-_off015_CECA_28:
+_off015_CECA_28_hollow_block:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0D80, $60
 
-_off015_CF2A_29:
+_off015_CF2A_29_ghost_Y_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0DE0, $60
 
-_off015_CF8A_2A:
+_off015_CF8A_2A_ghost_Y_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0E40, $60
 
-_off015_CFEA_2B:
+_off015_CFEA_2B_ghost_X_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0EA0, $60
 
-_off015_D04A_2C:
+_off015_D04A_2C_ghost_X_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0F00, $60
 
-_off015_D0AA_2D:
+_off015_D0AA_2D_ghost_Y_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0F60, $60
 
-_off015_D10A_2E:
+_off015_D10A_2E_ghost_Y_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $0FC0, $60
 
-_off015_D16A_2F:
+_off015_D16A_2F_ghost_X_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1020, $60
 
-_off015_D1CA_30:
+_off015_D1CA_30_ghost_X_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1080, $60
 
-_off015_D22A_31:
+_off015_D22A_31_skeleton_Y_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $10E0, $60
 
-_off015_D28A_32:
+_off015_D28A_32_skeleton_Y_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1140, $60
 
-_off015_D2EA_33:
+_off015_D2EA_33_skeleton_Y_plus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $11A0, $60
 
-_off015_D34A_34:
+_off015_D34A_34_skeleton_X_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1200, $60
 
-_off015_D3AA_35:
+_off015_D3AA_35_skeleton_X_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1260, $60
 
-_off015_D40A_36:
+_off015_D40A_36_skeleton_X_plus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $12C0, $60
 
-_off015_D46A_37:
+_off015_D46A_37_skeleton_Y_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1320, $60
 
-_off015_D4CA_38:
+_off015_D4CA_38_skeleton_Y_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1380, $60
 
-_off015_D52A_39:
+_off015_D52A_39_skeleton_Y_minus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $13E0, $60
 
-_off015_D58A_3A:
+_off015_D58A_3A_skeleton_X_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1440, $60
 
-_off015_D5EA_3B:
+_off015_D5EA_3B_skeleton_X_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $14A0, $60
 
-_off015_D64A_3C:
+_off015_D64A_3C_skeleton_X_minus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1500, $60
 
-_off015_D6AA_23:
+_off015_D6AA_23_staff_piece_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1560, $60
 
-_off015_D70A_24:
+_off015_D70A_24_staff_piece_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $15C0, $60
 
-_off015_D76A_25:
+_off015_D76A_25_staff_piece_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1620, $60
 
-_off015_D7CA_26:
+_off015_D7CA_26_staff_piece_4:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1680, $60
 
-_off015_D82A_3D:
+_off015_D82A_3D_crystal_ball:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $16E0, $60
 
-_off015_D88A_3E:
+_off015_D88A_3E_spike_ball:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1740, $60
 
-_off015_D8EA_3F:
+_off015_D8EA_3F_leg_monster_Y_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $17A0, $60
 
-_off015_D94A_40:
+_off015_D94A_40_leg_monster_Y_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1800, $60
 
-_off015_D9AA_41:
+_off015_D9AA_41_leg_monster_X_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1860, $60
 
-_off015_DA0A_42:
+_off015_DA0A_42_leg_monster_X_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $18C0, $60
 
-_off015_DA6A_43:
+_off015_DA6A_43_leg_monster_Y_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1920, $60
 
-_off015_DACA_44:
+_off015_DACA_44_leg_monster_Y_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1980, $60
 
-_off015_DB2A_45:
+_off015_DB2A_45_leg_monster_X_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $19E0, $60
 
-_off015_DB8A_46:
+_off015_DB8A_46_leg_monster_X_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1A40, $60
 
-_off015_DBEA_47:
-_off015_DBEA_48:
-_off015_DBEA_49:
+_off015_DBEA_47_shadax_death_1:
+_off015_DBEA_48_shadax_death_2:
+_off015_DBEA_49_shadax_death_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1AA0, $60
 
-_off015_DC4A_4A:
+_off015_DC4A_4A_shadax_death_4:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1B00, $60
 
-_off015_DCAA_4B:
+_off015_DCAA_4B_shadax_death_5:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1B60, $60
 
-_off015_DD0A_4C:
+_off015_DD0A_4C_shadax_death_6:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1BC0, $60
 
-_off015_DD6A_4D:
+_off015_DD6A_4D_shadax_death_7:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1C20, $60
 
-_off015_DDCA_4E:
+_off015_DDCA_4E_shadax_death_8:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1C80, $60
 
-_off015_DE2A_4F:
+_off015_DE2A_4F_shadax_death_9:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1CE0, $60
 
-_off015_DE8A_50:
+_off015_DE8A_50_shadax_death_10:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1D40, $60
 
-_off015_DEEA_51:
+_off015_DEEA_51_shadax_death_11:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1DA0, $60
 
-_off015_DF4A_52:
+_off015_DF4A_52_shadax_death_12:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1E00, $60
 
-_off015_DFAA_53:
-_off015_DFAA_54:
-_off015_DFAA_55:
-_off015_DFAA_56:
-_off015_DFAA_57:
+_off015_DFAA_53_shadax_death_13:
+_off015_DFAA_54_shadax_death_14:
+_off015_DFAA_55_shadax_death_15:
+_off015_DFAA_56_shadax_death_16:
+_off015_DFAA_57_shadax_death_17:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1E60, $60
 
-_off015_E00A_58:
+_off015_E00A_58_bomb_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1EC0, $60
 
-_off015_E06A_59:
+_off015_E06A_59_bomb_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1F20, $60
 
-_off015_E0CA_5A:
+_off015_E0CA_5A_bomb_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1F80, $60
 
-_off015_E12A_5B:
+_off015_E12A_5B_bomb_4:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $1FE0, $60
 
-_off015_E18A_5C:
+_off015_E18A_5C_bomb_5:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2040, $60
 
-_off015_E1EA_5D:
+_off015_E1EA_5D_bomb_6:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $20A0, $60
 
-_off015_E24A_5E:
+_off015_E24A_5E_detonator:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2100, $60
 
-_off015_E2AA_5F:
+_off015_E2AA_5F_detonator_used:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2160, $60
 
-_off015_E30A_60:
+_off015_E30A_60_spider_Y_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $21C0, $60
 
-_off015_E36A_61:
+_off015_E36A_61_spider_Y_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2220, $60
 
-_off015_E3CA_62:
+_off015_E3CA_62_spider_Y_plus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2280, $60
 
-_off015_E42A_63:
+_off015_E42A_63_spider_X_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $22E0, $60
 
-_off015_E48A_64:
+_off015_E48A_64_spider_X_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2340, $60
 
-_off015_E4EA_65:
+_off015_E4EA_65_spider_X_plus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $23A0, $60
 
-_off015_E54A_66:
+_off015_E54A_66_spider_Y_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2400, $60
 
-_off015_E5AA_67:
+_off015_E5AA_67_spider_Y_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2460, $60
 
-_off015_E60A_68:
+_off015_E60A_68_spider_Y_minus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $24C0, $60
 
-_off015_E66A_69:
+_off015_E66A_69_spider_X_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2520, $60
 
-_off015_E6CA_6A:
+_off015_E6CA_6A_spider_X_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2580, $60
 
-_off015_E72A_6B:
+_off015_E72A_6B_spider_X_minus_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $25E0, $60
 
-_off015_E78A_6C:
+_off015_E78A_6C_worm_Y_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2640, $60
 
-_off015_E7EA_6D:
+_off015_E7EA_6D_worm_Y_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $26A0, $60
 
-_off015_E84A_6E:
+_off015_E84A_6E_worm_X_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2700, $60
 
-_off015_E8AA_6F:
+_off015_E8AA_6F_worm_X_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2760, $60
 
-_off015_E90A_70:
+_off015_E90A_70_worm_Y_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $27C0, $60
 
-_off015_E96A_71:
+_off015_E96A_71_worm_Y_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2820, $60
 
-_off015_E9CA_72:
+_off015_E9CA_72_worm_X_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2880, $60
 
-_off015_EA2A_73:
+_off015_EA2A_73_worm_X_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $28E0, $60
 
-_off015_EA8A_74:
+_off015_EA8A_74_tusk_demon_Y_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2940, $60
 
-_off015_EAEA_75:
+_off015_EAEA_75_tusk_demon_Y_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $29A0, $60
 
-_off015_EB4A_76:
+_off015_EB4A_76_tusk_demon_X_plus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2A00, $60
 
-_off015_EBAA_77:
+_off015_EBAA_77_tusk_demon_X_plus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2A60, $60
 
-_off015_EC0A_78:
+_off015_EC0A_78_tusk_demon_Y_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2AC0, $60
 
-_off015_EC6A_79:
+_off015_EC6A_79_tusk_demon_Y_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2B20, $60
 
-_off015_ECCA_7A:
+_off015_ECCA_7A_tusk_demon_X_minus_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2B80, $60
 
-_off015_ED2A_7B:
+_off015_ED2A_7B_tusk_demon_X_minus_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2BE0, $60
 
-_off015_ED8A_7C:
+_off015_ED8A_7C_drum_block:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2C40, $60
 
-_off015_EDEA_7D:
+_off015_EDEA_7D_credit_1:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2CA0, $60
 
-_off015_EE4A_7E:
+_off015_EE4A_7E_credit_2:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2D00, $60
 
-_off015_EEAA_7F:
+_off015_EEAA_7F_credit_3:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2D60, $60
 
-_off015_EF0A_80:
+_off015_EF0A_80_credit_4:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2DC0, $60
 
-_off015_EF6A_81:
+_off015_EF6A_81_credit_5:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2E20, $60
 
-_off015_EFCA_82:
+_off015_EFCA_82_credit_6:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2E80, $60
 
-_off015_F02A_83:
+_off015_F02A_83_credit_7:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2EE0, $60
 
-_off015_F08A_84:
+_off015_F08A_84_credit_8:
     .incbin "incbin/chr/01___C14A_F0E9.chr", $2F40, $60
 
 

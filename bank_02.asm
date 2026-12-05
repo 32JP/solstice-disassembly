@@ -787,160 +787,160 @@ tbl_849D_tilemap_ppu_hi:
 
 
 tbl_84E8_tilemap_data_lo:
-- D 0 - - - 0x0104F8 04:84E8: AF        .byte < _off010_8AAF_00   ; 
-- D 0 - - - 0x0104F9 04:84E9: DD        .byte < _off010_8BDD_01   ; 
-- D 0 - - - 0x0104FA 04:84EA: 09        .byte < _off010_8D09_02   ; 
-- D 0 - - - 0x0104FB 04:84EB: 49        .byte < _off010_8D49_03   ; 
-- D 0 - - - 0x0104FC 04:84EC: 7B        .byte < _off010_8D7B_04   ; 
-- D 0 - - - 0x0104FD 04:84ED: 87        .byte < _off010_8D87_05   ; 
-- D 0 - - - 0x0104FE 04:84EE: 93        .byte < _off010_8D93_06   ; 
-- D 0 - - - 0x0104FF 04:84EF: 9F        .byte < _off010_8D9F_07   ; 
-- D 0 - - - 0x010500 04:84F0: AB        .byte < _off010_8DAB_08   ; 
-- D 0 - - - 0x010501 04:84F1: B7        .byte < _off010_8DB7_09   ; 
-- D 0 - - - 0x010502 04:84F2: 45        .byte < _off010_8D45_0A   ; 
-- D 0 - - - 0x010503 04:84F3: 45        .byte < _off010_8D45_0B   ; 
-- D 0 - - - 0x010504 04:84F4: 45        .byte < _off010_8D45_0C   ; 
-- D 0 - - - 0x010505 04:84F5: 45        .byte < _off010_8D45_0D   ; 
-- D 0 - - - 0x010506 04:84F6: 45        .byte < _off010_8D45_0E   ; 
-- D 0 - - - 0x010507 04:84F7: 45        .byte < _off010_8D45_0F   ; 
-- D 0 - - - 0x010508 04:84F8: 45        .byte < _off010_8D45_10   ; 
-- D 0 - - - 0x010509 04:84F9: 45        .byte < _off010_8D45_11   ; 
-- D 0 - - - 0x01050A 04:84FA: D1        .byte < _off010_8BD1_12   ; 
-- D 0 - - - 0x01050B 04:84FB: D1        .byte < _off010_8BD1_13   ; 
-- D 0 - - - 0x01050C 04:84FC: D1        .byte < _off010_8BD1_14   ; 
-- D 0 - - - 0x01050D 04:84FD: D1        .byte < _off010_8BD1_15   ; 
-- D 0 - - - 0x01050E 04:84FE: A8        .byte < _off010_ACA8_16   ; 
-- D 0 - - - 0x01050F 04:84FF: A8        .byte < _off010_ACA8_17   ; 
-- D 0 - - - 0x010510 04:8500: A8        .byte < _off010_ACA8_18   ; 
-- D 0 - - - 0x010511 04:8501: A8        .byte < _off010_ACA8_19   ; 
-- D 0 - - - 0x010512 04:8502: A8        .byte < _off010_ACA8_1A   ; 
-- D 0 - - - 0x010513 04:8503: A8        .byte < _off010_ACA8_1B   ; 
-- D 0 - - - 0x010514 04:8504: A8        .byte < _off010_ACA8_1C   ; 
-- D 0 - - - 0x010515 04:8505: A8        .byte < _off010_ACA8_1D   ; 
-- D 0 - - - 0x010516 04:8506: A8        .byte < _off010_ACA8_1E   ; 
-- D 0 - - - 0x010517 04:8507: A8        .byte < _off010_ACA8_1F   ; 
-- D 0 - - - 0x010518 04:8508: A8        .byte < _off010_ACA8_20   ; 
-- D 0 - - - 0x010519 04:8509: A8        .byte < _off010_ACA8_21   ; 
-- D 0 - - - 0x01051A 04:850A: A8        .byte < _off010_ACA8_22   ; 
-- D 0 - - - 0x01051B 04:850B: A8        .byte < _off010_ACA8_23   ; 
-- - - - - - 0x01051C 04:850C: A8        .byte < _off010_ACA8_24   ; 
-- - - - - - 0x01051D 04:850D: A8        .byte < _off010_ACA8_25   ; 
-- D 0 - - - 0x01051E 04:850E: 18        .byte < _off010_AC18_26   ; 
-- D 0 - - - 0x01051F 04:850F: 88        .byte < _off010_AB88_27   ; 
-- D 0 - - - 0x010520 04:8510: 88        .byte < _off010_AB88_28   ; 
-- D 0 - - - 0x010521 04:8511: 88        .byte < _off010_AB88_29   ; 
-- D 0 - - - 0x010522 04:8512: 88        .byte < _off010_AB88_2A   ; 
-- D 0 - - - 0x010523 04:8513: C8        .byte < _off010_ADC8_2B   ; 
-- D 0 - - - 0x010524 04:8514: 58        .byte < _off010_AE58_2C   ; 
-- D 0 - - - 0x010525 04:8515: E8        .byte < _off010_AEE8_2D   ; 
-- D 0 - - - 0x010526 04:8516: E8        .byte < _off010_AEE8_2E   ; 
-- D 0 - - - 0x010527 04:8517: 58        .byte < _off010_AE58_2F   ; 
-- D 0 - - - 0x010528 04:8518: C8        .byte < _off010_ADC8_30   ; 
-- D 0 - - - 0x010529 04:8519: 38        .byte < _off010_AD38_31   ; 
-- D 0 - - - 0x01052A 04:851A: 38        .byte < _off010_AD38_32   ; 
-- D 0 - - - 0x01052B 04:851B: 38        .byte < _off010_AD38_33   ; 
-- D 0 - - - 0x01052C 04:851C: 38        .byte < _off010_AD38_34   ; 
-- D 0 - - - 0x01052D 04:851D: 38        .byte < _off010_AD38_35   ; 
-- D 0 - - - 0x01052E 04:851E: 38        .byte < _off010_AD38_36   ; 
-- D 0 - - - 0x01052F 04:851F: 38        .byte < _off010_AD38_37   ; 
-- D 0 - - - 0x010530 04:8520: 38        .byte < _off010_AD38_38   ; 
-- D 0 - - - 0x010531 04:8521: 38        .byte < _off010_AD38_39   ; 
-- D 0 - - - 0x010532 04:8522: 38        .byte < _off010_AD38_3A   ; 
-- D 0 - - - 0x010533 04:8523: 38        .byte < _off010_AD38_3B   ; 
-- D 0 - - - 0x010534 04:8524: 38        .byte < _off010_AD38_3C   ; 
-- D 0 - - - 0x010535 04:8525: 38        .byte < _off010_AD38_3D   ; 
-- D 0 - - - 0x010536 04:8526: 38        .byte < _off010_AD38_3E   ; 
-- D 0 - - - 0x010537 04:8527: 38        .byte < _off010_AD38_3F   ; 
-- D 0 - - - 0x010538 04:8528: 38        .byte < _off010_AD38_40   ; 
-- D 0 - - - 0x010539 04:8529: 78        .byte < _off010_AF78_41   ; 
-- D 0 - - - 0x01053A 04:852A: 78        .byte < _off010_AF78_42   ; 
-- D 0 - - - 0x01053B 04:852B: 78        .byte < _off010_AF78_43   ; 
-- D 0 - - - 0x01053C 04:852C: 78        .byte < _off010_AF78_44   ; 
-- D 0 - - - 0x01053D 04:852D: 78        .byte < _off010_AF78_45   ; 
-- D 0 - - - 0x01053E 04:852E: 78        .byte < _off010_AF78_46   ; 
-- D 0 - - - 0x01053F 04:852F: 78        .byte < _off010_AF78_47   ; 
-- D 0 - - - 0x010540 04:8530: 78        .byte < _off010_AF78_48   ; 
-- D 0 - - - 0x010541 04:8531: E8        .byte < _off010_B2E8_49   ; 
-- D 0 - - - 0x010542 04:8532: 18        .byte < _off010_B318_4A   ; 
+- D 0 - - - 0x0104F8 04:84E8: AF        .byte < _off010_8AAF_00_pause_10x3_at_2043   ; 
+- D 0 - - - 0x0104F9 04:84E9: DD        .byte < _off010_8BDD_01_pause_12x25_at_2051   ; 
+- D 0 - - - 0x0104FA 04:84EA: 09        .byte < _off010_8D09_02_pause_10x6_at_22A3   ; 
+- D 0 - - - 0x0104FB 04:84EB: 49        .byte < _off010_8D49_03_staff_empty   ; 
+- D 0 - - - 0x0104FC 04:84EC: 7B        .byte < _off010_8D7B_04_staff_row_1   ; 
+- D 0 - - - 0x0104FD 04:84ED: 87        .byte < _off010_8D87_05_staff_row_2   ; 
+- D 0 - - - 0x0104FE 04:84EE: 93        .byte < _off010_8D93_06_staff_row_3   ; 
+- D 0 - - - 0x0104FF 04:84EF: 9F        .byte < _off010_8D9F_07_staff_row_4   ; 
+- D 0 - - - 0x010500 04:84F0: AB        .byte < _off010_8DAB_08_staff_row_5   ; 
+- D 0 - - - 0x010501 04:84F1: B7        .byte < _off010_8DB7_09_staff_row_6   ; 
+- D 0 - - - 0x010502 04:84F2: 45        .byte < _off010_8D45_0A_life_1   ; 
+- D 0 - - - 0x010503 04:84F3: 45        .byte < _off010_8D45_0B_life_2   ; 
+- D 0 - - - 0x010504 04:84F4: 45        .byte < _off010_8D45_0C_life_3   ; 
+- D 0 - - - 0x010505 04:84F5: 45        .byte < _off010_8D45_0D_life_4   ; 
+- D 0 - - - 0x010506 04:84F6: 45        .byte < _off010_8D45_0E_life_5   ; 
+- D 0 - - - 0x010507 04:84F7: 45        .byte < _off010_8D45_0F_life_6   ; 
+- D 0 - - - 0x010508 04:84F8: 45        .byte < _off010_8D45_10_life_7   ; 
+- D 0 - - - 0x010509 04:84F9: 45        .byte < _off010_8D45_11_life_8   ; 
+- D 0 - - - 0x01050A 04:84FA: D1        .byte < _off010_8BD1_12_key_bit_0   ; 
+- D 0 - - - 0x01050B 04:84FB: D1        .byte < _off010_8BD1_13_key_bit_1   ; 
+- D 0 - - - 0x01050C 04:84FC: D1        .byte < _off010_8BD1_14_key_bit_2   ; 
+- D 0 - - - 0x01050D 04:84FD: D1        .byte < _off010_8BD1_15_key_bit_3   ; 
+- D 0 - - - 0x01050E 04:84FE: A8        .byte < _off010_ACA8_16_item_hat   ; 
+- D 0 - - - 0x01050F 04:84FF: A8        .byte < _off010_ACA8_17_item_hat   ; 
+- D 0 - - - 0x010510 04:8500: A8        .byte < _off010_ACA8_18_item_hat   ; 
+- D 0 - - - 0x010511 04:8501: A8        .byte < _off010_ACA8_19_item_hat   ; 
+- D 0 - - - 0x010512 04:8502: A8        .byte < _off010_ACA8_1A_item_hat   ; 
+- D 0 - - - 0x010513 04:8503: A8        .byte < _off010_ACA8_1B_item_hat   ; 
+- D 0 - - - 0x010514 04:8504: A8        .byte < _off010_ACA8_1C_item_hat   ; 
+- D 0 - - - 0x010515 04:8505: A8        .byte < _off010_ACA8_1D_item_hat   ; 
+- D 0 - - - 0x010516 04:8506: A8        .byte < _off010_ACA8_1E_item_hat   ; 
+- D 0 - - - 0x010517 04:8507: A8        .byte < _off010_ACA8_1F_item_hat   ; 
+- D 0 - - - 0x010518 04:8508: A8        .byte < _off010_ACA8_20_item_hat   ; 
+- D 0 - - - 0x010519 04:8509: A8        .byte < _off010_ACA8_21_item_hat   ; 
+- D 0 - - - 0x01051A 04:850A: A8        .byte < _off010_ACA8_22_item_hat   ; 
+- D 0 - - - 0x01051B 04:850B: A8        .byte < _off010_ACA8_23_item_hat   ; 
+- - - - - - 0x01051C 04:850C: A8        .byte < _off010_ACA8_24_item_hat   ; 
+- - - - - - 0x01051D 04:850D: A8        .byte < _off010_ACA8_25_item_hat   ; 
+- D 0 - - - 0x01051E 04:850E: 18        .byte < _off010_AC18_26_item_magic_boots   ; 
+- D 0 - - - 0x01051F 04:850F: 88        .byte < _off010_AB88_27_item_key   ; 
+- D 0 - - - 0x010520 04:8510: 88        .byte < _off010_AB88_28_item_key   ; 
+- D 0 - - - 0x010521 04:8511: 88        .byte < _off010_AB88_29_item_key   ; 
+- D 0 - - - 0x010522 04:8512: 88        .byte < _off010_AB88_2A_item_key   ; 
+- D 0 - - - 0x010523 04:8513: C8        .byte < _off010_ADC8_2B_item_staff_piece_a   ; 
+- D 0 - - - 0x010524 04:8514: 58        .byte < _off010_AE58_2C_item_staff_piece_b   ; 
+- D 0 - - - 0x010525 04:8515: E8        .byte < _off010_AEE8_2D_item_staff_piece_c   ; 
+- D 0 - - - 0x010526 04:8516: E8        .byte < _off010_AEE8_2E_item_staff_piece_c   ; 
+- D 0 - - - 0x010527 04:8517: 58        .byte < _off010_AE58_2F_item_staff_piece_b   ; 
+- D 0 - - - 0x010528 04:8518: C8        .byte < _off010_ADC8_30_item_staff_piece_a   ; 
+- D 0 - - - 0x010529 04:8519: 38        .byte < _off010_AD38_31_item_potion   ; 
+- D 0 - - - 0x01052A 04:851A: 38        .byte < _off010_AD38_32_item_potion   ; 
+- D 0 - - - 0x01052B 04:851B: 38        .byte < _off010_AD38_33_item_potion   ; 
+- D 0 - - - 0x01052C 04:851C: 38        .byte < _off010_AD38_34_item_potion   ; 
+- D 0 - - - 0x01052D 04:851D: 38        .byte < _off010_AD38_35_item_potion   ; 
+- D 0 - - - 0x01052E 04:851E: 38        .byte < _off010_AD38_36_item_potion   ; 
+- D 0 - - - 0x01052F 04:851F: 38        .byte < _off010_AD38_37_item_potion   ; 
+- D 0 - - - 0x010530 04:8520: 38        .byte < _off010_AD38_38_item_potion   ; 
+- D 0 - - - 0x010531 04:8521: 38        .byte < _off010_AD38_39_item_potion   ; 
+- D 0 - - - 0x010532 04:8522: 38        .byte < _off010_AD38_3A_item_potion   ; 
+- D 0 - - - 0x010533 04:8523: 38        .byte < _off010_AD38_3B_item_potion   ; 
+- D 0 - - - 0x010534 04:8524: 38        .byte < _off010_AD38_3C_item_potion   ; 
+- D 0 - - - 0x010535 04:8525: 38        .byte < _off010_AD38_3D_item_potion   ; 
+- D 0 - - - 0x010536 04:8526: 38        .byte < _off010_AD38_3E_item_potion   ; 
+- D 0 - - - 0x010537 04:8527: 38        .byte < _off010_AD38_3F_item_potion   ; 
+- D 0 - - - 0x010538 04:8528: 38        .byte < _off010_AD38_40_item_potion   ; 
+- D 0 - - - 0x010539 04:8529: 78        .byte < _off010_AF78_41_item_credit   ; 
+- D 0 - - - 0x01053A 04:852A: 78        .byte < _off010_AF78_42_item_credit   ; 
+- D 0 - - - 0x01053B 04:852B: 78        .byte < _off010_AF78_43_item_credit   ; 
+- D 0 - - - 0x01053C 04:852C: 78        .byte < _off010_AF78_44_item_credit   ; 
+- D 0 - - - 0x01053D 04:852D: 78        .byte < _off010_AF78_45_item_credit   ; 
+- D 0 - - - 0x01053E 04:852E: 78        .byte < _off010_AF78_46_item_credit   ; 
+- D 0 - - - 0x01053F 04:852F: 78        .byte < _off010_AF78_47_item_credit   ; 
+- D 0 - - - 0x010540 04:8530: 78        .byte < _off010_AF78_48_item_credit   ; 
+- D 0 - - - 0x010541 04:8531: E8        .byte < _off010_B2E8_49_presents_company   ; 
+- D 0 - - - 0x010542 04:8532: 18        .byte < _off010_B318_4A_presents_word   ; 
 
 
 
 tbl_8533_tilemap_data_hi:
-- D 0 - - - 0x010543 04:8533: 8A        .byte > _off010_8AAF_00   ; 
-- D 0 - - - 0x010544 04:8534: 8B        .byte > _off010_8BDD_01   ; 
-- D 0 - - - 0x010545 04:8535: 8D        .byte > _off010_8D09_02   ; 
-- D 0 - - - 0x010546 04:8536: 8D        .byte > _off010_8D49_03   ; 
-- D 0 - - - 0x010547 04:8537: 8D        .byte > _off010_8D7B_04   ; 
-- D 0 - - - 0x010548 04:8538: 8D        .byte > _off010_8D87_05   ; 
-- D 0 - - - 0x010549 04:8539: 8D        .byte > _off010_8D93_06   ; 
-- D 0 - - - 0x01054A 04:853A: 8D        .byte > _off010_8D9F_07   ; 
-- D 0 - - - 0x01054B 04:853B: 8D        .byte > _off010_8DAB_08   ; 
-- D 0 - - - 0x01054C 04:853C: 8D        .byte > _off010_8DB7_09   ; 
-- D 0 - - - 0x01054D 04:853D: 8D        .byte > _off010_8D45_0A   ; 
-- D 0 - - - 0x01054E 04:853E: 8D        .byte > _off010_8D45_0B   ; 
-- D 0 - - - 0x01054F 04:853F: 8D        .byte > _off010_8D45_0C   ; 
-- D 0 - - - 0x010550 04:8540: 8D        .byte > _off010_8D45_0D   ; 
-- D 0 - - - 0x010551 04:8541: 8D        .byte > _off010_8D45_0E   ; 
-- D 0 - - - 0x010552 04:8542: 8D        .byte > _off010_8D45_0F   ; 
-- D 0 - - - 0x010553 04:8543: 8D        .byte > _off010_8D45_10   ; 
-- D 0 - - - 0x010554 04:8544: 8D        .byte > _off010_8D45_11   ; 
-- D 0 - - - 0x010555 04:8545: 8B        .byte > _off010_8BD1_12   ; 
-- D 0 - - - 0x010556 04:8546: 8B        .byte > _off010_8BD1_13   ; 
-- D 0 - - - 0x010557 04:8547: 8B        .byte > _off010_8BD1_14   ; 
-- D 0 - - - 0x010558 04:8548: 8B        .byte > _off010_8BD1_15   ; 
-- D 0 - - - 0x010559 04:8549: AC        .byte > _off010_ACA8_16   ; 
-- D 0 - - - 0x01055A 04:854A: AC        .byte > _off010_ACA8_17   ; 
-- D 0 - - - 0x01055B 04:854B: AC        .byte > _off010_ACA8_18   ; 
-- D 0 - - - 0x01055C 04:854C: AC        .byte > _off010_ACA8_19   ; 
-- D 0 - - - 0x01055D 04:854D: AC        .byte > _off010_ACA8_1A   ; 
-- D 0 - - - 0x01055E 04:854E: AC        .byte > _off010_ACA8_1B   ; 
-- D 0 - - - 0x01055F 04:854F: AC        .byte > _off010_ACA8_1C   ; 
-- D 0 - - - 0x010560 04:8550: AC        .byte > _off010_ACA8_1D   ; 
-- D 0 - - - 0x010561 04:8551: AC        .byte > _off010_ACA8_1E   ; 
-- D 0 - - - 0x010562 04:8552: AC        .byte > _off010_ACA8_1F   ; 
-- D 0 - - - 0x010563 04:8553: AC        .byte > _off010_ACA8_20   ; 
-- D 0 - - - 0x010564 04:8554: AC        .byte > _off010_ACA8_21   ; 
-- D 0 - - - 0x010565 04:8555: AC        .byte > _off010_ACA8_22   ; 
-- D 0 - - - 0x010566 04:8556: AC        .byte > _off010_ACA8_23   ; 
-- - - - - - 0x010567 04:8557: AC        .byte > _off010_ACA8_24   ; 
-- - - - - - 0x010568 04:8558: AC        .byte > _off010_ACA8_25   ; 
-- D 0 - - - 0x010569 04:8559: AC        .byte > _off010_AC18_26   ; 
-- D 0 - - - 0x01056A 04:855A: AB        .byte > _off010_AB88_27   ; 
-- D 0 - - - 0x01056B 04:855B: AB        .byte > _off010_AB88_28   ; 
-- D 0 - - - 0x01056C 04:855C: AB        .byte > _off010_AB88_29   ; 
-- D 0 - - - 0x01056D 04:855D: AB        .byte > _off010_AB88_2A   ; 
-- D 0 - - - 0x01056E 04:855E: AD        .byte > _off010_ADC8_2B   ; 
-- D 0 - - - 0x01056F 04:855F: AE        .byte > _off010_AE58_2C   ; 
-- D 0 - - - 0x010570 04:8560: AE        .byte > _off010_AEE8_2D   ; 
-- D 0 - - - 0x010571 04:8561: AE        .byte > _off010_AEE8_2E   ; 
-- D 0 - - - 0x010572 04:8562: AE        .byte > _off010_AE58_2F   ; 
-- D 0 - - - 0x010573 04:8563: AD        .byte > _off010_ADC8_30   ; 
-- D 0 - - - 0x010574 04:8564: AD        .byte > _off010_AD38_31   ; 
-- D 0 - - - 0x010575 04:8565: AD        .byte > _off010_AD38_32   ; 
-- D 0 - - - 0x010576 04:8566: AD        .byte > _off010_AD38_33   ; 
-- D 0 - - - 0x010577 04:8567: AD        .byte > _off010_AD38_34   ; 
-- D 0 - - - 0x010578 04:8568: AD        .byte > _off010_AD38_35   ; 
-- D 0 - - - 0x010579 04:8569: AD        .byte > _off010_AD38_36   ; 
-- D 0 - - - 0x01057A 04:856A: AD        .byte > _off010_AD38_37   ; 
-- D 0 - - - 0x01057B 04:856B: AD        .byte > _off010_AD38_38   ; 
-- D 0 - - - 0x01057C 04:856C: AD        .byte > _off010_AD38_39   ; 
-- D 0 - - - 0x01057D 04:856D: AD        .byte > _off010_AD38_3A   ; 
-- D 0 - - - 0x01057E 04:856E: AD        .byte > _off010_AD38_3B   ; 
-- D 0 - - - 0x01057F 04:856F: AD        .byte > _off010_AD38_3C   ; 
-- D 0 - - - 0x010580 04:8570: AD        .byte > _off010_AD38_3D   ; 
-- D 0 - - - 0x010581 04:8571: AD        .byte > _off010_AD38_3E   ; 
-- D 0 - - - 0x010582 04:8572: AD        .byte > _off010_AD38_3F   ; 
-- D 0 - - - 0x010583 04:8573: AD        .byte > _off010_AD38_40   ; 
-- D 0 - - - 0x010584 04:8574: AF        .byte > _off010_AF78_41   ; 
-- D 0 - - - 0x010585 04:8575: AF        .byte > _off010_AF78_42   ; 
-- D 0 - - - 0x010586 04:8576: AF        .byte > _off010_AF78_43   ; 
-- D 0 - - - 0x010587 04:8577: AF        .byte > _off010_AF78_44   ; 
-- D 0 - - - 0x010588 04:8578: AF        .byte > _off010_AF78_45   ; 
-- D 0 - - - 0x010589 04:8579: AF        .byte > _off010_AF78_46   ; 
-- D 0 - - - 0x01058A 04:857A: AF        .byte > _off010_AF78_47   ; 
-- D 0 - - - 0x01058B 04:857B: AF        .byte > _off010_AF78_48   ; 
-- D 0 - - - 0x01058C 04:857C: B2        .byte > _off010_B2E8_49   ; 
-- D 0 - - - 0x01058D 04:857D: B3        .byte > _off010_B318_4A   ; 
+- D 0 - - - 0x010543 04:8533: 8A        .byte > _off010_8AAF_00_pause_10x3_at_2043   ; 
+- D 0 - - - 0x010544 04:8534: 8B        .byte > _off010_8BDD_01_pause_12x25_at_2051   ; 
+- D 0 - - - 0x010545 04:8535: 8D        .byte > _off010_8D09_02_pause_10x6_at_22A3   ; 
+- D 0 - - - 0x010546 04:8536: 8D        .byte > _off010_8D49_03_staff_empty   ; 
+- D 0 - - - 0x010547 04:8537: 8D        .byte > _off010_8D7B_04_staff_row_1   ; 
+- D 0 - - - 0x010548 04:8538: 8D        .byte > _off010_8D87_05_staff_row_2   ; 
+- D 0 - - - 0x010549 04:8539: 8D        .byte > _off010_8D93_06_staff_row_3   ; 
+- D 0 - - - 0x01054A 04:853A: 8D        .byte > _off010_8D9F_07_staff_row_4   ; 
+- D 0 - - - 0x01054B 04:853B: 8D        .byte > _off010_8DAB_08_staff_row_5   ; 
+- D 0 - - - 0x01054C 04:853C: 8D        .byte > _off010_8DB7_09_staff_row_6   ; 
+- D 0 - - - 0x01054D 04:853D: 8D        .byte > _off010_8D45_0A_life_1   ; 
+- D 0 - - - 0x01054E 04:853E: 8D        .byte > _off010_8D45_0B_life_2   ; 
+- D 0 - - - 0x01054F 04:853F: 8D        .byte > _off010_8D45_0C_life_3   ; 
+- D 0 - - - 0x010550 04:8540: 8D        .byte > _off010_8D45_0D_life_4   ; 
+- D 0 - - - 0x010551 04:8541: 8D        .byte > _off010_8D45_0E_life_5   ; 
+- D 0 - - - 0x010552 04:8542: 8D        .byte > _off010_8D45_0F_life_6   ; 
+- D 0 - - - 0x010553 04:8543: 8D        .byte > _off010_8D45_10_life_7   ; 
+- D 0 - - - 0x010554 04:8544: 8D        .byte > _off010_8D45_11_life_8   ; 
+- D 0 - - - 0x010555 04:8545: 8B        .byte > _off010_8BD1_12_key_bit_0   ; 
+- D 0 - - - 0x010556 04:8546: 8B        .byte > _off010_8BD1_13_key_bit_1   ; 
+- D 0 - - - 0x010557 04:8547: 8B        .byte > _off010_8BD1_14_key_bit_2   ; 
+- D 0 - - - 0x010558 04:8548: 8B        .byte > _off010_8BD1_15_key_bit_3   ; 
+- D 0 - - - 0x010559 04:8549: AC        .byte > _off010_ACA8_16_item_hat   ; 
+- D 0 - - - 0x01055A 04:854A: AC        .byte > _off010_ACA8_17_item_hat   ; 
+- D 0 - - - 0x01055B 04:854B: AC        .byte > _off010_ACA8_18_item_hat   ; 
+- D 0 - - - 0x01055C 04:854C: AC        .byte > _off010_ACA8_19_item_hat   ; 
+- D 0 - - - 0x01055D 04:854D: AC        .byte > _off010_ACA8_1A_item_hat   ; 
+- D 0 - - - 0x01055E 04:854E: AC        .byte > _off010_ACA8_1B_item_hat   ; 
+- D 0 - - - 0x01055F 04:854F: AC        .byte > _off010_ACA8_1C_item_hat   ; 
+- D 0 - - - 0x010560 04:8550: AC        .byte > _off010_ACA8_1D_item_hat   ; 
+- D 0 - - - 0x010561 04:8551: AC        .byte > _off010_ACA8_1E_item_hat   ; 
+- D 0 - - - 0x010562 04:8552: AC        .byte > _off010_ACA8_1F_item_hat   ; 
+- D 0 - - - 0x010563 04:8553: AC        .byte > _off010_ACA8_20_item_hat   ; 
+- D 0 - - - 0x010564 04:8554: AC        .byte > _off010_ACA8_21_item_hat   ; 
+- D 0 - - - 0x010565 04:8555: AC        .byte > _off010_ACA8_22_item_hat   ; 
+- D 0 - - - 0x010566 04:8556: AC        .byte > _off010_ACA8_23_item_hat   ; 
+- - - - - - 0x010567 04:8557: AC        .byte > _off010_ACA8_24_item_hat   ; 
+- - - - - - 0x010568 04:8558: AC        .byte > _off010_ACA8_25_item_hat   ; 
+- D 0 - - - 0x010569 04:8559: AC        .byte > _off010_AC18_26_item_magic_boots   ; 
+- D 0 - - - 0x01056A 04:855A: AB        .byte > _off010_AB88_27_item_key   ; 
+- D 0 - - - 0x01056B 04:855B: AB        .byte > _off010_AB88_28_item_key   ; 
+- D 0 - - - 0x01056C 04:855C: AB        .byte > _off010_AB88_29_item_key   ; 
+- D 0 - - - 0x01056D 04:855D: AB        .byte > _off010_AB88_2A_item_key   ; 
+- D 0 - - - 0x01056E 04:855E: AD        .byte > _off010_ADC8_2B_item_staff_piece_a   ; 
+- D 0 - - - 0x01056F 04:855F: AE        .byte > _off010_AE58_2C_item_staff_piece_b   ; 
+- D 0 - - - 0x010570 04:8560: AE        .byte > _off010_AEE8_2D_item_staff_piece_c   ; 
+- D 0 - - - 0x010571 04:8561: AE        .byte > _off010_AEE8_2E_item_staff_piece_c   ; 
+- D 0 - - - 0x010572 04:8562: AE        .byte > _off010_AE58_2F_item_staff_piece_b   ; 
+- D 0 - - - 0x010573 04:8563: AD        .byte > _off010_ADC8_30_item_staff_piece_a   ; 
+- D 0 - - - 0x010574 04:8564: AD        .byte > _off010_AD38_31_item_potion   ; 
+- D 0 - - - 0x010575 04:8565: AD        .byte > _off010_AD38_32_item_potion   ; 
+- D 0 - - - 0x010576 04:8566: AD        .byte > _off010_AD38_33_item_potion   ; 
+- D 0 - - - 0x010577 04:8567: AD        .byte > _off010_AD38_34_item_potion   ; 
+- D 0 - - - 0x010578 04:8568: AD        .byte > _off010_AD38_35_item_potion   ; 
+- D 0 - - - 0x010579 04:8569: AD        .byte > _off010_AD38_36_item_potion   ; 
+- D 0 - - - 0x01057A 04:856A: AD        .byte > _off010_AD38_37_item_potion   ; 
+- D 0 - - - 0x01057B 04:856B: AD        .byte > _off010_AD38_38_item_potion   ; 
+- D 0 - - - 0x01057C 04:856C: AD        .byte > _off010_AD38_39_item_potion   ; 
+- D 0 - - - 0x01057D 04:856D: AD        .byte > _off010_AD38_3A_item_potion   ; 
+- D 0 - - - 0x01057E 04:856E: AD        .byte > _off010_AD38_3B_item_potion   ; 
+- D 0 - - - 0x01057F 04:856F: AD        .byte > _off010_AD38_3C_item_potion   ; 
+- D 0 - - - 0x010580 04:8570: AD        .byte > _off010_AD38_3D_item_potion   ; 
+- D 0 - - - 0x010581 04:8571: AD        .byte > _off010_AD38_3E_item_potion   ; 
+- D 0 - - - 0x010582 04:8572: AD        .byte > _off010_AD38_3F_item_potion   ; 
+- D 0 - - - 0x010583 04:8573: AD        .byte > _off010_AD38_40_item_potion   ; 
+- D 0 - - - 0x010584 04:8574: AF        .byte > _off010_AF78_41_item_credit   ; 
+- D 0 - - - 0x010585 04:8575: AF        .byte > _off010_AF78_42_item_credit   ; 
+- D 0 - - - 0x010586 04:8576: AF        .byte > _off010_AF78_43_item_credit   ; 
+- D 0 - - - 0x010587 04:8577: AF        .byte > _off010_AF78_44_item_credit   ; 
+- D 0 - - - 0x010588 04:8578: AF        .byte > _off010_AF78_45_item_credit   ; 
+- D 0 - - - 0x010589 04:8579: AF        .byte > _off010_AF78_46_item_credit   ; 
+- D 0 - - - 0x01058A 04:857A: AF        .byte > _off010_AF78_47_item_credit   ; 
+- D 0 - - - 0x01058B 04:857B: AF        .byte > _off010_AF78_48_item_credit   ; 
+- D 0 - - - 0x01058C 04:857C: B2        .byte > _off010_B2E8_49_presents_company   ; 
+- D 0 - - - 0x01058D 04:857D: B3        .byte > _off010_B318_4A_presents_word   ; 
 
 
 
@@ -1648,7 +1648,7 @@ tbl_897F_pause_chr:   ; tbl_895F_potion_bottle_chr continues here, up to 8990 (1
 
 
 
-_off010_8AAF_00:    ; reads 0A * 03 bytes (first 3 lines)
+_off010_8AAF_00_pause_10x3_at_2043:    ; reads 0A * 03 bytes (first 3 lines)
 tbl_8AAF_10x9_block_tiles:   ; reads 5Ah (90) bytes (all 9 lines)
 - D 0 - I - 0x010ABF 04:8AAF: 0B        .byte $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14   ; 
 - D 0 - I - 0x010AC9 04:8AB9: 15        .byte $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E   ; 
@@ -1781,10 +1781,10 @@ tbl_8B6D_stats_text:   ; 64h (100) bytes
 
 
 
-_off010_8BD1_12:
-_off010_8BD1_13:
-_off010_8BD1_14:
-_off010_8BD1_15:
+_off010_8BD1_12_key_bit_0:
+_off010_8BD1_13_key_bit_1:
+_off010_8BD1_14_key_bit_2:
+_off010_8BD1_15_key_bit_3:
 - D 0 - I - 0x010BE1 04:8BD1: 65        .byte $65, $6B, $6C   ; 
 - D 0 - I - 0x010BE4 04:8BD4: 65        .byte $65, $6D, $6E   ; 
 - D 0 - I - 0x010BE7 04:8BD7: 6F        .byte $6F, $70, $65   ; 
@@ -1795,7 +1795,7 @@ _off010_8BD1_15:
 
 
 
-_off010_8BDD_01:
+_off010_8BDD_01_pause_12x25_at_2051:
 - D 0 - I - 0x010BED 04:8BDD: 61        .byte $61, $62, $62, $62, $62, $62, $62, $62, $62, $62, $62, $63   ; 
 - D 0 - I - 0x010BF9 04:8BE9: 64        .byte $64, $65, $65, $65, $66, $67, $68, $69, $65, $65, $65, $6A   ; 
 - D 0 - I - 0x010C05 04:8BF5: 64        .byte $64, $65, $65, $65, $65, $65, $65, $65, $65, $65, $65, $6A   ; 
@@ -1824,7 +1824,7 @@ _off010_8BDD_01:
 
 
 
-_off010_8D09_02:
+_off010_8D09_02_pause_10x6_at_22A3:
 - D 0 - I - 0x010D19 04:8D09: 61        .byte $61, $62, $62, $62, $62, $62, $62, $62, $62, $63   ; 
 - D 0 - I - 0x010D23 04:8D13: 64        .byte $64, $65, $65, $65, $65, $65, $65, $65, $65, $6A   ; 
 - D 0 - I - 0x010D2D 04:8D1D: 64        .byte $64, $65, $65, $65, $65, $65, $65, $65, $65, $6A   ; 
@@ -1834,20 +1834,20 @@ _off010_8D09_02:
 
 
 
-_off010_8D45_0A:
-_off010_8D45_0B:
-_off010_8D45_0C:
-_off010_8D45_0D:
-_off010_8D45_0E:
-_off010_8D45_0F:
-_off010_8D45_10:
-_off010_8D45_11:
+_off010_8D45_0A_life_1:
+_off010_8D45_0B_life_2:
+_off010_8D45_0C_life_3:
+_off010_8D45_0D_life_4:
+_off010_8D45_0E_life_5:
+_off010_8D45_0F_life_6:
+_off010_8D45_10_life_7:
+_off010_8D45_11_life_8:
 - D 0 - I - 0x010D55 04:8D45: 81        .byte $81, $82   ; 
 - D 0 - I - 0x010D57 04:8D47: 83        .byte $83, $84   ; 
 
 
 
-_off010_8D49_03:
+_off010_8D49_03_staff_empty:
 - D 0 - I - 0x010D59 04:8D49: 85        .byte $85, $86   ; 
 - D 0 - I - 0x010D5B 04:8D4B: 87        .byte $87, $88   ; 
 - D 0 - I - 0x010D5D 04:8D4D: 87        .byte $87, $89   ; 
@@ -1876,7 +1876,7 @@ _off010_8D49_03:
 
 
 
-_off010_8D7B_04:
+_off010_8D7B_04_staff_row_1:
 - D 0 - I - 0x010D8B 04:8D7B: 9C        .byte $9C, $9D   ; 
 - D 0 - I - 0x010D8D 04:8D7D: 9E        .byte $9E, $9F   ; 
 - D 0 - I - 0x010D8F 04:8D7F: A0        .byte $A0, $A1   ; 
@@ -1886,7 +1886,7 @@ _off010_8D7B_04:
 
 
 
-_off010_8D87_05:
+_off010_8D87_05_staff_row_2:
 - D 0 - I - 0x010D97 04:8D87: A4        .byte $A4, $A5   ; 
 - D 0 - I - 0x010D99 04:8D89: A6        .byte $A6, $A7   ; 
 - D 0 - I - 0x010D9B 04:8D8B: A8        .byte $A8, $A9   ; 
@@ -1896,7 +1896,7 @@ _off010_8D87_05:
 
 
 
-_off010_8D93_06:
+_off010_8D93_06_staff_row_3:
 - D 0 - I - 0x010DA3 04:8D93: A4        .byte $A4, $A5   ; 
 - D 0 - I - 0x010DA5 04:8D95: AC        .byte $AC, $AD   ; 
 - D 0 - I - 0x010DA7 04:8D97: AE        .byte $AE, $AF   ; 
@@ -1906,7 +1906,7 @@ _off010_8D93_06:
 
 
 
-_off010_8D9F_07:
+_off010_8D9F_07_staff_row_4:
 - D 0 - I - 0x010DAF 04:8D9F: B6        .byte $B6, $B7   ; 
 - D 0 - I - 0x010DB1 04:8DA1: B4        .byte $B4, $B5   ; 
 - D 0 - I - 0x010DB3 04:8DA3: A4        .byte $A4, $A5   ; 
@@ -1916,7 +1916,7 @@ _off010_8D9F_07:
 
 
 
-_off010_8DAB_08:
+_off010_8DAB_08_staff_row_5:
 - D 0 - I - 0x010DBB 04:8DAB: B8        .byte $B8, $B9   ; 
 - D 0 - I - 0x010DBD 04:8DAD: BA        .byte $BA, $BB   ; 
 - D 0 - I - 0x010DBF 04:8DAF: AA        .byte $AA, $AB   ; 
@@ -1926,7 +1926,7 @@ _off010_8DAB_08:
 
 
 
-_off010_8DB7_09:
+_off010_8DB7_09_staff_row_6:
 - D 0 - I - 0x010DC7 04:8DB7: BE        .byte $BE, $BF   ; 
 - D 0 - I - 0x010DC9 04:8DB9: 9E        .byte $9E, $9F   ; 
 - D 0 - I - 0x010DCB 04:8DBB: A0        .byte $A0, $A1   ; 
@@ -2135,25 +2135,25 @@ C D 1 - I - 0x012644 04:A634: 60        RTS
 
 
 tbl_A635_title_credits_lo:
-- D 1 - I - 0x012645 04:A635: 3D        .byte < _off012_A63D_00   ; removed page, unused
-- D 1 - I - 0x012646 04:A636: 3D        .byte < _off012_A63D_01   ; page 2
-- D 1 - I - 0x012647 04:A637: E8        .byte < _off012_A6E8_02   ; page 1
-- D 1 - I - 0x012648 04:A638: 86        .byte < _off012_A786_03   ; removed page, unused
+- D 1 - I - 0x012645 04:A635: 3D        .byte < _off012_A63D_00_unused_page_2   ; removed page, unused
+- D 1 - I - 0x012646 04:A636: 3D        .byte < _off012_A63D_01_page_2   ; page 2
+- D 1 - I - 0x012647 04:A637: E8        .byte < _off012_A6E8_02_page_1   ; page 1
+- D 1 - I - 0x012648 04:A638: 86        .byte < _off012_A786_03_unused_page_3   ; removed page, unused
 
 
 
 tbl_A639_title_credits_hi:
-- D 1 - I - 0x012649 04:A639: A6        .byte > _off012_A63D_00   ; see above
-- D 1 - I - 0x01264A 04:A63A: A6        .byte > _off012_A63D_01   ; 
-- D 1 - I - 0x01264B 04:A63B: A6        .byte > _off012_A6E8_02   ; 
-- D 1 - I - 0x01264C 04:A63C: A7        .byte > _off012_A786_03   ; 
+- D 1 - I - 0x012649 04:A639: A6        .byte > _off012_A63D_00_unused_page_2   ; see above
+- D 1 - I - 0x01264A 04:A63A: A6        .byte > _off012_A63D_01_page_2   ; 
+- D 1 - I - 0x01264B 04:A63B: A6        .byte > _off012_A6E8_02_page_1   ; 
+- D 1 - I - 0x01264C 04:A63C: A7        .byte > _off012_A786_03_unused_page_3   ; 
 
 
 
 ; title credits text page 2
-_off012_A63D_00:
+_off012_A63D_00_unused_page_2:
 ; removed page
-_off012_A63D_01:
+_off012_A63D_01_page_2:
 - D 1 - I - 0x01264D 04:A63D: FE        .byte $FE   ; line break
 - D 1 - I - 0x01264E 04:A63E: C4 21     .word $21C4    ; position
 ; Programmed by Mike Webb
@@ -2202,7 +2202,7 @@ _off012_A63D_01:
 
 ; title credits page 1
 
-_off012_A6E8_02:
+_off012_A6E8_02_page_1:
 - D 1 - I - 0x0126F8 04:A6E8: FE        .byte $FE   ; next
 - D 1 - I - 0x0126F9 04:A6E9: C6 21     .word $21C6 ; position
 ; CSG Imagesoft Inc.
@@ -2251,7 +2251,7 @@ _off012_A6E8_02:
 
 
 
-_off012_A786_03:    ; bzk bug   
+_off012_A786_03_unused_page_3:    ; bzk bug   
 ; unused, removed third page
 ; because of this sometimes on some emulators there is 1 frame odd flash
 ofs_out_0x012796_1C_draw_game_over_text:
@@ -2441,118 +2441,118 @@ C D 1 - I - 0x0128EB 04:A8DB: 60        RTS
 
 
 tbl_A8DC_item_bg_data_lo:
-- D 1 - I - 0x0128EC 04:A8DC: 61        .byte < _off014_AA61_00   ; 
-- D 1 - I - 0x0128ED 04:A8DD: 61        .byte < _off014_AA61_01   ; 
-- D 1 - I - 0x0128EE 04:A8DE: 61        .byte < _off014_AA61_02   ; 
-- D 1 - I - 0x0128EF 04:A8DF: 61        .byte < _off014_AA61_03   ; 
-- D 1 - I - 0x0128F0 04:A8E0: 61        .byte < _off014_AA61_04   ; 
-- D 1 - I - 0x0128F1 04:A8E1: 61        .byte < _off014_AA61_05   ; 
-- D 1 - I - 0x0128F2 04:A8E2: 61        .byte < _off014_AA61_06   ; 
-- D 1 - I - 0x0128F3 04:A8E3: 61        .byte < _off014_AA61_07   ; 
-- D 1 - I - 0x0128F4 04:A8E4: 61        .byte < _off014_AA61_08   ; 
-- D 1 - I - 0x0128F5 04:A8E5: 61        .byte < _off014_AA61_09   ; 
-- D 1 - I - 0x0128F6 04:A8E6: 61        .byte < _off014_AA61_0A   ; 
-- D 1 - I - 0x0128F7 04:A8E7: 61        .byte < _off014_AA61_0B   ; 
-- D 1 - I - 0x0128F8 04:A8E8: 61        .byte < _off014_AA61_0C   ; 
-- D 1 - I - 0x0128F9 04:A8E9: 61        .byte < _off014_AA61_0D   ; 
-- D 1 - I - 0x0128FA 04:A8EA: 61        .byte < _off014_AA61_0E   ; 
-- D 1 - I - 0x0128FB 04:A8EB: 61        .byte < _off014_AA61_0F   ; 
-- D 1 - I - 0x0128FC 04:A8EC: 0F        .byte < _off014_AA0F_10   ; 
-- D 1 - I - 0x0128FD 04:A8ED: E6        .byte < _off014_A9E6_11   ; 
-- D 1 - I - 0x0128FE 04:A8EE: E6        .byte < _off014_A9E6_12   ; 
-- D 1 - I - 0x0128FF 04:A8EF: E6        .byte < _off014_A9E6_13   ; 
-- D 1 - I - 0x012900 04:A8F0: E6        .byte < _off014_A9E6_14   ; 
-- D 1 - I - 0x012901 04:A8F1: 38        .byte < _off014_AA38_15   ; 
-- D 1 - I - 0x012902 04:A8F2: 38        .byte < _off014_AA38_16   ; 
-- D 1 - I - 0x012903 04:A8F3: 38        .byte < _off014_AA38_17   ; 
-- D 1 - I - 0x012904 04:A8F4: 38        .byte < _off014_AA38_18   ; 
-- D 1 - I - 0x012905 04:A8F5: 38        .byte < _off014_AA38_19   ; 
-- D 1 - I - 0x012906 04:A8F6: 38        .byte < _off014_AA38_1A   ; 
-- D 1 - I - 0x012907 04:A8F7: 6B        .byte < _off014_A96B_1B   ; 
-- D 1 - I - 0x012908 04:A8F8: BD        .byte < _off014_A9BD_1C   ; 
-- D 1 - I - 0x012909 04:A8F9: 42        .byte < _off014_A942_1D   ; 
-- D 1 - I - 0x01290A 04:A8FA: BD        .byte < _off014_A9BD_1E   ; 
-- D 1 - I - 0x01290B 04:A8FB: BD        .byte < _off014_A9BD_1F   ; 
-- D 1 - I - 0x01290C 04:A8FC: 94        .byte < _off014_A994_20   ; 
-- D 1 - I - 0x01290D 04:A8FD: BD        .byte < _off014_A9BD_21   ; 
-- D 1 - I - 0x01290E 04:A8FE: 6B        .byte < _off014_A96B_22   ; 
-- D 1 - I - 0x01290F 04:A8FF: BD        .byte < _off014_A9BD_23   ; 
-- D 1 - I - 0x012910 04:A900: 6B        .byte < _off014_A96B_24   ; 
-- D 1 - I - 0x012911 04:A901: 94        .byte < _off014_A994_25   ; 
-- D 1 - I - 0x012912 04:A902: 6B        .byte < _off014_A96B_26   ; 
-- D 1 - I - 0x012913 04:A903: 42        .byte < _off014_A942_27   ; 
-- D 1 - I - 0x012914 04:A904: 6B        .byte < _off014_A96B_28   ; 
-- D 1 - I - 0x012915 04:A905: 94        .byte < _off014_A994_29   ; 
-- D 1 - I - 0x012916 04:A906: 6B        .byte < _off014_A96B_2A   ; 
-- D 1 - I - 0x012917 04:A907: 61        .byte < _off014_AA61_2B   ; 
-- D 1 - I - 0x012918 04:A908: 61        .byte < _off014_AA61_2C   ; 
-- D 1 - I - 0x012919 04:A909: 61        .byte < _off014_AA61_2D   ; 
-- D 1 - I - 0x01291A 04:A90A: 61        .byte < _off014_AA61_2E   ; 
-- D 1 - I - 0x01291B 04:A90B: 61        .byte < _off014_AA61_2F   ; 
-- D 1 - I - 0x01291C 04:A90C: 61        .byte < _off014_AA61_30   ; 
-- D 1 - I - 0x01291D 04:A90D: 61        .byte < _off014_AA61_31   ; 
-- D 1 - I - 0x01291E 04:A90E: 61        .byte < _off014_AA61_32   ; 
+- D 1 - I - 0x0128EC 04:A8DC: 61        .byte < _off014_AA61_00_extra_life_or_credit   ; 
+- D 1 - I - 0x0128ED 04:A8DD: 61        .byte < _off014_AA61_01_extra_life_or_credit   ; 
+- D 1 - I - 0x0128EE 04:A8DE: 61        .byte < _off014_AA61_02_extra_life_or_credit   ; 
+- D 1 - I - 0x0128EF 04:A8DF: 61        .byte < _off014_AA61_03_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F0 04:A8E0: 61        .byte < _off014_AA61_04_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F1 04:A8E1: 61        .byte < _off014_AA61_05_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F2 04:A8E2: 61        .byte < _off014_AA61_06_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F3 04:A8E3: 61        .byte < _off014_AA61_07_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F4 04:A8E4: 61        .byte < _off014_AA61_08_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F5 04:A8E5: 61        .byte < _off014_AA61_09_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F6 04:A8E6: 61        .byte < _off014_AA61_0A_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F7 04:A8E7: 61        .byte < _off014_AA61_0B_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F8 04:A8E8: 61        .byte < _off014_AA61_0C_extra_life_or_credit   ; 
+- D 1 - I - 0x0128F9 04:A8E9: 61        .byte < _off014_AA61_0D_extra_life_or_credit   ; 
+- D 1 - I - 0x0128FA 04:A8EA: 61        .byte < _off014_AA61_0E_extra_life_or_credit   ; 
+- D 1 - I - 0x0128FB 04:A8EB: 61        .byte < _off014_AA61_0F_extra_life_or_credit   ; 
+- D 1 - I - 0x0128FC 04:A8EC: 0F        .byte < _off014_AA0F_10_magic_boots   ; 
+- D 1 - I - 0x0128FD 04:A8ED: E6        .byte < _off014_A9E6_11_key   ; 
+- D 1 - I - 0x0128FE 04:A8EE: E6        .byte < _off014_A9E6_12_key   ; 
+- D 1 - I - 0x0128FF 04:A8EF: E6        .byte < _off014_A9E6_13_key   ; 
+- D 1 - I - 0x012900 04:A8F0: E6        .byte < _off014_A9E6_14_key   ; 
+- D 1 - I - 0x012901 04:A8F1: 38        .byte < _off014_AA38_15_staff_piece   ; 
+- D 1 - I - 0x012902 04:A8F2: 38        .byte < _off014_AA38_16_staff_piece   ; 
+- D 1 - I - 0x012903 04:A8F3: 38        .byte < _off014_AA38_17_staff_piece   ; 
+- D 1 - I - 0x012904 04:A8F4: 38        .byte < _off014_AA38_18_staff_piece   ; 
+- D 1 - I - 0x012905 04:A8F5: 38        .byte < _off014_AA38_19_staff_piece   ; 
+- D 1 - I - 0x012906 04:A8F6: 38        .byte < _off014_AA38_1A_staff_piece   ; 
+- D 1 - I - 0x012907 04:A8F7: 6B        .byte < _off014_A96B_1B_yellow_potion   ; 
+- D 1 - I - 0x012908 04:A8F8: BD        .byte < _off014_A9BD_1C_blue_potion   ; 
+- D 1 - I - 0x012909 04:A8F9: 42        .byte < _off014_A942_1D_green_potion   ; 
+- D 1 - I - 0x01290A 04:A8FA: BD        .byte < _off014_A9BD_1E_blue_potion   ; 
+- D 1 - I - 0x01290B 04:A8FB: BD        .byte < _off014_A9BD_1F_blue_potion   ; 
+- D 1 - I - 0x01290C 04:A8FC: 94        .byte < _off014_A994_20_purple_potion   ; 
+- D 1 - I - 0x01290D 04:A8FD: BD        .byte < _off014_A9BD_21_blue_potion   ; 
+- D 1 - I - 0x01290E 04:A8FE: 6B        .byte < _off014_A96B_22_yellow_potion   ; 
+- D 1 - I - 0x01290F 04:A8FF: BD        .byte < _off014_A9BD_23_blue_potion   ; 
+- D 1 - I - 0x012910 04:A900: 6B        .byte < _off014_A96B_24_yellow_potion   ; 
+- D 1 - I - 0x012911 04:A901: 94        .byte < _off014_A994_25_purple_potion   ; 
+- D 1 - I - 0x012912 04:A902: 6B        .byte < _off014_A96B_26_yellow_potion   ; 
+- D 1 - I - 0x012913 04:A903: 42        .byte < _off014_A942_27_green_potion   ; 
+- D 1 - I - 0x012914 04:A904: 6B        .byte < _off014_A96B_28_yellow_potion   ; 
+- D 1 - I - 0x012915 04:A905: 94        .byte < _off014_A994_29_purple_potion   ; 
+- D 1 - I - 0x012916 04:A906: 6B        .byte < _off014_A96B_2A_yellow_potion   ; 
+- D 1 - I - 0x012917 04:A907: 61        .byte < _off014_AA61_2B_extra_life_or_credit   ; 
+- D 1 - I - 0x012918 04:A908: 61        .byte < _off014_AA61_2C_extra_life_or_credit   ; 
+- D 1 - I - 0x012919 04:A909: 61        .byte < _off014_AA61_2D_extra_life_or_credit   ; 
+- D 1 - I - 0x01291A 04:A90A: 61        .byte < _off014_AA61_2E_extra_life_or_credit   ; 
+- D 1 - I - 0x01291B 04:A90B: 61        .byte < _off014_AA61_2F_extra_life_or_credit   ; 
+- D 1 - I - 0x01291C 04:A90C: 61        .byte < _off014_AA61_30_extra_life_or_credit   ; 
+- D 1 - I - 0x01291D 04:A90D: 61        .byte < _off014_AA61_31_extra_life_or_credit   ; 
+- D 1 - I - 0x01291E 04:A90E: 61        .byte < _off014_AA61_32_extra_life_or_credit   ; 
 
 
 
 tbl_A90F_item_bg_data_hi:
-- D 1 - I - 0x01291F 04:A90F: AA        .byte > _off014_AA61_00   ; 
-- D 1 - I - 0x012920 04:A910: AA        .byte > _off014_AA61_01   ; 
-- D 1 - I - 0x012921 04:A911: AA        .byte > _off014_AA61_02   ; 
-- D 1 - I - 0x012922 04:A912: AA        .byte > _off014_AA61_03   ; 
-- D 1 - I - 0x012923 04:A913: AA        .byte > _off014_AA61_04   ; 
-- D 1 - I - 0x012924 04:A914: AA        .byte > _off014_AA61_05   ; 
-- D 1 - I - 0x012925 04:A915: AA        .byte > _off014_AA61_06   ; 
-- D 1 - I - 0x012926 04:A916: AA        .byte > _off014_AA61_07   ; 
-- D 1 - I - 0x012927 04:A917: AA        .byte > _off014_AA61_08   ; 
-- D 1 - I - 0x012928 04:A918: AA        .byte > _off014_AA61_09   ; 
-- D 1 - I - 0x012929 04:A919: AA        .byte > _off014_AA61_0A   ; 
-- D 1 - I - 0x01292A 04:A91A: AA        .byte > _off014_AA61_0B   ; 
-- D 1 - I - 0x01292B 04:A91B: AA        .byte > _off014_AA61_0C   ; 
-- D 1 - I - 0x01292C 04:A91C: AA        .byte > _off014_AA61_0D   ; 
-- D 1 - I - 0x01292D 04:A91D: AA        .byte > _off014_AA61_0E   ; 
-- D 1 - I - 0x01292E 04:A91E: AA        .byte > _off014_AA61_0F   ; 
-- D 1 - I - 0x01292F 04:A91F: AA        .byte > _off014_AA0F_10   ; 
-- D 1 - I - 0x012930 04:A920: A9        .byte > _off014_A9E6_11   ; 
-- D 1 - I - 0x012931 04:A921: A9        .byte > _off014_A9E6_12   ; 
-- D 1 - I - 0x012932 04:A922: A9        .byte > _off014_A9E6_13   ; 
-- D 1 - I - 0x012933 04:A923: A9        .byte > _off014_A9E6_14   ; 
-- D 1 - I - 0x012934 04:A924: AA        .byte > _off014_AA38_15   ; 
-- D 1 - I - 0x012935 04:A925: AA        .byte > _off014_AA38_16   ; 
-- D 1 - I - 0x012936 04:A926: AA        .byte > _off014_AA38_17   ; 
-- D 1 - I - 0x012937 04:A927: AA        .byte > _off014_AA38_18   ; 
-- D 1 - I - 0x012938 04:A928: AA        .byte > _off014_AA38_19   ; 
-- D 1 - I - 0x012939 04:A929: AA        .byte > _off014_AA38_1A   ; 
-- D 1 - I - 0x01293A 04:A92A: A9        .byte > _off014_A96B_1B   ; 
-- D 1 - I - 0x01293B 04:A92B: A9        .byte > _off014_A9BD_1C   ; 
-- D 1 - I - 0x01293C 04:A92C: A9        .byte > _off014_A942_1D   ; 
-- D 1 - I - 0x01293D 04:A92D: A9        .byte > _off014_A9BD_1E   ; 
-- D 1 - I - 0x01293E 04:A92E: A9        .byte > _off014_A9BD_1F   ; 
-- D 1 - I - 0x01293F 04:A92F: A9        .byte > _off014_A994_20   ; 
-- D 1 - I - 0x012940 04:A930: A9        .byte > _off014_A9BD_21   ; 
-- D 1 - I - 0x012941 04:A931: A9        .byte > _off014_A96B_22   ; 
-- D 1 - I - 0x012942 04:A932: A9        .byte > _off014_A9BD_23   ; 
-- D 1 - I - 0x012943 04:A933: A9        .byte > _off014_A96B_24   ; 
-- D 1 - I - 0x012944 04:A934: A9        .byte > _off014_A994_25   ; 
-- D 1 - I - 0x012945 04:A935: A9        .byte > _off014_A96B_26   ; 
-- D 1 - I - 0x012946 04:A936: A9        .byte > _off014_A942_27   ; 
-- D 1 - I - 0x012947 04:A937: A9        .byte > _off014_A96B_28   ; 
-- D 1 - I - 0x012948 04:A938: A9        .byte > _off014_A994_29   ; 
-- D 1 - I - 0x012949 04:A939: A9        .byte > _off014_A96B_2A   ; 
-- D 1 - I - 0x01294A 04:A93A: AA        .byte > _off014_AA61_2B   ; 
-- D 1 - I - 0x01294B 04:A93B: AA        .byte > _off014_AA61_2C   ; 
-- D 1 - I - 0x01294C 04:A93C: AA        .byte > _off014_AA61_2D   ; 
-- D 1 - I - 0x01294D 04:A93D: AA        .byte > _off014_AA61_2E   ; 
-- D 1 - I - 0x01294E 04:A93E: AA        .byte > _off014_AA61_2F   ; 
-- D 1 - I - 0x01294F 04:A93F: AA        .byte > _off014_AA61_30   ; 
-- D 1 - I - 0x012950 04:A940: AA        .byte > _off014_AA61_31   ; 
-- D 1 - I - 0x012951 04:A941: AA        .byte > _off014_AA61_32   ; 
+- D 1 - I - 0x01291F 04:A90F: AA        .byte > _off014_AA61_00_extra_life_or_credit   ; 
+- D 1 - I - 0x012920 04:A910: AA        .byte > _off014_AA61_01_extra_life_or_credit   ; 
+- D 1 - I - 0x012921 04:A911: AA        .byte > _off014_AA61_02_extra_life_or_credit   ; 
+- D 1 - I - 0x012922 04:A912: AA        .byte > _off014_AA61_03_extra_life_or_credit   ; 
+- D 1 - I - 0x012923 04:A913: AA        .byte > _off014_AA61_04_extra_life_or_credit   ; 
+- D 1 - I - 0x012924 04:A914: AA        .byte > _off014_AA61_05_extra_life_or_credit   ; 
+- D 1 - I - 0x012925 04:A915: AA        .byte > _off014_AA61_06_extra_life_or_credit   ; 
+- D 1 - I - 0x012926 04:A916: AA        .byte > _off014_AA61_07_extra_life_or_credit   ; 
+- D 1 - I - 0x012927 04:A917: AA        .byte > _off014_AA61_08_extra_life_or_credit   ; 
+- D 1 - I - 0x012928 04:A918: AA        .byte > _off014_AA61_09_extra_life_or_credit   ; 
+- D 1 - I - 0x012929 04:A919: AA        .byte > _off014_AA61_0A_extra_life_or_credit   ; 
+- D 1 - I - 0x01292A 04:A91A: AA        .byte > _off014_AA61_0B_extra_life_or_credit   ; 
+- D 1 - I - 0x01292B 04:A91B: AA        .byte > _off014_AA61_0C_extra_life_or_credit   ; 
+- D 1 - I - 0x01292C 04:A91C: AA        .byte > _off014_AA61_0D_extra_life_or_credit   ; 
+- D 1 - I - 0x01292D 04:A91D: AA        .byte > _off014_AA61_0E_extra_life_or_credit   ; 
+- D 1 - I - 0x01292E 04:A91E: AA        .byte > _off014_AA61_0F_extra_life_or_credit   ; 
+- D 1 - I - 0x01292F 04:A91F: AA        .byte > _off014_AA0F_10_magic_boots   ; 
+- D 1 - I - 0x012930 04:A920: A9        .byte > _off014_A9E6_11_key   ; 
+- D 1 - I - 0x012931 04:A921: A9        .byte > _off014_A9E6_12_key   ; 
+- D 1 - I - 0x012932 04:A922: A9        .byte > _off014_A9E6_13_key   ; 
+- D 1 - I - 0x012933 04:A923: A9        .byte > _off014_A9E6_14_key   ; 
+- D 1 - I - 0x012934 04:A924: AA        .byte > _off014_AA38_15_staff_piece   ; 
+- D 1 - I - 0x012935 04:A925: AA        .byte > _off014_AA38_16_staff_piece   ; 
+- D 1 - I - 0x012936 04:A926: AA        .byte > _off014_AA38_17_staff_piece   ; 
+- D 1 - I - 0x012937 04:A927: AA        .byte > _off014_AA38_18_staff_piece   ; 
+- D 1 - I - 0x012938 04:A928: AA        .byte > _off014_AA38_19_staff_piece   ; 
+- D 1 - I - 0x012939 04:A929: AA        .byte > _off014_AA38_1A_staff_piece   ; 
+- D 1 - I - 0x01293A 04:A92A: A9        .byte > _off014_A96B_1B_yellow_potion   ; 
+- D 1 - I - 0x01293B 04:A92B: A9        .byte > _off014_A9BD_1C_blue_potion   ; 
+- D 1 - I - 0x01293C 04:A92C: A9        .byte > _off014_A942_1D_green_potion   ; 
+- D 1 - I - 0x01293D 04:A92D: A9        .byte > _off014_A9BD_1E_blue_potion   ; 
+- D 1 - I - 0x01293E 04:A92E: A9        .byte > _off014_A9BD_1F_blue_potion   ; 
+- D 1 - I - 0x01293F 04:A92F: A9        .byte > _off014_A994_20_purple_potion   ; 
+- D 1 - I - 0x012940 04:A930: A9        .byte > _off014_A9BD_21_blue_potion   ; 
+- D 1 - I - 0x012941 04:A931: A9        .byte > _off014_A96B_22_yellow_potion   ; 
+- D 1 - I - 0x012942 04:A932: A9        .byte > _off014_A9BD_23_blue_potion   ; 
+- D 1 - I - 0x012943 04:A933: A9        .byte > _off014_A96B_24_yellow_potion   ; 
+- D 1 - I - 0x012944 04:A934: A9        .byte > _off014_A994_25_purple_potion   ; 
+- D 1 - I - 0x012945 04:A935: A9        .byte > _off014_A96B_26_yellow_potion   ; 
+- D 1 - I - 0x012946 04:A936: A9        .byte > _off014_A942_27_green_potion   ; 
+- D 1 - I - 0x012947 04:A937: A9        .byte > _off014_A96B_28_yellow_potion   ; 
+- D 1 - I - 0x012948 04:A938: A9        .byte > _off014_A994_29_purple_potion   ; 
+- D 1 - I - 0x012949 04:A939: A9        .byte > _off014_A96B_2A_yellow_potion   ; 
+- D 1 - I - 0x01294A 04:A93A: AA        .byte > _off014_AA61_2B_extra_life_or_credit   ; 
+- D 1 - I - 0x01294B 04:A93B: AA        .byte > _off014_AA61_2C_extra_life_or_credit   ; 
+- D 1 - I - 0x01294C 04:A93C: AA        .byte > _off014_AA61_2D_extra_life_or_credit   ; 
+- D 1 - I - 0x01294D 04:A93D: AA        .byte > _off014_AA61_2E_extra_life_or_credit   ; 
+- D 1 - I - 0x01294E 04:A93E: AA        .byte > _off014_AA61_2F_extra_life_or_credit   ; 
+- D 1 - I - 0x01294F 04:A93F: AA        .byte > _off014_AA61_30_extra_life_or_credit   ; 
+- D 1 - I - 0x012950 04:A940: AA        .byte > _off014_AA61_31_extra_life_or_credit   ; 
+- D 1 - I - 0x012951 04:A941: AA        .byte > _off014_AA61_32_extra_life_or_credit   ; 
 
 ; "big picture" item pickup graphics attributes and palettes
 
 ; Green potions big picture
-_off014_A942_1D:
-_off014_A942_27:
+_off014_A942_1D_green_potion:
+_off014_A942_27_green_potion:
 ; attributes
 - D 1 - I - 0x012952 04:A942: 00        .byte $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x012957 04:A947: 00        .byte $00, $00, $00, $00, $00   ; 
@@ -2567,12 +2567,12 @@ _off014_A942_27:
 
 
 ; yellow potion big picture
-_off014_A96B_1B:
-_off014_A96B_22:
-_off014_A96B_24:
-_off014_A96B_26:
-_off014_A96B_28:
-_off014_A96B_2A:
+_off014_A96B_1B_yellow_potion:
+_off014_A96B_22_yellow_potion:
+_off014_A96B_24_yellow_potion:
+_off014_A96B_26_yellow_potion:
+_off014_A96B_28_yellow_potion:
+_off014_A96B_2A_yellow_potion:
 ; attributes
 - D 1 - I - 0x01297B 04:A96B: 00        .byte $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x012980 04:A970: 00        .byte $00, $00, $00, $00, $00   ; 
@@ -2587,9 +2587,9 @@ _off014_A96B_2A:
 
 
 ; purple potion big picture
-_off014_A994_20:
-_off014_A994_25:
-_off014_A994_29:
+_off014_A994_20_purple_potion:
+_off014_A994_25_purple_potion:
+_off014_A994_29_purple_potion:
 ; attributes
 - D 1 - I - 0x0129A4 04:A994: 00        .byte $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x0129A9 04:A999: 00        .byte $00, $00, $00, $00, $00   ; 
@@ -2604,11 +2604,11 @@ _off014_A994_29:
 
 
 ; blue potion big picture
-_off014_A9BD_1C:
-_off014_A9BD_1E:
-_off014_A9BD_1F:
-_off014_A9BD_21:
-_off014_A9BD_23:
+_off014_A9BD_1C_blue_potion:
+_off014_A9BD_1E_blue_potion:
+_off014_A9BD_1F_blue_potion:
+_off014_A9BD_21_blue_potion:
+_off014_A9BD_23_blue_potion:
 ; attributes
 - D 1 - I - 0x0129CD 04:A9BD: 00        .byte $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x0129D2 04:A9C2: 00        .byte $00, $00, $00, $00, $00   ; 
@@ -2623,10 +2623,10 @@ _off014_A9BD_23:
 
 
 ; key big picture
-_off014_A9E6_11:
-_off014_A9E6_12:
-_off014_A9E6_13:
-_off014_A9E6_14:
+_off014_A9E6_11_key:
+_off014_A9E6_12_key:
+_off014_A9E6_13_key:
+_off014_A9E6_14_key:
 ; attributes
 - D 1 - I - 0x0129F6 04:A9E6: 00        .byte $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x0129FB 04:A9EB: 00        .byte $00, $00, $00, $00, $00   ; 
@@ -2641,7 +2641,7 @@ _off014_A9E6_14:
 
 
 ; magic boots big picture
-_off014_AA0F_10:
+_off014_AA0F_10_magic_boots:
 ; attributes
 - D 1 - I - 0x012A1F 04:AA0F: 00        .byte $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x012A24 04:AA14: 00        .byte $00, $00, $00, $00, $00   ; 
@@ -2656,12 +2656,12 @@ _off014_AA0F_10:
 
 
 ; staff piece big picture
-_off014_AA38_15:
-_off014_AA38_16:
-_off014_AA38_17:
-_off014_AA38_18:
-_off014_AA38_19:
-_off014_AA38_1A:
+_off014_AA38_15_staff_piece:
+_off014_AA38_16_staff_piece:
+_off014_AA38_17_staff_piece:
+_off014_AA38_18_staff_piece:
+_off014_AA38_19_staff_piece:
+_off014_AA38_1A_staff_piece:
 ; attributes
 - D 1 - I - 0x012A48 04:AA38: 00        .byte $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x012A4D 04:AA3D: 00        .byte $00, $00, $00, $00, $00   ; 
@@ -2676,30 +2676,30 @@ _off014_AA38_1A:
 
 
 ; hat & credit big picture
-_off014_AA61_00:
-_off014_AA61_01:
-_off014_AA61_02:
-_off014_AA61_03:
-_off014_AA61_04:
-_off014_AA61_05:
-_off014_AA61_06:
-_off014_AA61_07:
-_off014_AA61_08:
-_off014_AA61_09:
-_off014_AA61_0A:
-_off014_AA61_0B:
-_off014_AA61_0C:
-_off014_AA61_0D:
-_off014_AA61_0E:
-_off014_AA61_0F:
-_off014_AA61_2B:
-_off014_AA61_2C:
-_off014_AA61_2D:
-_off014_AA61_2E:
-_off014_AA61_2F:
-_off014_AA61_30:
-_off014_AA61_31:
-_off014_AA61_32:
+_off014_AA61_00_extra_life_or_credit:
+_off014_AA61_01_extra_life_or_credit:
+_off014_AA61_02_extra_life_or_credit:
+_off014_AA61_03_extra_life_or_credit:
+_off014_AA61_04_extra_life_or_credit:
+_off014_AA61_05_extra_life_or_credit:
+_off014_AA61_06_extra_life_or_credit:
+_off014_AA61_07_extra_life_or_credit:
+_off014_AA61_08_extra_life_or_credit:
+_off014_AA61_09_extra_life_or_credit:
+_off014_AA61_0A_extra_life_or_credit:
+_off014_AA61_0B_extra_life_or_credit:
+_off014_AA61_0C_extra_life_or_credit:
+_off014_AA61_0D_extra_life_or_credit:
+_off014_AA61_0E_extra_life_or_credit:
+_off014_AA61_0F_extra_life_or_credit:
+_off014_AA61_2B_extra_life_or_credit:
+_off014_AA61_2C_extra_life_or_credit:
+_off014_AA61_2D_extra_life_or_credit:
+_off014_AA61_2E_extra_life_or_credit:
+_off014_AA61_2F_extra_life_or_credit:
+_off014_AA61_30_extra_life_or_credit:
+_off014_AA61_31_extra_life_or_credit:
+_off014_AA61_32_extra_life_or_credit:
 ; attributes
 - D 1 - I - 0x012A71 04:AA61: 00        .byte $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x012A76 04:AA66: 00        .byte $00, $00, $00, $00, $00   ; 
@@ -2715,124 +2715,124 @@ _off014_AA61_32:
 
 
 tbl_AA8A_item_pickup_text_lo:
-- D 1 - I - 0x012A9A 04:AA8A: FC        .byte < _off011_AAFC_00   ; 
-- D 1 - I - 0x012A9B 04:AA8B: FC        .byte < _off011_AAFC_01   ; 
-- D 1 - I - 0x012A9C 04:AA8C: FC        .byte < _off011_AAFC_02   ; 
-- D 1 - I - 0x012A9D 04:AA8D: FC        .byte < _off011_AAFC_03   ; 
-- D 1 - I - 0x012A9E 04:AA8E: FC        .byte < _off011_AAFC_04   ; 
-- D 1 - I - 0x012A9F 04:AA8F: FC        .byte < _off011_AAFC_05   ; 
-- D 1 - I - 0x012AA0 04:AA90: FC        .byte < _off011_AAFC_06   ; 
-- D 1 - I - 0x012AA1 04:AA91: FC        .byte < _off011_AAFC_07   ; 
-- D 1 - I - 0x012AA2 04:AA92: FC        .byte < _off011_AAFC_08   ; 
-- D 1 - I - 0x012AA3 04:AA93: FC        .byte < _off011_AAFC_09   ; 
-- D 1 - I - 0x012AA4 04:AA94: FC        .byte < _off011_AAFC_0A   ; 
-- D 1 - I - 0x012AA5 04:AA95: FC        .byte < _off011_AAFC_0B   ; 
-- D 1 - I - 0x012AA6 04:AA96: FC        .byte < _off011_AAFC_0C   ; 
-- D 1 - I - 0x012AA7 04:AA97: FC        .byte < _off011_AAFC_0D   ; 
-- D 1 - I - 0x012AA8 04:AA98: FC        .byte < _off011_AAFC_0E   ; 
-- D 1 - I - 0x012AA9 04:AA99: FC        .byte < _off011_AAFC_0F   ; 
-- D 1 - I - 0x012AAA 04:AA9A: 0D        .byte < _off011_AB0D_10   ; 
-- D 1 - I - 0x012AAB 04:AA9B: 1C        .byte < _off011_AB1C_11   ; 
-- D 1 - I - 0x012AAC 04:AA9C: 1C        .byte < _off011_AB1C_12   ; 
-- D 1 - I - 0x012AAD 04:AA9D: 1C        .byte < _off011_AB1C_13   ; 
-- D 1 - I - 0x012AAE 04:AA9E: 1C        .byte < _off011_AB1C_14   ; 
-- D 1 - I - 0x012AAF 04:AA9F: 2B        .byte < _off011_AB2B_15   ; 
-- D 1 - I - 0x012AB0 04:AAA0: 2B        .byte < _off011_AB2B_16   ; 
-- D 1 - I - 0x012AB1 04:AAA1: 2B        .byte < _off011_AB2B_17   ; 
-- D 1 - I - 0x012AB2 04:AAA2: 2B        .byte < _off011_AB2B_18   ; 
-- D 1 - I - 0x012AB3 04:AAA3: 2B        .byte < _off011_AB2B_19   ; 
-- D 1 - I - 0x012AB4 04:AAA4: 2B        .byte < _off011_AB2B_1A   ; 
-- D 1 - I - 0x012AB5 04:AAA5: 51        .byte < _off011_AB51_1B   ; 
-- D 1 - I - 0x012AB6 04:AAA6: 77        .byte < _off011_AB77_1C   ; 
-- D 1 - I - 0x012AB7 04:AAA7: 3F        .byte < _off011_AB3F_1D   ; 
-- D 1 - I - 0x012AB8 04:AAA8: 77        .byte < _off011_AB77_1E   ; 
-- D 1 - I - 0x012AB9 04:AAA9: 77        .byte < _off011_AB77_1F   ; 
-- D 1 - I - 0x012ABA 04:AAAA: 64        .byte < _off011_AB64_20   ; 
-- D 1 - I - 0x012ABB 04:AAAB: 77        .byte < _off011_AB77_21   ; 
-- D 1 - I - 0x012ABC 04:AAAC: 51        .byte < _off011_AB51_22   ; 
-- D 1 - I - 0x012ABD 04:AAAD: 77        .byte < _off011_AB77_23   ; 
-- D 1 - I - 0x012ABE 04:AAAE: 51        .byte < _off011_AB51_24   ; 
-- D 1 - I - 0x012ABF 04:AAAF: 64        .byte < _off011_AB64_25   ; 
-- D 1 - I - 0x012AC0 04:AAB0: 51        .byte < _off011_AB51_26   ; 
-- D 1 - I - 0x012AC1 04:AAB1: 3F        .byte < _off011_AB3F_27   ; 
-- D 1 - I - 0x012AC2 04:AAB2: 51        .byte < _off011_AB51_28   ; 
-- D 1 - I - 0x012AC3 04:AAB3: 64        .byte < _off011_AB64_29   ; 
-- D 1 - I - 0x012AC4 04:AAB4: 51        .byte < _off011_AB51_2A   ; 
-- D 1 - I - 0x012AC5 04:AAB5: F0        .byte < _off011_AAF0_2B   ; 
-- D 1 - I - 0x012AC6 04:AAB6: F0        .byte < _off011_AAF0_2C   ; 
-- D 1 - I - 0x012AC7 04:AAB7: F0        .byte < _off011_AAF0_2D   ; 
-- D 1 - I - 0x012AC8 04:AAB8: F0        .byte < _off011_AAF0_2E   ; 
-- D 1 - I - 0x012AC9 04:AAB9: F0        .byte < _off011_AAF0_2F   ; 
-- D 1 - I - 0x012ACA 04:AABA: F0        .byte < _off011_AAF0_30   ; 
-- D 1 - I - 0x012ACB 04:AABB: F0        .byte < _off011_AAF0_31   ; 
-- D 1 - I - 0x012ACC 04:AABC: F0        .byte < _off011_AAF0_32   ; 
+- D 1 - I - 0x012A9A 04:AA8A: FC        .byte < _off011_AAFC_00_an_extra_life   ; 
+- D 1 - I - 0x012A9B 04:AA8B: FC        .byte < _off011_AAFC_01_an_extra_life   ; 
+- D 1 - I - 0x012A9C 04:AA8C: FC        .byte < _off011_AAFC_02_an_extra_life   ; 
+- D 1 - I - 0x012A9D 04:AA8D: FC        .byte < _off011_AAFC_03_an_extra_life   ; 
+- D 1 - I - 0x012A9E 04:AA8E: FC        .byte < _off011_AAFC_04_an_extra_life   ; 
+- D 1 - I - 0x012A9F 04:AA8F: FC        .byte < _off011_AAFC_05_an_extra_life   ; 
+- D 1 - I - 0x012AA0 04:AA90: FC        .byte < _off011_AAFC_06_an_extra_life   ; 
+- D 1 - I - 0x012AA1 04:AA91: FC        .byte < _off011_AAFC_07_an_extra_life   ; 
+- D 1 - I - 0x012AA2 04:AA92: FC        .byte < _off011_AAFC_08_an_extra_life   ; 
+- D 1 - I - 0x012AA3 04:AA93: FC        .byte < _off011_AAFC_09_an_extra_life   ; 
+- D 1 - I - 0x012AA4 04:AA94: FC        .byte < _off011_AAFC_0A_an_extra_life   ; 
+- D 1 - I - 0x012AA5 04:AA95: FC        .byte < _off011_AAFC_0B_an_extra_life   ; 
+- D 1 - I - 0x012AA6 04:AA96: FC        .byte < _off011_AAFC_0C_an_extra_life   ; 
+- D 1 - I - 0x012AA7 04:AA97: FC        .byte < _off011_AAFC_0D_an_extra_life   ; 
+- D 1 - I - 0x012AA8 04:AA98: FC        .byte < _off011_AAFC_0E_an_extra_life   ; 
+- D 1 - I - 0x012AA9 04:AA99: FC        .byte < _off011_AAFC_0F_an_extra_life   ; 
+- D 1 - I - 0x012AAA 04:AA9A: 0D        .byte < _off011_AB0D_10_magic_boots   ; 
+- D 1 - I - 0x012AAB 04:AA9B: 1C        .byte < _off011_AB1C_11_a_magic_key   ; 
+- D 1 - I - 0x012AAC 04:AA9C: 1C        .byte < _off011_AB1C_12_a_magic_key   ; 
+- D 1 - I - 0x012AAD 04:AA9D: 1C        .byte < _off011_AB1C_13_a_magic_key   ; 
+- D 1 - I - 0x012AAE 04:AA9E: 1C        .byte < _off011_AB1C_14_a_magic_key   ; 
+- D 1 - I - 0x012AAF 04:AA9F: 2B        .byte < _off011_AB2B_15_a_piece_of_staff   ; 
+- D 1 - I - 0x012AB0 04:AAA0: 2B        .byte < _off011_AB2B_16_a_piece_of_staff   ; 
+- D 1 - I - 0x012AB1 04:AAA1: 2B        .byte < _off011_AB2B_17_a_piece_of_staff   ; 
+- D 1 - I - 0x012AB2 04:AAA2: 2B        .byte < _off011_AB2B_18_a_piece_of_staff   ; 
+- D 1 - I - 0x012AB3 04:AAA3: 2B        .byte < _off011_AB2B_19_a_piece_of_staff   ; 
+- D 1 - I - 0x012AB4 04:AAA4: 2B        .byte < _off011_AB2B_1A_a_piece_of_staff   ; 
+- D 1 - I - 0x012AB5 04:AAA5: 51        .byte < _off011_AB51_1B_a_yellow_potion   ; 
+- D 1 - I - 0x012AB6 04:AAA6: 77        .byte < _off011_AB77_1C_a_blue_potion   ; 
+- D 1 - I - 0x012AB7 04:AAA7: 3F        .byte < _off011_AB3F_1D_a_green_potion   ; 
+- D 1 - I - 0x012AB8 04:AAA8: 77        .byte < _off011_AB77_1E_a_blue_potion   ; 
+- D 1 - I - 0x012AB9 04:AAA9: 77        .byte < _off011_AB77_1F_a_blue_potion   ; 
+- D 1 - I - 0x012ABA 04:AAAA: 64        .byte < _off011_AB64_20_a_purple_potion   ; 
+- D 1 - I - 0x012ABB 04:AAAB: 77        .byte < _off011_AB77_21_a_blue_potion   ; 
+- D 1 - I - 0x012ABC 04:AAAC: 51        .byte < _off011_AB51_22_a_yellow_potion   ; 
+- D 1 - I - 0x012ABD 04:AAAD: 77        .byte < _off011_AB77_23_a_blue_potion   ; 
+- D 1 - I - 0x012ABE 04:AAAE: 51        .byte < _off011_AB51_24_a_yellow_potion   ; 
+- D 1 - I - 0x012ABF 04:AAAF: 64        .byte < _off011_AB64_25_a_purple_potion   ; 
+- D 1 - I - 0x012AC0 04:AAB0: 51        .byte < _off011_AB51_26_a_yellow_potion   ; 
+- D 1 - I - 0x012AC1 04:AAB1: 3F        .byte < _off011_AB3F_27_a_green_potion   ; 
+- D 1 - I - 0x012AC2 04:AAB2: 51        .byte < _off011_AB51_28_a_yellow_potion   ; 
+- D 1 - I - 0x012AC3 04:AAB3: 64        .byte < _off011_AB64_29_a_purple_potion   ; 
+- D 1 - I - 0x012AC4 04:AAB4: 51        .byte < _off011_AB51_2A_a_yellow_potion   ; 
+- D 1 - I - 0x012AC5 04:AAB5: F0        .byte < _off011_AAF0_2B_a_credit   ; 
+- D 1 - I - 0x012AC6 04:AAB6: F0        .byte < _off011_AAF0_2C_a_credit   ; 
+- D 1 - I - 0x012AC7 04:AAB7: F0        .byte < _off011_AAF0_2D_a_credit   ; 
+- D 1 - I - 0x012AC8 04:AAB8: F0        .byte < _off011_AAF0_2E_a_credit   ; 
+- D 1 - I - 0x012AC9 04:AAB9: F0        .byte < _off011_AAF0_2F_a_credit   ; 
+- D 1 - I - 0x012ACA 04:AABA: F0        .byte < _off011_AAF0_30_a_credit   ; 
+- D 1 - I - 0x012ACB 04:AABB: F0        .byte < _off011_AAF0_31_a_credit   ; 
+- D 1 - I - 0x012ACC 04:AABC: F0        .byte < _off011_AAF0_32_a_credit   ; 
 
 
 
 tbl_AABD_item_pickup_text_hi:
-- D 1 - I - 0x012ACD 04:AABD: AA        .byte > _off011_AAFC_00   ; 
-- D 1 - I - 0x012ACE 04:AABE: AA        .byte > _off011_AAFC_01   ; 
-- D 1 - I - 0x012ACF 04:AABF: AA        .byte > _off011_AAFC_02   ; 
-- D 1 - I - 0x012AD0 04:AAC0: AA        .byte > _off011_AAFC_03   ; 
-- D 1 - I - 0x012AD1 04:AAC1: AA        .byte > _off011_AAFC_04   ; 
-- D 1 - I - 0x012AD2 04:AAC2: AA        .byte > _off011_AAFC_05   ; 
-- D 1 - I - 0x012AD3 04:AAC3: AA        .byte > _off011_AAFC_06   ; 
-- D 1 - I - 0x012AD4 04:AAC4: AA        .byte > _off011_AAFC_07   ; 
-- D 1 - I - 0x012AD5 04:AAC5: AA        .byte > _off011_AAFC_08   ; 
-- D 1 - I - 0x012AD6 04:AAC6: AA        .byte > _off011_AAFC_09   ; 
-- D 1 - I - 0x012AD7 04:AAC7: AA        .byte > _off011_AAFC_0A   ; 
-- D 1 - I - 0x012AD8 04:AAC8: AA        .byte > _off011_AAFC_0B   ; 
-- D 1 - I - 0x012AD9 04:AAC9: AA        .byte > _off011_AAFC_0C   ; 
-- D 1 - I - 0x012ADA 04:AACA: AA        .byte > _off011_AAFC_0D   ; 
-- D 1 - I - 0x012ADB 04:AACB: AA        .byte > _off011_AAFC_0E   ; 
-- D 1 - I - 0x012ADC 04:AACC: AA        .byte > _off011_AAFC_0F   ; 
-- D 1 - I - 0x012ADD 04:AACD: AB        .byte > _off011_AB0D_10   ; 
-- D 1 - I - 0x012ADE 04:AACE: AB        .byte > _off011_AB1C_11   ; 
-- D 1 - I - 0x012ADF 04:AACF: AB        .byte > _off011_AB1C_12   ; 
-- D 1 - I - 0x012AE0 04:AAD0: AB        .byte > _off011_AB1C_13   ; 
-- D 1 - I - 0x012AE1 04:AAD1: AB        .byte > _off011_AB1C_14   ; 
-- D 1 - I - 0x012AE2 04:AAD2: AB        .byte > _off011_AB2B_15   ; 
-- D 1 - I - 0x012AE3 04:AAD3: AB        .byte > _off011_AB2B_16   ; 
-- D 1 - I - 0x012AE4 04:AAD4: AB        .byte > _off011_AB2B_17   ; 
-- D 1 - I - 0x012AE5 04:AAD5: AB        .byte > _off011_AB2B_18   ; 
-- D 1 - I - 0x012AE6 04:AAD6: AB        .byte > _off011_AB2B_19   ; 
-- D 1 - I - 0x012AE7 04:AAD7: AB        .byte > _off011_AB2B_1A   ; 
-- D 1 - I - 0x012AE8 04:AAD8: AB        .byte > _off011_AB51_1B   ; 
-- D 1 - I - 0x012AE9 04:AAD9: AB        .byte > _off011_AB77_1C   ; 
-- D 1 - I - 0x012AEA 04:AADA: AB        .byte > _off011_AB3F_1D   ; 
-- D 1 - I - 0x012AEB 04:AADB: AB        .byte > _off011_AB77_1E   ; 
-- D 1 - I - 0x012AEC 04:AADC: AB        .byte > _off011_AB77_1F   ; 
-- D 1 - I - 0x012AED 04:AADD: AB        .byte > _off011_AB64_20   ; 
-- D 1 - I - 0x012AEE 04:AADE: AB        .byte > _off011_AB77_21   ; 
-- D 1 - I - 0x012AEF 04:AADF: AB        .byte > _off011_AB51_22   ; 
-- D 1 - I - 0x012AF0 04:AAE0: AB        .byte > _off011_AB77_23   ; 
-- D 1 - I - 0x012AF1 04:AAE1: AB        .byte > _off011_AB51_24   ; 
-- D 1 - I - 0x012AF2 04:AAE2: AB        .byte > _off011_AB64_25   ; 
-- D 1 - I - 0x012AF3 04:AAE3: AB        .byte > _off011_AB51_26   ; 
-- D 1 - I - 0x012AF4 04:AAE4: AB        .byte > _off011_AB3F_27   ; 
-- D 1 - I - 0x012AF5 04:AAE5: AB        .byte > _off011_AB51_28   ; 
-- D 1 - I - 0x012AF6 04:AAE6: AB        .byte > _off011_AB64_29   ; 
-- D 1 - I - 0x012AF7 04:AAE7: AB        .byte > _off011_AB51_2A   ; 
-- D 1 - I - 0x012AF8 04:AAE8: AA        .byte > _off011_AAF0_2B   ; 
-- D 1 - I - 0x012AF9 04:AAE9: AA        .byte > _off011_AAF0_2C   ; 
-- D 1 - I - 0x012AFA 04:AAEA: AA        .byte > _off011_AAF0_2D   ; 
-- D 1 - I - 0x012AFB 04:AAEB: AA        .byte > _off011_AAF0_2E   ; 
-- D 1 - I - 0x012AFC 04:AAEC: AA        .byte > _off011_AAF0_2F   ; 
-- D 1 - I - 0x012AFD 04:AAED: AA        .byte > _off011_AAF0_30   ; 
-- D 1 - I - 0x012AFE 04:AAEE: AA        .byte > _off011_AAF0_31   ; 
-- D 1 - I - 0x012AFF 04:AAEF: AA        .byte > _off011_AAF0_32   ; 
+- D 1 - I - 0x012ACD 04:AABD: AA        .byte > _off011_AAFC_00_an_extra_life   ; 
+- D 1 - I - 0x012ACE 04:AABE: AA        .byte > _off011_AAFC_01_an_extra_life   ; 
+- D 1 - I - 0x012ACF 04:AABF: AA        .byte > _off011_AAFC_02_an_extra_life   ; 
+- D 1 - I - 0x012AD0 04:AAC0: AA        .byte > _off011_AAFC_03_an_extra_life   ; 
+- D 1 - I - 0x012AD1 04:AAC1: AA        .byte > _off011_AAFC_04_an_extra_life   ; 
+- D 1 - I - 0x012AD2 04:AAC2: AA        .byte > _off011_AAFC_05_an_extra_life   ; 
+- D 1 - I - 0x012AD3 04:AAC3: AA        .byte > _off011_AAFC_06_an_extra_life   ; 
+- D 1 - I - 0x012AD4 04:AAC4: AA        .byte > _off011_AAFC_07_an_extra_life   ; 
+- D 1 - I - 0x012AD5 04:AAC5: AA        .byte > _off011_AAFC_08_an_extra_life   ; 
+- D 1 - I - 0x012AD6 04:AAC6: AA        .byte > _off011_AAFC_09_an_extra_life   ; 
+- D 1 - I - 0x012AD7 04:AAC7: AA        .byte > _off011_AAFC_0A_an_extra_life   ; 
+- D 1 - I - 0x012AD8 04:AAC8: AA        .byte > _off011_AAFC_0B_an_extra_life   ; 
+- D 1 - I - 0x012AD9 04:AAC9: AA        .byte > _off011_AAFC_0C_an_extra_life   ; 
+- D 1 - I - 0x012ADA 04:AACA: AA        .byte > _off011_AAFC_0D_an_extra_life   ; 
+- D 1 - I - 0x012ADB 04:AACB: AA        .byte > _off011_AAFC_0E_an_extra_life   ; 
+- D 1 - I - 0x012ADC 04:AACC: AA        .byte > _off011_AAFC_0F_an_extra_life   ; 
+- D 1 - I - 0x012ADD 04:AACD: AB        .byte > _off011_AB0D_10_magic_boots   ; 
+- D 1 - I - 0x012ADE 04:AACE: AB        .byte > _off011_AB1C_11_a_magic_key   ; 
+- D 1 - I - 0x012ADF 04:AACF: AB        .byte > _off011_AB1C_12_a_magic_key   ; 
+- D 1 - I - 0x012AE0 04:AAD0: AB        .byte > _off011_AB1C_13_a_magic_key   ; 
+- D 1 - I - 0x012AE1 04:AAD1: AB        .byte > _off011_AB1C_14_a_magic_key   ; 
+- D 1 - I - 0x012AE2 04:AAD2: AB        .byte > _off011_AB2B_15_a_piece_of_staff   ; 
+- D 1 - I - 0x012AE3 04:AAD3: AB        .byte > _off011_AB2B_16_a_piece_of_staff   ; 
+- D 1 - I - 0x012AE4 04:AAD4: AB        .byte > _off011_AB2B_17_a_piece_of_staff   ; 
+- D 1 - I - 0x012AE5 04:AAD5: AB        .byte > _off011_AB2B_18_a_piece_of_staff   ; 
+- D 1 - I - 0x012AE6 04:AAD6: AB        .byte > _off011_AB2B_19_a_piece_of_staff   ; 
+- D 1 - I - 0x012AE7 04:AAD7: AB        .byte > _off011_AB2B_1A_a_piece_of_staff   ; 
+- D 1 - I - 0x012AE8 04:AAD8: AB        .byte > _off011_AB51_1B_a_yellow_potion   ; 
+- D 1 - I - 0x012AE9 04:AAD9: AB        .byte > _off011_AB77_1C_a_blue_potion   ; 
+- D 1 - I - 0x012AEA 04:AADA: AB        .byte > _off011_AB3F_1D_a_green_potion   ; 
+- D 1 - I - 0x012AEB 04:AADB: AB        .byte > _off011_AB77_1E_a_blue_potion   ; 
+- D 1 - I - 0x012AEC 04:AADC: AB        .byte > _off011_AB77_1F_a_blue_potion   ; 
+- D 1 - I - 0x012AED 04:AADD: AB        .byte > _off011_AB64_20_a_purple_potion   ; 
+- D 1 - I - 0x012AEE 04:AADE: AB        .byte > _off011_AB77_21_a_blue_potion   ; 
+- D 1 - I - 0x012AEF 04:AADF: AB        .byte > _off011_AB51_22_a_yellow_potion   ; 
+- D 1 - I - 0x012AF0 04:AAE0: AB        .byte > _off011_AB77_23_a_blue_potion   ; 
+- D 1 - I - 0x012AF1 04:AAE1: AB        .byte > _off011_AB51_24_a_yellow_potion   ; 
+- D 1 - I - 0x012AF2 04:AAE2: AB        .byte > _off011_AB64_25_a_purple_potion   ; 
+- D 1 - I - 0x012AF3 04:AAE3: AB        .byte > _off011_AB51_26_a_yellow_potion   ; 
+- D 1 - I - 0x012AF4 04:AAE4: AB        .byte > _off011_AB3F_27_a_green_potion   ; 
+- D 1 - I - 0x012AF5 04:AAE5: AB        .byte > _off011_AB51_28_a_yellow_potion   ; 
+- D 1 - I - 0x012AF6 04:AAE6: AB        .byte > _off011_AB64_29_a_purple_potion   ; 
+- D 1 - I - 0x012AF7 04:AAE7: AB        .byte > _off011_AB51_2A_a_yellow_potion   ; 
+- D 1 - I - 0x012AF8 04:AAE8: AA        .byte > _off011_AAF0_2B_a_credit   ; 
+- D 1 - I - 0x012AF9 04:AAE9: AA        .byte > _off011_AAF0_2C_a_credit   ; 
+- D 1 - I - 0x012AFA 04:AAEA: AA        .byte > _off011_AAF0_2D_a_credit   ; 
+- D 1 - I - 0x012AFB 04:AAEB: AA        .byte > _off011_AAF0_2E_a_credit   ; 
+- D 1 - I - 0x012AFC 04:AAEC: AA        .byte > _off011_AAF0_2F_a_credit   ; 
+- D 1 - I - 0x012AFD 04:AAED: AA        .byte > _off011_AAF0_30_a_credit   ; 
+- D 1 - I - 0x012AFE 04:AAEE: AA        .byte > _off011_AAF0_31_a_credit   ; 
+- D 1 - I - 0x012AFF 04:AAEF: AA        .byte > _off011_AAF0_32_a_credit   ; 
 
 ; big picture text
 
 
-_off011_AAF0_2B:
-_off011_AAF0_2C:
-_off011_AAF0_2D:
-_off011_AAF0_2E:
-_off011_AAF0_2F:
-_off011_AAF0_30:
-_off011_AAF0_31:
-_off011_AAF0_32:
+_off011_AAF0_2B_a_credit:
+_off011_AAF0_2C_a_credit:
+_off011_AAF0_2D_a_credit:
+_off011_AAF0_2E_a_credit:
+_off011_AAF0_2F_a_credit:
+_off011_AAF0_30_a_credit:
+_off011_AAF0_31_a_credit:
+_off011_AAF0_32_a_credit:
 - D 1 - I - 0x012B00 04:AAF0: FE        .byte $FE   ; 
 - D 1 - I - 0x012B01 04:AAF1: CB 22     .word $22CB ; position
 ; "a credit"
@@ -2844,22 +2844,22 @@ _off011_AAF0_32:
 
 
 
-_off011_AAFC_00:
-_off011_AAFC_01:
-_off011_AAFC_02:
-_off011_AAFC_03:
-_off011_AAFC_04:
-_off011_AAFC_05:
-_off011_AAFC_06:
-_off011_AAFC_07:
-_off011_AAFC_08:
-_off011_AAFC_09:
-_off011_AAFC_0A:
-_off011_AAFC_0B:
-_off011_AAFC_0C:
-_off011_AAFC_0D:
-_off011_AAFC_0E:
-_off011_AAFC_0F:
+_off011_AAFC_00_an_extra_life:
+_off011_AAFC_01_an_extra_life:
+_off011_AAFC_02_an_extra_life:
+_off011_AAFC_03_an_extra_life:
+_off011_AAFC_04_an_extra_life:
+_off011_AAFC_05_an_extra_life:
+_off011_AAFC_06_an_extra_life:
+_off011_AAFC_07_an_extra_life:
+_off011_AAFC_08_an_extra_life:
+_off011_AAFC_09_an_extra_life:
+_off011_AAFC_0A_an_extra_life:
+_off011_AAFC_0B_an_extra_life:
+_off011_AAFC_0C_an_extra_life:
+_off011_AAFC_0D_an_extra_life:
+_off011_AAFC_0E_an_extra_life:
+_off011_AAFC_0F_an_extra_life:
 - D 1 - I - 0x012B0C 04:AAFC: FE        .byte $FE   ; 
 - D 1 - I - 0x012B0D 04:AAFD: C9 22     .word $22C9 ; position
 ; "an extra life"
@@ -2871,7 +2871,7 @@ _off011_AAFC_0F:
 
 
 
-_off011_AB0D_10:
+_off011_AB0D_10_magic_boots:
 - D 1 - I - 0x012B1D 04:AB0D: FE        .byte $FE   ; 
 - D 1 - I - 0x012B1E 04:AB0E: CA 22     .word $22CA ; position
 ; "magic boots"
@@ -2883,10 +2883,10 @@ _off011_AB0D_10:
 
 
 
-_off011_AB1C_11:
-_off011_AB1C_12:
-_off011_AB1C_13:
-_off011_AB1C_14:
+_off011_AB1C_11_a_magic_key:
+_off011_AB1C_12_a_magic_key:
+_off011_AB1C_13_a_magic_key:
+_off011_AB1C_14_a_magic_key:
 - D 1 - I - 0x012B2C 04:AB1C: FE        .byte $FE   ; 
 - D 1 - I - 0x012B2D 04:AB1D: CA 22     .word $22CA ; position
 ; "a magic key"
@@ -2898,12 +2898,12 @@ _off011_AB1C_14:
 
 
 
-_off011_AB2B_15:
-_off011_AB2B_16:
-_off011_AB2B_17:
-_off011_AB2B_18:
-_off011_AB2B_19:
-_off011_AB2B_1A:
+_off011_AB2B_15_a_piece_of_staff:
+_off011_AB2B_16_a_piece_of_staff:
+_off011_AB2B_17_a_piece_of_staff:
+_off011_AB2B_18_a_piece_of_staff:
+_off011_AB2B_19_a_piece_of_staff:
+_off011_AB2B_1A_a_piece_of_staff:
 - D 1 - I - 0x012B3B 04:AB2B: FE        .byte $FE   ; 
 - D 1 - I - 0x012B3C 04:AB2C: C8 22     .word $22C8 ; position
 ; "a piece of staff"
@@ -2915,8 +2915,8 @@ _off011_AB2B_1A:
 
 
 
-_off011_AB3F_1D:
-_off011_AB3F_27:
+_off011_AB3F_1D_a_green_potion:
+_off011_AB3F_27_a_green_potion:
 - D 1 - I - 0x012B4F 04:AB3F: FE        .byte $FE   ; 
 - D 1 - I - 0x012B50 04:AB40: C8 22     .word $22C8 ; position
 ; "a green potion"
@@ -2928,12 +2928,12 @@ _off011_AB3F_27:
 
 
 
-_off011_AB51_1B:
-_off011_AB51_22:
-_off011_AB51_24:
-_off011_AB51_26:
-_off011_AB51_28:
-_off011_AB51_2A:
+_off011_AB51_1B_a_yellow_potion:
+_off011_AB51_22_a_yellow_potion:
+_off011_AB51_24_a_yellow_potion:
+_off011_AB51_26_a_yellow_potion:
+_off011_AB51_28_a_yellow_potion:
+_off011_AB51_2A_a_yellow_potion:
 - D 1 - I - 0x012B61 04:AB51: FE        .byte $FE   ; 
 - D 1 - I - 0x012B62 04:AB52: C8 22     .word $22C8 ; position
 ; "a yellow potion"
@@ -2945,9 +2945,9 @@ _off011_AB51_2A:
 
 
 
-_off011_AB64_20:
-_off011_AB64_25:
-_off011_AB64_29:
+_off011_AB64_20_a_purple_potion:
+_off011_AB64_25_a_purple_potion:
+_off011_AB64_29_a_purple_potion:
 - D 1 - I - 0x012B74 04:AB64: FE        .byte $FE   ; 
 - D 1 - I - 0x012B75 04:AB65: C8 22     .word $22C8 ; position
 ; "a purple potion"
@@ -2959,11 +2959,11 @@ _off011_AB64_29:
 
 
 
-_off011_AB77_1C:
-_off011_AB77_1E:
-_off011_AB77_1F:
-_off011_AB77_21:
-_off011_AB77_23:
+_off011_AB77_1C_a_blue_potion:
+_off011_AB77_1E_a_blue_potion:
+_off011_AB77_1F_a_blue_potion:
+_off011_AB77_21_a_blue_potion:
+_off011_AB77_23_a_blue_potion:
 - D 1 - I - 0x012B87 04:AB77: FE        .byte $FE   ; 
 - D 1 - I - 0x012B88 04:AB78: C9 22     .word $22C9 ; position
 ; "a blue potion"
@@ -2975,10 +2975,10 @@ _off011_AB77_23:
 
 
 
-_off010_AB88_27:
-_off010_AB88_28:
-_off010_AB88_29:
-_off010_AB88_2A:
+_off010_AB88_27_item_key:
+_off010_AB88_28_item_key:
+_off010_AB88_29_item_key:
+_off010_AB88_2A_item_key:
 - D 1 - I - 0x012B98 04:AB88: 00        .byte $00, $00, $00, $00, $00, $00, $01, $02, $03   ; 
 - D 1 - I - 0x012BA1 04:AB91: 00        .byte $00, $00, $00, $00, $00, $00, $04, $05, $06   ; 
 - D 1 - I - 0x012BAA 04:AB9A: 00        .byte $00, $00, $00, $00, $07, $08, $09, $00, $0A   ; 
@@ -2998,7 +2998,7 @@ _off010_AB88_2A:
 
 
 
-_off010_AC18_26:
+_off010_AC18_26_item_magic_boots:
 - D 1 - I - 0x012C28 04:AC18: 00        .byte $00, $00, $00, $00, $00, $00, $00, $00, $00   ; 
 - D 1 - I - 0x012C31 04:AC21: 00        .byte $00, $00, $1F, $20, $21, $22, $00, $00, $00   ; 
 - D 1 - I - 0x012C3A 04:AC2A: 00        .byte $00, $00, $23, $24, $25, $26, $27, $28, $00   ; 
@@ -3018,22 +3018,22 @@ _off010_AC18_26:
 
 
 
-_off010_ACA8_16:
-_off010_ACA8_17:
-_off010_ACA8_18:
-_off010_ACA8_19:
-_off010_ACA8_1A:
-_off010_ACA8_1B:
-_off010_ACA8_1C:
-_off010_ACA8_1D:
-_off010_ACA8_1E:
-_off010_ACA8_1F:
-_off010_ACA8_20:
-_off010_ACA8_21:
-_off010_ACA8_22:
-_off010_ACA8_23:
-_off010_ACA8_24:
-_off010_ACA8_25:
+_off010_ACA8_16_item_hat:
+_off010_ACA8_17_item_hat:
+_off010_ACA8_18_item_hat:
+_off010_ACA8_19_item_hat:
+_off010_ACA8_1A_item_hat:
+_off010_ACA8_1B_item_hat:
+_off010_ACA8_1C_item_hat:
+_off010_ACA8_1D_item_hat:
+_off010_ACA8_1E_item_hat:
+_off010_ACA8_1F_item_hat:
+_off010_ACA8_20_item_hat:
+_off010_ACA8_21_item_hat:
+_off010_ACA8_22_item_hat:
+_off010_ACA8_23_item_hat:
+_off010_ACA8_24_item_hat:
+_off010_ACA8_25_item_hat:
 - D 1 - I - 0x012CB8 04:ACA8: 00        .byte $00, $00, $66, $67, $68, $69, $00, $00, $00   ; 
 - D 1 - I - 0x012CC1 04:ACB1: 00        .byte $00, $6A, $6B, $6C, $6D, $6E, $6F, $00, $00   ; 
 - D 1 - I - 0x012CCA 04:ACBA: 00        .byte $00, $70, $71, $72, $73, $4A, $74, $00, $00   ; 
@@ -3053,22 +3053,22 @@ _off010_ACA8_25:
 
 
 
-_off010_AD38_31:
-_off010_AD38_32:
-_off010_AD38_33:
-_off010_AD38_34:
-_off010_AD38_35:
-_off010_AD38_36:
-_off010_AD38_37:
-_off010_AD38_38:
-_off010_AD38_39:
-_off010_AD38_3A:
-_off010_AD38_3B:
-_off010_AD38_3C:
-_off010_AD38_3D:
-_off010_AD38_3E:
-_off010_AD38_3F:
-_off010_AD38_40:
+_off010_AD38_31_item_potion:
+_off010_AD38_32_item_potion:
+_off010_AD38_33_item_potion:
+_off010_AD38_34_item_potion:
+_off010_AD38_35_item_potion:
+_off010_AD38_36_item_potion:
+_off010_AD38_37_item_potion:
+_off010_AD38_38_item_potion:
+_off010_AD38_39_item_potion:
+_off010_AD38_3A_item_potion:
+_off010_AD38_3B_item_potion:
+_off010_AD38_3C_item_potion:
+_off010_AD38_3D_item_potion:
+_off010_AD38_3E_item_potion:
+_off010_AD38_3F_item_potion:
+_off010_AD38_40_item_potion:
 - D 1 - I - 0x012D48 04:AD38: 00        .byte $00, $00, $01, $02, $03, $04, $00, $00, $00   ; 
 - D 1 - I - 0x012D51 04:AD41: 00        .byte $00, $00, $05, $06, $06, $06, $07, $00, $00   ; 
 - D 1 - I - 0x012D5A 04:AD4A: 00        .byte $00, $00, $08, $09, $0A, $0B, $0C, $00, $00   ; 
@@ -3088,8 +3088,8 @@ _off010_AD38_40:
 
 
 
-_off010_ADC8_2B:
-_off010_ADC8_30:
+_off010_ADC8_2B_item_staff_piece_a:
+_off010_ADC8_30_item_staff_piece_a:
 - D 1 - I - 0x012DD8 04:ADC8: 00        .byte $00, $00, $00, $00, $00, $00, $4F, $50, $51   ; 
 - D 1 - I - 0x012DE1 04:ADD1: 00        .byte $00, $00, $00, $52, $53, $54, $55, $56, $57   ; 
 - D 1 - I - 0x012DEA 04:ADDA: 00        .byte $00, $58, $59, $5A, $5B, $5C, $5D, $5E, $5F   ; 
@@ -3109,8 +3109,8 @@ _off010_ADC8_30:
 
 
 
-_off010_AE58_2C:
-_off010_AE58_2F:
+_off010_AE58_2C_item_staff_piece_b:
+_off010_AE58_2F_item_staff_piece_b:
 - D 1 - I - 0x012E68 04:AE58: 00        .byte $00, $00, $00, $00, $00, $00, $75, $76, $51   ; 
 - D 1 - I - 0x012E71 04:AE61: 00        .byte $00, $00, $00, $00, $77, $78, $79, $7A, $7B   ; 
 - D 1 - I - 0x012E7A 04:AE6A: 00        .byte $00, $00, $75, $7C, $7D, $7E, $7F, $80, $81   ; 
@@ -3130,8 +3130,8 @@ _off010_AE58_2F:
 
 
 
-_off010_AEE8_2D:
-_off010_AEE8_2E:
+_off010_AEE8_2D_item_staff_piece_c:
+_off010_AEE8_2E_item_staff_piece_c:
 - D 1 - I - 0x012EF8 04:AEE8: 00        .byte $00, $00, $00, $00, $00, $00, $8E, $76, $51   ; 
 - D 1 - I - 0x012F01 04:AEF1: 00        .byte $00, $00, $00, $00, $8F, $90, $91, $7A, $92   ; 
 - D 1 - I - 0x012F0A 04:AEFA: 00        .byte $00, $00, $75, $93, $94, $95, $96, $97, $98   ; 
@@ -3151,14 +3151,14 @@ _off010_AEE8_2E:
 
 
 
-_off010_AF78_41:
-_off010_AF78_42:
-_off010_AF78_43:
-_off010_AF78_44:
-_off010_AF78_45:
-_off010_AF78_46:
-_off010_AF78_47:
-_off010_AF78_48:
+_off010_AF78_41_item_credit:
+_off010_AF78_42_item_credit:
+_off010_AF78_43_item_credit:
+_off010_AF78_44_item_credit:
+_off010_AF78_45_item_credit:
+_off010_AF78_46_item_credit:
+_off010_AF78_47_item_credit:
+_off010_AF78_48_item_credit:
 - D 1 - I - 0x012F88 04:AF78: 9F        .byte $9F, $A0, $A1, $A2, $A3, $00, $00, $00, $00   ; 
 - D 1 - I - 0x012F91 04:AF81: A4        .byte $A4, $A5, $A6, $06, $A7, $A8, $00, $00, $00   ; 
 - D 1 - I - 0x012F9A 04:AF8A: A9        .byte $A9, $AA, $AB, $06, $AC, $AD, $00, $00, $00   ; 
@@ -3230,7 +3230,7 @@ tbl_B058_presents_chr:
 
 
 
-_off010_B2E8_49:
+_off010_B2E8_49_presents_company:
 - D 1 - I - 0x0132F8 04:B2E8: 01        .byte $01, $02, $03, $04, $05, $01, $02, $03, $04, $05, $01, $02   ; 
 - D 1 - I - 0x013304 04:B2F4: 06        .byte $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11   ; 
 - D 1 - I - 0x013310 04:B300: 06        .byte $06, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C   ; 
@@ -3238,7 +3238,7 @@ _off010_B2E8_49:
 
 
 
-_off010_B318_4A:
+_off010_B318_4A_presents_word:
 - D 1 - I - 0x013328 04:B318: 22        .byte $22, $23, $24, $25, $26, $27   ; 
 
 
@@ -3372,56 +3372,56 @@ tbl_B3EC_scene_sprite_chr:
 
 
 tbl_BAFC_spr_data_lo:
-- D 1 - I - 0x013B0C 04:BAFC: 26        .byte < _off013_BB26_00   ; 
-- D 1 - I - 0x013B0D 04:BAFD: 2E        .byte < _off013_BB2E_01   ; 
-- D 1 - I - 0x013B0E 04:BAFE: 36        .byte < _off013_BB36_02   ; 
-- D 1 - I - 0x013B0F 04:BAFF: 3E        .byte < _off013_BB3E_03   ; 
-- D 1 - I - 0x013B10 04:BB00: 46        .byte < _off013_BB46_04   ; 
-- D 1 - I - 0x013B11 04:BB01: 50        .byte < _off013_BB50_05   ; 
-- D 1 - I - 0x013B12 04:BB02: 5A        .byte < _off013_BB5A_06   ; 
-- D 1 - I - 0x013B13 04:BB03: 64        .byte < _off013_BB64_07   ; 
-- D 1 - I - 0x013B14 04:BB04: 6E        .byte < _off013_BB6E_08   ; 
-- D 1 - I - 0x013B15 04:BB05: 78        .byte < _off013_BB78_09   ; 
-- D 1 - I - 0x013B16 04:BB06: 80        .byte < _off013_BB80_0A   ; 
-- D 1 - I - 0x013B17 04:BB07: 8A        .byte < _off013_BB8A_0B   ; 
-- D 1 - I - 0x013B18 04:BB08: 92        .byte < _off013_BB92_0C   ; 
-- D 1 - I - 0x013B19 04:BB09: 9A        .byte < _off013_BB9A_0D   ; 
-- D 1 - I - 0x013B1A 04:BB0A: A2        .byte < _off013_BBA2_0E   ; 
-- D 1 - I - 0x013B1B 04:BB0B: B0        .byte < _off013_BBB0_0F   ; 
-- D 1 - I - 0x013B1C 04:BB0C: BB        .byte < _off013_BBBB_10   ; 
-- D 1 - I - 0x013B1D 04:BB0D: C9        .byte < _off013_BBC9_11   ; 
-- D 1 - I - 0x013B1E 04:BB0E: D9        .byte < _off013_BBD9_12   ; 
-- D 1 - I - 0x013B1F 04:BB0F: E1        .byte < _off013_BBE1_13   ; 
-- D 1 - I - 0x013B20 04:BB10: E4        .byte < _off013_BBE4_14   ; 
+- D 1 - I - 0x013B0C 04:BAFC: 26        .byte < _off013_BB26_00_sparkle_1   ; 
+- D 1 - I - 0x013B0D 04:BAFD: 2E        .byte < _off013_BB2E_01_sparkle_2   ; 
+- D 1 - I - 0x013B0E 04:BAFE: 36        .byte < _off013_BB36_02_sparkle_3   ; 
+- D 1 - I - 0x013B0F 04:BAFF: 3E        .byte < _off013_BB3E_03_sparkle_4   ; 
+- D 1 - I - 0x013B10 04:BB00: 46        .byte < _off013_BB46_04_princess_1   ; 
+- D 1 - I - 0x013B11 04:BB01: 50        .byte < _off013_BB50_05_princess_2   ; 
+- D 1 - I - 0x013B12 04:BB02: 5A        .byte < _off013_BB5A_06_princess_3   ; 
+- D 1 - I - 0x013B13 04:BB03: 64        .byte < _off013_BB64_07_princess_4   ; 
+- D 1 - I - 0x013B14 04:BB04: 6E        .byte < _off013_BB6E_08_imp_1   ; 
+- D 1 - I - 0x013B15 04:BB05: 78        .byte < _off013_BB78_09_imp_2   ; 
+- D 1 - I - 0x013B16 04:BB06: 80        .byte < _off013_BB80_0A_imp_front   ; 
+- D 1 - I - 0x013B17 04:BB07: 8A        .byte < _off013_BB8A_0B_shadax_1   ; 
+- D 1 - I - 0x013B18 04:BB08: 92        .byte < _off013_BB92_0C_shadax_2   ; 
+- D 1 - I - 0x013B19 04:BB09: 9A        .byte < _off013_BB9A_0D_shadax_3   ; 
+- D 1 - I - 0x013B1A 04:BB0A: A2        .byte < _off013_BBA2_0E_wisp_1   ; 
+- D 1 - I - 0x013B1B 04:BB0B: B0        .byte < _off013_BBB0_0F_wisp_2   ; 
+- D 1 - I - 0x013B1C 04:BB0C: BB        .byte < _off013_BBBB_10_morbius_head   ; 
+- D 1 - I - 0x013B1D 04:BB0D: C9        .byte < _off013_BBC9_11_lightning   ; 
+- D 1 - I - 0x013B1E 04:BB0E: D9        .byte < _off013_BBD9_12_rays   ; 
+- D 1 - I - 0x013B1F 04:BB0F: E1        .byte < _off013_BBE1_13_small_orb   ; 
+- D 1 - I - 0x013B20 04:BB10: E4        .byte < _off013_BBE4_14_orb   ; 
 
 
 
 tbl_BB11_spr_data_hi:
-- D 1 - I - 0x013B21 04:BB11: BB        .byte > _off013_BB26_00   ; 
-- D 1 - I - 0x013B22 04:BB12: BB        .byte > _off013_BB2E_01   ; 
-- D 1 - I - 0x013B23 04:BB13: BB        .byte > _off013_BB36_02   ; 
-- D 1 - I - 0x013B24 04:BB14: BB        .byte > _off013_BB3E_03   ; 
-- D 1 - I - 0x013B25 04:BB15: BB        .byte > _off013_BB46_04   ; 
-- D 1 - I - 0x013B26 04:BB16: BB        .byte > _off013_BB50_05   ; 
-- D 1 - I - 0x013B27 04:BB17: BB        .byte > _off013_BB5A_06   ; 
-- D 1 - I - 0x013B28 04:BB18: BB        .byte > _off013_BB64_07   ; 
-- D 1 - I - 0x013B29 04:BB19: BB        .byte > _off013_BB6E_08   ; 
-- D 1 - I - 0x013B2A 04:BB1A: BB        .byte > _off013_BB78_09   ; 
-- D 1 - I - 0x013B2B 04:BB1B: BB        .byte > _off013_BB80_0A   ; 
-- D 1 - I - 0x013B2C 04:BB1C: BB        .byte > _off013_BB8A_0B   ; 
-- D 1 - I - 0x013B2D 04:BB1D: BB        .byte > _off013_BB92_0C   ; 
-- D 1 - I - 0x013B2E 04:BB1E: BB        .byte > _off013_BB9A_0D   ; 
-- D 1 - I - 0x013B2F 04:BB1F: BB        .byte > _off013_BBA2_0E   ; 
-- D 1 - I - 0x013B30 04:BB20: BB        .byte > _off013_BBB0_0F   ; 
-- D 1 - I - 0x013B31 04:BB21: BB        .byte > _off013_BBBB_10   ; 
-- D 1 - I - 0x013B32 04:BB22: BB        .byte > _off013_BBC9_11   ; 
-- D 1 - I - 0x013B33 04:BB23: BB        .byte > _off013_BBD9_12   ; 
-- D 1 - I - 0x013B34 04:BB24: BB        .byte > _off013_BBE1_13   ; 
-- D 1 - I - 0x013B35 04:BB25: BB        .byte > _off013_BBE4_14   ; 
+- D 1 - I - 0x013B21 04:BB11: BB        .byte > _off013_BB26_00_sparkle_1   ; 
+- D 1 - I - 0x013B22 04:BB12: BB        .byte > _off013_BB2E_01_sparkle_2   ; 
+- D 1 - I - 0x013B23 04:BB13: BB        .byte > _off013_BB36_02_sparkle_3   ; 
+- D 1 - I - 0x013B24 04:BB14: BB        .byte > _off013_BB3E_03_sparkle_4   ; 
+- D 1 - I - 0x013B25 04:BB15: BB        .byte > _off013_BB46_04_princess_1   ; 
+- D 1 - I - 0x013B26 04:BB16: BB        .byte > _off013_BB50_05_princess_2   ; 
+- D 1 - I - 0x013B27 04:BB17: BB        .byte > _off013_BB5A_06_princess_3   ; 
+- D 1 - I - 0x013B28 04:BB18: BB        .byte > _off013_BB64_07_princess_4   ; 
+- D 1 - I - 0x013B29 04:BB19: BB        .byte > _off013_BB6E_08_imp_1   ; 
+- D 1 - I - 0x013B2A 04:BB1A: BB        .byte > _off013_BB78_09_imp_2   ; 
+- D 1 - I - 0x013B2B 04:BB1B: BB        .byte > _off013_BB80_0A_imp_front   ; 
+- D 1 - I - 0x013B2C 04:BB1C: BB        .byte > _off013_BB8A_0B_shadax_1   ; 
+- D 1 - I - 0x013B2D 04:BB1D: BB        .byte > _off013_BB92_0C_shadax_2   ; 
+- D 1 - I - 0x013B2E 04:BB1E: BB        .byte > _off013_BB9A_0D_shadax_3   ; 
+- D 1 - I - 0x013B2F 04:BB1F: BB        .byte > _off013_BBA2_0E_wisp_1   ; 
+- D 1 - I - 0x013B30 04:BB20: BB        .byte > _off013_BBB0_0F_wisp_2   ; 
+- D 1 - I - 0x013B31 04:BB21: BB        .byte > _off013_BBBB_10_morbius_head   ; 
+- D 1 - I - 0x013B32 04:BB22: BB        .byte > _off013_BBC9_11_lightning   ; 
+- D 1 - I - 0x013B33 04:BB23: BB        .byte > _off013_BBD9_12_rays   ; 
+- D 1 - I - 0x013B34 04:BB24: BB        .byte > _off013_BBE1_13_small_orb   ; 
+- D 1 - I - 0x013B35 04:BB25: BB        .byte > _off013_BBE4_14_orb   ; 
 
 
 
-_off013_BB26_00:
+_off013_BB26_00_sparkle_1:
 - D 1 - I - 0x013B36 04:BB26: 02        .byte $02   ; columns
 - D 1 - I - 0x013B37 04:BB27: 03        .byte $03   ; rows
 - D 1 - I - 0x013B38 04:BB28: 01        .byte $01, $02   ; 
@@ -3430,7 +3430,7 @@ _off013_BB26_00:
 
 
 
-_off013_BB2E_01:
+_off013_BB2E_01_sparkle_2:
 - D 1 - I - 0x013B3E 04:BB2E: 02        .byte $02   ; columns
 - D 1 - I - 0x013B3F 04:BB2F: 03        .byte $03   ; rows
 - D 1 - I - 0x013B40 04:BB30: 07        .byte $07, $08   ; 
@@ -3439,7 +3439,7 @@ _off013_BB2E_01:
 
 
 
-_off013_BB36_02:
+_off013_BB36_02_sparkle_3:
 - D 1 - I - 0x013B46 04:BB36: 02        .byte $02   ; columns
 - D 1 - I - 0x013B47 04:BB37: 03        .byte $03   ; rows
 - D 1 - I - 0x013B48 04:BB38: 0D        .byte $0D, $0E   ; 
@@ -3448,7 +3448,7 @@ _off013_BB36_02:
 
 
 
-_off013_BB3E_03:
+_off013_BB3E_03_sparkle_4:
 - D 1 - I - 0x013B4E 04:BB3E: 02        .byte $02   ; columns
 - D 1 - I - 0x013B4F 04:BB3F: 03        .byte $03   ; rows
 - D 1 - I - 0x013B50 04:BB40: 07        .byte $07, $13   ; 
@@ -3457,7 +3457,7 @@ _off013_BB3E_03:
 
 
 
-_off013_BB46_04:
+_off013_BB46_04_princess_1:
 - D 1 - I - 0x013B56 04:BB46: 02        .byte $02   ; columns
 - D 1 - I - 0x013B57 04:BB47: 04        .byte $04   ; rows
 - D 1 - I - 0x013B58 04:BB48: 17        .byte $17, $18   ; 
@@ -3467,7 +3467,7 @@ _off013_BB46_04:
 
 
 
-_off013_BB50_05:
+_off013_BB50_05_princess_2:
 - D 1 - I - 0x013B60 04:BB50: 02        .byte $02   ; columns
 - D 1 - I - 0x013B61 04:BB51: 04        .byte $04   ; rows
 - D 1 - I - 0x013B62 04:BB52: 17        .byte $17, $18   ; 
@@ -3477,7 +3477,7 @@ _off013_BB50_05:
 
 
 
-_off013_BB5A_06:
+_off013_BB5A_06_princess_3:
 - D 1 - I - 0x013B6A 04:BB5A: 02        .byte $02   ; columns
 - D 1 - I - 0x013B6B 04:BB5B: 04        .byte $04   ; rows
 - D 1 - I - 0x013B6C 04:BB5C: 17        .byte $17, $18   ; 
@@ -3487,7 +3487,7 @@ _off013_BB5A_06:
 
 
 
-_off013_BB64_07:
+_off013_BB64_07_princess_4:
 - D 1 - I - 0x013B74 04:BB64: 02        .byte $02   ; columns
 - D 1 - I - 0x013B75 04:BB65: 04        .byte $04   ; rows
 - D 1 - I - 0x013B76 04:BB66: 17        .byte $17, $18   ; 
@@ -3497,7 +3497,7 @@ _off013_BB64_07:
 
 
 
-_off013_BB6E_08:
+_off013_BB6E_08_imp_1:
 - D 1 - I - 0x013B7E 04:BB6E: 02        .byte $02   ; columns
 - D 1 - I - 0x013B7F 04:BB6F: 04        .byte $04   ; rows
 - D 1 - I - 0x013B80 04:BB70: 2A        .byte $2A, $2B   ; 
@@ -3507,7 +3507,7 @@ _off013_BB6E_08:
 
 
 
-_off013_BB78_09:
+_off013_BB78_09_imp_2:
 - D 1 - I - 0x013B88 04:BB78: 02        .byte $02   ; columns
 - D 1 - I - 0x013B89 04:BB79: 03        .byte $03   ; rows
 - D 1 - I - 0x013B8A 04:BB7A: 00        .byte $00, $30   ; 
@@ -3516,7 +3516,7 @@ _off013_BB78_09:
 
 
 
-_off013_BB80_0A:
+_off013_BB80_0A_imp_front:
 - D 1 - I - 0x013B90 04:BB80: 02        .byte $02   ; columns
 - D 1 - I - 0x013B91 04:BB81: 04        .byte $04   ; rows
 - D 1 - I - 0x013B92 04:BB82: 35        .byte $35, $36   ; 
@@ -3526,7 +3526,7 @@ _off013_BB80_0A:
 
 
 
-_off013_BB8A_0B:
+_off013_BB8A_0B_shadax_1:
 - D 1 - I - 0x013B9A 04:BB8A: 02        .byte $02   ; columns
 - D 1 - I - 0x013B9B 04:BB8B: 03        .byte $03   ; rows
 - D 1 - I - 0x013B9C 04:BB8C: 71        .byte $71, $72   ; 
@@ -3535,7 +3535,7 @@ _off013_BB8A_0B:
 
 
 
-_off013_BB92_0C:
+_off013_BB92_0C_shadax_2:
 - D 1 - I - 0x013BA2 04:BB92: 02        .byte $02   ; columns
 - D 1 - I - 0x013BA3 04:BB93: 03        .byte $03   ; rows
 - D 1 - I - 0x013BA4 04:BB94: 77        .byte $77, $78   ; 
@@ -3544,7 +3544,7 @@ _off013_BB92_0C:
 
 
 
-_off013_BB9A_0D:
+_off013_BB9A_0D_shadax_3:
 - D 1 - I - 0x013BAA 04:BB9A: 02        .byte $02   ; columns
 - D 1 - I - 0x013BAB 04:BB9B: 03        .byte $03   ; rows
 - D 1 - I - 0x013BAC 04:BB9C: 7D        .byte $7D, $7E   ; 
@@ -3553,7 +3553,7 @@ _off013_BB9A_0D:
 
 
 
-_off013_BBA2_0E:
+_off013_BBA2_0E_wisp_1:
 - D 1 - I - 0x013BB2 04:BBA2: 03        .byte $03   ; columns
 - D 1 - I - 0x013BB3 04:BBA3: 04        .byte $04   ; rows
 - D 1 - I - 0x013BB4 04:BBA4: 3D        .byte $3D, $3E, $3F   ; 
@@ -3563,7 +3563,7 @@ _off013_BBA2_0E:
 
 
 
-_off013_BBB0_0F:
+_off013_BBB0_0F_wisp_2:
 - D 1 - I - 0x013BC0 04:BBB0: 03        .byte $03   ; columns
 - D 1 - I - 0x013BC1 04:BBB1: 03        .byte $03   ; rows
 - D 1 - I - 0x013BC2 04:BBB2: 48        .byte $48, $49, $4A   ; 
@@ -3572,7 +3572,7 @@ _off013_BBB0_0F:
 
 
 
-_off013_BBBB_10:
+_off013_BBBB_10_morbius_head:
 - D 1 - I - 0x013BCB 04:BBBB: 03        .byte $03   ; columns
 - D 1 - I - 0x013BCC 04:BBBC: 04        .byte $04   ; rows
 - D 1 - I - 0x013BCD 04:BBBD: 51        .byte $51, $52, $53   ; 
@@ -3582,7 +3582,7 @@ _off013_BBBB_10:
 
 
 
-_off013_BBC9_11:
+_off013_BBC9_11_lightning:
 - D 1 - I - 0x013BD9 04:BBC9: 02        .byte $02   ; columns
 - D 1 - I - 0x013BDA 04:BBCA: 07        .byte $07   ; rows
 - D 1 - I - 0x013BDB 04:BBCB: 68        .byte $68, $69   ; 
@@ -3595,7 +3595,7 @@ _off013_BBC9_11:
 
 
 
-_off013_BBD9_12:
+_off013_BBD9_12_rays:
 - D 1 - I - 0x013BE9 04:BBD9: 02        .byte $02   ; columns
 - D 1 - I - 0x013BEA 04:BBDA: 03        .byte $03   ; rows
 - D 1 - I - 0x013BEB 04:BBDB: 6A        .byte $6A, $6B   ; 
@@ -3604,14 +3604,14 @@ _off013_BBD9_12:
 
 
 
-_off013_BBE1_13:
+_off013_BBE1_13_small_orb:
 - D 1 - I - 0x013BF1 04:BBE1: 01        .byte $01   ; columns
 - D 1 - I - 0x013BF2 04:BBE2: 01        .byte $01   ; rows
 - D 1 - I - 0x013BF3 04:BBE3: 6F        .byte $6F   ; 
 
 
 
-_off013_BBE4_14:
+_off013_BBE4_14_orb:
 - D 1 - I - 0x013BF4 04:BBE4: 01        .byte $01   ; columns
 - D 1 - I - 0x013BF5 04:BBE5: 01        .byte $01   ; rows
 - D 1 - I - 0x013BF6 04:BBE6: 70        .byte $70   ; 
@@ -7498,12 +7498,12 @@ tbl_D73C_music_noise_hi:
 tbl_D743_sfx_data_lo:
 ; see con_sfx
 - D 2 - - - 0x015753 05:D743: 0D        .byte < _off017_E90D_00_teleport
-- - - - - - 0x015754 05:D744: 11        .byte < _off017_E911_01 ; unused, index doesn't exist
+- - - - - - 0x015754 05:D744: 11        .byte < _off017_E911_01_unused_01 ; unused, index doesn't exist
 - D 2 - - - 0x015755 05:D745: 15        .byte < _off017_E915_02_drink_potion
 - D 2 - - - 0x015756 05:D746: 1C        .byte < _off017_E91C_03_pickup_item
 - D 2 - - - 0x015757 05:D747: 20        .byte < _off017_E920_04_drop_item
 - D 2 - - - 0x015758 05:D748: 24        .byte < _off017_E924_05_death
-- - - - - - 0x015759 05:D749: 2F        .byte < _off017_E92F_06 ; unused, index doesn't exist
+- - - - - - 0x015759 05:D749: 2F        .byte < _off017_E92F_06_unused_06 ; unused, index doesn't exist
 - D 2 - - - 0x01575A 05:D74A: 2B        .byte < _off017_E92B_07_paper
 - D 2 - - - 0x01575B 05:D74B: 05        .byte < _off017_E905_08_pickup_bonus_item
 - D 2 - - - 0x01575C 05:D74C: 09        .byte < _off017_E909_09_detonate
@@ -7513,12 +7513,12 @@ tbl_D743_sfx_data_lo:
 tbl_D74D_sfx_data_hi:
 ; see con_sfx
 - D 2 - - - 0x01575D 05:D74D: E9        .byte > _off017_E90D_00_teleport
-- - - - - - 0x01575E 05:D74E: E9        .byte > _off017_E911_01 ; unused, index doesn't exist
+- - - - - - 0x01575E 05:D74E: E9        .byte > _off017_E911_01_unused_01 ; unused, index doesn't exist
 - D 2 - - - 0x01575F 05:D74F: E9        .byte > _off017_E915_02_drink_potion
 - D 2 - - - 0x015760 05:D750: E9        .byte > _off017_E91C_03_pickup_item
 - D 2 - - - 0x015761 05:D751: E9        .byte > _off017_E920_04_drop_item
 - D 2 - - - 0x015762 05:D752: E9        .byte > _off017_E924_05_death
-- - - - - - 0x015763 05:D753: E9        .byte > _off017_E92F_06 ; unused, index doesn't exist
+- - - - - - 0x015763 05:D753: E9        .byte > _off017_E92F_06_unused_06 ; unused, index doesn't exist
 - D 2 - - - 0x015764 05:D754: E9        .byte > _off017_E92B_07_paper
 - D 2 - - - 0x015765 05:D755: E9        .byte > _off017_E905_08_pickup_bonus_item
 - D 2 - - - 0x015766 05:D756: E9        .byte > _off017_E909_09_detonate
@@ -11977,7 +11977,7 @@ _off017_E90D_00_teleport:
 
 
 
-_off017_E911_01:
+_off017_E911_01_unused_01:
 ; con_sfx_01
 - - - - - - 0x016921 05:E911: 08        .byte $08   ; 
 - - - - - - 0x016922 05:E912: A7 E9     .word _off022_E9A7_01_unused_01
@@ -12029,7 +12029,7 @@ _off017_E92B_07_paper:
 
 
 
-_off017_E92F_06:
+_off017_E92F_06_unused_06:
 ; con_sfx_06
 - - - - - - 0x01693F 05:E92F: 0A        .byte $0A   ; 
 - - - - - - 0x016940 05:E930: B1 E9     .word _off022_E9B1_06_unused_06
