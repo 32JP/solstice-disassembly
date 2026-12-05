@@ -354,7 +354,7 @@ C - - - - - 0x008166 02:8156: 85 27     STA ram_0027_temp
 C - - - - - 0x008168 02:8158: A0 07     LDY #$07
 bra_815A_loop:
 C - - - - - 0x00816A 02:815A: B1 26     LDA (ram_0026_temp),Y
-C - - - - - 0x00816C 02:815C: 39 9D 00  AND ram_009D,Y
+C - - - - - 0x00816C 02:815C: 39 9D 00  AND ram_009D_work_buffer,Y
 C - - - - - 0x00816F 02:815F: 99 AD 00  STA ram_00AD,Y
 C - - - - - 0x008172 02:8162: 88        DEY
 C - - - - - 0x008173 02:8163: 10 F5     BPL bra_815A_loop
@@ -473,7 +473,7 @@ C - - - - - 0x0081F6 02:81E6: 85 04     STA ram_0003_t02_data + $01
 C - - - - - 0x0081F8 02:81E8: A0 07     LDY #$07
 bra_81EA_loop:
 C - - - - - 0x0081FA 02:81EA: B1 03     LDA (ram_0003_t02_data),Y
-C - - - - - 0x0081FC 02:81EC: 99 9D 00  STA ram_009D,Y
+C - - - - - 0x0081FC 02:81EC: 99 9D 00  STA ram_009D_work_buffer,Y
 C - - - - - 0x0081FF 02:81EF: 88        DEY
 C - - - - - 0x008200 02:81F0: 10 F8     BPL bra_81EA_loop
 C - - - - - 0x008202 02:81F2: 60        RTS
@@ -845,13 +845,13 @@ C - - - - - 0x008424 02:8414: F0 17     BEQ bra_842D
 bra_8416_loop:
 C - - - - - 0x008426 02:8416: B5 DD     LDA ram_00DD,X
 C - - - - - 0x008428 02:8418: 6A        ROR
-C - - - - - 0x008429 02:8419: 76 9D     ROR ram_009D,X
+C - - - - - 0x008429 02:8419: 76 9D     ROR ram_009D_work_buffer,X
 C - - - - - 0x00842B 02:841B: 76 BD     ROR ram_00BD_tile_buffer,X
 C - - - - - 0x00842D 02:841D: 6A        ROR
-C - - - - - 0x00842E 02:841E: 76 9D     ROR ram_009D,X
+C - - - - - 0x00842E 02:841E: 76 9D     ROR ram_009D_work_buffer,X
 C - - - - - 0x008430 02:8420: 76 BD     ROR ram_00BD_tile_buffer,X
 C - - - - - 0x008432 02:8422: 6A        ROR
-C - - - - - 0x008433 02:8423: 76 9D     ROR ram_009D,X
+C - - - - - 0x008433 02:8423: 76 9D     ROR ram_009D_work_buffer,X
 C - - - - - 0x008435 02:8425: 76 BD     ROR ram_00BD_tile_buffer,X
 C - - - - - 0x008437 02:8427: E8        INX
 C - - - - - 0x008438 02:8428: 88        DEY
@@ -860,7 +860,7 @@ C - - - - - 0x00843B 02:842B: F0 35     BEQ bra_8462    ; jmp
 bra_842D:
 bra_842D_loop:
 C - - - - - 0x00843D 02:842D: 76 DD     ROR ram_00DD,X
-C - - - - - 0x00843F 02:842F: 76 9D     ROR ram_009D,X
+C - - - - - 0x00843F 02:842F: 76 9D     ROR ram_009D_work_buffer,X
 C - - - - - 0x008441 02:8431: 76 BD     ROR ram_00BD_tile_buffer,X
 C - - - - - 0x008443 02:8433: E8        INX
 C - - - - - 0x008444 02:8434: 88        DEY
@@ -874,7 +874,7 @@ C - - - - - 0x00844F 02:843F: D0 0C     BNE bra_844D
 bra_8441_loop:
 C - - - - - 0x008451 02:8441: 36 DD     ROL ram_00DD,X
 C - - - - - 0x008453 02:8443: 36 BD     ROL ram_00BD_tile_buffer,X
-C - - - - - 0x008455 02:8445: 36 9D     ROL ram_009D,X
+C - - - - - 0x008455 02:8445: 36 9D     ROL ram_009D_work_buffer,X
 C - - - - - 0x008457 02:8447: E8        INX
 C - - - - - 0x008458 02:8448: 88        DEY
 C - - - - - 0x008459 02:8449: D0 F6     BNE bra_8441_loop
@@ -884,13 +884,13 @@ bra_844D_loop:
 C - - - - - 0x00845D 02:844D: B5 DD     LDA ram_00DD,X
 C - - - - - 0x00845F 02:844F: 2A        ROL
 C - - - - - 0x008460 02:8450: 36 BD     ROL ram_00BD_tile_buffer,X
-C - - - - - 0x008462 02:8452: 36 9D     ROL ram_009D,X
+C - - - - - 0x008462 02:8452: 36 9D     ROL ram_009D_work_buffer,X
 C - - - - - 0x008464 02:8454: 2A        ROL
 C - - - - - 0x008465 02:8455: 36 BD     ROL ram_00BD_tile_buffer,X
-C - - - - - 0x008467 02:8457: 36 9D     ROL ram_009D,X
+C - - - - - 0x008467 02:8457: 36 9D     ROL ram_009D_work_buffer,X
 C - - - - - 0x008469 02:8459: 2A        ROL
 C - - - - - 0x00846A 02:845A: 36 BD     ROL ram_00BD_tile_buffer,X
-C - - - - - 0x00846C 02:845C: 36 9D     ROL ram_009D,X
+C - - - - - 0x00846C 02:845C: 36 9D     ROL ram_009D_work_buffer,X
 C - - - - - 0x00846E 02:845E: E8        INX
 C - - - - - 0x00846F 02:845F: 88        DEY
 C - - - - - 0x008470 02:8460: D0 EB     BNE bra_844D_loop
@@ -907,12 +907,12 @@ C - - - - - 0x008481 02:8471: 20 A8 84  JSR sub_84A8
 C - - - - - 0x008484 02:8474: A2 00     LDX #$00
 C - - - - - 0x008486 02:8476: A0 00     LDY #$00
 bra_8478_loop:
-C - - - - - 0x008488 02:8478: B5 9D     LDA ram_009D,X
+C - - - - - 0x008488 02:8478: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x00848A 02:847A: 31 22     AND (ram_0022_temp),Y
 C - - - - - 0x00848C 02:847C: 95 CD     STA ram_00CD_tile_buffer_2,X
-C - - - - - 0x00848E 02:847E: B5 9D     LDA ram_009D,X
+C - - - - - 0x00848E 02:847E: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x008490 02:8480: 31 24     AND (ram_0024_temp),Y
-C - - - - - 0x008492 02:8482: 95 9D     STA ram_009D,X
+C - - - - - 0x008492 02:8482: 95 9D     STA ram_009D_work_buffer,X
 C - - - - - 0x008494 02:8484: B5 B5     LDA ram_00B5,X
 C - - - - - 0x008496 02:8486: 31 26     AND (ram_0026_temp),Y
 C - - - - - 0x008498 02:8488: 95 E5     STA ram_00E5,X
@@ -939,8 +939,8 @@ C - - - - - 0x0084B7 02:84A7: 60        RTS
 
 
 sub_84A8:
-C - - - - - 0x0084B8 02:84A8: B5 9D     LDA ram_009D,X
-C - - - - - 0x0084BA 02:84AA: 99 9D 00  STA ram_009D,Y
+C - - - - - 0x0084B8 02:84A8: B5 9D     LDA ram_009D_work_buffer,X
+C - - - - - 0x0084BA 02:84AA: 99 9D 00  STA ram_009D_work_buffer,Y
 C - - - - - 0x0084BD 02:84AD: B5 9E     LDA ram_009E,X
 C - - - - - 0x0084BF 02:84AF: 99 9E 00  STA ram_009E,Y
 C - - - - - 0x0084C2 02:84B2: B5 9F     LDA ram_009F,X
@@ -2890,16 +2890,16 @@ C - - - - - 0x00BD01 02:BCF1: A9 22     LDA #> $2249
 C - - - - - 0x00BD03 02:BCF3: 8D 06 20  STA $2006
 C - - - - - 0x00BD06 02:BCF6: A9 49     LDA #< $2249
 C - - - - - 0x00BD08 02:BCF8: 8D 06 20  STA $2006
-C - - - - - 0x00BD0B 02:BCFB: AD 7C 03  LDA ram_037C
+C - - - - - 0x00BD0B 02:BCFB: AD 7C 03  LDA ram_037C_percent_tens
 C - - - - - 0x00BD0E 02:BCFE: 18        CLC
 C - - - - - 0x00BD0F 02:BCFF: 69 01     ADC #$01
 C - - - - - 0x00BD11 02:BD01: 8D 07 20  STA $2007
-C - - - - - 0x00BD14 02:BD04: AD 7D 03  LDA ram_037D
+C - - - - - 0x00BD14 02:BD04: AD 7D 03  LDA ram_037D_percent_ones
 C - - - - - 0x00BD17 02:BD07: 18        CLC
 C - - - - - 0x00BD18 02:BD08: 69 01     ADC #$01
 C - - - - - 0x00BD1A 02:BD0A: 8D 07 20  STA $2007
 C - - - - - 0x00BD1D 02:BD0D: CD 07 20  CMP $2007   ; dummy read
-C - - - - - 0x00BD20 02:BD10: AD 7F 03  LDA ram_037F
+C - - - - - 0x00BD20 02:BD10: AD 7F 03  LDA ram_037F_percent_tenths
 C - - - - - 0x00BD23 02:BD13: 18        CLC
 C - - - - - 0x00BD24 02:BD14: 69 01     ADC #$01
 C - - - - - 0x00BD26 02:BD16: 8D 07 20  STA $2007
@@ -2911,15 +2911,15 @@ C - - - - - 0x00BD32 02:BD22: A9 21     LDA #> $21EB
 C - - - - - 0x00BD34 02:BD24: 8D 06 20  STA $2006
 C - - - - - 0x00BD37 02:BD27: A9 EB     LDA #< $21EB
 C - - - - - 0x00BD39 02:BD29: 8D 06 20  STA $2006
-C - - - - - 0x00BD3C 02:BD2C: AD 56 03  LDA ram_0356
+C - - - - - 0x00BD3C 02:BD2C: AD 56 03  LDA ram_0356_rooms_hundreds
 C - - - - - 0x00BD3F 02:BD2F: 18        CLC
 C - - - - - 0x00BD40 02:BD30: 69 01     ADC #$01
 C - - - - - 0x00BD42 02:BD32: 8D 07 20  STA $2007
-C - - - - - 0x00BD45 02:BD35: AD 57 03  LDA ram_0357
+C - - - - - 0x00BD45 02:BD35: AD 57 03  LDA ram_0357_rooms_tens
 C - - - - - 0x00BD48 02:BD38: 18        CLC
 C - - - - - 0x00BD49 02:BD39: 69 01     ADC #$01
 C - - - - - 0x00BD4B 02:BD3B: 8D 07 20  STA $2007
-C - - - - - 0x00BD4E 02:BD3E: AD 58 03  LDA ram_0358
+C - - - - - 0x00BD4E 02:BD3E: AD 58 03  LDA ram_0358_rooms_ones
 C - - - - - 0x00BD51 02:BD41: 18        CLC
 C - - - - - 0x00BD52 02:BD42: 69 01     ADC #$01
 C - - - - - 0x00BD54 02:BD44: 8D 07 20  STA $2007
@@ -2927,7 +2927,7 @@ C - - - - - 0x00BD57 02:BD47: A9 22     LDA #> $2248
 C - - - - - 0x00BD59 02:BD49: 8D 06 20  STA $2006
 C - - - - - 0x00BD5C 02:BD4C: A9 48     LDA #< $2248
 C - - - - - 0x00BD5E 02:BD4E: 8D 06 20  STA $2006
-C - - - - - 0x00BD61 02:BD51: AD 7B 03  LDA ram_037B
+C - - - - - 0x00BD61 02:BD51: AD 7B 03  LDA ram_037B_percent_hundreds
 C - - - - - 0x00BD64 02:BD54: C9 02     CMP #$02
 C - - - - - 0x00BD66 02:BD56: D0 05     BNE bra_BD5D
 C - - - - - 0x00BD68 02:BD58: A9 03     LDA #con_tile_id + $03

@@ -118,7 +118,7 @@ C - - - - - 0x010124 04:8114: 20 29 89  JSR sub_8929
 C - - - - - 0x010127 04:8117: A2 64     LDX #$64
 bra_8119_loop:
 C - - - - - 0x010129 04:8119: BD 6C 8B  LDA tbl_8B6D_stats_text - $01,X
-C - - - - - 0x01012C 04:811C: 9D 33 03  STA ram_0334 - $01,X
+C - - - - - 0x01012C 04:811C: 9D 33 03  STA ram_0334_stats_text - $01,X
 C - - - - - 0x01012F 04:811F: CA        DEX
 C - - - - - 0x010130 04:8120: D0 F7     BNE bra_8119_loop
 ; calculate visited rooms
@@ -144,7 +144,7 @@ C - - - - - 0x010150 04:8140: A5 0E     LDA ram_000E_temp
 C - - - - - 0x010152 04:8142: 29 0F     AND #$0F
 C - - - - - 0x010154 04:8144: 18        CLC
 C - - - - - 0x010155 04:8145: 69 01     ADC #$01
-C - - - - - 0x010157 04:8147: 8D 56 03  STA ram_0356
+C - - - - - 0x010157 04:8147: 8D 56 03  STA ram_0356_rooms_hundreds
 C - - - - - 0x01015A 04:814A: A5 0D     LDA ram_000D_temp
 C - - - - - 0x01015C 04:814C: 4A        LSR
 C - - - - - 0x01015D 04:814D: 4A        LSR
@@ -152,12 +152,12 @@ C - - - - - 0x01015E 04:814E: 4A        LSR
 C - - - - - 0x01015F 04:814F: 4A        LSR
 C - - - - - 0x010160 04:8150: 18        CLC
 C - - - - - 0x010161 04:8151: 69 01     ADC #$01
-C - - - - - 0x010163 04:8153: 8D 57 03  STA ram_0357
+C - - - - - 0x010163 04:8153: 8D 57 03  STA ram_0357_rooms_tens
 C - - - - - 0x010166 04:8156: A5 0D     LDA ram_000D_temp
 C - - - - - 0x010168 04:8158: 29 0F     AND #$0F
 C - - - - - 0x01016A 04:815A: 18        CLC
 C - - - - - 0x01016B 04:815B: 69 01     ADC #$01
-C - - - - - 0x01016D 04:815D: 8D 58 03  STA ram_0358
+C - - - - - 0x01016D 04:815D: 8D 58 03  STA ram_0358_rooms_ones
 C - - - - - 0x010170 04:8160: A2 3F     LDX #$3F
 bra_8162_loop:
 C - - - - - 0x010172 04:8162: 8A        TXA
@@ -272,9 +272,9 @@ C - - - - - 0x010221 04:8211: 85 12     STA ram_0012_temp
 C - - - - - 0x010223 04:8213: 20 9F 82  JSR sub_829F_divide_16bit
 C - - - - - 0x010226 04:8216: 20 68 82  JSR sub_8268_calculate_decimal
 C - - - - - 0x010229 04:8219: A5 0E     LDA ram_000E_temp
-C - - - - - 0x01022B 04:821B: 8D 7C 03  STA ram_037C
+C - - - - - 0x01022B 04:821B: 8D 7C 03  STA ram_037C_percent_tens
 C - - - - - 0x01022E 04:821E: A5 0D     LDA ram_000D_temp
-C - - - - - 0x010230 04:8220: 8D 7D 03  STA ram_037D
+C - - - - - 0x010230 04:8220: 8D 7D 03  STA ram_037D_percent_ones
 C - - - - - 0x010233 04:8223: A5 0F     LDA ram_000F_temp
 C - - - - - 0x010235 04:8225: 85 11     STA ram_0011_temp
 C - - - - - 0x010237 04:8227: A5 10     LDA ram_0010_temp
@@ -295,16 +295,16 @@ C - - - - - 0x010254 04:8244: 85 12     STA ram_0012_temp
 C - - - - - 0x010256 04:8246: 20 9F 82  JSR sub_829F_divide_16bit
 C - - - - - 0x010259 04:8249: 20 68 82  JSR sub_8268_calculate_decimal
 C - - - - - 0x01025C 04:824C: A5 0E     LDA ram_000E_temp
-C - - - - - 0x01025E 04:824E: 8D 7F 03  STA ram_037F
+C - - - - - 0x01025E 04:824E: 8D 7F 03  STA ram_037F_percent_tenths
 C - - - - - 0x010261 04:8251: A5 0D     LDA ram_000D_temp
 C - - - - - 0x010263 04:8253: 8D 80 03  STA ram_0380_tile_mask_index
-C - - - - - 0x010266 04:8256: AD 7C 03  LDA ram_037C
+C - - - - - 0x010266 04:8256: AD 7C 03  LDA ram_037C_percent_tens
 C - - - - - 0x010269 04:8259: C9 0B     CMP #$0B
 C - - - - - 0x01026B 04:825B: D0 0A     BNE bra_8267_RTS
 C - - - - - 0x01026D 04:825D: A9 02     LDA #$02
-C - - - - - 0x01026F 04:825F: 8D 7B 03  STA ram_037B
+C - - - - - 0x01026F 04:825F: 8D 7B 03  STA ram_037B_percent_hundreds
 C - - - - - 0x010272 04:8262: A9 01     LDA #$01
-C - - - - - 0x010274 04:8264: 8D 7C 03  STA ram_037C
+C - - - - - 0x010274 04:8264: 8D 7C 03  STA ram_037C_percent_tens
 bra_8267_RTS:
 C - - - - - 0x010277 04:8267: 60        RTS
 
@@ -555,13 +555,13 @@ tbl_83FC_ppu_hi:
 
 tbl_83FE_lo:
 - D 0 - - - 0x01040E 04:83FE: 09        .byte < tbl_8B09_map_tiles   ; 
-- D 0 - - - 0x01040F 04:83FF: 34        .byte < ram_0334   ; 
+- D 0 - - - 0x01040F 04:83FF: 34        .byte < ram_0334_stats_text   ; 
 
 
 
 tbl_8400_hi:
 - D 0 - - - 0x010410 04:8400: 8B        .byte > tbl_8B09_map_tiles   ; 
-- D 0 - - - 0x010411 04:8401: 03        .byte > ram_0334   ; 
+- D 0 - - - 0x010411 04:8401: 03        .byte > ram_0334_stats_text   ; 
 
 
 
@@ -1488,7 +1488,7 @@ bra_889C_loop:
 C - - - - - 0x0108AC 04:889C: A0 31     LDY #$31
 bra_889E_loop:
 C - - - - - 0x0108AE 04:889E: B9 5F 89  LDA tbl_895F_potion_bottle_chr,Y
-C - - - - - 0x0108B1 04:88A1: 99 9D 00  STA ram_009D,Y
+C - - - - - 0x0108B1 04:88A1: 99 9D 00  STA ram_009D_work_buffer,Y
 C - - - - - 0x0108B4 04:88A4: 88        DEY
 C - - - - - 0x0108B5 04:88A5: 10 F7     BPL bra_889E_loop
 C - - - - - 0x0108B7 04:88A7: BD 84 07  LDA ram_potion_amount,X
@@ -1507,7 +1507,7 @@ C - - - - - 0x0108CE 04:88BE: D0 EE     BNE bra_88AE_loop
 bra_88C0:
 C - - - - - 0x0108D0 04:88C0: A0 00     LDY #$00
 bra_88C2_loop:
-C - - - - - 0x0108D2 04:88C2: B9 9D 00  LDA ram_009D,Y
+C - - - - - 0x0108D2 04:88C2: B9 9D 00  LDA ram_009D_work_buffer,Y
 C - - - - - 0x0108D5 04:88C5: 8D 07 20  STA $2007
 C - - - - - 0x0108D8 04:88C8: C8        INY
 C - - - - - 0x0108D9 04:88C9: C0 20     CPY #$20
@@ -1542,12 +1542,12 @@ C - - - - - 0x010904 04:88F4: 85 A2     STA ram_00A2
 C - - - - - 0x010906 04:88F6: 68        PLA
 C - - - - - 0x010907 04:88F7: 25 AA     AND ram_00AA
 C - - - - - 0x010909 04:88F9: 85 AA     STA ram_00AA
-C - - - - - 0x01090B 04:88FB: B9 9D 00  LDA ram_009D,Y
+C - - - - - 0x01090B 04:88FB: B9 9D 00  LDA ram_009D_work_buffer,Y
 C - - - - - 0x01090E 04:88FE: 39 A5 00  AND ram_00A5,Y
 C - - - - - 0x010911 04:8901: 49 FF     EOR #$FF
 C - - - - - 0x010913 04:8903: 48        PHA
-C - - - - - 0x010914 04:8904: 39 9D 00  AND ram_009D,Y
-C - - - - - 0x010917 04:8907: 99 9D 00  STA ram_009D,Y
+C - - - - - 0x010914 04:8904: 39 9D 00  AND ram_009D_work_buffer,Y
+C - - - - - 0x010917 04:8907: 99 9D 00  STA ram_009D_work_buffer,Y
 C - - - - - 0x01091A 04:890A: 68        PLA
 C - - - - - 0x01091B 04:890B: 39 A5 00  AND ram_00A5,Y
 C - - - - - 0x01091E 04:890E: 99 A5 00  STA ram_00A5,Y
@@ -2255,12 +2255,12 @@ C D 1 - I - 0x0127A3 04:A793: A9 22     LDA #> $2209
 C D 1 - I - 0x0127A5 04:A795: 8D 06 20  STA $2006
 C D 1 - I - 0x0127A8 04:A798: A9 09     LDA #< $2209
 C D 1 - I - 0x0127AA 04:A79A: 8D 06 20  STA $2006
-C D 1 - I - 0x0127AD 04:A79D: AD 7C 03  LDA ram_037C
+C D 1 - I - 0x0127AD 04:A79D: AD 7C 03  LDA ram_037C_percent_tens
 C D 1 - I - 0x0127B0 04:A7A0: 8D 07 20  STA $2007
-C D 1 - I - 0x0127B3 04:A7A3: AD 7D 03  LDA ram_037D
+C D 1 - I - 0x0127B3 04:A7A3: AD 7D 03  LDA ram_037D_percent_ones
 C D 1 - I - 0x0127B6 04:A7A6: 8D 07 20  STA $2007
 C D 1 - I - 0x0127B9 04:A7A9: CD 07 20  CMP $2007   ; dummy read
-C D 1 - I - 0x0127BC 04:A7AC: AD 7F 03  LDA ram_037F
+C D 1 - I - 0x0127BC 04:A7AC: AD 7F 03  LDA ram_037F_percent_tenths
 C D 1 - I - 0x0127BF 04:A7AF: 8D 07 20  STA $2007
 C D 1 - I - 0x0127C2 04:A7B2: AD 80 03  LDA ram_0380_tile_mask_index
 C D 1 - I - 0x0127C5 04:A7B5: 8D 07 20  STA $2007
@@ -2268,11 +2268,11 @@ C D 1 - I - 0x0127C8 04:A7B8: A9 21     LDA #> $21AB
 C D 1 - I - 0x0127CA 04:A7BA: 8D 06 20  STA $2006
 C D 1 - I - 0x0127CD 04:A7BD: A9 AB     LDA #< $21AB
 C D 1 - I - 0x0127CF 04:A7BF: 8D 06 20  STA $2006
-C D 1 - I - 0x0127D2 04:A7C2: AD 56 03  LDA ram_0356
+C D 1 - I - 0x0127D2 04:A7C2: AD 56 03  LDA ram_0356_rooms_hundreds
 C D 1 - I - 0x0127D5 04:A7C5: 8D 07 20  STA $2007
-C D 1 - I - 0x0127D8 04:A7C8: AD 57 03  LDA ram_0357
+C D 1 - I - 0x0127D8 04:A7C8: AD 57 03  LDA ram_0357_rooms_tens
 C D 1 - I - 0x0127DB 04:A7CB: 8D 07 20  STA $2007
-C D 1 - I - 0x0127DE 04:A7CE: AD 58 03  LDA ram_0358
+C D 1 - I - 0x0127DE 04:A7CE: AD 58 03  LDA ram_0358_rooms_ones
 C D 1 - I - 0x0127E1 04:A7D1: 8D 07 20  STA $2007
 C D 1 - I - 0x0127E4 04:A7D4: 60        RTS
 

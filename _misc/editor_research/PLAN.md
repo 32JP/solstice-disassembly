@@ -273,6 +273,13 @@ they do (`con_se_cb_repeat_start`/`repeat_end`, `fixed_length`, `transpose`, `de
 `release_min_length`, `release_before_end`; `$91`, the unused pitch attack, stays commented out), and so do their
 handlers in each voice's copy. Noise and sfx noise use `$86`/`$87` to turn the noise mode bit
 (`ram_0099_noise_mode`, `ram_009A_sfx_noise_mode`) on and off.
+
+**RAM pass 3 (2026-12-05):** `20_ram_remaining.txt`, 16 names: the title screen's Start switch and wait, the pause
+statistics (`ram_0334_stats_text` with the visited-rooms and percentage digits, also read by bank 1's "The end"
+screen), the wall graphics pointer, the floor row bit and the shared work buffer at `$9D`. What is still address-only
+is mostly temporaries (`$0D`-`$12`, `$22`-`$27`, ...), offsets into named arrays (`$0330` is a row of the solid map,
+`$003B` an entry of the draw order) and RAM that holds different things at different times (`$0772`-`$077F`, `$DD`/`$DE`,
+`$E5`), which are better explained by comments than by one name.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

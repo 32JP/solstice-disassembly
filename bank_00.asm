@@ -93,7 +93,7 @@ C - - - - - 0x0000A6 00:8096: 20 0E BD  JSR sub_BD0E_title_screen
 C - - - - - 0x0000A9 00:8099: AA        TAX
 C - - - - - 0x0000AA 00:809A: D0 1D     BNE bra_80B9
 C - - - - - 0x0000AC 00:809C: A9 01     LDA #$01
-C - - - - - 0x0000AE 00:809E: 8D BC 07  STA ram_07BC_flag
+C - - - - - 0x0000AE 00:809E: 8D BC 07  STA ram_07BC_title_start_enabled
 C - - - - - 0x0000B1 00:80A1: 20 17 8D  JSR sub_8D17_set_default_player_stats
 C - - - - - 0x0000B4 00:80A4: AE A2 07  LDX ram_07A2_demo_number
 C - - - - - 0x0000B7 00:80A7: E8        INX
@@ -1693,7 +1693,7 @@ C - - - - - 0x000B44 00:8B34: A2 07     LDX #$07
 C - - - - - 0x000B46 00:8B36: AD 07 20  LDA $2007   ; dummy read
 bra_8B39_loop:
 C - - - - - 0x000B49 00:8B39: AD 07 20  LDA $2007   ; actual read
-C - - - - - 0x000B4C 00:8B3C: 95 9D     STA ram_009D,X
+C - - - - - 0x000B4C 00:8B3C: 95 9D     STA ram_009D_work_buffer,X
 C - - - - - 0x000B4E 00:8B3E: CA        DEX
 C - - - - - 0x000B4F 00:8B3F: 10 F8     BPL bra_8B39_loop
 C - - - - - 0x000B51 00:8B41: 60        RTS
@@ -1703,7 +1703,7 @@ C - - - - - 0x000B51 00:8B41: 60        RTS
 sub_8B42_write_from_buffer_to_ppu:
 C - - - - - 0x000B52 00:8B42: A2 07     LDX #$07
 bra_8B44_loop:
-C - - - - - 0x000B54 00:8B44: B5 9D     LDA ram_009D,X
+C - - - - - 0x000B54 00:8B44: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x000B56 00:8B46: 8D 07 20  STA $2007
 C - - - - - 0x000B59 00:8B49: CA        DEX
 C - - - - - 0x000B5A 00:8B4A: 10 F8     BPL bra_8B44_loop
@@ -3457,7 +3457,7 @@ C - - - - - 0x0015BE 00:95AE: 88        DEY
 C - - - - - 0x0015BF 00:95AF: 10 F1     BPL bra_95A2_loop
 bra_95B1:
 C - - - - - 0x0015C1 00:95B1: A5 0D     LDA ram_000D_temp
-C - - - - - 0x0015C3 00:95B3: 95 9D     STA ram_009D,X
+C - - - - - 0x0015C3 00:95B3: 95 9D     STA ram_009D_work_buffer,X
 C - - - - - 0x0015C5 00:95B5: 06 0E     ASL ram_000E_temp
 C - - - - - 0x0015C7 00:95B7: CA        DEX
 C - - - - - 0x0015C8 00:95B8: 10 C9     BPL bra_9583_loop
@@ -3465,11 +3465,11 @@ C - - - - - 0x0015CA 00:95BA: A0 07     LDY #$07
 C - - - - - 0x0015CC 00:95BC: A5 A4     LDA ram_00A4
 C - - - - - 0x0015CE 00:95BE: A2 06     LDX #$06
 bra_95C0_loop:
-C - - - - - 0x0015D0 00:95C0: D5 9D     CMP ram_009D,X
+C - - - - - 0x0015D0 00:95C0: D5 9D     CMP ram_009D_work_buffer,X
 C - - - - - 0x0015D2 00:95C2: B0 04     BCS bra_95C8
 C - - - - - 0x0015D4 00:95C4: 8A        TXA
 C - - - - - 0x0015D5 00:95C5: A8        TAY
-C - - - - - 0x0015D6 00:95C6: B5 9D     LDA ram_009D,X
+C - - - - - 0x0015D6 00:95C6: B5 9D     LDA ram_009D_work_buffer,X
 bra_95C8:
 C - - - - - 0x0015D8 00:95C8: CA        DEX
 C - - - - - 0x0015D9 00:95C9: 10 F5     BPL bra_95C0_loop
@@ -3919,7 +3919,7 @@ C - - - - - 0x0018BA 00:98AA: 60        RTS
 sub_98AB_copy_009D_00FC_to_sprites:
 C - - - - - 0x0018BB 00:98AB: A2 2F     LDX #$2F
 bra_98AD_loop:
-C - - - - - 0x0018BD 00:98AD: B5 9D     LDA ram_009D,X
+C - - - - - 0x0018BD 00:98AD: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x0018BF 00:98AF: 9D A0 02  STA ram_spr_Y + $A0,X
 C - - - - - 0x0018C2 00:98B2: B5 CD     LDA ram_00CD_tile_buffer_2,X
 C - - - - - 0x0018C4 00:98B4: 9D D0 02  STA ram_spr_Y + $D0,X
@@ -3933,7 +3933,7 @@ sub_98BB_copy_last_24_sprites_to_009D_00FC:
 C - - - - - 0x0018CB 00:98BB: A2 2F     LDX #$2F
 bra_98BD_loop:
 C - - - - - 0x0018CD 00:98BD: BD A0 02  LDA ram_spr_Y + $A0,X
-C - - - - - 0x0018D0 00:98C0: 95 9D     STA ram_009D,X
+C - - - - - 0x0018D0 00:98C0: 95 9D     STA ram_009D_work_buffer,X
 C - - - - - 0x0018D2 00:98C2: BD D0 02  LDA ram_spr_Y + $D0,X
 C - - - - - 0x0018D5 00:98C5: 95 CD     STA ram_00CD_tile_buffer_2,X
 C - - - - - 0x0018D7 00:98C7: CA        DEX
@@ -7138,7 +7138,7 @@ C - - - - - 0x00290D 00:A8FD: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 - D 1 - I - 0x002910 00:A900: 1E        .byte con_bsw_load_tile_mask
 C - - - - - 0x002911 00:A901: A2 07     LDX #$07
 bra_A903_loop:
-C - - - - - 0x002913 00:A903: B5 9D     LDA ram_009D,X
+C - - - - - 0x002913 00:A903: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x002915 00:A905: 95 AD     STA ram_00AD,X
 C - - - - - 0x002917 00:A907: CA        DEX
 C - - - - - 0x002918 00:A908: 10 F9     BPL bra_A903_loop
@@ -7165,7 +7165,7 @@ C - - - - - 0x00293F 00:A92F: B0 3E     BCS bra_A96F
 C - - - - - 0x002941 00:A931: F0 3C     BEQ bra_A96F
 C - - - - - 0x002943 00:A933: A2 07     LDX #$07
 bra_A935_loop:
-C - - - - - 0x002945 00:A935: B5 9D     LDA ram_009D,X
+C - - - - - 0x002945 00:A935: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x002947 00:A937: 49 FF     EOR #$FF
 C - - - - - 0x002949 00:A939: 35 AD     AND ram_00AD,X
 C - - - - - 0x00294B 00:A93B: 48        PHA
@@ -7185,7 +7185,7 @@ C - - - - - 0x002961 00:A951: 35 C5     AND ram_00C5_tile_buffer_plane_1,X
 C - - - - - 0x002963 00:A953: 15 D5     ORA ram_00D5_tile_buffer_2_plane_1,X
 C - - - - - 0x002965 00:A955: 95 D5     STA ram_00D5_tile_buffer_2_plane_1,X
 C - - - - - 0x002967 00:A957: B5 AD     LDA ram_00AD,X
-C - - - - - 0x002969 00:A959: 35 9D     AND ram_009D,X
+C - - - - - 0x002969 00:A959: 35 9D     AND ram_009D_work_buffer,X
 C - - - - - 0x00296B 00:A95B: 48        PHA
 C - - - - - 0x00296C 00:A95C: 35 BD     AND ram_00BD_tile_buffer,X
 C - - - - - 0x00296E 00:A95E: 15 CD     ORA ram_00CD_tile_buffer_2,X
@@ -7202,7 +7202,7 @@ C - - - - - 0x00297F 00:A96F: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 - D 1 - I - 0x002982 00:A972: 0F        .byte con_bsw_write_tile_depth
 C - - - - - 0x002983 00:A973: A2 07     LDX #$07
 bra_A975_loop:
-C - - - - - 0x002985 00:A975: B5 9D     LDA ram_009D,X
+C - - - - - 0x002985 00:A975: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x002987 00:A977: 48        PHA
 C - - - - - 0x002988 00:A978: 35 BD     AND ram_00BD_tile_buffer,X
 C - - - - - 0x00298A 00:A97A: 15 CD     ORA ram_00CD_tile_buffer_2,X
@@ -7226,7 +7226,7 @@ C - - - - - 0x0029A5 00:A995: 60        RTS
 bra_A996:
 C - - - - - 0x0029A6 00:A996: A2 07     LDX #$07
 bra_A998_loop:
-C - - - - - 0x0029A8 00:A998: B5 9D     LDA ram_009D,X
+C - - - - - 0x0029A8 00:A998: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x0029AA 00:A99A: 35 AD     AND ram_00AD,X
 C - - - - - 0x0029AC 00:A99C: 95 AD     STA ram_00AD,X
 C - - - - - 0x0029AE 00:A99E: CA        DEX
@@ -7657,13 +7657,13 @@ C - - - - - 0x002C5C 00:AC4C: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 C - - - - - 0x002C60 00:AC50: 85 09     STA ram_0009_t07_obj_index
 C - - - - - 0x002C62 00:AC52: A0 07     LDY #$07
 bra_AC54_loop:
-C - - - - - 0x002C64 00:AC54: B9 9D 00  LDA ram_009D,Y
+C - - - - - 0x002C64 00:AC54: B9 9D 00  LDA ram_009D_work_buffer,Y
 C - - - - - 0x002C67 00:AC57: 49 FF     EOR #$FF
 C - - - - - 0x002C69 00:AC59: 99 CD 00  STA ram_00CD_tile_buffer_2,Y
 C - - - - - 0x002C6C 00:AC5C: 49 FF     EOR #$FF
 C - - - - - 0x002C6E 00:AC5E: 39 BD 00  AND ram_00BD_tile_buffer,Y
 C - - - - - 0x002C71 00:AC61: 99 BD 00  STA ram_00BD_tile_buffer,Y
-C - - - - - 0x002C74 00:AC64: B9 9D 00  LDA ram_009D,Y
+C - - - - - 0x002C74 00:AC64: B9 9D 00  LDA ram_009D_work_buffer,Y
 C - - - - - 0x002C77 00:AC67: 49 FF     EOR #$FF
 C - - - - - 0x002C79 00:AC69: 99 D5 00  STA ram_00D5_tile_buffer_2_plane_1,Y
 C - - - - - 0x002C7C 00:AC6C: 49 FF     EOR #$FF
@@ -8917,7 +8917,7 @@ C - - - - - 0x003414 00:B404: 38        SEC
 C - - - - - 0x003415 00:B405: E9 01     SBC #$01
 C - - - - - 0x003417 00:B407: 85 DD     STA ram_00DD
 C - - - - - 0x003419 00:B409: A9 40     LDA #$40
-C - - - - - 0x00341B 00:B40B: 85 E6     STA ram_00E6
+C - - - - - 0x00341B 00:B40B: 85 E6     STA ram_00E6_floor_bit
 bra_B40D_loop:
 C - - - - - 0x00341D 00:B40D: 20 9E B4  JSR sub_B49E_draw_floor_cell
 C - - - - - 0x003420 00:B410: A5 24     LDA ram_0024_temp
@@ -8927,7 +8927,7 @@ C - - - - - 0x003425 00:B415: 85 24     STA ram_0024_temp
 C - - - - - 0x003427 00:B417: B0 02     BCS bra_B41B_not_underflow
 C - - - - - 0x003429 00:B419: C6 25     DEC ram_0025_temp
 bra_B41B_not_underflow:
-C - - - - - 0x00342B 00:B41B: 46 E6     LSR ram_00E6
+C - - - - - 0x00342B 00:B41B: 46 E6     LSR ram_00E6_floor_bit
 C - - - - - 0x00342D 00:B41D: C6 DD     DEC ram_00DD
 C - - - - - 0x00342F 00:B41F: D0 EC     BNE bra_B40D_loop
 C - - - - - 0x003431 00:B421: A5 26     LDA ram_0026_temp
@@ -9010,7 +9010,7 @@ sub_B49E_draw_floor_cell:
 C - - - - - 0x0034AE 00:B49E: 20 D9 FE  JSR sub_inc_0x007EE9_read_byte_from_room_data_1
 C - - - - - 0x0034B1 00:B4A1: C9 FF     CMP #$FF
 C - - - - - 0x0034B3 00:B4A3: F0 F8     BEQ bra_B49D_RTS
-C - - - - - 0x0034B5 00:B4A5: 25 E6     AND ram_00E6
+C - - - - - 0x0034B5 00:B4A5: 25 E6     AND ram_00E6_floor_bit
 C - - - - - 0x0034B7 00:B4A7: F0 20     BEQ bra_B4C9
 C - - - - - 0x0034B9 00:B4A9: A2 71     LDX #con_tile_id + $71
 C - - - - - 0x0034BB 00:B4AB: 88        DEY
@@ -9030,7 +9030,7 @@ C - - - - - 0x0034D5 00:B4C5: E8        INX
 C - - - - - 0x0034D6 00:B4C6: 8E 07 20  STX $2007
 bra_B4C9:
 C - - - - - 0x0034D9 00:B4C9: 20 D9 FE  JSR sub_inc_0x007EE9_read_byte_from_room_data_1
-C - - - - - 0x0034DC 00:B4CC: 25 E6     AND ram_00E6
+C - - - - - 0x0034DC 00:B4CC: 25 E6     AND ram_00E6_floor_bit
 C - - - - - 0x0034DE 00:B4CE: F0 22     BEQ bra_B4F2
 C - - - - - 0x0034E0 00:B4D0: A2 73     LDX #con_tile_id + $73
 C - - - - - 0x0034E2 00:B4D2: 4A        LSR
@@ -9060,7 +9060,7 @@ C - - - - - 0x00350C 00:B4FC: 8D 06 20  STA $2006
 C - - - - - 0x00350F 00:B4FF: 68        PLA
 C - - - - - 0x003510 00:B500: 8D 06 20  STA $2006
 C - - - - - 0x003513 00:B503: 20 D9 FE  JSR sub_inc_0x007EE9_read_byte_from_room_data_1
-C - - - - - 0x003516 00:B506: 25 E6     AND ram_00E6
+C - - - - - 0x003516 00:B506: 25 E6     AND ram_00E6_floor_bit
 C - - - - - 0x003518 00:B508: F0 13     BEQ bra_B51D
 C - - - - - 0x00351A 00:B50A: 0A        ASL
 C - - - - - 0x00351B 00:B50B: 85 12     STA ram_0012_temp
@@ -9082,12 +9082,12 @@ C - - - - - 0x003537 00:B527: 8D 06 20  STA $2006
 C - - - - - 0x00353A 00:B52A: 68        PLA
 C - - - - - 0x00353B 00:B52B: 8D 06 20  STA $2006
 C - - - - - 0x00353E 00:B52E: 20 D9 FE  JSR sub_inc_0x007EE9_read_byte_from_room_data_1
-C - - - - - 0x003541 00:B531: 25 E6     AND ram_00E6
+C - - - - - 0x003541 00:B531: 25 E6     AND ram_00E6_floor_bit
 C - - - - - 0x003543 00:B533: F0 12     BEQ bra_B547_RTS
 C - - - - - 0x003545 00:B535: C8        INY
 C - - - - - 0x003546 00:B536: 20 D9 FE  JSR sub_inc_0x007EE9_read_byte_from_room_data_1
 C - - - - - 0x003549 00:B539: 88        DEY
-C - - - - - 0x00354A 00:B53A: 25 E6     AND ram_00E6
+C - - - - - 0x00354A 00:B53A: 25 E6     AND ram_00E6_floor_bit
 C - - - - - 0x00354C 00:B53C: D0 09     BNE bra_B547_RTS
 C - - - - - 0x00354E 00:B53E: A2 77     LDX #con_tile_id + $77
 C - - - - - 0x003550 00:B540: 8E 07 20  STX $2007
@@ -9762,7 +9762,7 @@ C - - - - - 0x00399B 00:B98B: 8D B7 07  STA ram_07B7_sprite_chr_ready
 C - - - - - 0x00399E 00:B98E: AA        TAX
 C - - - - - 0x00399F 00:B98F: A0 02     LDY #$02
 loc_B991_loop:
-C D 1 - - - 0x0039A1 00:B991: B5 9D     LDA ram_009D,X
+C D 1 - - - 0x0039A1 00:B991: B5 9D     LDA ram_009D_work_buffer,X
 C - - - - - 0x0039A3 00:B993: 8D 07 20  STA $2007
 C - - - - - 0x0039A6 00:B996: B5 9E     LDA ram_009E,X
 C - - - - - 0x0039A8 00:B998: 8D 07 20  STA $2007
@@ -9812,7 +9812,7 @@ C - - - - - 0x003A14 00:BA04: B5 BC     LDA ram_00BC,X
 C - - - - - 0x003A16 00:BA06: 8D 07 20  STA $2007
 C - - - - - 0x003A19 00:BA09: B5 E5     LDA ram_00E5,X
 C - - - - - 0x003A1B 00:BA0B: 8D 07 20  STA $2007
-C - - - - - 0x003A1E 00:BA0E: B5 E6     LDA ram_00E6,X
+C - - - - - 0x003A1E 00:BA0E: B5 E6     LDA ram_00E6_floor_bit,X
 C - - - - - 0x003A20 00:BA10: 8D 07 20  STA $2007
 C - - - - - 0x003A23 00:BA13: B5 E7     LDA ram_00E7_NW_wall_graphics,X
 C - - - - - 0x003A25 00:BA15: 8D 07 20  STA $2007
@@ -10412,7 +10412,7 @@ C - - - - - 0x003D0C 00:BCFC: 60        RTS
 - - - - - - 0x003D0D 00:BCFD: A9 03     LDA #$03
 - - - - - - 0x003D0F 00:BCFF: 8D A7 07  STA ram_07A7_title_page
 - - - - - - 0x003D12 00:BD02: 20 14 BD  JSR sub_BD14_draw_title_screen
-- - - - - - 0x003D15 00:BD05: 20 CF BD  JSR sub_BDCF
+- - - - - - 0x003D15 00:BD05: 20 CF BD  JSR sub_BDCF_title_wait
 - - - - - - 0x003D18 00:BD08: A9 00     LDA #$00
 - - - - - - 0x003D1A 00:BD0A: 8D A7 07  STA ram_07A7_title_page
 - - - - - - 0x003D1D 00:BD0D: 60        RTS
@@ -10519,7 +10519,7 @@ C - - - - - 0x003DDE 00:BDCE: 60        RTS
 
 
 loc_BDCF:
-sub_BDCF:
+sub_BDCF_title_wait:
 C D 1 - - - 0x003DDF 00:BDCF: A0 00     LDY #$00
 bra_BDD1_loop:
 C - - - - - 0x003DE1 00:BDD1: A2 01     LDX #$01
@@ -10534,7 +10534,7 @@ C - - - - - 0x003DF0 00:BDE0: 2C 02 20  BIT $2002
 C - - - - - 0x003DF3 00:BDE3: 50 FB     BVC bra_BDE0_loop
 C - - - - - 0x003DF5 00:BDE5: A5 FD     LDA ram_for_2000
 C - - - - - 0x003DF7 00:BDE7: 8D 00 20  STA $2000
-C - - - - - 0x003DFA 00:BDEA: AD BC 07  LDA ram_07BC_flag
+C - - - - - 0x003DFA 00:BDEA: AD BC 07  LDA ram_07BC_title_start_enabled
 C - - - - - 0x003DFD 00:BDED: F0 06     BEQ bra_BDF5
 C - - - - - 0x003DFF 00:BDEF: A5 0A     LDA ram_buttons
 C - - - - - 0x003E01 00:BDF1: 29 10     AND #con_btn_Start
@@ -11032,9 +11032,9 @@ C - - - - - 0x00407D 01:C06D: B1 22     LDA (ram_0022_temp),Y
 C - - - - - 0x00407F 01:C06F: C8        INY
 C - - - - - 0x004080 01:C070: AA        TAX
 C - - - - - 0x004081 01:C071: BD 18 D6  LDA tbl_D618_lo,X
-C - - - - - 0x004084 01:C074: 85 E1     STA ram_00E1
+C - - - - - 0x004084 01:C074: 85 E1     STA ram_00E1_wall_gfx_lo
 C - - - - - 0x004086 01:C076: BD 20 D6  LDA tbl_D620_hi,X
-C - - - - - 0x004089 01:C079: 85 E2     STA ram_00E2
+C - - - - - 0x004089 01:C079: 85 E2     STA ram_00E2_wall_gfx_hi
 C - - - - - 0x00408B 01:C07B: A2 34     LDX #$34
 bra_C07D_loop:
 C - - - - - 0x00408D 01:C07D: A9 00     LDA #$00
@@ -11050,10 +11050,10 @@ C - - - - - 0x004099 01:C089: 26 27     ROL ram_0027_temp
 C - - - - - 0x00409B 01:C08B: 0A        ASL
 C - - - - - 0x00409C 01:C08C: 26 27     ROL ram_0027_temp
 C - - - - - 0x00409E 01:C08E: 18        CLC
-C - - - - - 0x00409F 01:C08F: 65 E1     ADC ram_00E1
+C - - - - - 0x00409F 01:C08F: 65 E1     ADC ram_00E1_wall_gfx_lo
 C - - - - - 0x0040A1 01:C091: 85 26     STA ram_0026_temp
 C - - - - - 0x0040A3 01:C093: A5 27     LDA ram_0027_temp
-C - - - - - 0x0040A5 01:C095: 65 E2     ADC ram_00E2
+C - - - - - 0x0040A5 01:C095: 65 E2     ADC ram_00E2_wall_gfx_hi
 C - - - - - 0x0040A7 01:C097: 85 27     STA ram_0027_temp
 C - - - - - 0x0040A9 01:C099: 84 08     STY ram_0008_t10_data_index
 C - - - - - 0x0040AB 01:C09B: A0 0F     LDY #$0F

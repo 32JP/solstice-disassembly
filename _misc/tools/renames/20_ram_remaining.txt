@@ -1,0 +1,23 @@
+# Phase 3, RAM pass 3 (2026-12-05): the remaining game RAM with one clear role. Most other address-only names are
+# temporaries, offsets into named arrays (e.g. $0330 = a row of ram_0300_solid_map) or RAM reused for several things.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/20_ram_remaining.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Title screen
+bank_ram.inc  ram_07BC_flag   ram_07BC_title_start_enabled   # 0 until the first demo has run
+bank_00.asm   sub_BDCF        sub_BDCF_title_wait            # 256 frames with the split; Start ends it
+
+# Pause screen statistics (bank 2 builds them; bank 1's "The end" screen reads them too)
+bank_ram.inc  ram_0334        ram_0334_stats_text            # 100 bytes from tbl_8B6D_stats_text
+bank_ram.inc  ram_0356        ram_0356_rooms_hundreds        # tile numbers (digit + 1)
+bank_ram.inc  ram_0357        ram_0357_rooms_tens
+bank_ram.inc  ram_0358        ram_0358_rooms_ones
+bank_ram.inc  ram_037B        ram_037B_percent_hundreds
+bank_ram.inc  ram_037C        ram_037C_percent_tens
+bank_ram.inc  ram_037D        ram_037D_percent_ones
+bank_ram.inc  ram_037F        ram_037F_percent_tenths        # hundredths at $0380 (ram_0380_tile_mask_index)
+
+# Room loading
+bank_ram.inc  ram_00E1        ram_00E1_wall_gfx_lo           # sub_C056_load_wall_graphics
+bank_ram.inc  ram_00E2        ram_00E2_wall_gfx_hi
+bank_ram.inc  ram_00E6        ram_00E6_floor_bit             # sub_B2E0_draw_floor: bit of the floor row mask
+bank_ram.inc  ram_009D        ram_009D_work_buffer           # $9D-$FC: tile masks, CHR tiles, saved sprites
