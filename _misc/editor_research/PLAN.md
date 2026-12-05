@@ -29,7 +29,7 @@
 
 ### Rendering is procedural (key finding for WYSIWYG)
 - Wall tiles are decompressed into RAM `$0200`, mirrored (`tbl_FD00_mirror`) for the NE wall, decorations OR'ed in, then uploaded to CHR-RAM.
-- Blocks are composited **in painter's order by read-modify-write of CHR-RAM** (`$2007` reads + mask/OR in `sub_A8E6`), allocating new tiles on the fly. This is why too many auto blocks "run out of tiles" and corrupt.
+- Blocks are composited **in painter's order by read-modify-write of CHR-RAM** (`$2007` reads + mask/OR in `sub_A8E6_merge_special_block_tile`), allocating new tiles on the fly. This is why too many auto blocks "run out of tiles" and corrupt.
 - Block screen position (from `sub_8334`): `col = 2·(lo−hi) + tbl_8356[size]`, `row = lo + hi + tbl_836F[size] − z`, each block 4×3 tiles.
 
 **Conclusion:** re-implementing the renderer by hand would be large and never quite exact. The editor should render rooms by **running the game's own room-build code in an embedded NES emulator core** and reading back nametable + CHR-RAM + palette + OAM. That gives pixel-exact results, including tile-overflow glitches, and makes in-editor play-testing almost free.
@@ -175,6 +175,11 @@ death/teleport flag, picked bonus, demo number/command, held direction; `$15`, `
 already named), the bank-2 tilemap drawer and its tables, the climber route pointers and three game-loop labels.
 **Step 1 is done.** Breakpoints in the middle of routines (`$8894`, `$A818`, ...) stay addresses; the routines
 around them are named.
+**Area pass 1, room loading & rendering (2026-12-05):** `04_room_loading.txt`, 50 names read from the code of
+`sub_A754_load_room` and what it calls: walls, floor, exits, normal/special block building, CHR tile reuse and
+allocation, the solid map, the graphics/origin tables and the RAM they use (room size, wall/floor bytes, block
+header, `ram_07B3-07B5` grid position). Not named yet: `$0300`/`$0380` (shared by several uses), the CHR tile
+work buffers `$9D-$D4`, `sub_B580` and `sub_B49E`.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
@@ -217,7 +222,7 @@ phase 2 → the rest of phase 3, alongside the small editor items. Reasons:
 - **Room-entry hook:** bank 0 `$8E3A`; the renderer boots once (~0.7 s), snapshots there, sets `ram_current_room`
   ($15), swaps in the edited PRG and runs the loader; the capture is 4 frames after the screen turns on (sprites
   are placed 3 frames late).
-- **Projection** (bank 0 `sub_ACA8`): `col = 2(lo−hi) + tbl_C0FA[size]`, `row = lo+hi + tbl_C113[size] − z + 4`;
+- **Projection** (bank 0 `sub_ACA8_block_screen_position`): `col = 2(lo−hi) + tbl_C0FA_room_origin_column[size]`, `row = lo+hi + tbl_C113_room_origin_row[size] − z + 4`;
   object box `x = 8C+9+8(lo−hi)`, `y = 8R+28+4(lo+hi)−8z`.
 - **Tile solver:** the game passes each composited special-block tile (and disappearing blocks' after-tiles and
   priorities) to the empty helper `sub_inc_0x007F0B` (`$FEFB`, called from `$A854/$A882/$A9A9/$AB64`) just before

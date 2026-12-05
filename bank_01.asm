@@ -642,7 +642,7 @@ C - - - - - 0x0082CF 02:82BF: 9D 30 07  STA ram_tile_for_spr,X
 C - - - - - 0x0082D2 02:82C2: 18        CLC
 C - - - - - 0x0082D3 02:82C3: 69 06     ADC #$06
 C - - - - - 0x0082D5 02:82C5: 85 45     STA ram_0045
-C - - - - - 0x0082D7 02:82C7: A4 29     LDY ram_0029
+C - - - - - 0x0082D7 02:82C7: A4 29     LDY ram_0029_room_size
 C - - - - - 0x0082D9 02:82C9: B9 FE 80  LDA tbl_80FE,Y
 C - - - - - 0x0082DC 02:82CC: 0A        ASL
 C - - - - - 0x0082DD 02:82CD: 0A        ASL

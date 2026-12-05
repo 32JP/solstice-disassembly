@@ -1,0 +1,61 @@
+# Phase 3, first area pass (2026-12-05): room loading and rendering (bank 0, $A754 and the routines it calls).
+# Read from the code of sub_A754_load_room; the room data format is in _misc/documentation/room data.txt.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/04_room_loading.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Room header: walls, floor, exits
+bank_00.asm  sub_B188        sub_B188_load_floor_graphics      # floor graphics A (bit 7 ignored) -> $0600
+bank_00.asm  sub_AF85        sub_AF85_build_floor_tiles        # primary + secondary floor CHR tiles
+bank_00.asm  sub_B077        sub_B077_build_wall_tiles         # NW / NE wall CHR tiles
+bank_00.asm  sub_B1D4        sub_B1D4_draw_walls               # wall columns from the NW / NE patterns
+bank_00.asm  sub_B2E0        sub_B2E0_draw_floor               # floor nametable, secondary-floor rows
+bank_00.asm  sub_ACCA        sub_ACCA_read_room_exits          # exit bits, then each exit's data
+bank_00.asm  sub_ADE4        sub_ADE4_read_NE_exit
+bank_00.asm  sub_AE90        sub_AE90_read_NW_exit
+bank_00.asm  sub_AAC4        sub_AAC4_build_exit_tiles         # 2x2 tiles of a SW / SE exit
+
+# Blocks
+bank_00.asm  sub_A9E1        sub_A9E1_build_normal_blocks
+bank_00.asm  sub_AA2D        sub_AA2D_read_block_header        # graphics, X/Y, Z, type
+bank_00.asm  sub_AA23        sub_AA23_skip_block_data          # A bytes forward in the block data
+bank_00.asm  sub_ACA8        sub_ACA8_block_screen_position    # $07B3-$07B5 -> nametable column/row
+bank_00.asm  sub_ABB8        sub_ABB8_block_depth              # (X+Y)*16 + Z + $11, for drawing order
+bank_00.asm  sub_AC35        sub_AC35_merge_block_tile         # tile under the block + the block's graphics
+bank_00.asm  sub_A8E6        sub_A8E6_merge_special_block_tile
+bank_00.asm  sub_A9A2        sub_A9A2_write_special_block_tile
+bank_00.asm  sub_ABCB        sub_ABCB_find_or_allocate_chr_tile  # reuses an identical CHR tile from $80 on
+bank_00.asm  sub_AC0B        sub_AC0B_write_nametable_tile
+bank_00.asm  sub_B548        sub_B548_write_chr_tile           # $BD-$CC -> CHR tile A
+bank_00.asm  sub_B558        sub_B558_read_chr_tile            # CHR tile A -> $BD-$CC
+bank_00.asm  sub_B56C        sub_B56C_set_chr_tile_address
+bank_00.asm  sub_AC8D        sub_AC8D_clear_room_ram
+bank_00.asm  sub_B62F        sub_B62F_add_block_to_solid_map   # sets the block's Z bits in $0300
+bank_00.asm  sub_B602        sub_B602_remove_block_from_solid_map
+
+# Tables
+bank_00.asm  tbl_C0C0_lo     tbl_C0C0_floor_graphics_lo
+bank_00.asm  tbl_C0CC_hi     tbl_C0CC_floor_graphics_hi
+bank_00.asm  tbl_C0D8_lo     tbl_C0D8_block_graphics_lo
+bank_00.asm  tbl_C0E9_hi     tbl_C0E9_block_graphics_hi
+bank_00.asm  tbl_C0FA        tbl_C0FA_room_origin_column       # per room size
+bank_00.asm  tbl_C113        tbl_C113_room_origin_row          # per room size
+
+# RAM (bank_ram.inc)
+bank_ram.inc  ram_0029       ram_0029_room_size                # room data byte 4 (index into the size tables)
+bank_ram.inc  ram_002A       ram_002A_room_size_x
+bank_ram.inc  ram_002B       ram_002B_room_size_y
+bank_ram.inc  ram_001D       ram_001D_room_ppu_addr_lo
+bank_ram.inc  ram_001E       ram_001E_room_ppu_addr_hi
+bank_ram.inc  ram_00DF       ram_00DF_NW_wall_pattern
+bank_ram.inc  ram_00E0       ram_00E0_NE_wall_pattern
+bank_ram.inc  ram_00E7       ram_00E7_NW_wall_graphics
+bank_ram.inc  ram_00E8       ram_00E8_NE_wall_graphics
+bank_ram.inc  ram_00E9       ram_00E9_primary_floor
+bank_ram.inc  ram_00EA       ram_00EA_secondary_floor
+bank_ram.inc  ram_00EB       ram_00EB_graphics_ptr_lo          # the block's (or exit's) graphics
+bank_ram.inc  ram_00EC       ram_00EC_graphics_ptr_hi
+bank_ram.inc  ram_00EF       ram_00EF_block_count
+bank_ram.inc  ram_0007       ram_0007_block_type               # type byte without bit 6
+bank_ram.inc  ram_001C       ram_001C_block_type_byte          # as in the room data (bit 6 included)
+bank_ram.inc  ram_07B3       ram_07B3_map_x                    # a position in the room grid (blocks, objects)
+bank_ram.inc  ram_07B4       ram_07B4_map_y
+bank_ram.inc  ram_07B5       ram_07B5_map_z

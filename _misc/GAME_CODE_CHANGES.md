@@ -68,7 +68,7 @@ data). Keep it up to date whenever a patch is added, changed or removed.
 ### Problem
 
 While building a room, the loader allocates CHR tiles for blocks from a counter (`ram_0000_t04`,
-starting at `$81`) in this order: normal blocks (`sub_A9E1`), then the threshold graphics of the
+starting at `$81`) in this order: normal blocks (`sub_A9E1_build_normal_blocks`), then the threshold graphics of the
 SE/SW exits (`sub_AA64_SW_SE_exit_tiles`, 4 tiles per visible front exit), then special blocks (`sub_A826_build_special_blocks`).
 Special blocks store fixed tile numbers in the room data.
 
