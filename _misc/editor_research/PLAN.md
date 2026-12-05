@@ -280,6 +280,14 @@ screen), the wall graphics pointer, the floor row bit and the shared work buffer
 is mostly temporaries (`$0D`-`$12`, `$22`-`$27`, ...), offsets into named arrays (`$0330` is a row of the solid map,
 `$003B` an entry of the draw order) and RAM that holds different things at different times (`$0772`-`$077F`, `$DD`/`$DE`,
 `$E5`), which are better explained by comments than by one name.
+
+**Mesen labels (2026-12-05):** `_misc/tools/make_labels.py` assembles a temporary copy with ca65 `-g` / ld65
+`--dbgfile` and writes `_solstice.mlb` in Mesen 2's label format: 2,520 PRG labels (`NesPrgRom:<offset>`, the bank
+taken from the ld65 module that defines the label) and 1,676 RAM names (`NesInternalRam`). Mesen keeps one label per
+name and one per address, so names that repeat across banks (address-style names, the `$FE00` block in every bank)
+get a `_b00`..`_bFF` suffix and extra names at one address go into the label's comment. Every offset was checked
+against the file offsets in bzk's listing. With `--rom` it first checks that the disassembly assembles to that ROM.
+Not yet tried in Mesen itself.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

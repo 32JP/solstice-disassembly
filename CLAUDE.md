@@ -33,7 +33,11 @@ sees the code. Write new asm as plain instructions. Comments marked `bzk` are th
 
 - **Running `assemble.bat` from Claude's shells:** they set `NoDefaultCurrentDirectoryInExePath`, so cmd can't
   find the bundled `ca65.exe`, and the failed build overwrites `_solstice.nes`. Unset that variable first, and
-  back up `_solstice.nes` before running.
+  back up `_solstice.nes` before running. It ends with a 30-second `timeout` (or `pause` on errors), so run it in
+  the background or use `rename_labels.py`'s own assembling instead.
+- **Mesen labels:** `python _misc/tools/make_labels.py --rom _solstice.nes` writes `_solstice.mlb` (every label
+  and `ram_*` name, Mesen 2 format; names that repeat across banks get a `_b00`..`_bFF` suffix). It is generated,
+  so it is not committed.
 - **Renaming labels:** `python _misc/tools/rename_labels.py <list> --also _misc/documentation
   _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md` (rename lists are in
   `_misc/tools/renames/`). It writes only if the ROM stays byte-identical. Keep the address in new names
