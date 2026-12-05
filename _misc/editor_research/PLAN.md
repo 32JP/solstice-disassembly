@@ -143,6 +143,13 @@ as the editor's Save ROM.
 - Needs ca65/ld65 + Lua 5.3 at test time (in the repo for Windows); the test is skipped if they are missing.
 
 ### Phase 2 — Work with the disassembly directly
+**Progress (2026-12-05):** File > Open disassembly folder assembles the folder (ca65 `-g`, ld65 `--dbgfile`) and
+edits that ROM; Ctrl+S saves with the phase 1 export (which already checks assemble = editor's ROM); a file watcher
+(size + mtime, 1 s) assembles again on outside changes and asks first when there are unsaved edits (keep them on top
+/ discard / not now). Safety: labels are read from the debug file, and any label named after an address that is
+now elsewhere turns saving off (`core/asm_project.*`, test `asm_project_opens`; it found the mislabelled
+`loc_B954_continue_nmi_2`, renamed in `_misc/tools/renames/03_label_name_fixes.txt`). **Still to do:** find the
+tables by label instead of fixed address (below), so moved code is followed instead of only blocking saves.
 Goal: open the disassembly folder as a project, edit rooms, save back to `.asm`, and also allow hand-written code
 changes in the `.asm` files.
 - **Open:** assemble the project (ca65/ld65 with `--dbgfile`) into a temporary ROM and load that. **Save:** phase 1

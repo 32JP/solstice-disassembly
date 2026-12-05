@@ -88,6 +88,10 @@ Libraries, as split in `editor/CMakeLists.txt`:
     assembled in a temporary copy and must equal the ROM before any file is written. Don't hand-edit inside the
     markers; test: `asm_export_assembles` (needs `SOLSTICE_DISASM`, default `..`). In a patch's ca65 text
     (`PatchAsmBlock::code`), refer to disassembly names as `{name@XXXX}` so label renames can't break it.
+  - `asm_project.*` opens the disassembly folder as a project (File > Open disassembly folder,
+    `app/editor_project.cpp`): it assembles a temp copy with an ld65 debug file, reads the labels, and lists labels
+    named after an address that moved (saving is then off, since the editor's table addresses are still fixed). A
+    size/mtime fingerprint drives the reassemble-on-change watcher. Test: `asm_project_opens`.
 - **`solemu` (`src/emu`):** a headless NES (6502, scanline PPU with sprite-0 hit, mapper 7, no audio).
   - `emu::Nes` is a plain value type: copying it is a save state.
   - It has breakpoints by (bank, PC), `peek`/`poke` and direct PPU state access.

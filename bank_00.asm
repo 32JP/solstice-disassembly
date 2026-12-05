@@ -9626,14 +9626,14 @@ C - - - - - 0x0038B7 00:B8A7: AD BB 07  LDA ram_pos_Y_scroll
 C - - - - - 0x0038BA 00:B8AA: 8D 05 20  STA $2005
 C - - - - - 0x0038BD 00:B8AD: A5 FE     LDA ram_for_2001
 C - - - - - 0x0038BF 00:B8AF: 8D 01 20  STA $2001
-C - - - - - 0x0038C2 00:B8B2: 4C 61 B9  JMP loc_B954_continue_nmi_2
+C - - - - - 0x0038C2 00:B8B2: 4C 61 B9  JMP loc_B961_continue_nmi_2
 
 
 
 ofs_nmi_handler_B8B5_00:
 C - - - - - 0x0038C5 00:B8B5: A9 02     LDA #> ram_oam
 C - - - - - 0x0038C7 00:B8B7: 8D 14 40  STA $4014
-C - - - - - 0x0038CA 00:B8BA: 4C 61 B9  JMP loc_B954_continue_nmi_2
+C - - - - - 0x0038CA 00:B8BA: 4C 61 B9  JMP loc_B961_continue_nmi_2
 
 
 
@@ -9730,7 +9730,7 @@ C - - - - - 0x003966 00:B956: 8D 01 20  STA $2001
 C - - - - - 0x003969 00:B959: A9 00     LDA #$00
 C - - - - - 0x00396B 00:B95B: 8D 06 20  STA $2006
 C - - - - - 0x00396E 00:B95E: 8D 06 20  STA $2006
-loc_B954_continue_nmi_2:
+loc_B961_continue_nmi_2:
 C D 1 - - - 0x003971 00:B961: 20 19 B8  JSR sub_B819_read_joy_regs
 C - - - - - 0x003974 00:B964: E6 20     INC ram_nmi_counter
 C - - - - - 0x003976 00:B966: E6 21     INC ram_frm_cnt

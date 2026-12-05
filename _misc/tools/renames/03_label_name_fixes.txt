@@ -1,0 +1,5 @@
+# Labels whose name says a different address than where they are (found by the editor's moved-label
+# check, editor/src/core/asm_project.cpp). Applied with:
+# python _misc/tools/rename_labels.py _misc/tools/renames/03_label_name_fixes.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+bank_00.asm  loc_B954_continue_nmi_2  loc_B961_continue_nmi_2
