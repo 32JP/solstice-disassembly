@@ -1,0 +1,112 @@
+# Phase 3 (2026-12-05): the music and sound driver's data commands (con_se_cb_*) and their handlers in each voice.
+# Noise and sfx noise use $86 / $87 to turn the noise mode bit on / off instead.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/19_sound_commands.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+bank_val.inc  con_se_cb_80   con_se_cb_repeat_start         # count; the part up to con_se_cb_repeat_end is played that many times
+bank_val.inc  con_se_cb_81   con_se_cb_repeat_end
+bank_val.inc  con_se_cb_82   con_se_cb_fixed_length         # length for every following note (0 = a length after each note)
+bank_val.inc  con_se_cb_86   con_se_cb_transpose            # semitones added to notes (noise: noise mode on)
+bank_val.inc  con_se_cb_87   con_se_cb_detune               # added to the period low byte (noise: noise mode off)
+bank_val.inc  con_se_cb_89   con_se_cb_write_apu            # pairs of APU register offset and value, until a negative byte
+bank_val.inc  con_se_cb_8A   con_se_cb_adsr_envelope        # start/sustain volume, attack/decay delays, start phase
+bank_val.inc  con_se_cb_8B   con_se_cb_envelope_mode        # negative = volume table
+bank_val.inc  con_se_cb_8C   con_se_cb_trill                # interval, frames up, frames down
+bank_val.inc  con_se_cb_8D   con_se_cb_portamento           # speed
+bank_val.inc  con_se_cb_8E   con_se_cb_duty                 # duty bits ORed with the volume
+bank_val.inc  con_se_cb_8F   con_se_cb_vibrato              # delay, step, length, direction
+bank_val.inc  con_se_cb_90   con_se_cb_skip_transpose       # next note without transpose
+bank_val.inc  con_se_cb_loop   con_se_cb_volume_table       # frames per step, table address
+bank_val.inc  con_se_cb_93   con_se_cb_release_min_length
+bank_val.inc  con_se_cb_94   con_se_cb_release_before_end
+
+bank_02.asm  ofs_000_CEA0_80   ofs_000_CEA0_80_repeat_start
+bank_02.asm  ofs_000_CEBA_81   ofs_000_CEBA_81_repeat_end
+bank_02.asm  ofs_000_CECA_82   ofs_000_CECA_82_fixed_length
+bank_02.asm  ofs_000_CF0B_86   ofs_000_CF0B_86_transpose
+bank_02.asm  ofs_000_CF13_87   ofs_000_CF13_87_detune
+bank_02.asm  ofs_000_CF1C_89   ofs_000_CF1C_89_write_apu
+bank_02.asm  ofs_000_CF2A_8A   ofs_000_CF2A_8A_adsr_envelope
+bank_02.asm  ofs_000_CF55_8B   ofs_000_CF55_8B_envelope_mode
+bank_02.asm  ofs_000_CF5E_8C   ofs_000_CF5E_8C_trill
+bank_02.asm  ofs_000_CF73_8D   ofs_000_CF73_8D_portamento
+bank_02.asm  ofs_000_CF7C_8E   ofs_000_CF7C_8E_duty
+bank_02.asm  ofs_000_CF85_8F   ofs_000_CF85_8F_vibrato
+bank_02.asm  ofs_000_CFA0_90   ofs_000_CFA0_90_skip_transpose
+bank_02.asm  ofs_000_CFA8_91   ofs_000_CFA8_91_pitch_attack
+bank_02.asm  ofs_000_CFBD_92_loop   ofs_000_CFBD_92_volume_table
+bank_02.asm  ofs_000_CFD5_93   ofs_000_CFD5_93_release_min_length
+bank_02.asm  ofs_000_CFDE_94   ofs_000_CFDE_94_release_before_end
+bank_02.asm  ofs_007_D011_80   ofs_007_D011_80_repeat_start
+bank_02.asm  ofs_007_D02B_81   ofs_007_D02B_81_repeat_end
+bank_02.asm  ofs_007_D03B_82   ofs_007_D03B_82_fixed_length
+bank_02.asm  ofs_007_D07C_86   ofs_007_D07C_86_transpose
+bank_02.asm  ofs_007_D084_87   ofs_007_D084_87_detune
+bank_02.asm  ofs_007_D08D_89   ofs_007_D08D_89_write_apu
+bank_02.asm  ofs_007_D09B_8A   ofs_007_D09B_8A_adsr_envelope
+bank_02.asm  ofs_007_D0C6_8B   ofs_007_D0C6_8B_envelope_mode
+bank_02.asm  ofs_007_D0CF_8C   ofs_007_D0CF_8C_trill
+bank_02.asm  ofs_007_D0E4_8D   ofs_007_D0E4_8D_portamento
+bank_02.asm  ofs_007_D0ED_8E   ofs_007_D0ED_8E_duty
+bank_02.asm  ofs_007_D0F6_8F   ofs_007_D0F6_8F_vibrato
+bank_02.asm  ofs_007_D111_90   ofs_007_D111_90_skip_transpose
+bank_02.asm  ofs_007_D119_91   ofs_007_D119_91_pitch_attack
+bank_02.asm  ofs_007_D12E_92_loop   ofs_007_D12E_92_volume_table
+bank_02.asm  ofs_007_D146_93   ofs_007_D146_93_release_min_length
+bank_02.asm  ofs_007_D14F_94   ofs_007_D14F_94_release_before_end
+bank_02.asm  ofs_006_D17F_80   ofs_006_D17F_80_repeat_start
+bank_02.asm  ofs_006_D199_81   ofs_006_D199_81_repeat_end
+bank_02.asm  ofs_006_D1A9_82   ofs_006_D1A9_82_fixed_length
+bank_02.asm  ofs_006_D1EA_86   ofs_006_D1EA_86_transpose
+bank_02.asm  ofs_006_D1F2_87   ofs_006_D1F2_87_detune
+bank_02.asm  ofs_006_D1FB_89   ofs_006_D1FB_89_write_apu
+bank_02.asm  ofs_006_D209_8C   ofs_006_D209_8C_trill
+bank_02.asm  ofs_006_D21E_8D   ofs_006_D21E_8D_portamento
+bank_02.asm  ofs_006_D227_8F   ofs_006_D227_8F_vibrato
+bank_02.asm  ofs_006_D242_90   ofs_006_D242_90_skip_transpose
+bank_02.asm  ofs_006_D24A_91   ofs_006_D24A_91_pitch_attack
+bank_02.asm  ofs_001_D28A_86   ofs_001_D28A_86_noise_mode_on
+bank_02.asm  ofs_001_D28D_87   ofs_001_D28D_87_noise_mode_off
+bank_02.asm  ofs_001_D294_80   ofs_001_D294_80_repeat_start
+bank_02.asm  ofs_001_D2AE_81   ofs_001_D2AE_81_repeat_end
+bank_02.asm  ofs_001_D2BE_82   ofs_001_D2BE_82_fixed_length
+bank_02.asm  ofs_001_D2FF_89   ofs_001_D2FF_89_write_apu
+bank_02.asm  ofs_001_D30D_8A   ofs_001_D30D_8A_adsr_envelope
+bank_02.asm  ofs_001_D338_8B   ofs_001_D338_8B_envelope_mode
+bank_02.asm  ofs_001_D341_8C   ofs_001_D341_8C_trill
+bank_02.asm  ofs_001_D356_91   ofs_001_D356_91_pitch_attack
+bank_02.asm  ofs_001_D365_92_loop   ofs_001_D365_92_volume_table
+bank_02.asm  ofs_001_D37D_93   ofs_001_D37D_93_release_min_length
+bank_02.asm  ofs_001_D386_94   ofs_001_D386_94_release_before_end
+bank_02.asm  ofs_002_D3B9_86   ofs_002_D3B9_86_noise_mode_on
+bank_02.asm  ofs_002_D3BC_87   ofs_002_D3BC_87_noise_mode_off
+bank_02.asm  ofs_002_D3C3_80   ofs_002_D3C3_80_repeat_start
+bank_02.asm  ofs_002_D3DD_81   ofs_002_D3DD_81_repeat_end
+bank_02.asm  ofs_002_D3ED_82   ofs_002_D3ED_82_fixed_length
+bank_02.asm  ofs_002_D438_89   ofs_002_D438_89_write_apu
+bank_02.asm  ofs_002_D446_8A   ofs_002_D446_8A_adsr_envelope
+bank_02.asm  ofs_002_D471_8B   ofs_002_D471_8B_envelope_mode
+bank_02.asm  ofs_002_D47A_8C   ofs_002_D47A_8C_trill
+bank_02.asm  ofs_002_D48F_91   ofs_002_D48F_91_pitch_attack
+bank_02.asm  ofs_002_D49E_92_loop   ofs_002_D49E_92_volume_table
+bank_02.asm  ofs_002_D4B6_93   ofs_002_D4B6_93_release_min_length
+bank_02.asm  ofs_002_D4BF_94   ofs_002_D4BF_94_release_before_end
+bank_02.asm  ofs_004_D4F2_80   ofs_004_D4F2_80_repeat_start
+bank_02.asm  ofs_004_D50C_81   ofs_004_D50C_81_repeat_end
+bank_02.asm  ofs_004_D51C_82   ofs_004_D51C_82_fixed_length
+bank_02.asm  ofs_004_D56D_86   ofs_004_D56D_86_transpose
+bank_02.asm  ofs_004_D575_87   ofs_004_D575_87_detune
+bank_02.asm  ofs_004_D57E_89   ofs_004_D57E_89_write_apu
+bank_02.asm  ofs_004_D58C_8A   ofs_004_D58C_8A_adsr_envelope
+bank_02.asm  ofs_004_D5B7_8B   ofs_004_D5B7_8B_envelope_mode
+bank_02.asm  ofs_004_D5C0_8C   ofs_004_D5C0_8C_trill
+bank_02.asm  ofs_004_D5D5_8D   ofs_004_D5D5_8D_portamento
+bank_02.asm  ofs_004_D5DE_8E   ofs_004_D5DE_8E_duty
+bank_02.asm  ofs_004_D5E7_8F   ofs_004_D5E7_8F_vibrato
+bank_02.asm  ofs_004_D602_90   ofs_004_D602_90_skip_transpose
+bank_02.asm  ofs_004_D60A_91   ofs_004_D60A_91_pitch_attack
+bank_02.asm  ofs_004_D61F_92_loop   ofs_004_D61F_92_volume_table
+bank_02.asm  ofs_004_D637_93   ofs_004_D637_93_release_min_length
+bank_02.asm  ofs_004_D640_94   ofs_004_D640_94_release_before_end
+
+bank_ram.inc  ram_0099   ram_0099_noise_mode
+bank_ram.inc  ram_009A   ram_009A_sfx_noise_mode

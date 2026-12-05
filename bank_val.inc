@@ -364,27 +364,27 @@ con_obj_id_credit_07                    = $F2 ; Credit 8
 
 ; sound engine control bytes
 ; 0x014323 0x014585 0x0147C9 0x014A0D 0x014B90 0x014D1A
-con_se_cb_80                            = $80 ; 
-con_se_cb_81                            = $81 ; 
-con_se_cb_82                            = $82 ; 
+con_se_cb_repeat_start                  = $80 ; 
+con_se_cb_repeat_end                    = $81 ; 
+con_se_cb_fixed_length                  = $82 ; 
 con_se_cb_stop                          = $83 ; 
 con_se_cb_jsr                           = $84 ; 
 con_se_cb_rts                           = $85 ; 
-con_se_cb_86                            = $86 ; 
-con_se_cb_87                            = $87 ; 
+con_se_cb_transpose                     = $86 ; 
+con_se_cb_detune                        = $87 ; 
 con_se_cb_jmp                           = $88 ; 
-con_se_cb_89                            = $89 ; 
-con_se_cb_8A                            = $8A ; 
-con_se_cb_8B                            = $8B ; 
-con_se_cb_8C                            = $8C ; 
-con_se_cb_8D                            = $8D ; 
-con_se_cb_8E                            = $8E ; 
-con_se_cb_8F                            = $8F ; 
-con_se_cb_90                            = $90 ; 
+con_se_cb_write_apu                     = $89 ; 
+con_se_cb_adsr_envelope                 = $8A ; 
+con_se_cb_envelope_mode                 = $8B ; 
+con_se_cb_trill                         = $8C ; 
+con_se_cb_portamento                    = $8D ; 
+con_se_cb_duty                          = $8E ; 
+con_se_cb_vibrato                       = $8F ; 
+con_se_cb_skip_transpose                = $90 ; 
 ; con_se_cb_91                          = $91 ; unused
-con_se_cb_loop                          = $92 ; 
-con_se_cb_93                            = $93 ; 
-con_se_cb_94                            = $94 ; 
+con_se_cb_volume_table                  = $92 ; 
+con_se_cb_release_min_length            = $93 ; 
+con_se_cb_release_before_end            = $94 ; 
 
 
 

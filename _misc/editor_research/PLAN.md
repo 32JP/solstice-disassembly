@@ -266,6 +266,13 @@ pointer, call stack (`con_se_cb_jsr`/`rts`, 3 levels at `$07BD`/`$07CF`), repeat
 transpose, detune, fixed note length, ADSR or table volume envelope (`$0120`-`$0142`, `$01B1`-`$01BF`), release timing
 (`con_se_cb_93`/`94`), trill (`con_se_cb_8C`), portamento (`8D`), duty (`8E`), vibrato (`8F`), the unused pitch attack
 (`91`) and the last `$4003`-type write.
+
+**Sound commands (2026-12-05):** `19_sound_commands.txt`, 106 names: the driver's data commands get the names of what
+they do (`con_se_cb_repeat_start`/`repeat_end`, `fixed_length`, `transpose`, `detune`, `write_apu`,
+`adsr_envelope`, `envelope_mode`, `trill`, `portamento`, `duty`, `vibrato`, `skip_transpose`, `volume_table`,
+`release_min_length`, `release_before_end`; `$91`, the unused pitch attack, stays commented out), and so do their
+handlers in each voice's copy. Noise and sfx noise use `$86`/`$87` to turn the noise mode bit
+(`ram_0099_noise_mode`, `ram_009A_sfx_noise_mode`) on and off.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
