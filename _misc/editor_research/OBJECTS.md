@@ -56,7 +56,7 @@ than `$18`. A mover placed outside its range first travels into it.
 
 All climbers share four handlers (`$9FDA` spider, `$9FE0` troll, `$9FE6` ghost, `$9FEC` skeleton). The only
 difference between IDs is `tbl_9C21_climber_route`, which selects one of 18 **waypoint routes** in bank FF
-(`tbl_E648/E65A`, data at `$E66C-$E6E3`, code `ofs_out_0x01E602_1A`). A route entry is
+(`tbl_E648/E65A`, data at `$E66C-$E6E3`, code `ofs_out_0x01E602_1A_climber_route_step`). A route entry is
 `direction (bits 6-5) | coordinate/4 (bits 4-0)`: the object walks in that direction until its X (SW/NE)
 or Y (SE/NW) equals the coordinate, then takes the next entry; `$FF` loops back. When it is blocked it
 climbs (Z+1).

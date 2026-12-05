@@ -10,7 +10,7 @@
 .export ofs_out_0x01035B_0F_draw_scroll_content_1
 .export ofs_out_0x0103BF_10_draw_scroll_content_2
 .export ofs_out_0x0106F4_24_draw_staff_pieces_screen
-.export ofs_out_0x010939_11
+.export ofs_out_0x010939_11_place_potion_cursor
 .export ofs_out_0x0119D3_18_load_font_tiles
 .export ofs_out_0x0119E0_16_load_logo_tiles
 .export ofs_out_0x0119ED_17
@@ -19,8 +19,8 @@
 .export ofs_out_0x012796_1C_draw_game_over_text
 .export ofs_out_0x01282E_1E_display_value
 .export ofs_out_0x013018_1B_load_presents_tiles
-.export ofs_out_0x01332F_21
-.export ofs_out_0x013374_22
+.export ofs_out_0x01332F_21_load_scene_sprite_tiles
+.export ofs_out_0x013374_22_draw_scene_sprite
 .export ofs_out_0x013BF7_25_enter_cheat
 .export sub_out_0x0141F6_play_music
 .export sub_out_0x014256_disable_music_driver
@@ -297,7 +297,7 @@ C - - - - - 0x010259 04:8249: 20 68 82  JSR sub_8268_calculate_decimal
 C - - - - - 0x01025C 04:824C: A5 0E     LDA ram_000E_temp
 C - - - - - 0x01025E 04:824E: 8D 7F 03  STA ram_037F
 C - - - - - 0x010261 04:8251: A5 0D     LDA ram_000D_temp
-C - - - - - 0x010263 04:8253: 8D 80 03  STA ram_0380
+C - - - - - 0x010263 04:8253: 8D 80 03  STA ram_0380_tile_mask_index
 C - - - - - 0x010266 04:8256: AD 7C 03  LDA ram_037C
 C - - - - - 0x010269 04:8259: C9 0B     CMP #$0B
 C - - - - - 0x01026B 04:825B: D0 0A     BNE bra_8267_RTS
@@ -1567,8 +1567,8 @@ C - - - - - 0x010938 04:8928: 60        RTS
 
 
 sub_8929:
-ofs_out_0x010939_11:
-; con_bsw_11
+ofs_out_0x010939_11_place_potion_cursor:
+; con_bsw_place_potion_cursor
 C - - - - - 0x010939 04:8929: AE 88 07  LDX ram_potion_id
 C - - - - - 0x01093C 04:892C: BD 57 89  LDA tbl_8957_spr_X,X
 C - - - - - 0x01093F 04:892F: 38        SEC
@@ -2262,7 +2262,7 @@ C D 1 - I - 0x0127B6 04:A7A6: 8D 07 20  STA $2007
 C D 1 - I - 0x0127B9 04:A7A9: CD 07 20  CMP $2007   ; dummy read
 C D 1 - I - 0x0127BC 04:A7AC: AD 7F 03  LDA ram_037F
 C D 1 - I - 0x0127BF 04:A7AF: 8D 07 20  STA $2007
-C D 1 - I - 0x0127C2 04:A7B2: AD 80 03  LDA ram_0380
+C D 1 - I - 0x0127C2 04:A7B2: AD 80 03  LDA ram_0380_tile_mask_index
 C D 1 - I - 0x0127C5 04:A7B5: 8D 07 20  STA $2007
 C D 1 - I - 0x0127C8 04:A7B8: A9 21     LDA #> $21AB
 C D 1 - I - 0x0127CA 04:A7BA: 8D 06 20  STA $2006
@@ -3236,8 +3236,8 @@ _off010_B318_4A:
 
 
 
-ofs_out_0x01332F_21:
-; con_bsw_21
+ofs_out_0x01332F_21_load_scene_sprite_tiles:
+; con_bsw_load_scene_sprite_tiles
 C D 1 - I - 0x01332F 04:B31F: A9 EC     LDA #< tbl_B3EC
 C D 1 - I - 0x013331 04:B321: 85 22     STA ram_0022_temp
 C D 1 - I - 0x013333 04:B323: A9 B3     LDA #> tbl_B3EC
@@ -3280,8 +3280,8 @@ C D 1 - I - 0x013373 04:B363: 60        RTS
 
 
 
-ofs_out_0x013374_22:
-; con_bsw_22
+ofs_out_0x013374_22_draw_scene_sprite:
+; con_bsw_draw_scene_sprite
 C D 1 - I - 0x013374 04:B364: BD 00 03  LDA ram_0300_solid_map,X
 C D 1 - I - 0x013377 04:B367: 85 13     STA ram_0013_temp
 C D 1 - I - 0x013379 04:B369: BD 05 03  LDA ram_0305,X

@@ -220,6 +220,12 @@ CHR-RAM), the wall and exit-door drawing helpers and tables, room start, the spr
 number seed, fade timing, the pause map's room drawer and the seven enemy walk-frame tables. Left: the pause map's
 line drawing (`sub_9127`-`sub_92AE`), the story/ending sprite scenes (`$83F1`-`$86D0`), `sub_B49E`, `sub_AE74`,
 `sub_AF64`, the floor-mask helpers `sub_B033`/`sub_B04B`, `sub_BE1F` and its tables, `$0380`, `ram_0748_obj`.
+**Second round, batch 2 (2026-12-05):** `13_round2_bank_switched.txt`, 49 names: every remaining numbered
+bank-switched call except `con_bsw_17` (bzk: a broken loader). Bank 1 keeps an off-screen copy of the room's 20
+nametable rows (tiles from `$0480`, drawing depth from `$05D4`) and a library of 8-byte tile pixel masks
+(`tbl_F0EB_tile_masks`; `ram_0380_tile_mask_index` per CHR tile) that decide what covers what; also the object sprite
+placement, the potion cursor, the story/ending scene sprites, finding the special block under an object, redrawing a
+changing block and the climber route step.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

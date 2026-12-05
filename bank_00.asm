@@ -599,7 +599,7 @@ C - - - - - 0x000455 00:8445: 20 49 A7  JSR sub_A749_load_ending_room
 C - - - - - 0x000458 00:8448: 20 F6 B6  JSR sub_B6F6_hide_all_sprites   ; bzk optimize, sprites are probably hidden already
 C - - - - - 0x00045B 00:844B: 20 19 BC  JSR sub_BC19_write_black_palette_to_buffer
 C - - - - - 0x00045E 00:844E: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000461 00:8451: 63        .byte con_bsw_21
+- D 0 - I - 0x000461 00:8451: 63        .byte con_bsw_load_scene_sprite_tiles
 ; bzk optimize, useless LDA + STA (judging by logs)
 C - - - - - 0x000462 00:8452: A9 00     LDA #$00
 C - - - - - 0x000464 00:8454: 85 00     STA ram_0000_t01_oam_index
@@ -646,7 +646,7 @@ C - - - - - 0x0004AB 00:849B: A6 10     LDX ram_0010_temp
 C - - - - - 0x0004AD 00:849D: BD 05 03  LDA ram_0305,X
 C - - - - - 0x0004B0 00:84A0: F0 04     BEQ bra_84A6
 C - - - - - 0x0004B2 00:84A2: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x0004B5 00:84A5: 66        .byte con_bsw_22
+- D 0 - I - 0x0004B5 00:84A5: 66        .byte con_bsw_draw_scene_sprite
 bra_84A6:
 C - - - - - 0x0004B6 00:84A6: C6 10     DEC ram_0010_temp
 C - - - - - 0x0004B8 00:84A8: 10 F1     BPL bra_849B_loop
@@ -816,7 +816,7 @@ C - - - - - 0x000555 00:8545: 20 CD B6  JSR sub_B6CD_clear_nametables_and_hide_a
 C - - - - - 0x000558 00:8548: 20 3E A7  JSR sub_A73E_load_intro_room
 C - - - - - 0x00055B 00:854B: 20 F6 B6  JSR sub_B6F6_hide_all_sprites   ; bzk optimize, sprites are probably hidden already
 C - - - - - 0x00055E 00:854E: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000561 00:8551: 63        .byte con_bsw_21
+- D 0 - I - 0x000561 00:8551: 63        .byte con_bsw_load_scene_sprite_tiles
 C - - - - - 0x000562 00:8552: A9 00     LDA #$00
 C - - - - - 0x000564 00:8554: 85 00     STA ram_0000_t01_oam_index
 C - - - - - 0x000566 00:8556: A2 04     LDX #$04
@@ -835,7 +835,7 @@ C - - - - - 0x000585 00:8575: 9D 14 03  STA ram_0314,X
 C - - - - - 0x000588 00:8578: BD D0 86  LDA tbl_86D0,X
 C - - - - - 0x00058B 00:857B: 9D 1E 03  STA ram_031E,X
 C - - - - - 0x00058E 00:857E: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000591 00:8581: 66        .byte con_bsw_22
+- D 0 - I - 0x000591 00:8581: 66        .byte con_bsw_draw_scene_sprite
 C - - - - - 0x000592 00:8582: A6 10     LDX ram_0010_temp
 C - - - - - 0x000594 00:8584: CA        DEX
 C - - - - - 0x000595 00:8585: 10 D1     BPL bra_8558_loop
@@ -850,7 +850,7 @@ C - - - - - 0x00059F 00:858F: 20 CD B6  JSR sub_B6CD_clear_nametables_and_hide_a
 C - - - - - 0x0005A2 00:8592: 20 3E A7  JSR sub_A73E_load_intro_room
 C - - - - - 0x0005A5 00:8595: 20 F6 B6  JSR sub_B6F6_hide_all_sprites   ; bzk optimize, sprites are probably hidden already
 C - - - - - 0x0005A8 00:8598: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x0005AB 00:859B: 63        .byte con_bsw_21
+- D 0 - I - 0x0005AB 00:859B: 63        .byte con_bsw_load_scene_sprite_tiles
 C - - - - - 0x0005AC 00:859C: A9 00     LDA #$00
 C - - - - - 0x0005AE 00:859E: 85 00     STA ram_0000_t01_oam_index
 C - - - - - 0x0005B0 00:85A0: A2 03     LDX #$03
@@ -869,7 +869,7 @@ C - - - - - 0x0005CF 00:85BF: 9D 14 03  STA ram_0314,X
 C - - - - - 0x0005D2 00:85C2: BD C1 86  LDA tbl_86C1,X
 C - - - - - 0x0005D5 00:85C5: 9D 1E 03  STA ram_031E,X
 C - - - - - 0x0005D8 00:85C8: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x0005DB 00:85CB: 66        .byte con_bsw_22
+- D 0 - I - 0x0005DB 00:85CB: 66        .byte con_bsw_draw_scene_sprite
 C - - - - - 0x0005DC 00:85CC: A6 10     LDX ram_0010_temp
 C - - - - - 0x0005DE 00:85CE: CA        DEX
 C - - - - - 0x0005DF 00:85CF: 10 D1     BPL bra_85A2_loop
@@ -902,7 +902,7 @@ C - - - - - 0x00060E 00:85FE: 10 FA     BPL bra_85FA_loop
 C - - - - - 0x000610 00:8600: A2 00     LDX #$00
 C - - - - - 0x000612 00:8602: 86 00     STX ram_0000_t01_oam_index
 C - - - - - 0x000614 00:8604: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000617 00:8607: 66        .byte con_bsw_22
+- D 0 - I - 0x000617 00:8607: 66        .byte con_bsw_draw_scene_sprite
 C - - - - - 0x000618 00:8608: A2 03     LDX #$03
 C - - - - - 0x00061A 00:860A: AD 9D 07  LDA ram_079D
 C - - - - - 0x00061D 00:860D: F0 01     BEQ bra_8610
@@ -911,7 +911,7 @@ bra_8610:
 bra_8610_loop:
 C - - - - - 0x000620 00:8610: 86 10     STX ram_0010_temp
 C - - - - - 0x000622 00:8612: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000625 00:8615: 66        .byte con_bsw_22
+- D 0 - I - 0x000625 00:8615: 66        .byte con_bsw_draw_scene_sprite
 C - - - - - 0x000626 00:8616: A6 10     LDX ram_0010_temp
 C - - - - - 0x000628 00:8618: CA        DEX
 C - - - - - 0x000629 00:8619: D0 F5     BNE bra_8610_loop
@@ -1414,11 +1414,11 @@ C - - - - - 0x000913 00:8903: A9 08     LDA #$08
 C - - - - - 0x000915 00:8905: 85 00     STA ram_0000_t03_oam_index
 C - - - - - 0x000917 00:8907: A6 39     LDX ram_0039_draw_order
 C - - - - - 0x000919 00:8909: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x00091C 00:890C: 00        .byte con_bsw_00
+- D 0 - I - 0x00091C 00:890C: 00        .byte con_bsw_place_object_sprite
 C - - - - - 0x00091D 00:890D: 20 AB 98  JSR sub_98AB_copy_009D_00FC_to_sprites
 C - - - - - 0x000920 00:8910: A6 3A     LDX ram_003A
 C - - - - - 0x000922 00:8912: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000925 00:8915: 00        .byte con_bsw_00
+- D 0 - I - 0x000925 00:8915: 00        .byte con_bsw_place_object_sprite
 bra_8916_loop:
 C - - - - - 0x000926 00:8916: 2C 02 20  BIT $2002
 C - - - - - 0x000929 00:8919: 50 FB     BVC bra_8916_loop
@@ -1470,11 +1470,11 @@ C - - - - - 0x000982 00:8972: 85 46     STA ram_0046_sprite_chr_addr_lo
 C - - - - - 0x000984 00:8974: E6 47     INC ram_0047_sprite_chr_addr_hi
 C - - - - - 0x000986 00:8976: A6 3B     LDX ram_003B
 C - - - - - 0x000988 00:8978: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x00098B 00:897B: 00        .byte con_bsw_00
+- D 0 - I - 0x00098B 00:897B: 00        .byte con_bsw_place_object_sprite
 C - - - - - 0x00098C 00:897C: 20 AB 98  JSR sub_98AB_copy_009D_00FC_to_sprites
 C - - - - - 0x00098F 00:897F: A6 3C     LDX ram_003C
 C - - - - - 0x000991 00:8981: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000994 00:8984: 00        .byte con_bsw_00
+- D 0 - I - 0x000994 00:8984: 00        .byte con_bsw_place_object_sprite
 C - - - - - 0x000995 00:8985: 20 56 97  JSR sub_9756_update_changing_block
 bra_8988_loop:
 C - - - - - 0x000998 00:8988: 2C 02 20  BIT $2002
@@ -1842,7 +1842,7 @@ bra_8C45_loop:
 C D 0 - - - 0x000C55 00:8C45: 8A        TXA
 C - - - - - 0x000C56 00:8C46: 48        PHA
 C - - - - - 0x000C57 00:8C47: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000C5A 00:8C4A: 33        .byte con_bsw_11
+- D 0 - I - 0x000C5A 00:8C4A: 33        .byte con_bsw_place_potion_cursor
 C - - - - - 0x000C5B 00:8C4B: 68        PLA
 C - - - - - 0x000C5C 00:8C4C: AA        TAX
 C - - - - - 0x000C5D 00:8C4D: A5 0A     LDA ram_buttons
@@ -2143,7 +2143,7 @@ C - - - - - 0x000E5C 00:8E4C: 85 41     STA ram_0041_obj_height
 C - - - - - 0x000E5E 00:8E4E: A9 80     LDA #$80
 C - - - - - 0x000E60 00:8E50: 8D 40 07  STA ram_obj_direction_1
 C - - - - - 0x000E63 00:8E53: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000E66 00:8E56: 03        .byte con_bsw_01
+- D 0 - I - 0x000E66 00:8E56: 03        .byte con_bsw_copy_nametable_to_room_map
 C - - - - - 0x000E67 00:8E57: AD 6A 07  LDA ram_076A_resume_room
 C - - - - - 0x000E6A 00:8E5A: 10 34     BPL bra_8E90
 C - - - - - 0x000E6C 00:8E5C: A9 1D     LDA #> $1D00
@@ -2169,7 +2169,7 @@ C - - - - - 0x000E95 00:8E85: A9 00     LDA #con_prg_bank + $00
 C - - - - - 0x000E97 00:8E87: 85 FF     STA ram_prg_bank
 C - - - - - 0x000E99 00:8E89: 8D F8 FF  STA $FFF8
 C - - - - - 0x000E9C 00:8E8C: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x000E9F 00:8E8F: 03        .byte con_bsw_01
+- D 0 - I - 0x000E9F 00:8E8F: 03        .byte con_bsw_copy_nametable_to_room_map
 bra_8E90:
 C - - - - - 0x000EA0 00:8E90: A9 00     LDA #$00
 C - - - - - 0x000EA2 00:8E92: 8D 71 07  STA ram_0771_block_change_timer
@@ -3258,7 +3258,7 @@ C - - - - - 0x00149C 00:948C: A9 FF     LDA #$FF
 bra_948E:
 C - - - - - 0x00149E 00:948E: 85 10     STA ram_0010_temp
 C - - - - - 0x0014A0 00:9490: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x0014A3 00:9493: 3F        .byte con_bsw_15
+- D 0 - I - 0x0014A3 00:9493: 3F        .byte con_bsw_find_special_block
 C - - - - - 0x0014A4 00:9494: B0 01     BCS bra_9497
 C - - - - - 0x0014A6 00:9496: 60        RTS
 bra_9497:
@@ -3728,7 +3728,7 @@ bra_976A_RTS:
 C - - - - - 0x00177A 00:976A: 60        RTS
 bra_976B:
 C - - - - - 0x00177B 00:976B: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x00177E 00:976E: 57        .byte con_bsw_1D
+- D 0 - I - 0x00177E 00:976E: 57        .byte con_bsw_redraw_changing_block
 C - - - - - 0x00177F 00:976F: A5 0F     LDA ram_000F_temp
 C - - - - - 0x001781 00:9771: C9 05     CMP #$05
 C - - - - - 0x001783 00:9773: F0 03     BEQ bra_9778_RTS
@@ -5436,7 +5436,7 @@ loc_9FEF_wall_climber_ai:
 ; and changes direction when it hits wall or block
 ; or climbs it, its odd
 C D 0 - - - 0x001FFF 00:9FEF: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x002002 00:9FF2: 4E        .byte con_bsw_1A
+- D 0 - I - 0x002002 00:9FF2: 4E        .byte con_bsw_climber_route_step
 C - - - - - 0x002003 00:9FF3: BD 40 07  LDA ram_obj_direction_1,X
 C - - - - - 0x002006 00:9FF6: 20 7C A3  JSR sub_A37C_move_object
 C - - - - - 0x002009 00:9FF9: B0 0D     BCS bra_A008
@@ -6986,7 +6986,7 @@ C - - - - - 0x002805 00:A7F5: 85 1B     STA ram_001B_temp
 C - - - - - 0x002807 00:A7F7: A9 C8     LDA #$C8
 C - - - - - 0x002809 00:A7F9: 8D 00 20  STA $2000
 C - - - - - 0x00280C 00:A7FC: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x00280F 00:A7FF: 03        .byte con_bsw_01
+- D 1 - I - 0x00280F 00:A7FF: 03        .byte con_bsw_copy_nametable_to_room_map
 C - - - - - 0x002810 00:A800: 20 8D AC  JSR sub_AC8D_clear_room_ram
 C - - - - - 0x002813 00:A803: A9 81     LDA #$81
 C - - - - - 0x002815 00:A805: 85 00     STA ram_0000_t04
@@ -7000,7 +7000,7 @@ C - - - - - 0x002825 00:A815: A5 1B     LDA ram_001B_temp
 C - - - - - 0x002827 00:A817: 48        PHA
 C - - - - - 0x002828 00:A818: 20 26 A8  JSR sub_A826_build_special_blocks
 C - - - - - 0x00282B 00:A81B: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x00282E 00:A81E: 03        .byte con_bsw_01
+- D 1 - I - 0x00282E 00:A81E: 03        .byte con_bsw_copy_nametable_to_room_map
 C - - - - - 0x00282F 00:A81F: 68        PLA
 C - - - - - 0x002830 00:A820: 85 1B     STA ram_001B_temp
 C - - - - - 0x002832 00:A822: 68        PLA
@@ -7059,7 +7059,7 @@ C - - - - - 0x002888 00:A878: 85 ED     STA ram_00ED
 bra_A87A_loop:
 C - - - - - 0x00288A 00:A87A: 84 08     STY ram_0008_t07_save_Y
 C - - - - - 0x00288C 00:A87C: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x00288F 00:A87F: 12        .byte con_bsw_06
+- D 1 - I - 0x00288F 00:A87F: 12        .byte con_bsw_read_tile_depth
 C - - - - - 0x002890 00:A880: A4 08     LDY ram_0008_t07_save_Y
 C - - - - - 0x002892 00:A882: 20 FB FE  JSR sub_inc_0x007F0B_bank_3_no_op
 C - - - - - 0x002895 00:A885: C8        INY
@@ -7087,7 +7087,7 @@ bra_A8A8_loop:
 C - - - - - 0x0028B8 00:A8A8: 84 08     STY ram_0008_t08_data_index
 C - - - - - 0x0028BA 00:A8AA: 20 E6 A8  JSR sub_A8E6_merge_special_block_tile
 C - - - - - 0x0028BD 00:A8AD: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x0028C0 00:A8B0: 1B        .byte con_bsw_09
+- D 1 - I - 0x0028C0 00:A8B0: 1B        .byte con_bsw_find_tile_mask
 C - - - - - 0x0028C1 00:A8B1: 8A        TXA
 C - - - - - 0x0028C2 00:A8B2: 85 09     STA ram_0009_t06_obj_index
 C - - - - - 0x0028C4 00:A8B4: 20 A2 A9  JSR sub_A9A2_write_special_block_tile
@@ -7130,12 +7130,12 @@ C - - - - - 0x002900 00:A8F0: 20 58 B5  JSR sub_B558_read_chr_tile
 C - - - - - 0x002903 00:A8F3: 68        PLA
 C - - - - - 0x002904 00:A8F4: 10 05     BPL bra_A8FB
 C - - - - - 0x002906 00:A8F6: AA        TAX
-C - - - - - 0x002907 00:A8F7: BD 80 03  LDA ram_0380,X
+C - - - - - 0x002907 00:A8F7: BD 80 03  LDA ram_0380_tile_mask_index,X
 C - - - - - 0x00290A 00:A8FA: 2C        .byte $2C   ; BIT opcode
 bra_A8FB:
 C - - - - - 0x00290B 00:A8FB: A9 00     LDA #$00
 C - - - - - 0x00290D 00:A8FD: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002910 00:A900: 1E        .byte con_bsw_0A
+- D 1 - I - 0x002910 00:A900: 1E        .byte con_bsw_load_tile_mask
 C - - - - - 0x002911 00:A901: A2 07     LDX #$07
 bra_A903_loop:
 C - - - - - 0x002913 00:A903: B5 9D     LDA ram_009D,X
@@ -7146,9 +7146,9 @@ C - - - - - 0x00291A 00:A90A: A0 00     LDY #$00
 C - - - - - 0x00291C 00:A90C: B1 EB     LDA (ram_00EB_graphics_ptr_lo),Y
 C - - - - - 0x00291E 00:A90E: 8D 9D 07  STA ram_079D
 C - - - - - 0x002921 00:A911: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002924 00:A914: 1E        .byte con_bsw_0A
+- D 1 - I - 0x002924 00:A914: 1E        .byte con_bsw_load_tile_mask
 C - - - - - 0x002925 00:A915: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002928 00:A918: 12        .byte con_bsw_06
+- D 1 - I - 0x002928 00:A918: 12        .byte con_bsw_read_tile_depth
 C - - - - - 0x002929 00:A919: 85 28     STA ram_0028
 C - - - - - 0x00292B 00:A91B: A0 10     LDY #$10
 bra_A91D_loop:
@@ -7199,7 +7199,7 @@ C - - - - - 0x00297A 00:A96A: 10 C9     BPL bra_A935_loop
 C - - - - - 0x00297C 00:A96C: 4C 88 A9  JMP loc_A988
 bra_A96F:
 C - - - - - 0x00297F 00:A96F: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002982 00:A972: 0F        .byte con_bsw_05
+- D 1 - I - 0x002982 00:A972: 0F        .byte con_bsw_write_tile_depth
 C - - - - - 0x002983 00:A973: A2 07     LDX #$07
 bra_A975_loop:
 C - - - - - 0x002985 00:A975: B5 9D     LDA ram_009D,X
@@ -7259,7 +7259,7 @@ C - - - - - 0x0029CE 00:A9BE: A8        TAY
 C - - - - - 0x0029CF 00:A9BF: 24 1C     BIT ram_001C_block_type_byte
 C - - - - - 0x0029D1 00:A9C1: 70 05     BVS bra_A9C8
 C - - - - - 0x0029D3 00:A9C3: A5 09     LDA ram_0009_t06_obj_index
-C - - - - - 0x0029D5 00:A9C5: 99 80 03  STA ram_0380,Y
+C - - - - - 0x0029D5 00:A9C5: 99 80 03  STA ram_0380_tile_mask_index,Y
 bra_A9C8:
 C - - - - - 0x0029D8 00:A9C8: A4 08     LDY ram_0008_t08_data_index
 C - - - - - 0x0029DA 00:A9CA: A5 07     LDA ram_0007_block_type
@@ -7270,7 +7270,7 @@ C - - - - - 0x0029E3 00:A9D3: 20 0B AC  JSR sub_AC0B_write_nametable_tile
 C - - - - - 0x0029E6 00:A9D6: A6 13     LDX ram_0013_temp
 C - - - - - 0x0029E8 00:A9D8: A4 14     LDY ram_0014_temp
 C - - - - - 0x0029EA 00:A9DA: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x0029ED 00:A9DD: 09        .byte con_bsw_03
+- D 1 - I - 0x0029ED 00:A9DD: 09        .byte con_bsw_write_room_map_tile
 bra_A9DE:
 C - - - - - 0x0029EE 00:A9DE: 4C A0 AB  JMP loc_ABA0
 
@@ -7422,11 +7422,11 @@ C - - - - - 0x002AE3 00:AAD3: 20 0B AC  JSR sub_AC0B_write_nametable_tile
 C - - - - - 0x002AE6 00:AAD6: A6 13     LDX ram_0013_temp
 C - - - - - 0x002AE8 00:AAD8: A4 14     LDY ram_0014_temp
 C - - - - - 0x002AEA 00:AADA: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002AED 00:AADD: 09        .byte con_bsw_03
+- D 1 - I - 0x002AED 00:AADD: 09        .byte con_bsw_write_room_map_tile
 C - - - - - 0x002AEE 00:AADE: 68        PLA
 C - - - - - 0x002AEF 00:AADF: A8        TAY
 C - - - - - 0x002AF0 00:AAE0: A5 09     LDA ram_0009_t07_obj_index
-C - - - - - 0x002AF2 00:AAE2: 99 80 03  STA ram_0380,Y
+C - - - - - 0x002AF2 00:AAE2: 99 80 03  STA ram_0380_tile_mask_index,Y
 C - - - - - 0x002AF5 00:AAE5: AD B3 07  LDA ram_07B3_map_x
 C - - - - - 0x002AF8 00:AAE8: 18        CLC
 C - - - - - 0x002AF9 00:AAE9: 6D B4 07  ADC ram_07B4_map_y
@@ -7439,7 +7439,7 @@ C - - - - - 0x002B01 00:AAF1: 6D B5 07  ADC ram_07B5_map_z
 C - - - - - 0x002B04 00:AAF4: 18        CLC
 C - - - - - 0x002B05 00:AAF5: 69 11     ADC #$11
 C - - - - - 0x002B07 00:AAF7: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002B0A 00:AAFA: 0F        .byte con_bsw_05
+- D 1 - I - 0x002B0A 00:AAFA: 0F        .byte con_bsw_write_tile_depth
 C - - - - - 0x002B0B 00:AAFB: AD 9D 07  LDA ram_079D
 C - - - - - 0x002B0E 00:AAFE: F0 02     BEQ bra_AB02
 C - - - - - 0x002B10 00:AB00: A9 10     LDA #$10
@@ -7471,7 +7471,7 @@ C - - - - - 0x002B32 00:AB22: 20 35 AC  JSR sub_AC35_merge_block_tile
 C - - - - - 0x002B35 00:AB25: 20 01 AC  JSR sub_AC01_allocate_chr_tile
 C - - - - - 0x002B38 00:AB28: 20 B8 AB  JSR sub_ABB8_block_depth
 C - - - - - 0x002B3B 00:AB2B: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002B3E 00:AB2E: 0F        .byte con_bsw_05
+- D 1 - I - 0x002B3E 00:AB2E: 0F        .byte con_bsw_write_tile_depth
 C - - - - - 0x002B3F 00:AB2F: A4 08     LDY ram_0008_t08_data_index
 C - - - - - 0x002B41 00:AB31: A5 00     LDA ram_0000_t04
 C - - - - - 0x002B43 00:AB33: 38        SEC
@@ -7480,14 +7480,14 @@ C - - - - - 0x002B46 00:AB36: A8        TAY
 C - - - - - 0x002B47 00:AB37: 24 1C     BIT ram_001C_block_type_byte
 C - - - - - 0x002B49 00:AB39: 70 05     BVS bra_AB40
 C - - - - - 0x002B4B 00:AB3B: A5 09     LDA ram_0009_t07_obj_index
-C - - - - - 0x002B4D 00:AB3D: 99 80 03  STA ram_0380,Y
+C - - - - - 0x002B4D 00:AB3D: 99 80 03  STA ram_0380_tile_mask_index,Y
 bra_AB40:
 C - - - - - 0x002B50 00:AB40: 98        TYA
 C - - - - - 0x002B51 00:AB41: 20 0B AC  JSR sub_AC0B_write_nametable_tile
 C - - - - - 0x002B54 00:AB44: A6 13     LDX ram_0013_temp
 C - - - - - 0x002B56 00:AB46: A4 14     LDY ram_0014_temp
 C - - - - - 0x002B58 00:AB48: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002B5B 00:AB4B: 09        .byte con_bsw_03
+- D 1 - I - 0x002B5B 00:AB4B: 09        .byte con_bsw_write_room_map_tile
 C - - - - - 0x002B5C 00:AB4C: 4C A0 AB  JMP loc_ABA0
 
 
@@ -7516,11 +7516,11 @@ C - - - - - 0x002B89 00:AB79: A8        TAY
 C - - - - - 0x002B8A 00:AB7A: 24 1C     BIT ram_001C_block_type_byte
 C - - - - - 0x002B8C 00:AB7C: 70 05     BVS bra_AB83
 C - - - - - 0x002B8E 00:AB7E: A5 09     LDA ram_0009_t07_obj_index
-C - - - - - 0x002B90 00:AB80: 99 80 03  STA ram_0380,Y
+C - - - - - 0x002B90 00:AB80: 99 80 03  STA ram_0380_tile_mask_index,Y
 bra_AB83:
 C - - - - - 0x002B93 00:AB83: 20 B8 AB  JSR sub_ABB8_block_depth
 C - - - - - 0x002B96 00:AB86: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002B99 00:AB89: 0F        .byte con_bsw_05
+- D 1 - I - 0x002B99 00:AB89: 0F        .byte con_bsw_write_tile_depth
 C - - - - - 0x002B9A 00:AB8A: A4 08     LDY ram_0008_t08_data_index
 C - - - - - 0x002B9C 00:AB8C: A5 07     LDA ram_0007_block_type
 C - - - - - 0x002B9E 00:AB8E: C9 05     CMP #$05
@@ -7530,7 +7530,7 @@ C - - - - - 0x002BA5 00:AB95: 20 0B AC  JSR sub_AC0B_write_nametable_tile
 C - - - - - 0x002BA8 00:AB98: A6 13     LDX ram_0013_temp
 C - - - - - 0x002BAA 00:AB9A: A4 14     LDY ram_0014_temp
 C - - - - - 0x002BAC 00:AB9C: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002BAF 00:AB9F: 09        .byte con_bsw_03
+- D 1 - I - 0x002BAF 00:AB9F: 09        .byte con_bsw_write_room_map_tile
 bra_ABA0:
 loc_ABA0:
 C D 1 - - - 0x002BB0 00:ABA0: A0 00     LDY #$00
@@ -7587,9 +7587,9 @@ C - - - - - 0x002BF5 00:ABE5: E0 10     CPX #$10
 C - - - - - 0x002BF7 00:ABE7: D0 F4     BNE bra_ABDD_loop
 C - - - - - 0x002BF9 00:ABE9: A6 2C     LDX ram_002C
 C - - - - - 0x002BFB 00:ABEB: 10 09     BPL bra_ABF6
-C - - - - - 0x002BFD 00:ABED: BD 80 03  LDA ram_0380,X
+C - - - - - 0x002BFD 00:ABED: BD 80 03  LDA ram_0380_tile_mask_index,X
 C - - - - - 0x002C00 00:ABF0: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002C03 00:ABF3: 15        .byte con_bsw_07
+- D 1 - I - 0x002C03 00:ABF3: 15        .byte con_bsw_compare_tile_mask
 C - - - - - 0x002C04 00:ABF4: B0 03     BCS bra_ABF9
 bra_ABF6:
 C - - - - - 0x002C06 00:ABF6: A5 2C     LDA ram_002C
@@ -7651,9 +7651,9 @@ C - - - - - 0x002C51 00:AC41: A0 00     LDY #$00
 C - - - - - 0x002C53 00:AC43: B1 EB     LDA (ram_00EB_graphics_ptr_lo),Y
 C - - - - - 0x002C55 00:AC45: 8D 9D 07  STA ram_079D
 C - - - - - 0x002C58 00:AC48: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002C5B 00:AC4B: 1E        .byte con_bsw_0A
+- D 1 - I - 0x002C5B 00:AC4B: 1E        .byte con_bsw_load_tile_mask
 C - - - - - 0x002C5C 00:AC4C: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x002C5F 00:AC4F: 18        .byte con_bsw_08
+- D 1 - I - 0x002C5F 00:AC4F: 18        .byte con_bsw_tile_mask_at_cell
 C - - - - - 0x002C60 00:AC50: 85 09     STA ram_0009_t07_obj_index
 C - - - - - 0x002C62 00:AC52: A0 07     LDY #$07
 bra_AC54_loop:
@@ -10447,7 +10447,7 @@ C - - - - - 0x003D4B 00:BD3B: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 C - - - - - 0x003D4F 00:BD3F: A0 1F     LDY #$1F
 bra_BD41_loop:
 C - - - - - 0x003D51 00:BD41: B9 90 BC  LDA tbl_BC90_title_palette_2,Y
-C - - - - - 0x003D54 00:BD44: 99 80 03  STA ram_0380,Y
+C - - - - - 0x003D54 00:BD44: 99 80 03  STA ram_0380_tile_mask_index,Y
 C - - - - - 0x003D57 00:BD47: 88        DEY
 C - - - - - 0x003D58 00:BD48: 10 F7     BPL bra_BD41_loop
 C - - - - - 0x003D5A 00:BD4A: A9 C8     LDA #$C8
@@ -10914,7 +10914,7 @@ C - - - - - 0x003FCB 00:BFBB: 84 0E     STY ram_000E_temp
 C - - - - - 0x003FCD 00:BFBD: A0 1F     LDY #$1F
 bra_BFBF_loop:
 C - - - - - 0x003FCF 00:BFBF: B1 0D     LDA (ram_000D_temp),Y
-C - - - - - 0x003FD1 00:BFC1: 99 80 03  STA ram_0380,Y
+C - - - - - 0x003FD1 00:BFC1: 99 80 03  STA ram_0380_tile_mask_index,Y
 C - - - - - 0x003FD4 00:BFC4: 88        DEY
 C - - - - - 0x003FD5 00:BFC5: 10 F8     BPL bra_BFBF_loop
 sub_BFC7_fade_in:
@@ -10925,7 +10925,7 @@ bra_BFCE_loop:
 C - - - - - 0x003FDE 00:BFCE: 20 28 C0  JSR sub_C028_wait_fade_step
 C - - - - - 0x003FE1 00:BFD1: A2 1F     LDX #$1F
 bra_BFD3_loop:
-C - - - - - 0x003FE3 00:BFD3: BD 80 03  LDA ram_0380,X
+C - - - - - 0x003FE3 00:BFD3: BD 80 03  LDA ram_0380_tile_mask_index,X
 C - - - - - 0x003FE6 00:BFD6: DD 00 01  CMP ram_buffer_palette,X
 C - - - - - 0x003FE9 00:BFD9: F0 0A     BEQ bra_BFE5
 C - - - - - 0x003FEB 00:BFDB: 38        SEC
@@ -10958,7 +10958,7 @@ C - - - - - 0x004007 00:BFF7: 86 09     STX ram_0009_tFB_useless_00
 C - - - - - 0x004009 00:BFF9: A6 1F     LDX ram_001F
 C - - - - - 0x00400B 00:BFFB: A9 0F     LDA #$0F
 bra_BFFD_loop:
-C - - - - - 0x00400D 00:BFFD: 9D 80 03  STA ram_0380,X
+C - - - - - 0x00400D 00:BFFD: 9D 80 03  STA ram_0380_tile_mask_index,X
 C - - - - - 0x004010 01:C000: CA        DEX
 C - - - - - 0x004011 01:C001: E4 09     CPX ram_0009_tFB_useless_00
 C - - - - - 0x004013 01:C003: D0 F8     BNE bra_BFFD_loop

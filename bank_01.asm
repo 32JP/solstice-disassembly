@@ -12,17 +12,17 @@
 .export ofs_out_0x00806B_14_check_if_bonus_was_picked
 .export ofs_out_0x008075_12_set_bonus_picked_flag
 .export ofs_out_0x008085_13_clear_bonus_picked_flag
-.export ofs_out_0x008140_08
-.export ofs_out_0x00817A_07
-.export ofs_out_0x0081A2_09
-.export ofs_out_0x0081E0_0A
-.export ofs_out_0x008203_01
-.export ofs_out_0x00822D_02
-.export ofs_out_0x00825C_03
-.export ofs_out_0x008266_04
-.export ofs_out_0x00828B_05
-.export ofs_out_0x008299_06
-.export ofs_out_0x0082C3_00
+.export ofs_out_0x008140_08_tile_mask_at_cell
+.export ofs_out_0x00817A_07_compare_tile_mask
+.export ofs_out_0x0081A2_09_find_tile_mask
+.export ofs_out_0x0081E0_0A_load_tile_mask
+.export ofs_out_0x008203_01_copy_nametable_to_room_map
+.export ofs_out_0x00822D_02_write_room_map_to_nametable
+.export ofs_out_0x00825C_03_write_room_map_tile
+.export ofs_out_0x008266_04_read_room_map_tile
+.export ofs_out_0x00828B_05_write_tile_depth
+.export ofs_out_0x008299_06_read_tile_depth
+.export ofs_out_0x0082C3_00_place_object_sprite
 .export ofs_out_0x008531_20_draw_static_screen
 .export ofs_out_0x00BCD4_23_draw_the_end_screen
 .export ofs_out_0x00BE26_26_draw_credits_line
@@ -172,7 +172,7 @@ C - - - - - 0x0080BD 02:80AD: 60        RTS
 
 
 
-tbl_80AE:
+tbl_80AE_room_map_row_start:
 - D 0 - - - 0x0080BE 02:80AE: 0E        .byte $0E   ; 00 
 - D 0 - - - 0x0080BF 02:80AF: 0E        .byte $0E   ; 01 
 - D 0 - - - 0x0080C0 02:80B0: 0C        .byte $0C   ; 02 
@@ -196,7 +196,7 @@ tbl_80AE:
 
 
 
-tbl_80C2_offset:
+tbl_80C2_room_map_row_width:
 - D 0 - - - 0x0080D2 02:80C2: 04        .byte $04   ; 00 
 - D 0 - - - 0x0080D3 02:80C3: 04        .byte $04   ; 01 
 - D 0 - - - 0x0080D4 02:80C4: 08        .byte $08   ; 02 
@@ -220,7 +220,7 @@ tbl_80C2_offset:
 
 
 
-tbl_80D6_lo:
+tbl_80D6_room_map_row_lo:
 - D 0 - - - 0x0080E6 02:80D6: 80        .byte < ( ram_0480         )    ; 00 0480
 - D 0 - - - 0x0080E7 02:80D7: 84        .byte < ( ram_0480 + $0004 )    ; 01 0484
 - D 0 - - - 0x0080E8 02:80D8: 88        .byte < ( ram_0480 + $0008 )    ; 02 0488
@@ -244,7 +244,7 @@ tbl_80D6_lo:
 
 
 
-tbl_80EA_hi:
+tbl_80EA_room_map_row_hi:
 - D 0 - - - 0x0080FA 02:80EA: 04        .byte > ( ram_0480         )    ; 00 0480
 - D 0 - - - 0x0080FB 02:80EB: 04        .byte > ( ram_0480 + $0004 )    ; 01 0484
 - D 0 - - - 0x0080FC 02:80EC: 04        .byte > ( ram_0480 + $0008 )    ; 02 0488
@@ -268,7 +268,7 @@ tbl_80EA_hi:
 
 
 
-tbl_80FE:
+tbl_80FE_sprite_origin_x:
 - D 0 - - - 0x00810E 02:80FE: 0E        .byte $0E   ; 00 
 - D 0 - - - 0x00810F 02:80FF: 10        .byte $10   ; 01 
 - - - - - - 0x008110 02:8100: 0C        .byte $0C   ; 02 
@@ -297,7 +297,7 @@ tbl_80FE:
 
 
 
-tbl_8117:
+tbl_8117_sprite_origin_y:
 - D 0 - - - 0x008127 02:8117: 05        .byte $05   ; 00 
 - D 0 - - - 0x008128 02:8118: 05        .byte $05   ; 01 
 - - - - - - 0x008129 02:8119: 06        .byte $06   ; 02 
@@ -326,14 +326,14 @@ tbl_8117:
 
 
 
-ofs_out_0x008140_08:
-; con_bsw_08
+ofs_out_0x008140_08_tile_mask_at_cell:
+; con_bsw_tile_mask_at_cell
 C - - - - - 0x008140 02:8130: A6 13     LDX ram_0013_temp
 C - - - - - 0x008142 02:8132: A4 14     LDY ram_0014_temp
-C - - - - - 0x008144 02:8134: 20 56 82  JSR sub_8256
+C - - - - - 0x008144 02:8134: 20 56 82  JSR sub_8256_read_room_map_tile
 C - - - - - 0x008147 02:8137: 10 05     BPL bra_813E
 C - - - - - 0x008149 02:8139: AA        TAX
-C - - - - - 0x00814A 02:813A: BD 80 03  LDA ram_0380,X
+C - - - - - 0x00814A 02:813A: BD 80 03  LDA ram_0380_tile_mask_index,X
 C - - - - - 0x00814D 02:813D: 2C        .byte $2C   ; BIT opcode
 bra_813E:
 C - - - - - 0x00814E 02:813E: 2C A9 00  LDA #$00
@@ -346,10 +346,10 @@ C - - - - - 0x008158 02:8148: 26 27     ROL ram_0027_temp
 C - - - - - 0x00815A 02:814A: 0A        ASL
 C - - - - - 0x00815B 02:814B: 26 27     ROL ram_0027_temp
 C - - - - - 0x00815D 02:814D: 18        CLC
-C - - - - - 0x00815E 02:814E: 69 EB     ADC #< tbl_F0EB
+C - - - - - 0x00815E 02:814E: 69 EB     ADC #< tbl_F0EB_tile_masks
 C - - - - - 0x008160 02:8150: 85 26     STA ram_0026_temp
 C - - - - - 0x008162 02:8152: A5 27     LDA ram_0027_temp
-C - - - - - 0x008164 02:8154: 69 F0     ADC #> tbl_F0EB
+C - - - - - 0x008164 02:8154: 69 F0     ADC #> tbl_F0EB_tile_masks
 C - - - - - 0x008166 02:8156: 85 27     STA ram_0027_temp
 C - - - - - 0x008168 02:8158: A0 07     LDY #$07
 bra_815A_loop:
@@ -358,14 +358,14 @@ C - - - - - 0x00816C 02:815C: 39 9D 00  AND ram_009D,Y
 C - - - - - 0x00816F 02:815F: 99 AD 00  STA ram_00AD,Y
 C - - - - - 0x008172 02:8162: 88        DEY
 C - - - - - 0x008173 02:8163: 10 F5     BPL bra_815A_loop
-C - - - - - 0x008175 02:8165: 20 92 81  JSR sub_8192
+C - - - - - 0x008175 02:8165: 20 92 81  JSR sub_8192_find_tile_mask
 C - - - - - 0x008178 02:8168: AA        TAX
 C - - - - - 0x008179 02:8169: 60        RTS
 
 
 
-ofs_out_0x00817A_07:
-; con_bsw_07
+ofs_out_0x00817A_07_compare_tile_mask:
+; con_bsw_compare_tile_mask
 ; out
     ; C
         ; 0 = 
@@ -380,10 +380,10 @@ C - - - - - 0x008184 02:8174: 0A        ASL
 C - - - - - 0x008185 02:8175: 26 04     ROL ram_0004_t01_ptr_hi
 ; 
 C - - - - - 0x008187 02:8177: 18        CLC
-C - - - - - 0x008188 02:8178: 69 EB     ADC #< tbl_F0EB
+C - - - - - 0x008188 02:8178: 69 EB     ADC #< tbl_F0EB_tile_masks
 C - - - - - 0x00818A 02:817A: 85 03     STA ram_0003_t01_data
 C - - - - - 0x00818C 02:817C: A5 04     LDA ram_0004_t01_ptr_hi
-C - - - - - 0x00818E 02:817E: 69 F0     ADC #> tbl_F0EB
+C - - - - - 0x00818E 02:817E: 69 F0     ADC #> tbl_F0EB_tile_masks
 C - - - - - 0x008190 02:8180: 85 04     STA ram_0003_t01_data + $01
 C - - - - - 0x008192 02:8182: A0 07     LDY #$07
 bra_8184_loop:
@@ -400,14 +400,14 @@ C - - - - - 0x0081A1 02:8191: 60        RTS
 
 
 
-sub_8192:
-ofs_out_0x0081A2_09:
-; con_bsw_09
+sub_8192_find_tile_mask:
+ofs_out_0x0081A2_09_find_tile_mask:
+; con_bsw_find_tile_mask
 ; code tries to find a 8 bytes match and returns index
 C - - - - - 0x0081A2 02:8192: A2 00     LDX #$00
-C - - - - - 0x0081A4 02:8194: A9 EB     LDA #< tbl_F0EB
+C - - - - - 0x0081A4 02:8194: A9 EB     LDA #< tbl_F0EB_tile_masks
 C - - - - - 0x0081A6 02:8196: 85 22     STA ram_0022_temp
-C - - - - - 0x0081A8 02:8198: A9 F0     LDA #> tbl_F0EB
+C - - - - - 0x0081A8 02:8198: A9 F0     LDA #> tbl_F0EB_tile_masks
 C - - - - - 0x0081AA 02:819A: 85 23     STA ram_0023_temp
 bra_819C_search_loop:
 C - - - - - 0x0081AC 02:819C: A0 07     LDY #$07
@@ -453,8 +453,8 @@ bra_81CD:
 
 
 
-ofs_out_0x0081E0_0A:
-; con_bsw_0A
+ofs_out_0x0081E0_0A_load_tile_mask:
+; con_bsw_load_tile_mask
 C - - - - - 0x0081E0 02:81D0: A0 00     LDY #$00
 C - - - - - 0x0081E2 02:81D2: 84 04     STY ram_0004_t05_ptr_hi
 C - - - - - 0x0081E4 02:81D4: 0A        ASL
@@ -465,10 +465,10 @@ C - - - - - 0x0081EA 02:81DA: 0A        ASL
 C - - - - - 0x0081EB 02:81DB: 26 04     ROL ram_0004_t05_ptr_hi
 ; 
 C - - - - - 0x0081ED 02:81DD: 18        CLC
-C - - - - - 0x0081EE 02:81DE: 69 EB     ADC #< tbl_F0EB
+C - - - - - 0x0081EE 02:81DE: 69 EB     ADC #< tbl_F0EB_tile_masks
 C - - - - - 0x0081F0 02:81E0: 85 03     STA ram_0003_t02_data
 C - - - - - 0x0081F2 02:81E2: A5 04     LDA ram_0004_t05_ptr_hi
-C - - - - - 0x0081F4 02:81E4: 69 F0     ADC #> tbl_F0EB
+C - - - - - 0x0081F4 02:81E4: 69 F0     ADC #> tbl_F0EB_tile_masks
 C - - - - - 0x0081F6 02:81E6: 85 04     STA ram_0003_t02_data + $01
 C - - - - - 0x0081F8 02:81E8: A0 07     LDY #$07
 bra_81EA_loop:
@@ -480,8 +480,8 @@ C - - - - - 0x008202 02:81F2: 60        RTS
 
 
 
-ofs_out_0x008203_01:
-; con_bsw_01
+ofs_out_0x008203_01_copy_nametable_to_room_map:
+; con_bsw_copy_nametable_to_room_map
 C - - - - - 0x008203 02:81F3: A9 20     LDA #> $2080
 C - - - - - 0x008205 02:81F5: 8D 06 20  STA $2006
 C - - - - - 0x008208 02:81F8: A9 80     LDA #< $2080
@@ -494,7 +494,7 @@ bra_8204_loop:
 C - - - - - 0x008214 02:8204: AD 07 20  LDA $2007
 C - - - - - 0x008217 02:8207: 86 05     STX ram_0005_t01_save_X
 C - - - - - 0x008219 02:8209: 84 06     STY ram_0006_t01_save_Y
-C - - - - - 0x00821B 02:820B: 20 4C 82  JSR sub_824C
+C - - - - - 0x00821B 02:820B: 20 4C 82  JSR sub_824C_write_room_map_tile
 C - - - - - 0x00821E 02:820E: A6 05     LDX ram_0005_t01_save_X
 C - - - - - 0x008220 02:8210: A4 06     LDY ram_0006_t01_save_Y
 C - - - - - 0x008222 02:8212: E8        INX
@@ -507,8 +507,8 @@ C - - - - - 0x00822C 02:821C: 60        RTS
 
 
 
-ofs_out_0x00822D_02:
-; con_bsw_02
+ofs_out_0x00822D_02_write_room_map_to_nametable:
+; con_bsw_write_room_map_to_nametable
 - - - - - - 0x00822D 02:821D: A9 20     LDA #> $2080
 - - - - - - 0x00822F 02:821F: 8D 06 20  STA $2006
 - - - - - - 0x008232 02:8222: A9 80     LDA #< $2080
@@ -519,7 +519,7 @@ bra_8229_loop:
 bra_822B_loop:
 - - - - - - 0x00823B 02:822B: 86 05     STX ram_0005_t02_save_X
 - - - - - - 0x00823D 02:822D: 84 06     STY ram_0006_t02_save_Y
-- - - - - - 0x00823F 02:822F: 20 56 82  JSR sub_8256
+- - - - - - 0x00823F 02:822F: 20 56 82  JSR sub_8256_read_room_map_tile
 - - - - - - 0x008242 02:8232: 90 06     BCC bra_823A
 - - - - - - 0x008244 02:8234: AD 07 20  LDA $2007
 - - - - - - 0x008247 02:8237: 4C 3D 82  JMP loc_823D
@@ -538,11 +538,11 @@ loc_823D:
 
 
 
-sub_824C:
-ofs_out_0x00825C_03:
-; con_bsw_03
+sub_824C_write_room_map_tile:
+ofs_out_0x00825C_03_write_room_map_tile:
+; con_bsw_write_room_map_tile
 C - - - - - 0x00825C 02:824C: 48        PHA
-C - - - - - 0x00825D 02:824D: 20 56 82  JSR sub_8256
+C - - - - - 0x00825D 02:824D: 20 56 82  JSR sub_8256_read_room_map_tile
 C - - - - - 0x008260 02:8250: 68        PLA
 C - - - - - 0x008261 02:8251: B0 02     BCS bra_8255_RTS
 C - - - - - 0x008263 02:8253: 91 26     STA (ram_0026_temp),Y
@@ -551,22 +551,22 @@ C - - - - - 0x008265 02:8255: 60        RTS
 
 
 
-sub_8256:
-ofs_out_0x008266_04:
-; con_bsw_04
+sub_8256_read_room_map_tile:
+ofs_out_0x008266_04_read_room_map_tile:
+; con_bsw_read_room_map_tile
 C - - - - - 0x008266 02:8256: C0 14     CPY #$14
 C - - - - - 0x008268 02:8258: B0 1D     BCS bra_8277
 ; 00-13
 C - - - - - 0x00826A 02:825A: 8A        TXA
 C - - - - - 0x00826B 02:825B: 38        SEC
-C - - - - - 0x00826C 02:825C: F9 AE 80  SBC tbl_80AE,Y
+C - - - - - 0x00826C 02:825C: F9 AE 80  SBC tbl_80AE_room_map_row_start,Y
 C - - - - - 0x00826F 02:825F: 30 16     BMI bra_8277
-C - - - - - 0x008271 02:8261: D9 C2 80  CMP tbl_80C2_offset,Y
+C - - - - - 0x008271 02:8261: D9 C2 80  CMP tbl_80C2_room_map_row_width,Y
 C - - - - - 0x008274 02:8264: B0 11     BCS bra_8277
 C - - - - - 0x008276 02:8266: AA        TAX
-C - - - - - 0x008277 02:8267: B9 D6 80  LDA tbl_80D6_lo,Y
+C - - - - - 0x008277 02:8267: B9 D6 80  LDA tbl_80D6_room_map_row_lo,Y
 C - - - - - 0x00827A 02:826A: 85 26     STA ram_0026_temp
-C - - - - - 0x00827C 02:826C: B9 EA 80  LDA tbl_80EA_hi,Y
+C - - - - - 0x00827C 02:826C: B9 EA 80  LDA tbl_80EA_room_map_row_hi,Y
 C - - - - - 0x00827F 02:826F: 85 27     STA ram_0027_temp
 C - - - - - 0x008281 02:8271: 8A        TXA
 C - - - - - 0x008282 02:8272: A8        TAY
@@ -580,12 +580,12 @@ C - - - - - 0x00828A 02:827A: 60        RTS
 
 
 
-ofs_out_0x00828B_05:
-; con_bsw_05
+ofs_out_0x00828B_05_write_tile_depth:
+; con_bsw_write_tile_depth
 C - - - - - 0x00828B 02:827B: A6 13     LDX ram_0013_temp
 C - - - - - 0x00828D 02:827D: A4 14     LDY ram_0014_temp
 C - - - - - 0x00828F 02:827F: 48        PHA
-C - - - - - 0x008290 02:8280: 20 8D 82  JSR sub_828D
+C - - - - - 0x008290 02:8280: 20 8D 82  JSR sub_828D_read_tile_depth_at
 C - - - - - 0x008293 02:8283: 68        PLA
 C - - - - - 0x008294 02:8284: B0 02     BCS bra_8288_RTS
 C - - - - - 0x008296 02:8286: 91 26     STA (ram_0026_temp),Y
@@ -594,12 +594,12 @@ C - - - - - 0x008298 02:8288: 60        RTS
 
 
 
-sub_8289:
-ofs_out_0x008299_06:
-; con_bsw_06
+sub_8289_read_tile_depth:
+ofs_out_0x008299_06_read_tile_depth:
+; con_bsw_read_tile_depth
 C - - - - - 0x008299 02:8289: A6 13     LDX ram_0013_temp
 C - - - - - 0x00829B 02:828B: A4 14     LDY ram_0014_temp
-sub_828D:
+sub_828D_read_tile_depth_at:
 ; out
     ; C
         ; 0 = 
@@ -609,17 +609,17 @@ C - - - - - 0x00829F 02:828F: B0 E6     BCS bra_8277
 ; 00-13
 C - - - - - 0x0082A1 02:8291: 8A        TXA
 C - - - - - 0x0082A2 02:8292: 38        SEC
-C - - - - - 0x0082A3 02:8293: F9 AE 80  SBC tbl_80AE,Y
+C - - - - - 0x0082A3 02:8293: F9 AE 80  SBC tbl_80AE_room_map_row_start,Y
 C - - - - - 0x0082A6 02:8296: 30 DF     BMI bra_8277
-C - - - - - 0x0082A8 02:8298: D9 C2 80  CMP tbl_80C2_offset,Y
+C - - - - - 0x0082A8 02:8298: D9 C2 80  CMP tbl_80C2_room_map_row_width,Y
 C - - - - - 0x0082AB 02:829B: B0 DA     BCS bra_8277
 C - - - - - 0x0082AD 02:829D: AA        TAX
-C - - - - - 0x0082AE 02:829E: B9 D6 80  LDA tbl_80D6_lo,Y
+C - - - - - 0x0082AE 02:829E: B9 D6 80  LDA tbl_80D6_room_map_row_lo,Y
 ; 0480-05D3 + 0154 = 05D4-0727
 C - - - - - 0x0082B1 02:82A1: 38        SEC
 C - - - - - 0x0082B2 02:82A2: E9 AC     SBC #< ((ram_05D4 - ram_0480) ^ $FFFF + $01)
 C - - - - - 0x0082B4 02:82A4: 85 26     STA ram_0026_temp
-C - - - - - 0x0082B6 02:82A6: B9 EA 80  LDA tbl_80EA_hi,Y
+C - - - - - 0x0082B6 02:82A6: B9 EA 80  LDA tbl_80EA_room_map_row_hi,Y
 C - - - - - 0x0082B9 02:82A9: E9 FE     SBC #> ((ram_05D4 - ram_0480) ^ $FFFF + $01)
 C - - - - - 0x0082BB 02:82AB: 85 27     STA ram_0027_temp
 C - - - - - 0x0082BD 02:82AD: 8A        TXA
@@ -630,8 +630,8 @@ C - - - - - 0x0082C2 02:82B2: 60        RTS
 
 
 
-ofs_out_0x0082C3_00:
-; con_bsw_00
+ofs_out_0x0082C3_00_place_object_sprite:
+; con_bsw_place_object_sprite
 C - - - - - 0x0082C3 02:82B3: A5 00     LDA ram_0000_t03_oam_index
 C - - - - - 0x0082C5 02:82B5: 9D 34 07  STA ram_spr_index,X
 C - - - - - 0x0082C8 02:82B8: 18        CLC
@@ -643,7 +643,7 @@ C - - - - - 0x0082D2 02:82C2: 18        CLC
 C - - - - - 0x0082D3 02:82C3: 69 06     ADC #$06
 C - - - - - 0x0082D5 02:82C5: 85 45     STA ram_0045
 C - - - - - 0x0082D7 02:82C7: A4 29     LDY ram_0029_room_size
-C - - - - - 0x0082D9 02:82C9: B9 FE 80  LDA tbl_80FE,Y
+C - - - - - 0x0082D9 02:82C9: B9 FE 80  LDA tbl_80FE_sprite_origin_x,Y
 C - - - - - 0x0082DC 02:82CC: 0A        ASL
 C - - - - - 0x0082DD 02:82CD: 0A        ASL
 C - - - - - 0x0082DE 02:82CE: 0A        ASL
@@ -659,7 +659,7 @@ C - - - - - 0x0082ED 02:82DD: 4A        LSR
 C - - - - - 0x0082EE 02:82DE: 4A        LSR
 C - - - - - 0x0082EF 02:82DF: 4A        LSR
 C - - - - - 0x0082F0 02:82E0: 85 13     STA ram_0013_temp
-C - - - - - 0x0082F2 02:82E2: B9 17 81  LDA tbl_8117,Y
+C - - - - - 0x0082F2 02:82E2: B9 17 81  LDA tbl_8117_sprite_origin_y,Y
 C - - - - - 0x0082F5 02:82E5: 0A        ASL
 C - - - - - 0x0082F6 02:82E6: 0A        ASL
 C - - - - - 0x0082F7 02:82E7: 0A        ASL
@@ -724,7 +724,7 @@ loc_8347_loop:
 C D 0 - - - 0x008357 02:8347: A9 03     LDA #$03
 C - - - - - 0x008359 02:8349: 85 08     STA ram_0008_t11_loop_counter
 bra_834B_loop:
-C - - - - - 0x00835B 02:834B: 20 89 82  JSR sub_8289
+C - - - - - 0x00835B 02:834B: 20 89 82  JSR sub_8289_read_tile_depth
 C - - - - - 0x00835E 02:834E: 85 2C     STA ram_002C
 C - - - - - 0x008360 02:8350: 29 07     AND #$07
 C - - - - - 0x008362 02:8352: C5 0D     CMP ram_000D_temp
@@ -738,10 +738,10 @@ C - - - - - 0x008370 02:8360: 90 36     BCC bra_8398
 bra_8362:
 C - - - - - 0x008372 02:8362: A4 14     LDY ram_0014_temp
 C - - - - - 0x008374 02:8364: A6 13     LDX ram_0013_temp
-C - - - - - 0x008376 02:8366: 20 56 82  JSR sub_8256
+C - - - - - 0x008376 02:8366: 20 56 82  JSR sub_8256_read_room_map_tile
 C - - - - - 0x008379 02:8369: 10 2D     BPL bra_8398
 C - - - - - 0x00837B 02:836B: A8        TAY
-C - - - - - 0x00837C 02:836C: B9 80 03  LDA ram_0380,Y
+C - - - - - 0x00837C 02:836C: B9 80 03  LDA ram_0380_tile_mask_index,Y
 C - - - - - 0x00837F 02:836F: F0 27     BEQ bra_8398
 C - - - - - 0x008381 02:8371: C9 01     CMP #$01
 C - - - - - 0x008383 02:8373: F0 26     BEQ bra_839B
@@ -754,10 +754,10 @@ C - - - - - 0x00838D 02:837D: 26 27     ROL ram_0027_temp
 C - - - - - 0x00838F 02:837F: 0A        ASL
 C - - - - - 0x008390 02:8380: 26 27     ROL ram_0027_temp
 C - - - - - 0x008392 02:8382: 18        CLC
-C - - - - - 0x008393 02:8383: 69 EB     ADC #< tbl_F0EB
+C - - - - - 0x008393 02:8383: 69 EB     ADC #< tbl_F0EB_tile_masks
 C - - - - - 0x008395 02:8385: 85 26     STA ram_0026_temp
 C - - - - - 0x008397 02:8387: A5 27     LDA ram_0027_temp
-C - - - - - 0x008399 02:8389: 69 F0     ADC #> tbl_F0EB
+C - - - - - 0x008399 02:8389: 69 F0     ADC #> tbl_F0EB_tile_masks
 C - - - - - 0x00839B 02:838B: 85 27     STA ram_0027_temp
 C - - - - - 0x00839D 02:838D: A0 07     LDY #$07
 bra_838F_loop:
@@ -1042,7 +1042,7 @@ C - - - - - 0x00858A 02:857A: 85 23     STA ram_0023_temp
 C - - - - - 0x00858C 02:857C: A0 1F     LDY #$1F
 bra_857E_loop:
 C - - - - - 0x00858E 02:857E: B1 22     LDA (ram_0022_temp),Y
-C - - - - - 0x008590 02:8580: 99 80 03  STA ram_0380,Y
+C - - - - - 0x008590 02:8580: 99 80 03  STA ram_0380_tile_mask_index,Y
 C - - - - - 0x008593 02:8583: 88        DEY
 C - - - - - 0x008594 02:8584: 10 F8     BPL bra_857E_loop
 C - - - - - 0x008596 02:8586: BD 8A 87  LDA tbl_878A_screen_data_lo,X
@@ -2903,7 +2903,7 @@ C - - - - - 0x00BD20 02:BD10: AD 7F 03  LDA ram_037F
 C - - - - - 0x00BD23 02:BD13: 18        CLC
 C - - - - - 0x00BD24 02:BD14: 69 01     ADC #$01
 C - - - - - 0x00BD26 02:BD16: 8D 07 20  STA $2007
-C - - - - - 0x00BD29 02:BD19: AD 80 03  LDA ram_0380
+C - - - - - 0x00BD29 02:BD19: AD 80 03  LDA ram_0380_tile_mask_index
 C - - - - - 0x00BD2C 02:BD1C: 18        CLC
 C - - - - - 0x00BD2D 02:BD1D: 69 01     ADC #$01
 C - - - - - 0x00BD2F 02:BD1F: 8D 07 20  STA $2007
@@ -3872,7 +3872,7 @@ tbl_F0EA_max_index:
 
 
 
-tbl_F0EB:
+tbl_F0EB_tile_masks:
 - D 3 - I - 0x00F0FB 03:F0EB: FF        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; 00 
 - D 3 - I - 0x00F103 03:F0F3: 00        .byte $00, $00, $00, $00, $00, $00, $00, $00   ; 01 
 - D 3 - I - 0x00F10B 03:F0FB: FF        .byte $FF, $FF, $FF, $FF, $FE, $F8, $E0, $80   ; 02 

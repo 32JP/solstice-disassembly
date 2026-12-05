@@ -174,7 +174,7 @@ same in both states for every key-locked room.
 The main loop runs at 30 fps. In its first frame (bank 0 `$8890`-`$896A`) it waits for the sprite 0
 hit just below the room (`$8916`), turns rendering off (`$8922`) and, while the screen is blank, runs
 `sub_B979_write_sprite_chr`, copies and hides sprites, then the special block check for Shadax and its effect
-(`sub_9482_special_block_check`: bank 3 `con_bsw_15` walks the special block list until it finds his block, about 115
+(`sub_9482_special_block_check`: bank 3 `con_bsw_find_special_block` walks the special block list until it finds his block, about 115
 cycles per block before it; an escalator then moves him), and the death / teleport step
 (`sub_9694_check_death_or_teleport`). Only then does it turn rendering back on with `$2006` = `$2340` (`$8959-$8969`).
 

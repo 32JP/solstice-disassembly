@@ -1,0 +1,62 @@
+# Phase 3, second round, batch 2 (2026-12-05): the remaining bank-switched calls (banks 1, 2, 3) and their tables.
+# Bank 1 keeps an off-screen copy of the room's 20 nametable rows (tile at $0480+, drawing depth at $05D4+,
+# per-row start column and width in tbl_80AE/tbl_80C2) and a library of 8-byte tile pixel masks (tbl_F0EB)
+# that the block builder uses to decide what covers what.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/13_round2_bank_switched.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Room nametable copy (bank 1)
+bank_val.inc  con_bsw_01     con_bsw_copy_nametable_to_room_map
+bank_01.asm  ofs_out_0x008203_01   ofs_out_0x008203_01_copy_nametable_to_room_map
+bank_val.inc  con_bsw_02     con_bsw_write_room_map_to_nametable
+bank_01.asm  ofs_out_0x00822D_02   ofs_out_0x00822D_02_write_room_map_to_nametable
+bank_val.inc  con_bsw_03     con_bsw_write_room_map_tile          # A at column X, row Y
+bank_01.asm  ofs_out_0x00825C_03   ofs_out_0x00825C_03_write_room_map_tile
+bank_01.asm  sub_824C        sub_824C_write_room_map_tile
+bank_val.inc  con_bsw_04     con_bsw_read_room_map_tile           # C=1 outside the room area
+bank_01.asm  ofs_out_0x008266_04   ofs_out_0x008266_04_read_room_map_tile
+bank_01.asm  sub_8256        sub_8256_read_room_map_tile
+bank_val.inc  con_bsw_05     con_bsw_write_tile_depth             # at $13/$14
+bank_01.asm  ofs_out_0x00828B_05   ofs_out_0x00828B_05_write_tile_depth
+bank_val.inc  con_bsw_06     con_bsw_read_tile_depth
+bank_01.asm  ofs_out_0x008299_06   ofs_out_0x008299_06_read_tile_depth
+bank_01.asm  sub_8289        sub_8289_read_tile_depth
+bank_01.asm  sub_828D        sub_828D_read_tile_depth_at          # column X, row Y
+bank_01.asm  tbl_80AE        tbl_80AE_room_map_row_start
+bank_01.asm  tbl_80C2_offset tbl_80C2_room_map_row_width
+bank_01.asm  tbl_80D6_lo     tbl_80D6_room_map_row_lo
+bank_01.asm  tbl_80EA_hi     tbl_80EA_room_map_row_hi
+
+# Tile pixel masks (bank 1)
+bank_01.asm  tbl_F0EB        tbl_F0EB_tile_masks
+bank_val.inc  con_bsw_07     con_bsw_compare_tile_mask            # C=0: mask A equals $AD-$B4
+bank_01.asm  ofs_out_0x00817A_07   ofs_out_0x00817A_07_compare_tile_mask
+bank_val.inc  con_bsw_08     con_bsw_tile_mask_at_cell            # the mask of the tile at $13/$14
+bank_01.asm  ofs_out_0x008140_08   ofs_out_0x008140_08_tile_mask_at_cell
+bank_val.inc  con_bsw_09     con_bsw_find_tile_mask               # index of the mask in $AD-$B4
+bank_01.asm  ofs_out_0x0081A2_09   ofs_out_0x0081A2_09_find_tile_mask
+bank_01.asm  sub_8192        sub_8192_find_tile_mask
+bank_val.inc  con_bsw_0A     con_bsw_load_tile_mask               # mask A -> $9D-$A4
+bank_01.asm  ofs_out_0x0081E0_0A   ofs_out_0x0081E0_0A_load_tile_mask
+bank_ram.inc  ram_0380       ram_0380_tile_mask_index             # per CHR tile (used from $80 on)
+
+# Object sprites (bank 1)
+bank_val.inc  con_bsw_00     con_bsw_place_object_sprite
+bank_01.asm  ofs_out_0x0082C3_00   ofs_out_0x0082C3_00_place_object_sprite
+bank_01.asm  tbl_80FE        tbl_80FE_sprite_origin_x             # per room size
+bank_01.asm  tbl_8117        tbl_8117_sprite_origin_y
+
+# Bank 2
+bank_val.inc  con_bsw_11     con_bsw_place_potion_cursor          # pause screen
+bank_02.asm  ofs_out_0x010939_11   ofs_out_0x010939_11_place_potion_cursor
+bank_val.inc  con_bsw_21     con_bsw_load_scene_sprite_tiles      # story / ending room scenes
+bank_02.asm  ofs_out_0x01332F_21   ofs_out_0x01332F_21_load_scene_sprite_tiles
+bank_val.inc  con_bsw_22     con_bsw_draw_scene_sprite
+bank_02.asm  ofs_out_0x013374_22   ofs_out_0x013374_22_draw_scene_sprite
+
+# Bank 3
+bank_val.inc  con_bsw_15     con_bsw_find_special_block           # under the object (sub_9482)
+bank_FF.asm  ofs_out_0x01820A_15   ofs_out_0x01820A_15_find_special_block
+bank_val.inc  con_bsw_1D     con_bsw_redraw_changing_block
+bank_FF.asm  ofs_out_0x018289_1D   ofs_out_0x018289_1D_redraw_changing_block
+bank_val.inc  con_bsw_1A     con_bsw_climber_route_step
+bank_FF.asm  ofs_out_0x01E602_1A   ofs_out_0x01E602_1A_climber_route_step

@@ -8,11 +8,11 @@
 
 .export tbl_out_0x018010_room_data_lo
 .export tbl_out_0x01810D_room_data_hi
-.export ofs_out_0x01820A_15
-.export ofs_out_0x018289_1D
+.export ofs_out_0x01820A_15_find_special_block
+.export ofs_out_0x018289_1D_redraw_changing_block
 .export tbl_0x01E57F_intro_cutscene_room_data
 .export tbl_0x01E598_final_cutscene_room_data
-.export ofs_out_0x01E602_1A
+.export ofs_out_0x01E602_1A_climber_route_step
 .export tbl_0x01E6F4_key_icon
 .export tbl_0x01F154_credit_icon
 
@@ -533,8 +533,8 @@ tbl_out_0x01810D_room_data_hi:
 
 
 
-ofs_out_0x01820A_15:
-; con_bsw_15
+ofs_out_0x01820A_15_find_special_block:
+; con_bsw_find_special_block
 ; out
     ; C
         ; 0 = 
@@ -625,8 +625,8 @@ C - - - - - 0x018288 06:8278: 60        RTS
 
 
 
-ofs_out_0x018289_1D:
-; con_bsw_1D
+ofs_out_0x018289_1D_redraw_changing_block:
+; con_bsw_redraw_changing_block
 C - - - - - 0x018289 06:8279: AC 72 07  LDY ram_0772_SW_exit_state
 C - - - - - 0x01828C 06:827C: C8        INY
 C - - - - - 0x01828D 06:827D: B1 1A     LDA (ram_001A_temp),Y
@@ -664,7 +664,7 @@ C - - - - - 0x0182C0 06:82B0: 84 08     STY ram_0008_t13_data_index
 C - - - - - 0x0182C2 06:82B2: A6 13     LDX ram_0013_temp
 C - - - - - 0x0182C4 06:82B4: A4 14     LDY ram_0014_temp
 C - - - - - 0x0182C6 06:82B6: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x0182C9 06:82B9: 09        .byte con_bsw_03
+- D 0 - I - 0x0182C9 06:82B9: 09        .byte con_bsw_write_room_map_tile
 C - - - - - 0x0182CA 06:82BA: A4 08     LDY ram_0008_t13_data_index
 C - - - - - 0x0182CC 06:82BC: E6 13     INC ram_0013_temp
 C - - - - - 0x0182CE 06:82BE: C8        INY
@@ -721,7 +721,7 @@ bra_830E_loop:
 C - - - - - 0x01831E 06:830E: B1 22     LDA (ram_0022_temp),Y
 C - - - - - 0x018320 06:8310: 84 08     STY ram_0008_t14_data_index
 C - - - - - 0x018322 06:8312: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 0 - I - 0x018325 06:8315: 0F        .byte con_bsw_05
+- D 0 - I - 0x018325 06:8315: 0F        .byte con_bsw_write_tile_depth
 C - - - - - 0x018326 06:8316: A4 08     LDY ram_0008_t14_data_index
 C - - - - - 0x018328 06:8318: E6 13     INC ram_0013_temp
 C - - - - - 0x01832A 06:831A: C8        INY
@@ -9197,8 +9197,8 @@ tbl_0x01E598_final_cutscene_room_data:
 
 
 
-ofs_out_0x01E602_1A:
-; con_bsw_1A
+ofs_out_0x01E602_1A_climber_route_step:
+; con_bsw_climber_route_step
 C - - - - - 0x01E602 07:E5F2: BC 50 07  LDY ram_0750_obj_route_or_timer,X
 C - - - - - 0x01E605 07:E5F5: B9 48 E6  LDA tbl_E648_climber_route_lo,Y
 C - - - - - 0x01E608 07:E5F8: 85 26     STA ram_0026_temp

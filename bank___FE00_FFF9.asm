@@ -282,37 +282,37 @@ tbl_FF7B_hi:
 ; see con_bsw
 ; 00 (00)
 - D 3 - - - 0x007F8B 01:FF7B: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007F8C 01:FF7C: B3 82     .word ofs_out_0x0082C3_00 - $01
+- - - - - - 0x007F8C 01:FF7C: B3 82     .word ofs_out_0x0082C3_00_place_object_sprite - $01
 ; 01 (03)
 - D 3 - - - 0x007F8E 01:FF7E: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007F8F 01:FF7F: F3 81     .word ofs_out_0x008203_01 - $01
+- - - - - - 0x007F8F 01:FF7F: F3 81     .word ofs_out_0x008203_01_copy_nametable_to_room_map - $01
 ; 02 (06)
 - - - - - - 0x007F91 01:FF81: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007F92 01:FF82: 1D 82     .word ofs_out_0x00822D_02 - $01
+- - - - - - 0x007F92 01:FF82: 1D 82     .word ofs_out_0x00822D_02_write_room_map_to_nametable - $01
 ; 03 (09)
 - D 3 - - - 0x007F94 01:FF84: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007F95 01:FF85: 4C 82     .word ofs_out_0x00825C_03 - $01
+- - - - - - 0x007F95 01:FF85: 4C 82     .word ofs_out_0x00825C_03_write_room_map_tile - $01
 ; 04 (0C)
 - - - - - - 0x007F97 01:FF87: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007F98 01:FF88: 56 82     .word ofs_out_0x008266_04 - $01
+- - - - - - 0x007F98 01:FF88: 56 82     .word ofs_out_0x008266_04_read_room_map_tile - $01
 ; 05 (0F)
 - D 3 - - - 0x007F9A 01:FF8A: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007F9B 01:FF8B: 7B 82     .word ofs_out_0x00828B_05 - $01
+- - - - - - 0x007F9B 01:FF8B: 7B 82     .word ofs_out_0x00828B_05_write_tile_depth - $01
 ; 06 (12)
 - D 3 - - - 0x007F9D 01:FF8D: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007F9E 01:FF8E: 89 82     .word ofs_out_0x008299_06 - $01
+- - - - - - 0x007F9E 01:FF8E: 89 82     .word ofs_out_0x008299_06_read_tile_depth - $01
 ; 07 (15)
 - D 3 - - - 0x007FA0 01:FF90: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007FA1 01:FF91: 6A 81     .word ofs_out_0x00817A_07 - $01
+- - - - - - 0x007FA1 01:FF91: 6A 81     .word ofs_out_0x00817A_07_compare_tile_mask - $01
 ; 08 (18)
 - D 3 - - - 0x007FA3 01:FF93: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007FA4 01:FF94: 30 81     .word ofs_out_0x008140_08 - $01
+- - - - - - 0x007FA4 01:FF94: 30 81     .word ofs_out_0x008140_08_tile_mask_at_cell - $01
 ; 09 (1B)
 - D 3 - - - 0x007FA6 01:FF96: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007FA7 01:FF97: 92 81     .word ofs_out_0x0081A2_09 - $01
+- - - - - - 0x007FA7 01:FF97: 92 81     .word ofs_out_0x0081A2_09_find_tile_mask - $01
 ; 0A (1E)
 - D 3 - - - 0x007FA9 01:FF99: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007FAA 01:FF9A: D0 81     .word ofs_out_0x0081E0_0A - $01
+- - - - - - 0x007FAA 01:FF9A: D0 81     .word ofs_out_0x0081E0_0A_load_tile_mask - $01
 ; 0B (21)
 - D 3 - - - 0x007FAC 01:FF9C: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FAD 01:FF9D: 70 80     .word ofs_out_0x010080_0B_prepare_static_screen - $01
@@ -333,7 +333,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FBC 01:FFAC: AF 83     .word ofs_out_0x0103BF_10_draw_scroll_content_2 - $01
 ; 11 (33)
 - D 3 - - - 0x007FBE 01:FFAE: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FBF 01:FFAF: 29 89     .word ofs_out_0x010939_11 - $01
+- - - - - - 0x007FBF 01:FFAF: 29 89     .word ofs_out_0x010939_11_place_potion_cursor - $01
 ; 12 (36)
 - D 3 - - - 0x007FC1 01:FFB1: 01        .byte con_prg_bank + $01   ; 
 - - - - - - 0x007FC2 01:FFB2: 65 80     .word ofs_out_0x008075_12_set_bonus_picked_flag - $01
@@ -345,7 +345,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FC8 01:FFB8: 5B 80     .word ofs_out_0x00806B_14_check_if_bonus_was_picked - $01
 ; 15 (3F)
 - D 3 - - - 0x007FCA 01:FFBA: 03        .byte con_prg_bank + $03   ; 
-- - - - - - 0x007FCB 01:FFBB: FA 81     .word ofs_out_0x01820A_15 - $01
+- - - - - - 0x007FCB 01:FFBB: FA 81     .word ofs_out_0x01820A_15_find_special_block - $01
 ; 16 (42)
 - D 3 - - - 0x007FCD 01:FFBD: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FCE 01:FFBE: D0 99     .word ofs_out_0x0119E0_16_load_logo_tiles - $01
@@ -360,7 +360,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FD7 01:FFC7: 7C A5     .word ofs_out_0x01258C_19_draw_item_picture - $01
 ; 1A (4E)
 - D 3 - - - 0x007FD9 01:FFC9: 03        .byte con_prg_bank + $03   ; 
-- - - - - - 0x007FDA 01:FFCA: F2 E5     .word ofs_out_0x01E602_1A - $01
+- - - - - - 0x007FDA 01:FFCA: F2 E5     .word ofs_out_0x01E602_1A_climber_route_step - $01
 ; 1B (51)
 - D 3 - - - 0x007FDC 01:FFCC: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FDD 01:FFCD: 08 B0     .word ofs_out_0x013018_1B_load_presents_tiles - $01
@@ -369,7 +369,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FE0 01:FFD0: 86 A7     .word ofs_out_0x012796_1C_draw_game_over_text - $01
 ; 1D (57)
 - D 3 - - - 0x007FE2 01:FFD2: 03        .byte con_prg_bank + $03   ; 
-- - - - - - 0x007FE3 01:FFD3: 79 82     .word ofs_out_0x018289_1D - $01
+- - - - - - 0x007FE3 01:FFD3: 79 82     .word ofs_out_0x018289_1D_redraw_changing_block - $01
 ; 1E (5A)
 - D 3 - - - 0x007FE5 01:FFD5: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FE6 01:FFD6: 1E A8     .word ofs_out_0x01282E_1E_display_value - $01
@@ -381,10 +381,10 @@ tbl_FF7B_hi:
 - - - - - - 0x007FEC 01:FFDC: 21 85     .word ofs_out_0x008531_20_draw_static_screen - $01
 ; 21 (63)
 - D 3 - - - 0x007FEE 01:FFDE: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FEF 01:FFDF: 1F B3     .word ofs_out_0x01332F_21 - $01
+- - - - - - 0x007FEF 01:FFDF: 1F B3     .word ofs_out_0x01332F_21_load_scene_sprite_tiles - $01
 ; 22 (66)
 - D 3 - - - 0x007FF1 01:FFE1: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FF2 01:FFE2: 64 B3     .word ofs_out_0x013374_22 - $01
+- - - - - - 0x007FF2 01:FFE2: 64 B3     .word ofs_out_0x013374_22_draw_scene_sprite - $01
 ; 23 (69)
 - D 3 - - - 0x007FF4 01:FFE4: 01        .byte con_prg_bank + $01   ; 
 - - - - - - 0x007FF5 01:FFE5: C4 BC     .word ofs_out_0x00BCD4_23_draw_the_end_screen - $01
