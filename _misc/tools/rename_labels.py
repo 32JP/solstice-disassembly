@@ -51,7 +51,9 @@ def find_tool(d, name):
     exe = os.path.join(d, name + ('.exe' if os.name == 'nt' else ''))
     if os.path.exists(exe):
         return exe
-    return shutil.which(name) or (shutil.which('lua5.3') if name == 'lua53' else None)
+    if name == 'lua53':  # Linux packages call it lua5.3; Homebrew only has lua (5.4 runs preparations.lua too)
+        return shutil.which('lua53') or shutil.which('lua5.3') or shutil.which('lua')
+    return shutil.which(name)
 
 
 def assemble(src_dir, texts):

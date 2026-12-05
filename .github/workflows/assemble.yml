@@ -1,0 +1,17 @@
+# Checks that the disassembly still assembles to the original ROM (the ROM itself is not kept or uploaded).
+name: Assemble
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ca65/ld65 and Lua 5.3
+        run: sudo apt-get update && sudo apt-get install -y cc65 lua5.3
+      - name: Assemble and compare with the original ROM
+        run: python3 _misc/tools/assemble.py --check --out "$RUNNER_TEMP/_solstice.nes"

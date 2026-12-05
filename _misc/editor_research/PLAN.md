@@ -83,8 +83,10 @@ The editor covers everything planned for ROM editing. Milestones 1-6 are done (5
   the editor allows (original $DF). Not needed for now.
 - FCEUX side-by-side check of rendered rooms: the user's testing shows the editor matches FCEUX and real hardware.
 
-**Packaging (milestone 7), later:** no ROMs may ship with the editor, and the disassembly goes in a separate GitHub
-repository from the editor. Details to be decided when it becomes relevant.
+**Packaging (milestone 7, 2026-12-05):** two GitHub repositories, `solstice-disassembly` (this folder; credits cyneprepou4uk,
+no license because the original has none) and `solstice-editor` (MIT). No ROM is stored: CI assembles it from the
+disassembly (`_misc/tools/assemble.py`, any OS). The disassembly's workflow checks the SHA-1; the editor's builds and
+tests on Windows, Linux and macOS and publishes release archives for `v*` tags.
 
 ## 4. Next phases
 

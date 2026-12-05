@@ -29,7 +29,8 @@ assemble.bat          # Windows; runs preparations.lua, ca65/ld65, checks size a
 
 `preparations.lua` strips the listing prefixes (for example `C - - - - - 0x00009C 00:C08C: A9 00`) before ca65
 sees the code. Write new asm as plain instructions. Comments marked `bzk` are the disassembler author's notes.
-`assemble.sh` expects a `../_scripts` folder that is not in this repo.
+`assemble.sh` expects a `../_scripts` folder that is not in this repo; use `python _misc/tools/assemble.py
+[--check] [--out file.nes]` instead on any OS (temporary copy, nothing left behind; `--check` compares the SHA-1).
 
 - **Running `assemble.bat` from Claude's shells:** they set `NoDefaultCurrentDirectoryInExePath`, so cmd can't
   find the bundled `ca65.exe`, and the failed build overwrites `_solstice.nes`. Unset that variable first, and
