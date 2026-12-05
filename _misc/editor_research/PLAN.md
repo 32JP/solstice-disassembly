@@ -146,10 +146,13 @@ as the editor's Save ROM.
 **Progress (2026-12-05):** File > Open disassembly folder assembles the folder (ca65 `-g`, ld65 `--dbgfile`) and
 edits that ROM; Ctrl+S saves with the phase 1 export (which already checks assemble = editor's ROM); a file watcher
 (size + mtime, 1 s) assembles again on outside changes and asks first when there are unsaved edits (keep them on top
-/ discard / not now). Safety: labels are read from the debug file, and any label named after an address that is
-now elsewhere turns saving off (`core/asm_project.*`, test `asm_project_opens`; it found the mislabelled
-`loc_B954_continue_nmi_2`, renamed in `_misc/tools/renames/03_label_name_fixes.txt`). **Still to do:** find the
-tables by label instead of fixed address (below), so moved code is followed instead of only blocking saves.
+/ discard / not now). The moved-label check (`core/asm_project.*`, test `asm_project_opens`) found the mislabelled
+`loc_B954_continue_nmi_2`, renamed in `_misc/tools/renames/03_label_name_fixes.txt`. **Tables by label: done.**
+`core/layout.*` moves every original address the editor uses (tables, code checks, patch sites and the bytes they
+write, emulator breakpoints, the export's fix blocks) by the nearest address-named label before it; data the
+editor keeps holds original addresses. Only an address with no label of its own inside a stretch that changed size
+blocks saving. Test `layout_follows_moved_code` moves code in banks 0-2 and checks data, renders, a demo, the fixes
+and a saved edit. Phase 2 is complete.
 Goal: open the disassembly folder as a project, edit rooms, save back to `.asm`, and also allow hand-written code
 changes in the `.asm` files.
 - **Open:** assemble the project (ca65/ld65 with `--dbgfile`) into a temporary ROM and load that. **Save:** phase 1

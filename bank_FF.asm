@@ -9298,6 +9298,8 @@ tbl_E65A_climber_route_hi:
     .byte > climber_route_10            ; route $10
     .byte > climber_route_11            ; route $11
 
+tbl_E66C_climber_route_data:
+
 climber_route_00:
 ; route $00
     .byte $17                           ; SE, turn at Y 92
@@ -9466,6 +9468,7 @@ climber_route_11:
     .byte $63                           ; NE, turn at X 12
     .byte $FF                           ; end
 
+tbl_E6E4_climber_routes_end:
 ; @soledit end climber_routes
 
 

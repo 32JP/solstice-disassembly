@@ -89,9 +89,15 @@ Libraries, as split in `editor/CMakeLists.txt`:
     markers; test: `asm_export_assembles` (needs `SOLSTICE_DISASM`, default `..`). In a patch's ca65 text
     (`PatchAsmBlock::code`), refer to disassembly names as `{name@XXXX}` so label renames can't break it.
   - `asm_project.*` opens the disassembly folder as a project (File > Open disassembly folder,
-    `app/editor_project.cpp`): it assembles a temp copy with an ld65 debug file, reads the labels, and lists labels
-    named after an address that moved (saving is then off, since the editor's table addresses are still fixed). A
-    size/mtime fingerprint drives the reassemble-on-change watcher. Test: `asm_project_opens`.
+    `app/editor_project.cpp`): it assembles a temp copy with an ld65 debug file and reads the labels. A size/mtime
+    fingerprint drives the reassemble-on-change watcher. Test: `asm_project_opens`.
+  - `layout.*`: where the original game's addresses are now, from those labels (each address moves with the
+    nearest address-named label before it; one map per process, empty for a plain ROM). **Write every game
+    address the editor uses as an original address through it:** `RomAddr`/`RomEnd` constants (`{bank, 0x9D42}`,
+    convert to the address now), `addrOf()` for literals, `addrOfVerified()` where the bytes are compared with the
+    original first, `lo()/hi()` for operands inside code checks, and `originalOf()` for addresses read from the ROM
+    that the data model keeps. Addresses that could not be placed (`uncertainAddresses()`) turn saving off. Test:
+    `layout_follows_moved_code`.
 - **`solemu` (`src/emu`):** a headless NES (6502, scanline PPU with sprite-0 hit, mapper 7, no audio).
   - `emu::Nes` is a plain value type: copying it is a save state.
   - It has breakpoints by (bank, PC), `peek`/`poke` and direct PPU state access.
