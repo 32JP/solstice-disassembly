@@ -258,6 +258,14 @@ the code at all; about 200 of those are the music driver's per-voice copies (`$0
 `$07BD`-`$07EC`), the natural next RAM pass. `$0772`-`$077F` hold the SW/SE exit states and the Z of the SW exit while
 a room loads, but in play the pending changing-block write (PPU address `$0773`/`$0772`, 12 tiles from `$0774`), so they
 need names that say both.
+
+**RAM pass 2 (2026-12-05):** `18_ram_music_driver.txt`, 232 names: every per-voice variable of the music and sound
+driver. Each voice runs its own copy of the driver code, so the copies were matched instruction by instruction to
+pulse 1's to pair the variables (voice order: pulse 1, pulse 2, triangle, noise, sfx noise, sfx pulse 1). Roles: data
+pointer, call stack (`con_se_cb_jsr`/`rts`, 3 levels at `$07BD`/`$07CF`), repeat start and count, note, period,
+transpose, detune, fixed note length, ADSR or table volume envelope (`$0120`-`$0142`, `$01B1`-`$01BF`), release timing
+(`con_se_cb_93`/`94`), trill (`con_se_cb_8C`), portamento (`8D`), duty (`8E`), vibrato (`8F`), the unused pitch attack
+(`91`) and the last `$4003`-type write.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

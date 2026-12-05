@@ -1,0 +1,283 @@
+# Phase 3, RAM pass 2 (2026-12-05): the music and sound driver's per-voice variables (bank 2).
+# Each voice runs its own copy of the driver code; the copies were matched instruction by instruction to pulse 1's
+# to pair the variables. Voice order in the arrays: pulse 1, pulse 2, triangle, noise, sfx noise, sfx pulse 1.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/18_ram_music_driver.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+bank_ram.inc  ram_0050_temp   ram_0050_pulse_1_ptr_hi
+bank_ram.inc  ram_0052_temp   ram_0052_pulse_2_ptr_hi
+bank_ram.inc  ram_0054_temp   ram_0054_triangle_ptr_hi
+bank_ram.inc  ram_0056_temp   ram_0056_noise_ptr_hi
+bank_ram.inc  ram_0058_temp   ram_0058_sfx_noise_ptr_hi
+bank_ram.inc  ram_005A_temp   ram_005A_sfx_pulse_1_ptr_hi
+bank_ram.inc  ram_009B        ram_009B_sfx_data_lo              # sub_out_0x014299_play_sfx
+bank_ram.inc  ram_009C        ram_009C_sfx_data_hi
+
+bank_ram.inc  ram_0065        ram_0065_pulse_1_call_depth     # con_se_cb_jsr / rts
+bank_ram.inc  ram_0066        ram_0066_pulse_2_call_depth
+bank_ram.inc  ram_0067        ram_0067_triangle_call_depth
+bank_ram.inc  ram_0068        ram_0068_noise_call_depth
+bank_ram.inc  ram_0069        ram_0069_sfx_noise_call_depth
+bank_ram.inc  ram_006A        ram_006A_sfx_pulse_1_call_depth
+
+bank_ram.inc  ram_006B        ram_006B_pulse_1_repeat_lo      # con_se_cb_80 start of the repeated part
+bank_ram.inc  ram_006D        ram_006D_pulse_2_repeat_lo
+bank_ram.inc  ram_006F        ram_006F_triangle_repeat_lo
+bank_ram.inc  ram_0071        ram_0071_noise_repeat_lo
+bank_ram.inc  ram_0073        ram_0073_sfx_noise_repeat_lo
+bank_ram.inc  ram_0075        ram_0075_sfx_pulse_1_repeat_lo
+
+bank_ram.inc  ram_006C        ram_006C_pulse_1_repeat_hi
+bank_ram.inc  ram_006E        ram_006E_pulse_2_repeat_hi
+bank_ram.inc  ram_0070        ram_0070_triangle_repeat_hi
+bank_ram.inc  ram_0072        ram_0072_noise_repeat_hi
+bank_ram.inc  ram_0074        ram_0074_sfx_noise_repeat_hi
+bank_ram.inc  ram_0076        ram_0076_sfx_pulse_1_repeat_hi
+
+bank_ram.inc  ram_0077        ram_0077_pulse_1_period_lo
+bank_ram.inc  ram_0079        ram_0079_pulse_2_period_lo
+bank_ram.inc  ram_007B        ram_007B_triangle_period_lo
+bank_ram.inc  ram_007D        ram_007D_sfx_pulse_1_period_lo
+
+bank_ram.inc  ram_0078        ram_0078_pulse_1_period_hi
+bank_ram.inc  ram_007A        ram_007A_pulse_2_period_hi
+bank_ram.inc  ram_007C        ram_007C_triangle_period_hi
+bank_ram.inc  ram_007E        ram_007E_sfx_pulse_1_period_hi
+
+bank_ram.inc  ram_007F        ram_007F_pulse_1_transpose      # con_se_cb_86
+bank_ram.inc  ram_0080        ram_0080_pulse_2_transpose
+bank_ram.inc  ram_0081        ram_0081_triangle_transpose
+bank_ram.inc  ram_0082        ram_0082_sfx_pulse_1_transpose
+
+bank_ram.inc  ram_0089        ram_0089_pulse_1_period_hi_written  # last value written to $4003/$4007/$400B
+bank_ram.inc  ram_008A        ram_008A_pulse_2_period_hi_written
+bank_ram.inc  ram_008B        ram_008B_triangle_period_hi_written
+bank_ram.inc  ram_008C        ram_008C_sfx_pulse_1_period_hi_written
+
+bank_ram.inc  ram_008D        ram_008D_pulse_1_mod_direction  # trill / vibrato: up or down
+bank_ram.inc  ram_008E        ram_008E_pulse_2_mod_direction
+bank_ram.inc  ram_008F        ram_008F_triangle_mod_direction
+bank_ram.inc  ram_0090        ram_0090_noise_mod_direction
+bank_ram.inc  ram_0091        ram_0091_sfx_noise_mod_direction
+bank_ram.inc  ram_0092        ram_0092_sfx_pulse_1_mod_direction
+
+bank_ram.inc  ram_0093        ram_0093_pulse_1_note
+bank_ram.inc  ram_0094        ram_0094_pulse_2_note
+bank_ram.inc  ram_0095        ram_0095_triangle_note
+bank_ram.inc  ram_0096        ram_0096_noise_note
+bank_ram.inc  ram_0097        ram_0097_sfx_noise_note
+bank_ram.inc  ram_0098        ram_0098_sfx_pulse_1_note
+
+bank_ram.inc  ram_0120        ram_0120_pulse_1_env_start_volume  # con_se_cb_8A: ADSR envelope
+bank_ram.inc  ram_0121        ram_0121_pulse_2_env_start_volume
+bank_ram.inc  ram_0122        ram_0122_noise_env_start_volume
+bank_ram.inc  ram_0123        ram_0123_sfx_noise_env_start_volume
+bank_ram.inc  ram_0124        ram_0124_sfx_pulse_1_env_start_volume
+
+bank_ram.inc  ram_0125        ram_0125_pulse_1_env_attack_delay
+bank_ram.inc  ram_0127        ram_0127_pulse_2_env_attack_delay
+bank_ram.inc  ram_0129        ram_0129_noise_env_attack_delay
+bank_ram.inc  ram_012B        ram_012B_sfx_noise_env_attack_delay
+bank_ram.inc  ram_012D        ram_012D_sfx_pulse_1_env_attack_delay
+
+bank_ram.inc  ram_0126        ram_0126_pulse_1_env_decay_delay  # also the volume table index
+bank_ram.inc  ram_0128        ram_0128_pulse_2_env_decay_delay
+bank_ram.inc  ram_012A        ram_012A_noise_env_decay_delay
+bank_ram.inc  ram_012C        ram_012C_sfx_noise_env_decay_delay
+bank_ram.inc  ram_012E        ram_012E_sfx_pulse_1_env_decay_delay
+
+bank_ram.inc  ram_012F        ram_012F_pulse_1_env_sustain_volume
+bank_ram.inc  ram_0130        ram_0130_pulse_2_env_sustain_volume
+bank_ram.inc  ram_0131        ram_0131_noise_env_sustain_volume
+bank_ram.inc  ram_0132        ram_0132_sfx_noise_env_sustain_volume
+bank_ram.inc  ram_0133        ram_0133_sfx_pulse_1_env_sustain_volume
+
+bank_ram.inc  ram_0134        ram_0134_pulse_1_env_start_phase
+bank_ram.inc  ram_0135        ram_0135_pulse_2_env_start_phase
+bank_ram.inc  ram_0136        ram_0136_noise_env_start_phase
+bank_ram.inc  ram_0137        ram_0137_sfx_noise_env_start_phase
+bank_ram.inc  ram_0138        ram_0138_sfx_pulse_1_env_start_phase
+
+bank_ram.inc  ram_0139        ram_0139_pulse_1_env_phase      # 0 attack, 1 decay, $FF volume table
+bank_ram.inc  ram_013A        ram_013A_pulse_2_env_phase
+bank_ram.inc  ram_013B        ram_013B_noise_env_phase
+bank_ram.inc  ram_013C        ram_013C_sfx_noise_env_phase
+bank_ram.inc  ram_013D        ram_013D_sfx_pulse_1_env_phase
+
+bank_ram.inc  ram_013E        ram_013E_pulse_1_env_timer
+bank_ram.inc  ram_013F        ram_013F_pulse_2_env_timer
+bank_ram.inc  ram_0140        ram_0140_noise_env_timer
+bank_ram.inc  ram_0141        ram_0141_sfx_noise_env_timer
+bank_ram.inc  ram_0142        ram_0142_sfx_pulse_1_env_timer
+
+bank_ram.inc  ram_0143        ram_0143_pulse_1_trill_timer    # con_se_cb_8C: note +/- interval
+bank_ram.inc  ram_0144        ram_0144_pulse_2_trill_timer
+bank_ram.inc  ram_0145        ram_0145_triangle_trill_timer
+bank_ram.inc  ram_0146        ram_0146_noise_trill_timer
+bank_ram.inc  ram_0147        ram_0147_sfx_noise_trill_timer
+bank_ram.inc  ram_0148        ram_0148_sfx_pulse_1_trill_timer
+
+bank_ram.inc  ram_0149        ram_0149_pulse_1_trill_time_up
+bank_ram.inc  ram_014A        ram_014A_pulse_2_trill_time_up
+bank_ram.inc  ram_014B        ram_014B_triangle_trill_time_up
+bank_ram.inc  ram_014C        ram_014C_noise_trill_time_up
+bank_ram.inc  ram_014D        ram_014D_sfx_noise_trill_time_up
+bank_ram.inc  ram_014E        ram_014E_sfx_pulse_1_trill_time_up
+
+bank_ram.inc  ram_014F        ram_014F_pulse_1_trill_time_down
+bank_ram.inc  ram_0150        ram_0150_pulse_2_trill_time_down
+bank_ram.inc  ram_0151        ram_0151_triangle_trill_time_down
+bank_ram.inc  ram_0152        ram_0152_noise_trill_time_down
+bank_ram.inc  ram_0153        ram_0153_sfx_noise_trill_time_down
+bank_ram.inc  ram_0154        ram_0154_sfx_pulse_1_trill_time_down
+
+bank_ram.inc  ram_0155        ram_0155_pulse_1_trill_interval
+bank_ram.inc  ram_0156        ram_0156_pulse_2_trill_interval
+bank_ram.inc  ram_0157        ram_0157_triangle_trill_interval
+bank_ram.inc  ram_0158        ram_0158_noise_trill_interval
+bank_ram.inc  ram_0159        ram_0159_sfx_noise_trill_interval
+bank_ram.inc  ram_015A        ram_015A_sfx_pulse_1_trill_interval
+
+bank_ram.inc  ram_015B        ram_015B_pulse_1_porta_speed    # con_se_cb_8D: slide to the next note
+bank_ram.inc  ram_015C        ram_015C_pulse_2_porta_speed
+bank_ram.inc  ram_015D        ram_015D_triangle_porta_speed
+bank_ram.inc  ram_015E        ram_015E_sfx_pulse_1_porta_speed
+
+bank_ram.inc  ram_015F        ram_015F_pulse_1_porta_target
+bank_ram.inc  ram_0160        ram_0160_pulse_2_porta_target
+bank_ram.inc  ram_0161        ram_0161_triangle_porta_target
+bank_ram.inc  ram_0162        ram_0162_sfx_pulse_1_porta_target
+
+bank_ram.inc  ram_0163        ram_0163_pulse_1_duty           # con_se_cb_8E: ORed with the volume
+bank_ram.inc  ram_0164        ram_0164_pulse_2_duty
+bank_ram.inc  ram_0165        ram_0165_sfx_pulse_1_duty
+
+bank_ram.inc  ram_0166        ram_0166_pulse_1_vibrato_delay  # con_se_cb_8F
+bank_ram.inc  ram_0167        ram_0167_pulse_2_vibrato_delay
+bank_ram.inc  ram_0168        ram_0168_triangle_vibrato_delay
+bank_ram.inc  ram_0169        ram_0169_sfx_pulse_1_vibrato_delay
+
+bank_ram.inc  ram_016A        ram_016A_pulse_1_vibrato_delay_timer
+bank_ram.inc  ram_016B        ram_016B_pulse_2_vibrato_delay_timer
+bank_ram.inc  ram_016C        ram_016C_triangle_vibrato_delay_timer
+bank_ram.inc  ram_016D        ram_016D_sfx_pulse_1_vibrato_delay_timer
+
+bank_ram.inc  ram_016E        ram_016E_pulse_1_vibrato_step
+bank_ram.inc  ram_016F        ram_016F_pulse_2_vibrato_step
+bank_ram.inc  ram_0170        ram_0170_triangle_vibrato_step
+bank_ram.inc  ram_0171        ram_0171_sfx_pulse_1_vibrato_step
+
+bank_ram.inc  ram_0172        ram_0172_pulse_1_vibrato_timer
+bank_ram.inc  ram_0173        ram_0173_pulse_2_vibrato_timer
+bank_ram.inc  ram_0174        ram_0174_triangle_vibrato_timer
+bank_ram.inc  ram_0175        ram_0175_sfx_pulse_1_vibrato_timer
+
+bank_ram.inc  ram_0176        ram_0176_pulse_1_vibrato_length
+bank_ram.inc  ram_0177        ram_0177_pulse_2_vibrato_length
+bank_ram.inc  ram_0178        ram_0178_triangle_vibrato_length
+bank_ram.inc  ram_0179        ram_0179_sfx_pulse_1_vibrato_length
+
+bank_ram.inc  ram_017A        ram_017A_pulse_1_vibrato_start_dir
+bank_ram.inc  ram_017B        ram_017B_pulse_2_vibrato_start_dir
+bank_ram.inc  ram_017C        ram_017C_triangle_vibrato_start_dir
+bank_ram.inc  ram_017D        ram_017D_sfx_pulse_1_vibrato_start_dir
+
+bank_ram.inc  ram_017E        ram_017E_pulse_1_pitch_attack_delay  # con_se_cb_91 (unused): another period first
+bank_ram.inc  ram_017F        ram_017F_pulse_2_pitch_attack_delay
+bank_ram.inc  ram_0180        ram_0180_triangle_pitch_attack_delay
+bank_ram.inc  ram_0181        ram_0181_noise_pitch_attack_delay
+bank_ram.inc  ram_0182        ram_0182_sfx_noise_pitch_attack_delay
+bank_ram.inc  ram_0183        ram_0183_sfx_pulse_1_pitch_attack_delay
+
+bank_ram.inc  ram_0184        ram_0184_pulse_1_pitch_attack_lo
+bank_ram.inc  ram_0186        ram_0186_pulse_2_pitch_attack_lo
+bank_ram.inc  ram_0188        ram_0188_triangle_pitch_attack_lo
+bank_ram.inc  ram_018C        ram_018C_sfx_pulse_1_pitch_attack_lo
+
+bank_ram.inc  ram_0185        ram_0185_pulse_1_pitch_attack_hi
+bank_ram.inc  ram_0187        ram_0187_pulse_2_pitch_attack_hi
+bank_ram.inc  ram_0189        ram_0189_triangle_pitch_attack_hi
+bank_ram.inc  ram_018D        ram_018D_sfx_pulse_1_pitch_attack_hi
+
+bank_ram.inc  ram_018A        ram_018A_noise_pitch_attack_period
+bank_ram.inc  ram_018B        ram_018B_sfx_noise_pitch_attack_period
+
+bank_ram.inc  ram_018E        ram_018E_pulse_1_pitch_attack_timer
+bank_ram.inc  ram_018F        ram_018F_pulse_2_pitch_attack_timer
+bank_ram.inc  ram_0190        ram_0190_triangle_pitch_attack_timer
+bank_ram.inc  ram_0191        ram_0191_noise_pitch_attack_timer
+bank_ram.inc  ram_0192        ram_0192_sfx_noise_pitch_attack_timer
+bank_ram.inc  ram_0193        ram_0193_sfx_pulse_1_pitch_attack_timer
+
+bank_ram.inc  ram_0194        ram_0194_pulse_1_release_min_length  # con_se_cb_93
+bank_ram.inc  ram_0195        ram_0195_pulse_2_release_min_length
+bank_ram.inc  ram_0196        ram_0196_noise_release_min_length
+bank_ram.inc  ram_0197        ram_0197_sfx_noise_release_min_length
+bank_ram.inc  ram_0198        ram_0198_sfx_pulse_1_release_min_length
+
+bank_ram.inc  ram_0199        ram_0199_pulse_1_release_before_end  # con_se_cb_94: volume table moves on this many frames before the note ends
+bank_ram.inc  ram_019A        ram_019A_pulse_2_release_before_end
+bank_ram.inc  ram_019B        ram_019B_noise_release_before_end
+bank_ram.inc  ram_019C        ram_019C_sfx_noise_release_before_end
+bank_ram.inc  ram_019D        ram_019D_sfx_pulse_1_release_before_end
+
+bank_ram.inc  ram_019E        ram_019E_pulse_1_release_timer
+bank_ram.inc  ram_019F        ram_019F_pulse_2_release_timer
+bank_ram.inc  ram_01A0        ram_01A0_noise_release_timer
+bank_ram.inc  ram_01A1        ram_01A1_sfx_noise_release_timer
+bank_ram.inc  ram_01A2        ram_01A2_sfx_pulse_1_release_timer
+
+bank_ram.inc  ram_01A3        ram_01A3_pulse_1_skip_transpose  # con_se_cb_90: next note without transpose
+bank_ram.inc  ram_01A4        ram_01A4_pulse_2_skip_transpose
+bank_ram.inc  ram_01A5        ram_01A5_triangle_skip_transpose
+bank_ram.inc  ram_01A6        ram_01A6_sfx_pulse_1_skip_transpose
+
+bank_ram.inc  ram_01A7        ram_01A7_pulse_1_detune         # con_se_cb_87: added to the period
+bank_ram.inc  ram_01A8        ram_01A8_pulse_2_detune
+bank_ram.inc  ram_01A9        ram_01A9_triangle_detune
+bank_ram.inc  ram_01AA        ram_01AA_sfx_pulse_1_detune
+
+bank_ram.inc  ram_01AB        ram_01AB_pulse_1_fixed_length   # con_se_cb_82: 0 = length after each note
+bank_ram.inc  ram_01AC        ram_01AC_pulse_2_fixed_length
+bank_ram.inc  ram_01AD        ram_01AD_triangle_fixed_length
+bank_ram.inc  ram_01AE        ram_01AE_noise_fixed_length
+bank_ram.inc  ram_01AF        ram_01AF_sfx_noise_fixed_length
+bank_ram.inc  ram_01B0        ram_01B0_sfx_pulse_1_fixed_length
+
+bank_ram.inc  ram_01B1        ram_01B1_pulse_1_env_mode       # con_se_cb_8B; negative = volume table
+bank_ram.inc  ram_01B2        ram_01B2_pulse_2_env_mode
+bank_ram.inc  ram_01B3        ram_01B3_noise_env_mode
+bank_ram.inc  ram_01B4        ram_01B4_sfx_noise_env_mode
+bank_ram.inc  ram_01B5        ram_01B5_sfx_pulse_1_env_mode
+
+bank_ram.inc  ram_01B6        ram_01B6_pulse_1_volume
+bank_ram.inc  ram_01B7        ram_01B7_pulse_2_volume
+bank_ram.inc  ram_01B8        ram_01B8_noise_volume
+bank_ram.inc  ram_01B9        ram_01B9_sfx_noise_volume
+bank_ram.inc  ram_01BA        ram_01BA_sfx_pulse_1_volume
+
+bank_ram.inc  ram_01BB        ram_01BB_pulse_1_env_table_delay  # con_se_cb_loop: frames per volume table step
+bank_ram.inc  ram_01BC        ram_01BC_pulse_2_env_table_delay
+bank_ram.inc  ram_01BD        ram_01BD_noise_env_table_delay
+bank_ram.inc  ram_01BE        ram_01BE_sfx_noise_env_table_delay
+bank_ram.inc  ram_01BF        ram_01BF_sfx_pulse_1_env_table_delay
+
+bank_ram.inc  ram_07BD        ram_07BD_pulse_1_return_lo      # 3 levels
+bank_ram.inc  ram_07C0        ram_07C0_pulse_2_return_lo
+bank_ram.inc  ram_07C3        ram_07C3_triangle_return_lo
+bank_ram.inc  ram_07C6        ram_07C6_noise_return_lo
+bank_ram.inc  ram_07C9        ram_07C9_sfx_noise_return_lo
+bank_ram.inc  ram_07CC        ram_07CC_sfx_pulse_1_return_lo
+
+bank_ram.inc  ram_07CF        ram_07CF_pulse_1_return_hi
+bank_ram.inc  ram_07D2        ram_07D2_pulse_2_return_hi
+bank_ram.inc  ram_07D5        ram_07D5_triangle_return_hi
+bank_ram.inc  ram_07D8        ram_07D8_noise_return_hi
+bank_ram.inc  ram_07DB        ram_07DB_sfx_noise_return_hi
+bank_ram.inc  ram_07DE        ram_07DE_sfx_pulse_1_return_hi
+
+bank_ram.inc  ram_07E7        ram_07E7_pulse_1_repeat_count   # con_se_cb_80 / 81
+bank_ram.inc  ram_07E8        ram_07E8_pulse_2_repeat_count
+bank_ram.inc  ram_07E9        ram_07E9_triangle_repeat_count
+bank_ram.inc  ram_07EA        ram_07EA_noise_repeat_count
+bank_ram.inc  ram_07EB        ram_07EB_sfx_noise_repeat_count
+bank_ram.inc  ram_07EC        ram_07EC_sfx_pulse_1_repeat_count
