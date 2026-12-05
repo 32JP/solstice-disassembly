@@ -287,7 +287,15 @@ taken from the ld65 module that defines the label) and 1,676 RAM names (`NesInte
 name and one per address, so names that repeat across banks (address-style names, the `$FE00` block in every bank)
 get a `_b00`..`_bFF` suffix and extra names at one address go into the label's comment. Every offset was checked
 against the file offsets in bzk's listing. With `--rom` it first checks that the disassembly assembles to that ROM.
-Not yet tried in Mesen itself.
+Loaded in Mesen 2 by the user (2026-12-06): it works.
+
+**Song data (2026-12-06):** `21_song_data.txt`, 102 names: every part called with `con_se_cb_jsr` (`sub_84_*`),
+jump target (`loc_88_*`), volume table (`off_92_*`) and sound-effect voice part (`_off022_*`) gets the song (or
+effect) and voice that use it, found by following the references from each song's voice starts (e.g.
+`sub_84_DB1D_story_noise`, `sub_84_E14B_gameplay_pulses`, `off_92_E1C5_gameplay_volume`). The logo and title songs
+share all their parts (named `title`). The other address-only data labels are pointer-table targets named by
+table and index (`_off010` tilemaps, `_off011` item texts, `_off013` scene sprite frames, `_off014` item pictures in
+bank 2; `_off015` sprite frames in bank 1; `_off006`-`_off009` in bank 0).
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

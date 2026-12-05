@@ -7546,7 +7546,7 @@ _off018_D757_00_story:
 - D 2 - I - 0x01578C 05:D77C: 01        .byte $01   ; 
 - D 2 - I - 0x01578D 05:D77D: 93        .byte con_se_cb_release_min_length, $28   ; 
 - D 2 - I - 0x01578F 05:D77F: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015791 05:D781: 78 DB     .word off_92_DB78
+- D 2 - I - 0x015791 05:D781: 78 DB     .word off_92_DB78_story_volume
 - D 2 - I - 0x015793 05:D783: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015795 05:D785: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 2 - I - 0x015797 05:D787: 80        .byte con_se_cb_repeat_start   ; 
@@ -7590,7 +7590,7 @@ _off018_D757_00_story:
 - D 2 - I - 0x0157BD 05:D7AD: 8C        .byte con_se_cb_trill, $00, $00, $00   ; 
 - D 2 - I - 0x0157C1 05:D7B1: 8E        .byte con_se_cb_duty, $30   ; 
 - D 2 - I - 0x0157C3 05:D7B3: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x0157C5 05:D7B5: 6E DB     .word off_92_DB6E
+- D 2 - I - 0x0157C5 05:D7B5: 6E DB     .word off_92_DB6E_story_volume
 - D 2 - I - 0x0157C7 05:D7B7: 8F        .byte con_se_cb_vibrato, $0C, $01, $02, $00   ; 
 - D 2 - I - 0x0157CC 05:D7BC: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x0157CD 05:D7BD: 8B        .byte con_se_cb_envelope_mode, $01   ; 
@@ -7605,76 +7605,76 @@ _off018_D757_00_story:
 - D 2 - I - 0x0157D5 05:D7C5: 8E        .byte con_se_cb_duty, $30   ; 
 - D 2 - I - 0x0157D7 05:D7C7: 8F        .byte con_se_cb_vibrato, $00, $00, $00, $00   ; 
 - D 2 - I - 0x0157DC 05:D7CC: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157DD 05:D7CD: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x0157DD 05:D7CD: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x0157DF 05:D7CF: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157E0 05:D7D0: F4 DB     .word sub_84_DBF4
+- D 2 - I - 0x0157E0 05:D7D0: F4 DB     .word sub_84_DBF4_story_pulse_1
 - D 2 - I - 0x0157E2 05:D7D2: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157E3 05:D7D3: F4 DB     .word sub_84_DBF4
+- D 2 - I - 0x0157E3 05:D7D3: F4 DB     .word sub_84_DBF4_story_pulse_1
 - D 2 - I - 0x0157E5 05:D7D5: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157E6 05:D7D6: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x0157E6 05:D7D6: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x0157E8 05:D7D8: 86        .byte con_se_cb_transpose, $01   ; 
 - D 2 - I - 0x0157EA 05:D7DA: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157EB 05:D7DB: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x0157EB 05:D7DB: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x0157ED 05:D7DD: 86        .byte con_se_cb_transpose, $02   ; 
 - D 2 - I - 0x0157EF 05:D7DF: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157F0 05:D7E0: 06 DC     .word sub_84_DC06
+- D 2 - I - 0x0157F0 05:D7E0: 06 DC     .word sub_84_DC06_story_pulse_1
 - D 2 - I - 0x0157F2 05:D7E2: 86        .byte con_se_cb_transpose, $01   ; 
 - D 2 - I - 0x0157F4 05:D7E4: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157F5 05:D7E5: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x0157F5 05:D7E5: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x0157F7 05:D7E7: 86        .byte con_se_cb_transpose, $FF   ; 
 - D 2 - I - 0x0157F9 05:D7E9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157FA 05:D7EA: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x0157FA 05:D7EA: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x0157FC 05:D7EC: 86        .byte con_se_cb_transpose, $01   ; 
 - D 2 - I - 0x0157FE 05:D7EE: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0157FF 05:D7EF: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x0157FF 05:D7EF: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x015801 05:D7F1: 86        .byte con_se_cb_transpose, $02   ; 
 - D 2 - I - 0x015803 05:D7F3: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015804 05:D7F4: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x015804 05:D7F4: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x015806 05:D7F6: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015807 05:D7F7: F4 DB     .word sub_84_DBF4
+- D 2 - I - 0x015807 05:D7F7: F4 DB     .word sub_84_DBF4_story_pulse_1
 - D 2 - I - 0x015809 05:D7F9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01580A 05:D7FA: F4 DB     .word sub_84_DBF4
+- D 2 - I - 0x01580A 05:D7FA: F4 DB     .word sub_84_DBF4_story_pulse_1
 - D 2 - I - 0x01580C 05:D7FC: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01580D 05:D7FD: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x01580D 05:D7FD: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x01580F 05:D7FF: 86        .byte con_se_cb_transpose, $04   ; 
 - D 2 - I - 0x015811 05:D801: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015812 05:D802: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x015812 05:D802: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x015814 05:D804: 86        .byte con_se_cb_transpose, $05   ; 
 - D 2 - I - 0x015816 05:D806: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015817 05:D807: 06 DC     .word sub_84_DC06
+- D 2 - I - 0x015817 05:D807: 06 DC     .word sub_84_DC06_story_pulse_1
 - D 2 - I - 0x015819 05:D809: 86        .byte con_se_cb_transpose, $04   ; 
 - D 2 - I - 0x01581B 05:D80B: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01581C 05:D80C: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x01581C 05:D80C: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x01581E 05:D80E: 86        .byte con_se_cb_transpose, $02   ; 
 - D 2 - I - 0x015820 05:D810: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015821 05:D811: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x015821 05:D811: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x015823 05:D813: 86        .byte con_se_cb_transpose, $04   ; 
 - D 2 - I - 0x015825 05:D815: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015826 05:D816: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x015826 05:D816: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x015828 05:D818: 86        .byte con_se_cb_transpose, $05   ; 
 - D 2 - I - 0x01582A 05:D81A: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01582B 05:D81B: 06 DC     .word sub_84_DC06
+- D 2 - I - 0x01582B 05:D81B: 06 DC     .word sub_84_DC06_story_pulse_1
 - D 2 - I - 0x01582D 05:D81D: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01582E 05:D81E: 20 DC     .word sub_84_DC20
+- D 2 - I - 0x01582E 05:D81E: 20 DC     .word sub_84_DC20_story_pulse_1
 - D 2 - I - 0x015830 05:D820: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015831 05:D821: 20 DC     .word sub_84_DC20
+- D 2 - I - 0x015831 05:D821: 20 DC     .word sub_84_DC20_story_pulse_1
 - D 2 - I - 0x015833 05:D823: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015834 05:D824: 06 DC     .word sub_84_DC06
+- D 2 - I - 0x015834 05:D824: 06 DC     .word sub_84_DC06_story_pulse_1
 - D 2 - I - 0x015836 05:D826: 86        .byte con_se_cb_transpose, $07   ; 
 - D 2 - I - 0x015838 05:D828: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015839 05:D829: 06 DC     .word sub_84_DC06
+- D 2 - I - 0x015839 05:D829: 06 DC     .word sub_84_DC06_story_pulse_1
 - D 2 - I - 0x01583B 05:D82B: 86        .byte con_se_cb_transpose, $09   ; 
 - D 2 - I - 0x01583D 05:D82D: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01583E 05:D82E: DA DB     .word sub_84_DBDA
+- D 2 - I - 0x01583E 05:D82E: DA DB     .word sub_84_DBDA_story_pulses
 - D 2 - I - 0x015840 05:D830: 86        .byte con_se_cb_transpose, $07   ; 
 - D 2 - I - 0x015842 05:D832: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015843 05:D833: 06 DC     .word sub_84_DC06
+- D 2 - I - 0x015843 05:D833: 06 DC     .word sub_84_DC06_story_pulse_1
 - D 2 - I - 0x015845 05:D835: 86        .byte con_se_cb_transpose, $05   ; 
 - D 2 - I - 0x015847 05:D837: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015848 05:D838: 06 DC     .word sub_84_DC06
+- D 2 - I - 0x015848 05:D838: 06 DC     .word sub_84_DC06_story_pulse_1
 - D 2 - I - 0x01584A 05:D83A: 86        .byte con_se_cb_transpose, $07   ; 
 - D 2 - I - 0x01584C 05:D83C: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01584D 05:D83D: 06 DC     .word sub_84_DC06
+- D 2 - I - 0x01584D 05:D83D: 06 DC     .word sub_84_DC06_story_pulse_1
 - D 2 - I - 0x01584F 05:D83F: 86        .byte con_se_cb_transpose, $FF   ; 
 - D 2 - I - 0x015851 05:D841: 82        .byte con_se_cb_fixed_length   ; 
 - D 2 - I - 0x015852 05:D842: 00        .byte $00   ; 
@@ -7771,33 +7771,33 @@ _off019_D894_00_story:
 - D 2 - I - 0x0158C2 05:D8B2: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x0158C3 05:D8B3: 02        .byte $02   ; 
 - D 2 - I - 0x0158C4 05:D8B4: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158C5 05:D8B5: A8 DB     .word sub_84_DBA8
+- D 2 - I - 0x0158C5 05:D8B5: A8 DB     .word sub_84_DBA8_story_pulse_2
 - D 2 - I - 0x0158C7 05:D8B7: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158C8 05:D8B8: A8 DB     .word sub_84_DBA8
+- D 2 - I - 0x0158C8 05:D8B8: A8 DB     .word sub_84_DBA8_story_pulse_2
 - D 2 - I - 0x0158CA 05:D8BA: 86        .byte con_se_cb_transpose, $00   ; 
 - D 2 - I - 0x0158CC 05:D8BC: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158CD 05:D8BD: BF DB     .word sub_84_DBBF
+- D 2 - I - 0x0158CD 05:D8BD: BF DB     .word sub_84_DBBF_story_pulse_2
 - D 2 - I - 0x0158CF 05:D8BF: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158D0 05:D8C0: C9 DB     .word sub_84_DBC9
+- D 2 - I - 0x0158D0 05:D8C0: C9 DB     .word sub_84_DBC9_story_pulse_2
 - D 2 - I - 0x0158D2 05:D8C2: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158D3 05:D8C3: C9 DB     .word sub_84_DBC9
+- D 2 - I - 0x0158D3 05:D8C3: C9 DB     .word sub_84_DBC9_story_pulse_2
 - D 2 - I - 0x0158D5 05:D8C5: 86        .byte con_se_cb_transpose, $FF   ; 
 - D 2 - I - 0x0158D7 05:D8C7: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158D8 05:D8C8: A8 DB     .word sub_84_DBA8
+- D 2 - I - 0x0158D8 05:D8C8: A8 DB     .word sub_84_DBA8_story_pulse_2
 - D 2 - I - 0x0158DA 05:D8CA: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158DB 05:D8CB: A8 DB     .word sub_84_DBA8
+- D 2 - I - 0x0158DB 05:D8CB: A8 DB     .word sub_84_DBA8_story_pulse_2
 - D 2 - I - 0x0158DD 05:D8CD: 86        .byte con_se_cb_transpose, $FD   ; 
 - D 2 - I - 0x0158DF 05:D8CF: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158E0 05:D8D0: B2 DB     .word sub_84_DBB2
+- D 2 - I - 0x0158E0 05:D8D0: B2 DB     .word sub_84_DBB2_story_pulse_2
 - D 2 - I - 0x0158E2 05:D8D2: 86        .byte con_se_cb_transpose, $FF   ; 
 - D 2 - I - 0x0158E4 05:D8D4: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158E5 05:D8D5: B2 DB     .word sub_84_DBB2
+- D 2 - I - 0x0158E5 05:D8D5: B2 DB     .word sub_84_DBB2_story_pulse_2
 - D 2 - I - 0x0158E7 05:D8D7: 86        .byte con_se_cb_transpose, $00   ; 
 - D 2 - I - 0x0158E9 05:D8D9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158EA 05:D8DA: C9 DB     .word sub_84_DBC9
+- D 2 - I - 0x0158EA 05:D8DA: C9 DB     .word sub_84_DBC9_story_pulse_2
 - D 2 - I - 0x0158EC 05:D8DC: 86        .byte con_se_cb_transpose, $FD   ; 
 - D 2 - I - 0x0158EE 05:D8DE: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0158EF 05:D8DF: B2 DB     .word sub_84_DBB2
+- D 2 - I - 0x0158EF 05:D8DF: B2 DB     .word sub_84_DBB2_story_pulse_2
 - D 2 - I - 0x0158F1 05:D8E1: 86        .byte con_se_cb_transpose, $FF   ; 
 
 - D 2 - I - 0x0158F3 05:D8E3: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -7816,76 +7816,76 @@ _off019_D894_00_story:
 - D 2 - I - 0x0158FF 05:D8EF: 01        .byte $01   ; 
 
 - D 2 - I - 0x015900 05:D8F0: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015901 05:D8F1: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015901 05:D8F1: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015903 05:D8F3: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015904 05:D8F4: FD DB     .word sub_84_DBFD
+- D 2 - I - 0x015904 05:D8F4: FD DB     .word sub_84_DBFD_story_pulse_2
 - D 2 - I - 0x015906 05:D8F6: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015907 05:D8F7: FD DB     .word sub_84_DBFD
+- D 2 - I - 0x015907 05:D8F7: FD DB     .word sub_84_DBFD_story_pulse_2
 - D 2 - I - 0x015909 05:D8F9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01590A 05:D8FA: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x01590A 05:D8FA: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x01590C 05:D8FC: 86        .byte con_se_cb_transpose, $01   ; 
 - D 2 - I - 0x01590E 05:D8FE: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01590F 05:D8FF: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x01590F 05:D8FF: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015911 05:D901: 86        .byte con_se_cb_transpose, $02   ; 
 - D 2 - I - 0x015913 05:D903: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015914 05:D904: 13 DC     .word sub_84_DC13
+- D 2 - I - 0x015914 05:D904: 13 DC     .word sub_84_DC13_story_pulse_2
 - D 2 - I - 0x015916 05:D906: 86        .byte con_se_cb_transpose, $01   ; 
 - D 2 - I - 0x015918 05:D908: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015919 05:D909: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015919 05:D909: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x01591B 05:D90B: 86        .byte con_se_cb_transpose, $FF   ; 
 - D 2 - I - 0x01591D 05:D90D: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01591E 05:D90E: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x01591E 05:D90E: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015920 05:D910: 86        .byte con_se_cb_transpose, $01   ; 
 - D 2 - I - 0x015922 05:D912: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015923 05:D913: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015923 05:D913: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015925 05:D915: 86        .byte con_se_cb_transpose, $02   ; 
 - D 2 - I - 0x015927 05:D917: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015928 05:D918: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015928 05:D918: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x01592A 05:D91A: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01592B 05:D91B: FD DB     .word sub_84_DBFD
+- D 2 - I - 0x01592B 05:D91B: FD DB     .word sub_84_DBFD_story_pulse_2
 - D 2 - I - 0x01592D 05:D91D: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01592E 05:D91E: FD DB     .word sub_84_DBFD
+- D 2 - I - 0x01592E 05:D91E: FD DB     .word sub_84_DBFD_story_pulse_2
 - D 2 - I - 0x015930 05:D920: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015931 05:D921: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015931 05:D921: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015933 05:D923: 86        .byte con_se_cb_transpose, $04   ; 
 - D 2 - I - 0x015935 05:D925: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015936 05:D926: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015936 05:D926: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015938 05:D928: 86        .byte con_se_cb_transpose, $05   ; 
 - D 2 - I - 0x01593A 05:D92A: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01593B 05:D92B: 13 DC     .word sub_84_DC13
+- D 2 - I - 0x01593B 05:D92B: 13 DC     .word sub_84_DC13_story_pulse_2
 - D 2 - I - 0x01593D 05:D92D: 86        .byte con_se_cb_transpose, $04   ; 
 - D 2 - I - 0x01593F 05:D92F: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015940 05:D930: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015940 05:D930: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015942 05:D932: 86        .byte con_se_cb_transpose, $02   ; 
 - D 2 - I - 0x015944 05:D934: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015945 05:D935: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015945 05:D935: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015947 05:D937: 86        .byte con_se_cb_transpose, $04   ; 
 - D 2 - I - 0x015949 05:D939: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01594A 05:D93A: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x01594A 05:D93A: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x01594C 05:D93C: 86        .byte con_se_cb_transpose, $05   ; 
 - D 2 - I - 0x01594E 05:D93E: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01594F 05:D93F: 13 DC     .word sub_84_DC13
+- D 2 - I - 0x01594F 05:D93F: 13 DC     .word sub_84_DC13_story_pulse_2
 - D 2 - I - 0x015951 05:D941: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015952 05:D942: 29 DC     .word sub_84_DC29
+- D 2 - I - 0x015952 05:D942: 29 DC     .word sub_84_DC29_story_pulse_2
 - D 2 - I - 0x015954 05:D944: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015955 05:D945: 29 DC     .word sub_84_DC29
+- D 2 - I - 0x015955 05:D945: 29 DC     .word sub_84_DC29_story_pulse_2
 - D 2 - I - 0x015957 05:D947: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015958 05:D948: 13 DC     .word sub_84_DC13
+- D 2 - I - 0x015958 05:D948: 13 DC     .word sub_84_DC13_story_pulse_2
 - D 2 - I - 0x01595A 05:D94A: 86        .byte con_se_cb_transpose, $07   ; 
 - D 2 - I - 0x01595C 05:D94C: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01595D 05:D94D: 13 DC     .word sub_84_DC13
+- D 2 - I - 0x01595D 05:D94D: 13 DC     .word sub_84_DC13_story_pulse_2
 - D 2 - I - 0x01595F 05:D94F: 86        .byte con_se_cb_transpose, $09   ; 
 - D 2 - I - 0x015961 05:D951: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015962 05:D952: E7 DB     .word sub_84_DBE7
+- D 2 - I - 0x015962 05:D952: E7 DB     .word sub_84_DBE7_story_pulse_2
 - D 2 - I - 0x015964 05:D954: 86        .byte con_se_cb_transpose, $07   ; 
 - D 2 - I - 0x015966 05:D956: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015967 05:D957: 13 DC     .word sub_84_DC13
+- D 2 - I - 0x015967 05:D957: 13 DC     .word sub_84_DC13_story_pulse_2
 - D 2 - I - 0x015969 05:D959: 86        .byte con_se_cb_transpose, $05   ; 
 - D 2 - I - 0x01596B 05:D95B: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x01596C 05:D95C: 13 DC     .word sub_84_DC13
+- D 2 - I - 0x01596C 05:D95C: 13 DC     .word sub_84_DC13_story_pulse_2
 - D 2 - I - 0x01596E 05:D95E: 86        .byte con_se_cb_transpose, $07   ; 
 - D 2 - I - 0x015970 05:D960: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015971 05:D961: 13 DC     .word sub_84_DC13
+- D 2 - I - 0x015971 05:D961: 13 DC     .word sub_84_DC13_story_pulse_2
 - D 2 - I - 0x015973 05:D963: 86        .byte con_se_cb_transpose, $F3   ; 
 
 - D 2 - I - 0x015975 05:D965: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -7949,37 +7949,37 @@ _off020_D994_00_story:
 - D 2 - I - 0x0159A8 05:D998: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x0159A9 05:D999: 02        .byte $02   ; 
 - D 2 - I - 0x0159AA 05:D99A: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159AB 05:D99B: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159AB 05:D99B: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159AD 05:D99D: 07        .byte $07   ; 
 - D 2 - I - 0x0159AE 05:D99E: 1C        .byte $1C   ; 
 - D 2 - I - 0x0159AF 05:D99F: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159B0 05:D9A0: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159B0 05:D9A0: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159B2 05:D9A2: 07        .byte $07   ; 
 - D 2 - I - 0x0159B3 05:D9A3: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159B4 05:D9A4: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159B5 05:D9A5: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159B5 05:D9A5: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159B7 05:D9A7: 08        .byte $08   ; 
 - D 2 - I - 0x0159B8 05:D9A8: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159B9 05:D9A9: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x0159BA 05:D9AA: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x0159BB 05:D9AB: 02        .byte $02   ; 
 - D 2 - I - 0x0159BC 05:D9AC: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159BD 05:D9AD: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159BD 05:D9AD: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159BF 05:D9AF: 13        .byte $13   ; 
 - D 2 - I - 0x0159C0 05:D9B0: 1C        .byte $1C   ; 
 - D 2 - I - 0x0159C1 05:D9B1: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159C2 05:D9B2: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159C2 05:D9B2: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159C4 05:D9B4: 13        .byte $13   ; 
 - D 2 - I - 0x0159C5 05:D9B5: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159C6 05:D9B6: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159C7 05:D9B7: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159C7 05:D9B7: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159C9 05:D9B9: 14        .byte $14   ; 
 - D 2 - I - 0x0159CA 05:D9BA: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159CB 05:D9BB: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x0159CC 05:D9BC: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x0159CD 05:D9BD: 02        .byte $02   ; 
 - D 2 - I - 0x0159CE 05:D9BE: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159CF 05:D9BF: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159CF 05:D9BF: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159D1 05:D9C1: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159D2 05:D9C2: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159D3 05:D9C3: 07        .byte $07   ; 
@@ -7989,11 +7989,11 @@ _off020_D994_00_story:
 - D 2 - I - 0x0159D7 05:D9C7: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159D8 05:D9C8: 10        .byte $10   ; 
 - D 2 - I - 0x0159D9 05:D9C9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159DA 05:D9CA: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159DA 05:D9CA: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159DC 05:D9CC: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159DD 05:D9CD: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159DE 05:D9CE: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159DF 05:D9CF: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159DF 05:D9CF: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159E1 05:D9D1: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159E2 05:D9D2: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159E3 05:D9D3: 0A        .byte $0A   ; 
@@ -8003,11 +8003,11 @@ _off020_D994_00_story:
 - D 2 - I - 0x0159E7 05:D9D7: 0D        .byte $0D   ; 
 - D 2 - I - 0x0159E8 05:D9D8: 10        .byte $10   ; 
 - D 2 - I - 0x0159E9 05:D9D9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159EA 05:D9DA: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159EA 05:D9DA: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159EC 05:D9DC: 0A        .byte $0A   ; 
 - D 2 - I - 0x0159ED 05:D9DD: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159EE 05:D9DE: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159EF 05:D9DF: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159EF 05:D9DF: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159F1 05:D9E1: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159F2 05:D9E2: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159F3 05:D9E3: 07        .byte $07   ; 
@@ -8017,11 +8017,11 @@ _off020_D994_00_story:
 - D 2 - I - 0x0159F7 05:D9E7: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159F8 05:D9E8: 10        .byte $10   ; 
 - D 2 - I - 0x0159F9 05:D9E9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159FA 05:D9EA: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159FA 05:D9EA: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x0159FC 05:D9EC: 07        .byte $07   ; 
 - D 2 - I - 0x0159FD 05:D9ED: 0C        .byte $0C   ; 
 - D 2 - I - 0x0159FE 05:D9EE: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x0159FF 05:D9EF: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x0159FF 05:D9EF: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015A01 05:D9F1: 0A        .byte $0A   ; 
 - D 2 - I - 0x015A02 05:D9F2: 0C        .byte $0C   ; 
 - D 2 - I - 0x015A03 05:D9F3: 0A        .byte $0A   ; 
@@ -8031,49 +8031,49 @@ _off020_D994_00_story:
 - D 2 - I - 0x015A07 05:D9F7: 0C        .byte $0C   ; 
 - D 2 - I - 0x015A08 05:D9F8: 08        .byte $08   ; 
 - D 2 - I - 0x015A09 05:D9F9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A0A 05:D9FA: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015A0A 05:D9FA: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015A0C 05:D9FC: 0A        .byte $0A   ; 
 - D 2 - I - 0x015A0D 05:D9FD: 0C        .byte $0C   ; 
 - D 2 - I - 0x015A0E 05:D9FE: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015A0F 05:D9FF: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A10 05:DA00: 40 DB     .word sub_84_DB40
+- D 2 - I - 0x015A10 05:DA00: 40 DB     .word sub_84_DB40_story_triangle
 - D 2 - I - 0x015A12 05:DA02: 86        .byte con_se_cb_transpose, $02   ; 
 - D 2 - I - 0x015A14 05:DA04: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A15 05:DA05: 40 DB     .word sub_84_DB40
+- D 2 - I - 0x015A15 05:DA05: 40 DB     .word sub_84_DB40_story_triangle
 - D 2 - I - 0x015A17 05:DA07: 86        .byte con_se_cb_transpose, $05   ; 
 - D 2 - I - 0x015A19 05:DA09: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A1A 05:DA0A: 40 DB     .word sub_84_DB40
+- D 2 - I - 0x015A1A 05:DA0A: 40 DB     .word sub_84_DB40_story_triangle
 - D 2 - I - 0x015A1C 05:DA0C: 86        .byte con_se_cb_transpose, $FF   ; 
 - D 2 - I - 0x015A1E 05:DA0E: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A1F 05:DA0F: 8C DB     .word sub_84_DB8C
+- D 2 - I - 0x015A1F 05:DA0F: 8C DB     .word sub_84_DB8C_story_triangle
 - D 2 - I - 0x015A21 05:DA11: 14        .byte $14   ; 
 - D 2 - I - 0x015A22 05:DA12: 43        .byte $43   ; 
 - D 2 - I - 0x015A23 05:DA13: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A24 05:DA14: 8C DB     .word sub_84_DB8C
+- D 2 - I - 0x015A24 05:DA14: 8C DB     .word sub_84_DB8C_story_triangle
 - D 2 - I - 0x015A26 05:DA16: 11        .byte $11   ; 
 - D 2 - I - 0x015A27 05:DA17: 4D        .byte $4D   ; 
 - D 2 - I - 0x015A28 05:DA18: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A29 05:DA19: 8C DB     .word sub_84_DB8C
+- D 2 - I - 0x015A29 05:DA19: 8C DB     .word sub_84_DB8C_story_triangle
 - D 2 - I - 0x015A2B 05:DA1B: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A2C 05:DA1C: 35        .byte $35   ; 
 - D 2 - I - 0x015A2D 05:DA1D: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A2E 05:DA1E: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015A2E 05:DA1E: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015A30 05:DA20: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A31 05:DA21: 06        .byte $06   ; 
 - D 2 - I - 0x015A32 05:DA22: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A33 05:DA23: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015A33 05:DA23: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015A35 05:DA25: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A36 05:DA26: 06        .byte $06   ; 
 - D 2 - I - 0x015A37 05:DA27: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A38 05:DA28: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015A38 05:DA28: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015A3A 05:DA2A: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A3B 05:DA2B: 14        .byte $14   ; 
 - D 2 - I - 0x015A3C 05:DA2C: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A3D 05:DA2D: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015A3D 05:DA2D: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015A3F 05:DA2F: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A40 05:DA30: 14        .byte $14   ; 
 - D 2 - I - 0x015A41 05:DA31: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A42 05:DA32: 8C DB     .word sub_84_DB8C
+- D 2 - I - 0x015A42 05:DA32: 8C DB     .word sub_84_DB8C_story_triangle
 - D 2 - I - 0x015A44 05:DA34: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A45 05:DA35: 09        .byte $09   ; 
 - D 2 - I - 0x015A46 05:DA36: 90        .byte con_se_cb_skip_transpose   ; 
@@ -8146,15 +8146,15 @@ _off021_DA3A_00_story:
 - D 2 - I - 0x015A7F 05:DA6F: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A80 05:DA70: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015A81 05:DA71: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A82 05:DA72: 1D DB     .word sub_84_DB1D
+- D 2 - I - 0x015A82 05:DA72: 1D DB     .word sub_84_DB1D_story_noise
 - D 2 - I - 0x015A84 05:DA74: 02        .byte $02   ; 
 - D 2 - I - 0x015A85 05:DA75: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A86 05:DA76: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A87 05:DA77: 1D DB     .word sub_84_DB1D
+- D 2 - I - 0x015A87 05:DA77: 1D DB     .word sub_84_DB1D_story_noise
 - D 2 - I - 0x015A89 05:DA79: 02        .byte $02   ; 
 - D 2 - I - 0x015A8A 05:DA7A: 0F        .byte $0F   ; 
 - D 2 - I - 0x015A8B 05:DA7B: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015A8C 05:DA7C: 1D DB     .word sub_84_DB1D
+- D 2 - I - 0x015A8C 05:DA7C: 1D DB     .word sub_84_DB1D_story_noise
 - D 2 - I - 0x015A8E 05:DA7E: 02        .byte $02   ; 
 - D 2 - I - 0x015A8F 05:DA7F: 0B        .byte $0B   ; 
 
@@ -8338,7 +8338,7 @@ _off021_DA3A_00_story:
 
 
 
-sub_84_DB1D:
+sub_84_DB1D_story_noise:
 - D 2 - I - 0x015B2D 05:DB1D: 08        .byte $08   ; 
 - D 2 - I - 0x015B2E 05:DB1E: 01        .byte $01   ; 
 - D 2 - I - 0x015B2F 05:DB1F: 03        .byte $03   ; 
@@ -8377,48 +8377,48 @@ sub_84_DB1D:
 
 
 
-sub_84_DB40:
+sub_84_DB40_story_triangle:
 - D 2 - I - 0x015B50 05:DB40: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B51 05:DB41: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B51 05:DB41: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B53 05:DB43: 11        .byte $11   ; 
 - D 2 - I - 0x015B54 05:DB44: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B55 05:DB45: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B56 05:DB46: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B56 05:DB46: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B58 05:DB48: 05        .byte $05   ; 
 - D 2 - I - 0x015B59 05:DB49: 04        .byte $04   ; 
 - D 2 - I - 0x015B5A 05:DB4A: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B5B 05:DB4B: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B5B 05:DB4B: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B5D 05:DB4D: 05        .byte $05   ; 
 - D 2 - I - 0x015B5E 05:DB4E: 04        .byte $04   ; 
 - D 2 - I - 0x015B5F 05:DB4F: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B60 05:DB50: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B60 05:DB50: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B62 05:DB52: 05        .byte $05   ; 
 - D 2 - I - 0x015B63 05:DB53: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B64 05:DB54: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B65 05:DB55: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B65 05:DB55: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B67 05:DB57: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B68 05:DB58: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B69 05:DB59: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B6A 05:DB5A: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B6A 05:DB5A: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B6C 05:DB5C: 11        .byte $11   ; 
 - D 2 - I - 0x015B6D 05:DB5D: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B6E 05:DB5E: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B6F 05:DB5F: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B6F 05:DB5F: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B71 05:DB61: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B72 05:DB62: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B73 05:DB63: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B74 05:DB64: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B74 05:DB64: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B76 05:DB66: 05        .byte $05   ; 
 - D 2 - I - 0x015B77 05:DB67: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B78 05:DB68: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015B79 05:DB69: 9B DB     .word sub_84_DB9B
+- D 2 - I - 0x015B79 05:DB69: 9B DB     .word sub_84_DB9B_story_triangle
 - D 2 - I - 0x015B7B 05:DB6B: 11        .byte $11   ; 
 - D 2 - I - 0x015B7C 05:DB6C: 0C        .byte $0C   ; 
 - D 2 - I - 0x015B7D 05:DB6D: 85        .byte con_se_cb_rts   ; 
 
 
 
-off_92_DB6E:
+off_92_DB6E_story_volume:
 - D 2 - I - 0x015B7E 05:DB6E: 01        .byte $01   ; 
 - D 2 - I - 0x015B7F 05:DB6F: 04        .byte $04   ; 
 - D 2 - I - 0x015B80 05:DB70: 02        .byte $02   ; 
@@ -8432,7 +8432,7 @@ off_92_DB6E:
 
 
 
-off_92_DB78:
+off_92_DB78_story_volume:
 - D 2 - I - 0x015B88 05:DB78: 06        .byte $06   ; 
 - D 2 - I - 0x015B89 05:DB79: 03        .byte $03   ; 
 - D 2 - I - 0x015B8A 05:DB7A: 06        .byte $06   ; 
@@ -8456,7 +8456,7 @@ off_92_DB78:
 
 
 
-sub_84_DB8C:
+sub_84_DB8C_story_triangle:
 - D 2 - I - 0x015B9C 05:DB8C: 1D        .byte $1D   ; 
 - D 2 - I - 0x015B9D 05:DB8D: 01        .byte $01   ; 
 - D 2 - I - 0x015B9E 05:DB8E: 18        .byte $18   ; 
@@ -8475,7 +8475,7 @@ sub_84_DB8C:
 
 
 
-sub_84_DB9B:
+sub_84_DB9B_story_triangle:
 - D 2 - I - 0x015BAB 05:DB9B: 90        .byte con_se_cb_skip_transpose   ; 
 - D 2 - I - 0x015BAC 05:DB9C: 18        .byte $18   ; 
 - D 2 - I - 0x015BAD 05:DB9D: 01        .byte $01   ; 
@@ -8492,7 +8492,7 @@ sub_84_DB9B:
 
 
 
-sub_84_DBA8:
+sub_84_DBA8_story_pulse_2:
 - D 2 - I - 0x015BB8 05:DBA8: 18        .byte $18   ; 
 - D 2 - I - 0x015BB9 05:DBA9: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015BBB 05:DBAB: 1B        .byte $1B   ; 
@@ -8502,7 +8502,7 @@ sub_84_DBA8:
 - D 2 - I - 0x015BBF 05:DBAF: 1F        .byte $1F   ; 
 - D 2 - I - 0x015BC0 05:DBB0: 18        .byte $18   ; 
 - D 2 - I - 0x015BC1 05:DBB1: 1B        .byte $1B   ; 
-sub_84_DBB2:
+sub_84_DBB2_story_pulse_2:
 - D 2 - I - 0x015BC2 05:DBB2: 1F        .byte $1F   ; 
 - D 2 - I - 0x015BC3 05:DBB3: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015BC5 05:DBB5: 18        .byte $18   ; 
@@ -8517,7 +8517,7 @@ sub_84_DBB2:
 
 
 
-sub_84_DBBF:
+sub_84_DBBF_story_pulse_2:
 - D 2 - I - 0x015BCF 05:DBBF: 18        .byte $18   ; 
 - D 2 - I - 0x015BD0 05:DBC0: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015BD2 05:DBC2: 1C        .byte $1C   ; 
@@ -8527,7 +8527,7 @@ sub_84_DBBF:
 - D 2 - I - 0x015BD6 05:DBC6: 1F        .byte $1F   ; 
 - D 2 - I - 0x015BD7 05:DBC7: 18        .byte $18   ; 
 - D 2 - I - 0x015BD8 05:DBC8: 1C        .byte $1C   ; 
-sub_84_DBC9:
+sub_84_DBC9_story_pulse_2:
 - D 2 - I - 0x015BD9 05:DBC9: 1F        .byte $1F   ; 
 - D 2 - I - 0x015BDA 05:DBCA: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015BDC 05:DBCC: 18        .byte $18   ; 
@@ -8549,7 +8549,7 @@ sub_84_DBC9:
 
 
 
-sub_84_DBDA:
+sub_84_DBDA_story_pulses:
 - D 2 - I - 0x015BEA 05:DBDA: 18        .byte $18   ; 
 - D 2 - I - 0x015BEB 05:DBDB: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015BED 05:DBDD: 1D        .byte $1D   ; 
@@ -8564,7 +8564,7 @@ sub_84_DBDA:
 
 
 
-sub_84_DBE7:
+sub_84_DBE7_story_pulse_2:
 - D 2 - I - 0x015BF7 05:DBE7: 20        .byte $20   ; 
 - D 2 - I - 0x015BF8 05:DBE8: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015BFA 05:DBEA: 24        .byte $24   ; 
@@ -8579,7 +8579,7 @@ sub_84_DBE7:
 
 
 
-sub_84_DBF4:
+sub_84_DBF4_story_pulse_1:
 - D 2 - I - 0x015C04 05:DBF4: 18        .byte $18   ; 
 - D 2 - I - 0x015C05 05:DBF5: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015C07 05:DBF7: 1D        .byte $1D   ; 
@@ -8590,7 +8590,7 @@ sub_84_DBF4:
 
 
 
-sub_84_DBFD:
+sub_84_DBFD_story_pulse_2:
 - D 2 - I - 0x015C0D 05:DBFD: 20        .byte $20   ; 
 - D 2 - I - 0x015C0E 05:DBFE: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015C10 05:DC00: 24        .byte $24   ; 
@@ -8601,7 +8601,7 @@ sub_84_DBFD:
 
 
 
-sub_84_DC06:
+sub_84_DC06_story_pulse_1:
 - D 2 - I - 0x015C16 05:DC06: 18        .byte $18   ; 
 - D 2 - I - 0x015C17 05:DC07: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015C19 05:DC09: 1D        .byte $1D   ; 
@@ -8616,7 +8616,7 @@ sub_84_DC06:
 
 
 
-sub_84_DC13:
+sub_84_DC13_story_pulse_2:
 - D 2 - I - 0x015C23 05:DC13: 21        .byte $21   ; 
 - D 2 - I - 0x015C24 05:DC14: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015C26 05:DC16: 24        .byte $24   ; 
@@ -8631,7 +8631,7 @@ sub_84_DC13:
 
 
 
-sub_84_DC20:
+sub_84_DC20_story_pulse_1:
 - D 2 - I - 0x015C30 05:DC20: 18        .byte $18   ; 
 - D 2 - I - 0x015C31 05:DC21: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015C33 05:DC23: 1D        .byte $1D   ; 
@@ -8642,7 +8642,7 @@ sub_84_DC20:
 
 
 
-sub_84_DC29:
+sub_84_DC29_story_pulse_2:
 - D 2 - I - 0x015C39 05:DC29: 21        .byte $21   ; 
 - D 2 - I - 0x015C3A 05:DC2A: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 2 - I - 0x015C3C 05:DC2C: 24        .byte $24   ; 
@@ -8663,7 +8663,7 @@ _off018_DC32_01_gameplay:
 - D 2 - I - 0x015C4B 05:DC3B: FF        .byte $FF   ; 
 
 - D 2 - I - 0x015C4C 05:DC3C: 8B        .byte con_se_cb_envelope_mode, $01   ; 
-loc_88_DC3E:
+loc_88_DC3E_gameplay_pulse_1:
 - D 2 - I - 0x015C4E 05:DC3E: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 2 - I - 0x015C4F 05:DC3F: 00        .byte $00 * $10 + $00   ; 
 - D 2 - I - 0x015C50 05:DC40: 00        .byte $00 * $10 + $00   ; 
@@ -8675,7 +8675,7 @@ loc_88_DC3E:
 - D 2 - I - 0x015C56 05:DC46: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015C57 05:DC47: 04        .byte $04   ; 
 - D 2 - I - 0x015C58 05:DC48: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015C59 05:DC49: F2 E0     .word sub_84_E0F2
+- D 2 - I - 0x015C59 05:DC49: F2 E0     .word sub_84_E0F2_gameplay_pulse_1
 - D 2 - I - 0x015C5B 05:DC4B: 81        .byte con_se_cb_repeat_end   ; 
 
 - D 2 - I - 0x015C5C 05:DC4C: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -8688,9 +8688,9 @@ loc_88_DC3E:
 - D 2 - I - 0x015C62 05:DC52: 87        .byte con_se_cb_detune, $01   ; 
 - D 2 - I - 0x015C64 05:DC54: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015C66 05:DC56: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015C68 05:DC58: AE E1     .word off_92_E1AE
+- D 2 - I - 0x015C68 05:DC58: AE E1     .word off_92_E1AE_gameplay_volume
 - D 2 - I - 0x015C6A 05:DC5A: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015C6B 05:DC5B: 74 E1     .word sub_84_E174
+- D 2 - I - 0x015C6B 05:DC5B: 74 E1     .word sub_84_E174_gameplay_pulses
 
 - D 2 - I - 0x015C6D 05:DC5D: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 2 - I - 0x015C6E 05:DC5E: 20        .byte $02 * $10 + $00   ; 
@@ -8719,12 +8719,12 @@ loc_88_DC3E:
 - D 2 - I - 0x015C81 05:DC71: 8E        .byte con_se_cb_duty, $30   ; 
 - D 2 - I - 0x015C83 05:DC73: 8D        .byte con_se_cb_portamento, $00   ; 
 - D 2 - I - 0x015C85 05:DC75: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015C86 05:DC76: F2 E0     .word sub_84_E0F2
+- D 2 - I - 0x015C86 05:DC76: F2 E0     .word sub_84_E0F2_gameplay_pulse_1
 - D 2 - I - 0x015C88 05:DC78: 86        .byte con_se_cb_transpose, $07   ; 
 - D 2 - I - 0x015C8A 05:DC7A: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015C8B 05:DC7B: 4B E1     .word sub_84_E14B
+- D 2 - I - 0x015C8B 05:DC7B: 4B E1     .word sub_84_E14B_gameplay_pulses
 - D 2 - I - 0x015C8D 05:DC7D: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015C8E 05:DC7E: 53 E1     .word sub_84_E153
+- D 2 - I - 0x015C8E 05:DC7E: 53 E1     .word sub_84_E153_gameplay_pulses
 - D 2 - I - 0x015C90 05:DC80: 86        .byte con_se_cb_transpose, $00   ; 
 - D 2 - I - 0x015C92 05:DC82: 60        .byte $60   ; 
 - D 2 - I - 0x015C93 05:DC83: 48        .byte $48   ; 
@@ -8758,7 +8758,7 @@ loc_88_DC3E:
 - D 2 - I - 0x015CAE 05:DC9E: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015CB0 05:DCA0: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 2 - I - 0x015CB2 05:DCA2: 92        .byte con_se_cb_volume_table, $05   ; 
-- D 2 - I - 0x015CB4 05:DCA4: 03 E2     .word off_92_E203
+- D 2 - I - 0x015CB4 05:DCA4: 03 E2     .word off_92_E203_gameplay_volume
 - D 2 - I - 0x015CB6 05:DCA6: 48        .byte $48   ; 
 - D 2 - I - 0x015CB7 05:DCA7: D8        .byte $D8   ; 
 - D 2 - I - 0x015CB8 05:DCA8: 8B        .byte con_se_cb_envelope_mode, $00   ; 
@@ -8772,7 +8772,7 @@ loc_88_DC3E:
 - D 2 - I - 0x015CC1 05:DCB1: 02        .byte $02   ; 
 
 - D 2 - I - 0x015CC2 05:DCB2: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015CC3 05:DCB3: 6B E0     .word sub_84_E06B
+- D 2 - I - 0x015CC3 05:DCB3: 6B E0     .word sub_84_E06B_gameplay_pulses
 - D 2 - I - 0x015CC5 05:DCB5: 25        .byte $25   ; 
 - D 2 - I - 0x015CC6 05:DCB6: 06        .byte $06   ; 
 - D 2 - I - 0x015CC7 05:DCB7: 60        .byte $60   ; 
@@ -8780,7 +8780,7 @@ loc_88_DC3E:
 - D 2 - I - 0x015CC9 05:DCB9: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015CCA 05:DCBA: 02        .byte $02   ; 
 - D 2 - I - 0x015CCB 05:DCBB: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015CCC 05:DCBC: 74 E0     .word sub_84_E074
+- D 2 - I - 0x015CCC 05:DCBC: 74 E0     .word sub_84_E074_gameplay_pulses
 - D 2 - I - 0x015CCE 05:DCBE: 25        .byte $25   ; 
 - D 2 - I - 0x015CCF 05:DCBF: 06        .byte $06   ; 
 - D 2 - I - 0x015CD0 05:DCC0: 60        .byte $60   ; 
@@ -8789,18 +8789,18 @@ loc_88_DC3E:
 - D 2 - I - 0x015CD3 05:DCC3: 8F        .byte con_se_cb_vibrato, $0C, $01, $03, $00   ; 
 - D 2 - I - 0x015CD8 05:DCC8: 86        .byte con_se_cb_transpose, $05   ; 
 - D 2 - I - 0x015CDA 05:DCCA: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015CDB 05:DCCB: C7 E0     .word sub_84_E0C7
+- D 2 - I - 0x015CDB 05:DCCB: C7 E0     .word sub_84_E0C7_gameplay_pulses
 - D 2 - I - 0x015CDD 05:DCCD: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015CDE 05:DCCE: CF E0     .word sub_84_E0CF
+- D 2 - I - 0x015CDE 05:DCCE: CF E0     .word sub_84_E0CF_gameplay_pulses
 - D 2 - I - 0x015CE0 05:DCD0: 86        .byte con_se_cb_transpose, $00   ; 
 - D 2 - I - 0x015CE2 05:DCD2: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015CE3 05:DCD3: CF E0     .word sub_84_E0CF
+- D 2 - I - 0x015CE3 05:DCD3: CF E0     .word sub_84_E0CF_gameplay_pulses
 - D 2 - I - 0x015CE5 05:DCD5: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015CE6 05:DCD6: CF E0     .word sub_84_E0CF
+- D 2 - I - 0x015CE6 05:DCD6: CF E0     .word sub_84_E0CF_gameplay_pulses
 - D 2 - I - 0x015CE8 05:DCD8: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015CE9 05:DCD9: 02        .byte $02   ; 
 - D 2 - I - 0x015CEA 05:DCDA: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015CEB 05:DCDB: 53 E1     .word sub_84_E153
+- D 2 - I - 0x015CEB 05:DCDB: 53 E1     .word sub_84_E153_gameplay_pulses
 - D 2 - I - 0x015CED 05:DCDD: 86        .byte con_se_cb_transpose, $0C   ; 
 - D 2 - I - 0x015CEF 05:DCDF: 81        .byte con_se_cb_repeat_end   ; 
 
@@ -8810,16 +8810,16 @@ loc_88_DC3E:
 - D 2 - I - 0x015CF3 05:DCE3: 02        .byte $02   ; 
 
 - D 2 - I - 0x015CF4 05:DCE4: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015CF6 05:DCE6: AE E1     .word off_92_E1AE
+- D 2 - I - 0x015CF6 05:DCE6: AE E1     .word off_92_E1AE_gameplay_volume
 - D 2 - I - 0x015CF8 05:DCE8: 86        .byte con_se_cb_transpose, $00   ; 
 - D 2 - I - 0x015CFA 05:DCEA: 94        .byte con_se_cb_release_before_end   ; 
 - D 2 - I - 0x015CFB 05:DCEB: 01        .byte $01   ; 
 - D 2 - I - 0x015CFC 05:DCEC: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015CFD 05:DCED: BB DF     .word sub_84_DFBB
+- D 2 - I - 0x015CFD 05:DCED: BB DF     .word sub_84_DFBB_gameplay_pulses
 - D 2 - I - 0x015CFF 05:DCEF: 1B        .byte $1B   ; 
 - D 2 - I - 0x015D00 05:DCF0: 1C        .byte $1C   ; 
 - D 2 - I - 0x015D01 05:DCF1: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015D02 05:DCF2: BB DF     .word sub_84_DFBB
+- D 2 - I - 0x015D02 05:DCF2: BB DF     .word sub_84_DFBB_gameplay_pulses
 - D 2 - I - 0x015D04 05:DCF4: 1B        .byte $1B   ; 
 - D 2 - I - 0x015D05 05:DCF5: 1C        .byte $1C   ; 
 
@@ -8834,11 +8834,11 @@ loc_88_DC3E:
 - D 2 - I - 0x015D0F 05:DCFF: 63        .byte $63   ; 
 - D 2 - I - 0x015D10 05:DD00: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015D12 05:DD02: 92        .byte con_se_cb_volume_table, $02   ; 
-- D 2 - I - 0x015D14 05:DD04: 5B E2     .word off_92_E25B
+- D 2 - I - 0x015D14 05:DD04: 5B E2     .word off_92_E25B_gameplay_volume
 - D 2 - I - 0x015D16 05:DD06: 49        .byte $49   ; 
 - D 2 - I - 0x015D17 05:DD07: 5D        .byte $5D   ; 
 - D 2 - I - 0x015D18 05:DD08: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015D1A 05:DD0A: C5 E1     .word off_92_E1C5
+- D 2 - I - 0x015D1A 05:DD0A: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 2 - I - 0x015D1C 05:DD0C: 49        .byte $49   ; 
 - D 2 - I - 0x015D1D 05:DD0D: 18        .byte $18   ; 
 - D 2 - I - 0x015D1E 05:DD0E: 49        .byte $49   ; 
@@ -8877,14 +8877,14 @@ loc_88_DC3E:
 - D 2 - I - 0x015D38 05:DD28: 29        .byte $29   ; 
 - D 2 - I - 0x015D39 05:DD29: 18        .byte $18   ; 
 - D 2 - I - 0x015D3A 05:DD2A: 88        .byte con_se_cb_jmp   ; 
-- D 2 - I - 0x015D3B 05:DD2B: 3E DC     .word loc_88_DC3E
+- D 2 - I - 0x015D3B 05:DD2B: 3E DC     .word loc_88_DC3E_gameplay_pulse_1
 
 
 
 _off019_DD2D_01_gameplay:
 ; con_music_gameplay
 - D 2 - I - 0x015D3D 05:DD2D: 8B        .byte con_se_cb_envelope_mode, $01   ; 
-loc_88_DD2F:
+loc_88_DD2F_gameplay_pulse_2:
 - D 2 - I - 0x015D3F 05:DD2F: 60        .byte $60   ; 
 - D 2 - I - 0x015D40 05:DD30: C0        .byte $C0   ; 
 - D 2 - I - 0x015D41 05:DD31: 8E        .byte con_se_cb_duty, $30   ; 
@@ -8892,13 +8892,13 @@ loc_88_DD2F:
 - D 2 - I - 0x015D45 05:DD35: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015D46 05:DD36: 04        .byte $04   ; 
 - D 2 - I - 0x015D47 05:DD37: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015D48 05:DD38: 13 E1     .word sub_84_E113
+- D 2 - I - 0x015D48 05:DD38: 13 E1     .word sub_84_E113_gameplay_pulse_2
 - D 2 - I - 0x015D4A 05:DD3A: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015D4B 05:DD3B: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015D4D 05:DD3D: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015D4F 05:DD3F: A6 E1     .word off_92_E1A6
+- D 2 - I - 0x015D4F 05:DD3F: A6 E1     .word off_92_E1A6_gameplay_volume
 - D 2 - I - 0x015D51 05:DD41: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015D52 05:DD42: 74 E1     .word sub_84_E174
+- D 2 - I - 0x015D52 05:DD42: 74 E1     .word sub_84_E174_gameplay_pulses
 
 - D 2 - I - 0x015D54 05:DD44: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 2 - I - 0x015D55 05:DD45: 30        .byte $03 * $10 + $00   ; 
@@ -8927,11 +8927,11 @@ loc_88_DD2F:
 - D 2 - I - 0x015D68 05:DD58: 8E        .byte con_se_cb_duty, $30   ; 
 - D 2 - I - 0x015D6A 05:DD5A: 8D        .byte con_se_cb_portamento, $00   ; 
 - D 2 - I - 0x015D6C 05:DD5C: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015D6D 05:DD5D: 13 E1     .word sub_84_E113
+- D 2 - I - 0x015D6D 05:DD5D: 13 E1     .word sub_84_E113_gameplay_pulse_2
 - D 2 - I - 0x015D6F 05:DD5F: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015D70 05:DD60: 4B E1     .word sub_84_E14B
+- D 2 - I - 0x015D70 05:DD60: 4B E1     .word sub_84_E14B_gameplay_pulses
 - D 2 - I - 0x015D72 05:DD62: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015D73 05:DD63: 53 E1     .word sub_84_E153
+- D 2 - I - 0x015D73 05:DD63: 53 E1     .word sub_84_E153_gameplay_pulses
 - D 2 - I - 0x015D75 05:DD65: 60        .byte $60   ; 
 - D 2 - I - 0x015D76 05:DD66: 4B        .byte $4B   ; 
 
@@ -8965,7 +8965,7 @@ loc_88_DD2F:
 - D 2 - I - 0x015D92 05:DD82: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015D94 05:DD84: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 2 - I - 0x015D96 05:DD86: 92        .byte con_se_cb_volume_table, $05   ; 
-- D 2 - I - 0x015D98 05:DD88: 03 E2     .word off_92_E203
+- D 2 - I - 0x015D98 05:DD88: 03 E2     .word off_92_E203_gameplay_volume
 - D 2 - I - 0x015D9A 05:DD8A: 33        .byte $33   ; 
 - D 2 - I - 0x015D9B 05:DD8B: D8        .byte $D8   ; 
 - D 2 - I - 0x015D9C 05:DD8C: 8B        .byte con_se_cb_envelope_mode, $00   ; 
@@ -8981,12 +8981,12 @@ loc_88_DD2F:
 - D 2 - I - 0x015DA7 05:DD97: 02        .byte $02   ; 
 
 - D 2 - I - 0x015DA8 05:DD98: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015DA9 05:DD99: 6B E0     .word sub_84_E06B
+- D 2 - I - 0x015DA9 05:DD99: 6B E0     .word sub_84_E06B_gameplay_pulses
 - D 2 - I - 0x015DAB 05:DD9B: 94        .byte con_se_cb_release_before_end   ; 
 - D 2 - I - 0x015DAC 05:DD9C: 01        .byte $01   ; 
 - D 2 - I - 0x015DAD 05:DD9D: 93        .byte con_se_cb_release_min_length, $28   ; 
 - D 2 - I - 0x015DAF 05:DD9F: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015DB1 05:DDA1: A6 E1     .word off_92_E1A6
+- D 2 - I - 0x015DB1 05:DDA1: A6 E1     .word off_92_E1A6_gameplay_volume
 - D 2 - I - 0x015DB3 05:DDA3: 8F        .byte con_se_cb_vibrato, $0C, $01, $03, $00   ; 
 - D 2 - I - 0x015DB8 05:DDA8: 86        .byte con_se_cb_transpose, $F4   ; 
 - D 2 - I - 0x015DBA 05:DDAA: 80        .byte con_se_cb_repeat_start   ; 
@@ -9062,18 +9062,18 @@ loc_88_DD2F:
 - D 2 - I - 0x015E0A 05:DDFA: 86        .byte con_se_cb_transpose, $00   ; 
 - D 2 - I - 0x015E0C 05:DDFC: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015E0D 05:DDFD: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E0E 05:DDFE: C7 E0     .word sub_84_E0C7
+- D 2 - I - 0x015E0E 05:DDFE: C7 E0     .word sub_84_E0C7_gameplay_pulses
 - D 2 - I - 0x015E10 05:DE00: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E11 05:DE01: CF E0     .word sub_84_E0CF
+- D 2 - I - 0x015E11 05:DE01: CF E0     .word sub_84_E0CF_gameplay_pulses
 - D 2 - I - 0x015E13 05:DE03: 86        .byte con_se_cb_transpose, $07   ; 
 - D 2 - I - 0x015E15 05:DE05: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E16 05:DE06: CF E0     .word sub_84_E0CF
+- D 2 - I - 0x015E16 05:DE06: CF E0     .word sub_84_E0CF_gameplay_pulses
 - D 2 - I - 0x015E18 05:DE08: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E19 05:DE09: CF E0     .word sub_84_E0CF
+- D 2 - I - 0x015E19 05:DE09: CF E0     .word sub_84_E0CF_gameplay_pulses
 - D 2 - I - 0x015E1B 05:DE0B: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015E1C 05:DE0C: 02        .byte $02   ; 
 - D 2 - I - 0x015E1D 05:DE0D: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E1E 05:DE0E: 53 E1     .word sub_84_E153
+- D 2 - I - 0x015E1E 05:DE0E: 53 E1     .word sub_84_E153_gameplay_pulses
 - D 2 - I - 0x015E20 05:DE10: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015E21 05:DE11: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
@@ -9092,17 +9092,17 @@ loc_88_DD2F:
 - D 2 - I - 0x015E2E 05:DE1E: 02        .byte $02   ; 
 
 - D 2 - I - 0x015E2F 05:DE1F: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015E31 05:DE21: BF E1     .word off_92_E1BF
+- D 2 - I - 0x015E31 05:DE21: BF E1     .word off_92_E1BF_gameplay_volume
 - D 2 - I - 0x015E33 05:DE23: 86        .byte con_se_cb_transpose, $00   ; 
 - D 2 - I - 0x015E35 05:DE25: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015E37 05:DE27: 94        .byte con_se_cb_release_before_end   ; 
 - D 2 - I - 0x015E38 05:DE28: 01        .byte $01   ; 
 - D 2 - I - 0x015E39 05:DE29: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E3A 05:DE2A: BB DF     .word sub_84_DFBB
+- D 2 - I - 0x015E3A 05:DE2A: BB DF     .word sub_84_DFBB_gameplay_pulses
 - D 2 - I - 0x015E3C 05:DE2C: 1B        .byte $1B   ; 
 - D 2 - I - 0x015E3D 05:DE2D: 1C        .byte $1C   ; 
 - D 2 - I - 0x015E3E 05:DE2E: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E3F 05:DE2F: BB DF     .word sub_84_DFBB
+- D 2 - I - 0x015E3F 05:DE2F: BB DF     .word sub_84_DFBB_gameplay_pulses
 - D 2 - I - 0x015E41 05:DE31: 1B        .byte $1B   ; 
 - D 2 - I - 0x015E42 05:DE32: 0E        .byte $0E   ; 
 
@@ -9117,11 +9117,11 @@ loc_88_DD2F:
 - D 2 - I - 0x015E4C 05:DE3C: 66        .byte $66   ; 
 - D 2 - I - 0x015E4D 05:DE3D: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015E4F 05:DE3F: 92        .byte con_se_cb_volume_table, $02   ; 
-- D 2 - I - 0x015E51 05:DE41: 5B E2     .word off_92_E25B
+- D 2 - I - 0x015E51 05:DE41: 5B E2     .word off_92_E25B_gameplay_volume
 - D 2 - I - 0x015E53 05:DE43: 46        .byte $46   ; 
 - D 2 - I - 0x015E54 05:DE44: 5A        .byte $5A   ; 
 - D 2 - I - 0x015E55 05:DE45: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015E57 05:DE47: C5 E1     .word off_92_E1C5
+- D 2 - I - 0x015E57 05:DE47: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 2 - I - 0x015E59 05:DE49: 3F        .byte $3F   ; 
 - D 2 - I - 0x015E5A 05:DE4A: 18        .byte $18   ; 
 - D 2 - I - 0x015E5B 05:DE4B: 3F        .byte $3F   ; 
@@ -9160,13 +9160,13 @@ loc_88_DD2F:
 - D 2 - I - 0x015E75 05:DE65: 2E        .byte $2E   ; 
 - D 2 - I - 0x015E76 05:DE66: 18        .byte $18   ; 
 - D 2 - I - 0x015E77 05:DE67: 88        .byte con_se_cb_jmp   ; 
-- D 2 - I - 0x015E78 05:DE68: 2F DD     .word loc_88_DD2F
+- D 2 - I - 0x015E78 05:DE68: 2F DD     .word loc_88_DD2F_gameplay_pulse_2
 
 
 
 _off020_DE6A_01_gameplay:
 ; con_music_gameplay
-loc_88_DE6A:
+loc_88_DE6A_gameplay_triangle:
 - D 2 - I - 0x015E7A 05:DE6A: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015E7B 05:DE6B: 03        .byte $03   ; 
 - D 2 - I - 0x015E7C 05:DE6C: 60        .byte $60   ; 
@@ -9175,42 +9175,42 @@ loc_88_DE6A:
 - D 2 - I - 0x015E7F 05:DE6F: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015E80 05:DE70: 02        .byte $02   ; 
 - D 2 - I - 0x015E81 05:DE71: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E82 05:DE72: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015E82 05:DE72: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015E84 05:DE74: 60        .byte $60   ; 
 - D 2 - I - 0x015E85 05:DE75: 0C        .byte $0C   ; 
 - D 2 - I - 0x015E86 05:DE76: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E87 05:DE77: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015E87 05:DE77: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015E89 05:DE79: 60        .byte $60   ; 
 - D 2 - I - 0x015E8A 05:DE7A: 9C        .byte $9C   ; 
 - D 2 - I - 0x015E8B 05:DE7B: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015E8C 05:DE7C: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E8D 05:DE7D: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015E8D 05:DE7D: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015E8F 05:DE7F: 60        .byte $60   ; 
 - D 2 - I - 0x015E90 05:DE80: B4        .byte $B4   ; 
 - D 2 - I - 0x015E91 05:DE81: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015E92 05:DE82: 07        .byte $07   ; 
 - D 2 - I - 0x015E93 05:DE83: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E94 05:DE84: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015E94 05:DE84: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015E96 05:DE86: 60        .byte $60   ; 
 - D 2 - I - 0x015E97 05:DE87: 0C        .byte $0C   ; 
 - D 2 - I - 0x015E98 05:DE88: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015E99 05:DE89: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015E99 05:DE89: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015E9B 05:DE8B: 60        .byte $60   ; 
 - D 2 - I - 0x015E9C 05:DE8C: 9C        .byte $9C   ; 
 - D 2 - I - 0x015E9D 05:DE8D: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015E9E 05:DE8E: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015E9F 05:DE8F: 08        .byte $08   ; 
 - D 2 - I - 0x015EA0 05:DE90: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015EA1 05:DE91: 38 E0     .word sub_84_E038
+- D 2 - I - 0x015EA1 05:DE91: 38 E0     .word sub_84_E038_gameplay_triangle
 - D 2 - I - 0x015EA3 05:DE93: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015EA4 05:DE94: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015EA5 05:DE95: 02        .byte $02   ; 
 - D 2 - I - 0x015EA6 05:DE96: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015EA7 05:DE97: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015EA7 05:DE97: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015EA9 05:DE99: 60        .byte $60   ; 
 - D 2 - I - 0x015EAA 05:DE9A: 0C        .byte $0C   ; 
 - D 2 - I - 0x015EAB 05:DE9B: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015EAC 05:DE9C: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015EAC 05:DE9C: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015EAE 05:DE9E: 60        .byte $60   ; 
 - D 2 - I - 0x015EAF 05:DE9F: 9C        .byte $9C   ; 
 - D 2 - I - 0x015EB0 05:DEA0: 81        .byte con_se_cb_repeat_end   ; 
@@ -9218,12 +9218,12 @@ loc_88_DE6A:
 - D 2 - I - 0x015EB3 05:DEA3: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015EB4 05:DEA4: 02        .byte $02   ; 
 - D 2 - I - 0x015EB5 05:DEA5: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015EB6 05:DEA6: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015EB6 05:DEA6: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015EB8 05:DEA8: 90        .byte con_se_cb_skip_transpose   ; 
 - D 2 - I - 0x015EB9 05:DEA9: 60        .byte $60   ; 
 - D 2 - I - 0x015EBA 05:DEAA: 0C        .byte $0C   ; 
 - D 2 - I - 0x015EBB 05:DEAB: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015EBC 05:DEAC: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015EBC 05:DEAC: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015EBE 05:DEAE: 90        .byte con_se_cb_skip_transpose   ; 
 - D 2 - I - 0x015EBF 05:DEAF: 60        .byte $60   ; 
 - D 2 - I - 0x015EC0 05:DEB0: 9C        .byte $9C   ; 
@@ -9232,45 +9232,45 @@ loc_88_DE6A:
 - D 2 - I - 0x015EC4 05:DEB4: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015EC5 05:DEB5: 04        .byte $04   ; 
 - D 2 - I - 0x015EC6 05:DEB6: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015EC7 05:DEB7: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015EC7 05:DEB7: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015EC9 05:DEB9: 60        .byte $60   ; 
 - D 2 - I - 0x015ECA 05:DEBA: 0C        .byte $0C   ; 
 - D 2 - I - 0x015ECB 05:DEBB: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015ECC 05:DEBC: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015ECC 05:DEBC: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015ECE 05:DEBE: 60        .byte $60   ; 
 - D 2 - I - 0x015ECF 05:DEBF: 9C        .byte $9C   ; 
 - D 2 - I - 0x015ED0 05:DEC0: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015ED1 05:DEC1: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015ED2 05:DEC2: 04        .byte $04   ; 
 - D 2 - I - 0x015ED3 05:DEC3: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015ED4 05:DEC4: 38 E0     .word sub_84_E038
+- D 2 - I - 0x015ED4 05:DEC4: 38 E0     .word sub_84_E038_gameplay_triangle
 - D 2 - I - 0x015ED6 05:DEC6: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015ED7 05:DEC7: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015ED8 05:DEC8: 02        .byte $02   ; 
 - D 2 - I - 0x015ED9 05:DEC9: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015EDA 05:DECA: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015EDA 05:DECA: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015EDC 05:DECC: 60        .byte $60   ; 
 - D 2 - I - 0x015EDD 05:DECD: 0C        .byte $0C   ; 
 - D 2 - I - 0x015EDE 05:DECE: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015EDF 05:DECF: E0 E0     .word sub_84_E0E0
+- D 2 - I - 0x015EDF 05:DECF: E0 E0     .word sub_84_E0E0_gameplay_triangle
 - D 2 - I - 0x015EE1 05:DED1: 60        .byte $60   ; 
 - D 2 - I - 0x015EE2 05:DED2: 9C        .byte $9C   ; 
 - D 2 - I - 0x015EE3 05:DED3: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015EE4 05:DED4: 88        .byte con_se_cb_jmp   ; 
-- D 2 - I - 0x015EE5 05:DED5: 6A DE     .word loc_88_DE6A
+- D 2 - I - 0x015EE5 05:DED5: 6A DE     .word loc_88_DE6A_gameplay_triangle
 
 
 
 _off021_DED7_01_gameplay:
 ; con_music_gameplay
-loc_88_DED7:
+loc_88_DED7_gameplay_noise:
 - D 2 - I - 0x015EE7 05:DED7: 86        .byte con_se_cb_transpose   ; 
 - D 2 - I - 0x015EE8 05:DED8: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 2 - I - 0x015EEA 05:DEDA: 94        .byte con_se_cb_release_before_end   ; 
 - D 2 - I - 0x015EEB 05:DEDB: FF        .byte $FF   ; 
 - D 2 - I - 0x015EEC 05:DEDC: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015EEE 05:DEDE: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015EF0 05:DEE0: C5 E1     .word off_92_E1C5
+- D 2 - I - 0x015EF0 05:DEE0: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 2 - I - 0x015EF2 05:DEE2: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015EF3 05:DEE3: 03        .byte $03   ; 
 - D 2 - I - 0x015EF4 05:DEE4: 00        .byte $00   ; 
@@ -9322,19 +9322,19 @@ loc_88_DED7:
 - D 2 - I - 0x015F22 05:DF12: 18        .byte $18   ; 
 - D 2 - I - 0x015F23 05:DF13: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015F24 05:DF14: 92        .byte con_se_cb_volume_table, $02   ; 
-- D 2 - I - 0x015F26 05:DF16: C5 E1     .word off_92_E1C5
+- D 2 - I - 0x015F26 05:DF16: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 2 - I - 0x015F28 05:DF18: 01        .byte $01   ; 
 - D 2 - I - 0x015F29 05:DF19: C0        .byte $C0   ; 
 - D 2 - I - 0x015F2A 05:DF1A: 92        .byte con_se_cb_volume_table, $02   ; 
-- D 2 - I - 0x015F2C 05:DF1C: 2B E2     .word off_92_E22B
+- D 2 - I - 0x015F2C 05:DF1C: 2B E2     .word off_92_E22B_gameplay_volume
 - D 2 - I - 0x015F2E 05:DF1E: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015F2F 05:DF1F: 34 E1     .word sub_84_E134
+- D 2 - I - 0x015F2F 05:DF1F: 34 E1     .word sub_84_E134_gameplay_noise
 - D 2 - I - 0x015F31 05:DF21: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015F33 05:DF23: C5 E1     .word off_92_E1C5
+- D 2 - I - 0x015F33 05:DF23: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 2 - I - 0x015F35 05:DF25: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015F36 05:DF26: 05        .byte $05   ; 
 - D 2 - I - 0x015F37 05:DF27: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015F38 05:DF28: 34 E1     .word sub_84_E134
+- D 2 - I - 0x015F38 05:DF28: 34 E1     .word sub_84_E134_gameplay_noise
 - D 2 - I - 0x015F3A 05:DF2A: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015F3B 05:DF2B: 01        .byte $01   ; 
 - D 2 - I - 0x015F3C 05:DF2C: 18        .byte $18   ; 
@@ -9365,7 +9365,7 @@ loc_88_DED7:
 - D 2 - I - 0x015F54 05:DF44: 24        .byte $24   ; 
 - D 2 - I - 0x015F55 05:DF45: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015F57 05:DF47: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015F59 05:DF49: DC E1     .word off_92_E1DC
+- D 2 - I - 0x015F59 05:DF49: DC E1     .word off_92_E1DC_gameplay_volume
 - D 2 - I - 0x015F5B 05:DF4B: 00        .byte $00   ; 
 - D 2 - I - 0x015F5C 05:DF4C: 01        .byte $01   ; 
 - D 2 - I - 0x015F5D 05:DF4D: 01        .byte $01   ; 
@@ -9373,19 +9373,19 @@ loc_88_DED7:
 - D 2 - I - 0x015F5F 05:DF4F: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015F60 05:DF50: 03        .byte $03   ; 
 - D 2 - I - 0x015F61 05:DF51: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015F62 05:DF52: 9D E2     .word sub_84_E29D
+- D 2 - I - 0x015F62 05:DF52: 9D E2     .word sub_84_E29D_gameplay_noise
 - D 2 - I - 0x015F64 05:DF54: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015F65 05:DF55: 8C        .byte con_se_cb_trill, $80, $01, $FF   ; 
 - D 2 - I - 0x015F69 05:DF59: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015F6A 05:DF5A: 04        .byte $04   ; 
 - D 2 - I - 0x015F6B 05:DF5B: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015F6C 05:DF5C: 9D E2     .word sub_84_E29D
+- D 2 - I - 0x015F6C 05:DF5C: 9D E2     .word sub_84_E29D_gameplay_noise
 - D 2 - I - 0x015F6E 05:DF5E: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015F6F 05:DF5F: 8C        .byte con_se_cb_trill, $00, $00, $00   ; 
 - D 2 - I - 0x015F73 05:DF63: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015F74 05:DF64: 04        .byte $04   ; 
 - D 2 - I - 0x015F75 05:DF65: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015F77 05:DF67: C5 E1     .word off_92_E1C5
+- D 2 - I - 0x015F77 05:DF67: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 2 - I - 0x015F79 05:DF69: 01        .byte $01   ; 
 - D 2 - I - 0x015F7A 05:DF6A: 30        .byte $30   ; 
 - D 2 - I - 0x015F7B 05:DF6B: 00        .byte $00   ; 
@@ -9395,23 +9395,23 @@ loc_88_DED7:
 - D 2 - I - 0x015F7F 05:DF6F: 00        .byte $00   ; 
 - D 2 - I - 0x015F80 05:DF70: 64        .byte $64   ; 
 - D 2 - I - 0x015F81 05:DF71: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015F83 05:DF73: 14 E2     .word off_92_E214
+- D 2 - I - 0x015F83 05:DF73: 14 E2     .word off_92_E214_gameplay_volume
 - D 2 - I - 0x015F85 05:DF75: 01        .byte $01   ; 
 - D 2 - I - 0x015F86 05:DF76: 14        .byte $14   ; 
 - D 2 - I - 0x015F87 05:DF77: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015F88 05:DF78: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015F89 05:DF79: 02        .byte $02   ; 
 - D 2 - I - 0x015F8A 05:DF7A: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015F8B 05:DF7B: 9D E2     .word sub_84_E29D
+- D 2 - I - 0x015F8B 05:DF7B: 9D E2     .word sub_84_E29D_gameplay_noise
 - D 2 - I - 0x015F8D 05:DF7D: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015F8E 05:DF7E: 8C        .byte con_se_cb_trill, $80, $01, $FF   ; 
 - D 2 - I - 0x015F92 05:DF82: 80        .byte con_se_cb_repeat_start   ; 
 - D 2 - I - 0x015F93 05:DF83: 06        .byte $06   ; 
 - D 2 - I - 0x015F94 05:DF84: 84        .byte con_se_cb_jsr   ; 
-- D 2 - I - 0x015F95 05:DF85: 9D E2     .word sub_84_E29D
+- D 2 - I - 0x015F95 05:DF85: 9D E2     .word sub_84_E29D_gameplay_noise
 - D 2 - I - 0x015F97 05:DF87: 81        .byte con_se_cb_repeat_end   ; 
 - D 2 - I - 0x015F98 05:DF88: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015F9A 05:DF8A: C5 E1     .word off_92_E1C5
+- D 2 - I - 0x015F9A 05:DF8A: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 2 - I - 0x015F9C 05:DF8C: 01        .byte $01   ; 
 - D 2 - I - 0x015F9D 05:DF8D: 18        .byte $18   ; 
 - D 2 - I - 0x015F9E 05:DF8E: 01        .byte $01   ; 
@@ -9433,26 +9433,26 @@ loc_88_DED7:
 - D 2 - I - 0x015FAD 05:DF9D: 86        .byte con_se_cb_transpose   ; 
 - D 2 - I - 0x015FAE 05:DF9E: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 2 - I - 0x015FB0 05:DFA0: 92        .byte con_se_cb_volume_table, $02   ; 
-- D 2 - I - 0x015FB2 05:DFA2: 2B E2     .word off_92_E22B
+- D 2 - I - 0x015FB2 05:DFA2: 2B E2     .word off_92_E22B_gameplay_volume
 - D 2 - I - 0x015FB4 05:DFA4: 8C        .byte con_se_cb_trill, $00, $00, $00   ; 
 - D 2 - I - 0x015FB8 05:DFA8: 01        .byte $01   ; 
 - D 2 - I - 0x015FB9 05:DFA9: 4E        .byte $4E   ; 
 - D 2 - I - 0x015FBA 05:DFAA: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015FBC 05:DFAC: 14 E2     .word off_92_E214
+- D 2 - I - 0x015FBC 05:DFAC: 14 E2     .word off_92_E214_gameplay_volume
 - D 2 - I - 0x015FBE 05:DFAE: 01        .byte $01   ; 
 - D 2 - I - 0x015FBF 05:DFAF: 12        .byte $12   ; 
 - D 2 - I - 0x015FC0 05:DFB0: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 2 - I - 0x015FC2 05:DFB2: C5 E1     .word off_92_E1C5
+- D 2 - I - 0x015FC2 05:DFB2: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 2 - I - 0x015FC4 05:DFB4: 01        .byte $01   ; 
 - D 2 - I - 0x015FC5 05:DFB5: 18        .byte $18   ; 
 - D 2 - I - 0x015FC6 05:DFB6: 01        .byte $01   ; 
 - D 2 - I - 0x015FC7 05:DFB7: A8        .byte $A8   ; 
 - D 2 - I - 0x015FC8 05:DFB8: 88        .byte con_se_cb_jmp   ; 
-- D 2 - I - 0x015FC9 05:DFB9: D7 DE     .word loc_88_DED7
+- D 2 - I - 0x015FC9 05:DFB9: D7 DE     .word loc_88_DED7_gameplay_noise
 
 
 
-sub_84_DFBB:
+sub_84_DFBB_gameplay_pulses:
 - D 2 - I - 0x015FCB 05:DFBB: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 2 - I - 0x015FCD 05:DFBD: 8F        .byte con_se_cb_vibrato, $0C, $01, $03, $00   ; 
 - D 2 - I - 0x015FD2 05:DFC2: 8E        .byte con_se_cb_duty, $B0   ; 
@@ -9545,39 +9545,39 @@ sub_84_DFBB:
 
 
 
-sub_84_E038:
+sub_84_E038_gameplay_triangle:
 - D 3 - I - 0x016048 05:E038: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016049 05:E039: E9 E0     .word sub_84_E0E9
+- D 3 - I - 0x016049 05:E039: E9 E0     .word sub_84_E0E9_gameplay_triangle
 - D 3 - I - 0x01604B 05:E03B: 60        .byte $60   ; 
 - D 3 - I - 0x01604C 05:E03C: 0C        .byte $0C   ; 
 - D 3 - I - 0x01604D 05:E03D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01604E 05:E03E: E9 E0     .word sub_84_E0E9
+- D 3 - I - 0x01604E 05:E03E: E9 E0     .word sub_84_E0E9_gameplay_triangle
 - D 3 - I - 0x016050 05:E040: 60        .byte $60   ; 
 - D 3 - I - 0x016051 05:E041: 0C        .byte $0C   ; 
 - D 3 - I - 0x016052 05:E042: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016054 05:E044: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016055 05:E045: E9 E0     .word sub_84_E0E9
+- D 3 - I - 0x016055 05:E045: E9 E0     .word sub_84_E0E9_gameplay_triangle
 - D 3 - I - 0x016057 05:E047: 0F        .byte $0F   ; 
 - D 3 - I - 0x016058 05:E048: 0C        .byte $0C   ; 
 - D 3 - I - 0x016059 05:E049: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x01605B 05:E04B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01605C 05:E04C: E9 E0     .word sub_84_E0E9
+- D 3 - I - 0x01605C 05:E04C: E9 E0     .word sub_84_E0E9_gameplay_triangle
 - D 3 - I - 0x01605E 05:E04E: 60        .byte $60   ; 
 - D 3 - I - 0x01605F 05:E04F: 0C        .byte $0C   ; 
 - D 3 - I - 0x016060 05:E050: 86        .byte con_se_cb_transpose, $03   ; 
 - D 3 - I - 0x016062 05:E052: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016063 05:E053: E9 E0     .word sub_84_E0E9
+- D 3 - I - 0x016063 05:E053: E9 E0     .word sub_84_E0E9_gameplay_triangle
 - D 3 - I - 0x016065 05:E055: 86        .byte con_se_cb_transpose, $02   ; 
 - D 3 - I - 0x016067 05:E057: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016068 05:E058: E9 E0     .word sub_84_E0E9
+- D 3 - I - 0x016068 05:E058: E9 E0     .word sub_84_E0E9_gameplay_triangle
 - D 3 - I - 0x01606A 05:E05A: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x01606C 05:E05C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01606D 05:E05D: E9 E0     .word sub_84_E0E9
+- D 3 - I - 0x01606D 05:E05D: E9 E0     .word sub_84_E0E9_gameplay_triangle
 - D 3 - I - 0x01606F 05:E05F: 60        .byte $60   ; 
 - D 3 - I - 0x016070 05:E060: 24        .byte $24   ; 
 - D 3 - I - 0x016071 05:E061: 86        .byte con_se_cb_transpose, $FB   ; 
 - D 3 - I - 0x016073 05:E063: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016074 05:E064: E9 E0     .word sub_84_E0E9
+- D 3 - I - 0x016074 05:E064: E9 E0     .word sub_84_E0E9_gameplay_triangle
 - D 3 - I - 0x016076 05:E066: 0F        .byte $0F   ; 
 - D 3 - I - 0x016077 05:E067: 0C        .byte $0C   ; 
 - D 3 - I - 0x016078 05:E068: 86        .byte con_se_cb_transpose, $00   ; 
@@ -9585,13 +9585,13 @@ sub_84_E038:
 
 
 
-sub_84_E06B:
+sub_84_E06B_gameplay_pulses:
 - D 3 - I - 0x01607B 05:E06B: 8F        .byte con_se_cb_vibrato, $0C, $01, $02, $00   ; 
 - D 3 - I - 0x016080 05:E070: 2A        .byte $2A   ; 
 - D 3 - I - 0x016081 05:E071: 0C        .byte $0C   ; 
 - D 3 - I - 0x016082 05:E072: 29        .byte $29   ; 
 - D 3 - I - 0x016083 05:E073: 0C        .byte $0C   ; 
-sub_84_E074:
+sub_84_E074_gameplay_pulses:
 - D 3 - I - 0x016084 05:E074: 27        .byte $27   ; 
 - D 3 - I - 0x016085 05:E075: 0C        .byte $0C   ; 
 - D 3 - I - 0x016086 05:E076: 25        .byte $25   ; 
@@ -9678,13 +9678,13 @@ sub_84_E074:
 
 
 
-sub_84_E0C7:
+sub_84_E0C7_gameplay_pulses:
 - D 3 - I - 0x0160D7 05:E0C7: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x0160D9 05:E0C9: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0160DB 05:E0CB: AE E1     .word off_92_E1AE
+- D 3 - I - 0x0160DB 05:E0CB: AE E1     .word off_92_E1AE_gameplay_volume
 - D 3 - I - 0x0160DD 05:E0CD: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x0160DE 05:E0CE: 01        .byte $01   ; 
-sub_84_E0CF:
+sub_84_E0CF_gameplay_pulses:
 - D 3 - I - 0x0160DF 05:E0CF: 93        .byte con_se_cb_release_min_length, $06   ; 
 - D 3 - I - 0x0160E1 05:E0D1: 1D        .byte $1D   ; 
 - D 3 - I - 0x0160E2 05:E0D2: 18        .byte $18   ; 
@@ -9703,7 +9703,7 @@ sub_84_E0CF:
 
 
 
-sub_84_E0E0:
+sub_84_E0E0_gameplay_triangle:
 - D 3 - I - 0x0160F0 05:E0E0: 33        .byte $33   ; 
 - D 3 - I - 0x0160F1 05:E0E1: 01        .byte $01   ; 
 - D 3 - I - 0x0160F2 05:E0E2: 27        .byte $27   ; 
@@ -9716,7 +9716,7 @@ sub_84_E0E0:
 
 
 
-sub_84_E0E9:
+sub_84_E0E9_gameplay_triangle:
 - D 3 - I - 0x0160F9 05:E0E9: 27        .byte $27   ; 
 - D 3 - I - 0x0160FA 05:E0EA: 01        .byte $01   ; 
 - D 3 - I - 0x0160FB 05:E0EB: 22        .byte $22   ; 
@@ -9729,7 +9729,7 @@ sub_84_E0E9:
 
 
 
-sub_84_E0F2:
+sub_84_E0F2_gameplay_pulse_1:
 - D 3 - I - 0x016102 05:E0F2: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x016103 05:E0F3: 06        .byte $00 * $10 + $06   ; 
 - D 3 - I - 0x016104 05:E0F4: 00        .byte $00 * $10 + $00   ; 
@@ -9769,7 +9769,7 @@ sub_84_E0F2:
 
 
 
-sub_84_E113:
+sub_84_E113_gameplay_pulse_2:
 - D 3 - I - 0x016123 05:E113: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x016124 05:E114: 06        .byte $00 * $10 + $06   ; 
 - D 3 - I - 0x016125 05:E115: 00        .byte $00 * $10 + $00   ; 
@@ -9809,7 +9809,7 @@ sub_84_E113:
 
 
 
-sub_84_E134:
+sub_84_E134_gameplay_noise:
 - D 3 - I - 0x016144 05:E134: 01        .byte $01   ; 
 - D 3 - I - 0x016145 05:E135: 18        .byte $18   ; 
 - D 3 - I - 0x016146 05:E136: 01        .byte $01   ; 
@@ -9836,12 +9836,12 @@ sub_84_E134:
 
 
 
-sub_84_E14B:
+sub_84_E14B_gameplay_pulses:
 - D 3 - I - 0x01615B 05:E14B: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x01615D 05:E14D: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x01615F 05:E14F: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016161 05:E151: B5 E1     .word off_92_E1B5
-sub_84_E153:
+- D 3 - I - 0x016161 05:E151: B5 E1     .word off_92_E1B5_gameplay_volume
+sub_84_E153_gameplay_pulses:
 - D 3 - I - 0x016163 05:E153: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x016164 05:E154: 01        .byte $01   ; 
 - D 3 - I - 0x016165 05:E155: 0F        .byte $0F   ; 
@@ -9878,7 +9878,7 @@ sub_84_E153:
 
 
 
-sub_84_E174:
+sub_84_E174_gameplay_pulses:
 - D 3 - I - 0x016184 05:E174: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x016185 05:E175: 01        .byte $01   ; 
 - D 3 - I - 0x016186 05:E176: 93        .byte con_se_cb_release_min_length, $30   ; 
@@ -9930,7 +9930,7 @@ sub_84_E174:
 
 
 
-off_92_E1A6:
+off_92_E1A6_gameplay_volume:
 - D 3 - I - 0x0161B6 05:E1A6: 01        .byte $01   ; 
 - D 3 - I - 0x0161B7 05:E1A7: 02        .byte $02   ; 
 - D 3 - I - 0x0161B8 05:E1A8: 03        .byte $03   ; 
@@ -9942,7 +9942,7 @@ off_92_E1A6:
 
 
 
-off_92_E1AE:
+off_92_E1AE_gameplay_volume:
 - D 3 - I - 0x0161BE 05:E1AE: 01        .byte $01   ; 
 - D 3 - I - 0x0161BF 05:E1AF: 02        .byte $02   ; 
 - D 3 - I - 0x0161C0 05:E1B0: FF        .byte $FF   ; 
@@ -9953,7 +9953,7 @@ off_92_E1AE:
 
 
 
-off_92_E1B5:
+off_92_E1B5_gameplay_volume:
 - D 3 - I - 0x0161C5 05:E1B5: 01        .byte $01   ; 
 - D 3 - I - 0x0161C6 05:E1B6: 02        .byte $02   ; 
 - D 3 - I - 0x0161C7 05:E1B7: 03        .byte $03   ; 
@@ -9967,7 +9967,7 @@ off_92_E1B5:
 
 
 
-off_92_E1BF:
+off_92_E1BF_gameplay_volume:
 - D 3 - I - 0x0161CF 05:E1BF: 00        .byte $00   ; 
 - D 3 - I - 0x0161D0 05:E1C0: 01        .byte $01   ; 
 - D 3 - I - 0x0161D1 05:E1C1: FF        .byte $FF   ; 
@@ -9977,7 +9977,7 @@ off_92_E1BF:
 
 
 
-off_92_E1C5:
+off_92_E1C5_gameplay_volume:
 - D 3 - I - 0x0161D5 05:E1C5: 0B        .byte $0B   ; 
 - D 3 - I - 0x0161D6 05:E1C6: 09        .byte $09   ; 
 - D 3 - I - 0x0161D7 05:E1C7: 07        .byte $07   ; 
@@ -10004,7 +10004,7 @@ off_92_E1C5:
 
 
 
-off_92_E1DC:
+off_92_E1DC_gameplay_volume:
 - D 3 - I - 0x0161EC 05:E1DC: 05        .byte $05   ; 
 - D 3 - I - 0x0161ED 05:E1DD: 04        .byte $04   ; 
 - D 3 - I - 0x0161EE 05:E1DE: 04        .byte $04   ; 
@@ -10027,7 +10027,7 @@ off_92_E1DC:
 
 
 
-off_92_E1EF:
+off_92_E1EF_gameplay_volume:
 - D 3 - I - 0x0161FF 05:E1EF: 06        .byte $06   ; 
 - D 3 - I - 0x016200 05:E1F0: 05        .byte $05   ; 
 - D 3 - I - 0x016201 05:E1F1: 04        .byte $04   ; 
@@ -10051,7 +10051,7 @@ off_92_E1EF:
 
 
 
-off_92_E203:
+off_92_E203_gameplay_volume:
 - D 3 - I - 0x016213 05:E203: 03        .byte $03   ; 
 - D 3 - I - 0x016214 05:E204: 03        .byte $03   ; 
 - D 3 - I - 0x016215 05:E205: 03        .byte $03   ; 
@@ -10072,7 +10072,7 @@ off_92_E203:
 
 
 
-off_92_E214:
+off_92_E214_gameplay_volume:
 - D 3 - I - 0x016224 05:E214: 01        .byte $01   ; 
 - D 3 - I - 0x016225 05:E215: 01        .byte $01   ; 
 - D 3 - I - 0x016226 05:E216: 01        .byte $01   ; 
@@ -10099,7 +10099,7 @@ off_92_E214:
 
 
 
-off_92_E22B:
+off_92_E22B_gameplay_volume:
 - D 3 - I - 0x01623B 05:E22B: 0D        .byte $0D   ; 
 - D 3 - I - 0x01623C 05:E22C: 0C        .byte $0C   ; 
 - D 3 - I - 0x01623D 05:E22D: 0B        .byte $0B   ; 
@@ -10151,7 +10151,7 @@ off_92_E22B:
 
 
 
-off_92_E25B:
+off_92_E25B_gameplay_volume:
 - D 3 - I - 0x01626B 05:E25B: 07        .byte $07   ; 
 - D 3 - I - 0x01626C 05:E25C: 05        .byte $05   ; 
 - D 3 - I - 0x01626D 05:E25D: 04        .byte $04   ; 
@@ -10221,13 +10221,13 @@ off_92_E25B:
 
 
 
-sub_84_E29D:
+sub_84_E29D_gameplay_noise:
 - D 3 - I - 0x0162AD 05:E29D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0162AE 05:E29E: B9 E2     .word sub_84_E2B9
+- D 3 - I - 0x0162AE 05:E29E: B9 E2     .word sub_84_E2B9_gameplay_noise
 - D 3 - I - 0x0162B0 05:E2A0: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0162B1 05:E2A1: B9 E2     .word sub_84_E2B9
+- D 3 - I - 0x0162B1 05:E2A1: B9 E2     .word sub_84_E2B9_gameplay_noise
 - D 3 - I - 0x0162B3 05:E2A3: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0162B4 05:E2A4: B9 E2     .word sub_84_E2B9
+- D 3 - I - 0x0162B4 05:E2A4: B9 E2     .word sub_84_E2B9_gameplay_noise
 
 - D 3 - I - 0x0162B6 05:E2A6: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x0162B7 05:E2A7: F0        .byte $0F * $10 + $00   ; 
@@ -10239,7 +10239,7 @@ sub_84_E29D:
 - D 3 - I - 0x0162BD 05:E2AD: 24        .byte $24   ; 
 - D 3 - I - 0x0162BE 05:E2AE: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x0162C0 05:E2B0: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0162C2 05:E2B2: DC E1     .word off_92_E1DC
+- D 3 - I - 0x0162C2 05:E2B2: DC E1     .word off_92_E1DC_gameplay_volume
 - D 3 - I - 0x0162C4 05:E2B4: 00        .byte $00   ; 
 - D 3 - I - 0x0162C5 05:E2B5: 01        .byte $01   ; 
 - D 3 - I - 0x0162C6 05:E2B6: 01        .byte $01   ; 
@@ -10248,27 +10248,27 @@ sub_84_E29D:
 
 
 
-sub_84_E2B9:
+sub_84_E2B9_gameplay_noise:
 - D 3 - I - 0x0162C9 05:E2B9: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0162CB 05:E2BB: C5 E1     .word off_92_E1C5
+- D 3 - I - 0x0162CB 05:E2BB: C5 E1     .word off_92_E1C5_gameplay_volume
 - D 3 - I - 0x0162CD 05:E2BD: 00        .byte $00   ; 
 - D 3 - I - 0x0162CE 05:E2BE: 01        .byte $01   ; 
 - D 3 - I - 0x0162CF 05:E2BF: 01        .byte $01   ; 
 - D 3 - I - 0x0162D0 05:E2C0: 0B        .byte $0B   ; 
 - D 3 - I - 0x0162D1 05:E2C1: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0162D3 05:E2C3: DC E1     .word off_92_E1DC
+- D 3 - I - 0x0162D3 05:E2C3: DC E1     .word off_92_E1DC_gameplay_volume
 - D 3 - I - 0x0162D5 05:E2C5: 00        .byte $00   ; 
 - D 3 - I - 0x0162D6 05:E2C6: 01        .byte $01   ; 
 - D 3 - I - 0x0162D7 05:E2C7: 01        .byte $01   ; 
 - D 3 - I - 0x0162D8 05:E2C8: 0B        .byte $0B   ; 
 - D 3 - I - 0x0162D9 05:E2C9: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0162DB 05:E2CB: EF E1     .word off_92_E1EF
+- D 3 - I - 0x0162DB 05:E2CB: EF E1     .word off_92_E1EF_gameplay_volume
 - D 3 - I - 0x0162DD 05:E2CD: 00        .byte $00   ; 
 - D 3 - I - 0x0162DE 05:E2CE: 01        .byte $01   ; 
 - D 3 - I - 0x0162DF 05:E2CF: 01        .byte $01   ; 
 - D 3 - I - 0x0162E0 05:E2D0: 0B        .byte $0B   ; 
 - D 3 - I - 0x0162E1 05:E2D1: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0162E3 05:E2D3: DC E1     .word off_92_E1DC
+- D 3 - I - 0x0162E3 05:E2D3: DC E1     .word off_92_E1DC_gameplay_volume
 - D 3 - I - 0x0162E5 05:E2D5: 00        .byte $00   ; 
 - D 3 - I - 0x0162E6 05:E2D6: 01        .byte $01   ; 
 - D 3 - I - 0x0162E7 05:E2D7: 01        .byte $01   ; 
@@ -10538,7 +10538,7 @@ _off018_E2DA_04_final:
 - D 3 - I - 0x016404 05:E3F4: 60        .byte $60   ; 
 - D 3 - I - 0x016405 05:E3F5: 02        .byte $02   ; 
 - D 3 - I - 0x016406 05:E3F6: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016407 05:E3F7: 07 E6     .word sub_84_E607
+- D 3 - I - 0x016407 05:E3F7: 07 E6     .word sub_84_E607_final_pulses
 - D 3 - I - 0x016409 05:E3F9: 2D        .byte $2D   ; 
 - D 3 - I - 0x01640A 05:E3FA: 3C        .byte $3C   ; 
 - D 3 - I - 0x01640B 05:E3FB: 8E        .byte con_se_cb_duty, $30   ; 
@@ -10556,7 +10556,7 @@ _off018_E2DA_04_final:
 - D 3 - I - 0x016416 05:E406: 01        .byte $01   ; 
 
 - D 3 - I - 0x016417 05:E407: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016418 05:E408: BA E6     .word sub_84_E6BA
+- D 3 - I - 0x016418 05:E408: BA E6     .word sub_84_E6BA_final_pulses
 
 - D 3 - I - 0x01641A 05:E40A: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x01641B 05:E40B: B0        .byte $0B * $10 + $00   ; 
@@ -10610,23 +10610,23 @@ _off019_E413_04_final:
 - D 3 - I - 0x016443 05:E433: 0C        .byte $0C   ; 
 - D 3 - I - 0x016444 05:E434: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x016446 05:E436: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016447 05:E437: DF E5     .word sub_84_E5DF
+- D 3 - I - 0x016447 05:E437: DF E5     .word sub_84_E5DF_final_pulse_2
 - D 3 - I - 0x016449 05:E439: 86        .byte con_se_cb_transpose, $02   ; 
 - D 3 - I - 0x01644B 05:E43B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01644C 05:E43C: EE E5     .word sub_84_E5EE
+- D 3 - I - 0x01644C 05:E43C: EE E5     .word sub_84_E5EE_final_pulse_2
 - D 3 - I - 0x01644E 05:E43E: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016450 05:E440: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016451 05:E441: DF E5     .word sub_84_E5DF
+- D 3 - I - 0x016451 05:E441: DF E5     .word sub_84_E5DF_final_pulse_2
 - D 3 - I - 0x016453 05:E443: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016454 05:E444: D5 E5     .word sub_84_E5D5
+- D 3 - I - 0x016454 05:E444: D5 E5     .word sub_84_E5D5_final_pulse_2
 - D 3 - I - 0x016456 05:E446: 86        .byte con_se_cb_transpose, $FB   ; 
 - D 3 - I - 0x016458 05:E448: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016459 05:E449: F8 E5     .word sub_84_E5F8
+- D 3 - I - 0x016459 05:E449: F8 E5     .word sub_84_E5F8_final_pulse_2
 - D 3 - I - 0x01645B 05:E44B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01645C 05:E44C: F8 E5     .word sub_84_E5F8
+- D 3 - I - 0x01645C 05:E44C: F8 E5     .word sub_84_E5F8_final_pulse_2
 - D 3 - I - 0x01645E 05:E44E: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016460 05:E450: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016461 05:E451: DF E5     .word sub_84_E5DF
+- D 3 - I - 0x016461 05:E451: DF E5     .word sub_84_E5DF_final_pulse_2
 - D 3 - I - 0x016463 05:E453: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x016464 05:E454: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x016465 05:E455: 00        .byte $00   ; 
@@ -10671,7 +10671,7 @@ _off019_E413_04_final:
 - D 3 - I - 0x016487 05:E477: 60        .byte $60   ; 
 - D 3 - I - 0x016488 05:E478: 12        .byte $12   ; 
 - D 3 - I - 0x016489 05:E479: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01648A 05:E47A: 07 E6     .word sub_84_E607
+- D 3 - I - 0x01648A 05:E47A: 07 E6     .word sub_84_E607_final_pulses
 - D 3 - I - 0x01648C 05:E47C: 2D        .byte $2D   ; 
 - D 3 - I - 0x01648D 05:E47D: 2A        .byte $2A   ; 
 - D 3 - I - 0x01648E 05:E47E: 8E        .byte con_se_cb_duty, $30   ; 
@@ -10687,7 +10687,7 @@ _off019_E413_04_final:
 - D 3 - I - 0x016497 05:E487: 01        .byte $01   ; 
 
 - D 3 - I - 0x016498 05:E488: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016499 05:E489: BA E6     .word sub_84_E6BA
+- D 3 - I - 0x016499 05:E489: BA E6     .word sub_84_E6BA_final_pulses
 
 - D 3 - I - 0x01649B 05:E48B: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x01649C 05:E48C: B0        .byte $0B * $10 + $00   ; 
@@ -11068,7 +11068,7 @@ _off021_E50D_04_final:
 
 
 
-sub_84_E5D5:
+sub_84_E5D5_final_pulse_2:
 - D 3 - I - 0x0165E5 05:E5D5: 28        .byte $28   ; 
 - D 3 - I - 0x0165E6 05:E5D6: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x0165E8 05:E5D8: 2C        .byte $2C   ; 
@@ -11080,7 +11080,7 @@ sub_84_E5D5:
 
 
 
-sub_84_E5DF:
+sub_84_E5DF_final_pulse_2:
 - D 3 - I - 0x0165EF 05:E5DF: 28        .byte $28   ; 
 - D 3 - I - 0x0165F0 05:E5E0: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x0165F2 05:E5E2: 2C        .byte $2C   ; 
@@ -11097,7 +11097,7 @@ sub_84_E5DF:
 
 
 
-sub_84_E5EE:
+sub_84_E5EE_final_pulse_2:
 - D 3 - I - 0x0165FE 05:E5EE: 28        .byte $28   ; 
 - D 3 - I - 0x0165FF 05:E5EF: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x016601 05:E5F1: 2B        .byte $2B   ; 
@@ -11109,7 +11109,7 @@ sub_84_E5EE:
 
 
 
-sub_84_E5F8:
+sub_84_E5F8_final_pulse_2:
 - D 3 - I - 0x016608 05:E5F8: 28        .byte $28   ; 
 - D 3 - I - 0x016609 05:E5F9: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x01660B 05:E5FB: 2B        .byte $2B   ; 
@@ -11126,7 +11126,7 @@ sub_84_E5F8:
 
 
 
-sub_84_E607:
+sub_84_E607_final_pulses:
 - D 3 - I - 0x016617 05:E607: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 3 - I - 0x016619 05:E609: 8F        .byte con_se_cb_vibrato, $0A, $01, $02, $00   ; 
 - D 3 - I - 0x01661E 05:E60E: 80        .byte con_se_cb_repeat_start   ; 
@@ -11304,7 +11304,7 @@ sub_84_E607:
 
 
 
-sub_84_E6BA:
+sub_84_E6BA_final_pulses:
 - D 3 - I - 0x0166CA 05:E6BA: 8F        .byte con_se_cb_vibrato, $00, $00, $00, $00   ; 
 - D 3 - I - 0x0166CF 05:E6BF: 2D        .byte $2D   ; 
 - D 3 - I - 0x0166D0 05:E6C0: 14        .byte $14   ; 
@@ -11945,7 +11945,7 @@ _off021_E8D9_02_game_over:
 _off017_E905_08_pickup_bonus_item:
 ; con_sfx_pickup_bonus_item
 - D 3 - I - 0x016915 05:E905: 0A        .byte $0A   ; 
-- D 3 - I - 0x016916 05:E906: BC E9     .word _off022_E9BC_08
+- D 3 - I - 0x016916 05:E906: BC E9     .word _off022_E9BC_08_pickup_bonus_item
 - D 3 - I - 0x016918 05:E908: FF        .byte $FF   ; 
 
 
@@ -11953,7 +11953,7 @@ _off017_E905_08_pickup_bonus_item:
 _off017_E909_09_detonate:
 ; con_sfx_detonate
 - D 3 - I - 0x016919 05:E909: 08        .byte $08   ; 
-- D 3 - I - 0x01691A 05:E90A: 89 E9     .word _off022_E989_09
+- D 3 - I - 0x01691A 05:E90A: 89 E9     .word _off022_E989_09_detonate
 - D 3 - I - 0x01691C 05:E90C: FF        .byte $FF   ; 
 
 
@@ -11961,7 +11961,7 @@ _off017_E909_09_detonate:
 _off017_E90D_00_teleport:
 ; con_sfx_teleport
 - D 3 - I - 0x01691D 05:E90D: 0A        .byte $0A   ; 
-- D 3 - I - 0x01691E 05:E90E: 33 E9     .word _off022_E933_00
+- D 3 - I - 0x01691E 05:E90E: 33 E9     .word _off022_E933_00_teleport
 - D 3 - I - 0x016920 05:E910: FF        .byte $FF   ; 
 
 
@@ -11969,7 +11969,7 @@ _off017_E90D_00_teleport:
 _off017_E911_01:
 ; con_sfx_01
 - - - - - - 0x016921 05:E911: 08        .byte $08   ; 
-- - - - - - 0x016922 05:E912: A7 E9     .word _off022_E9A7_01
+- - - - - - 0x016922 05:E912: A7 E9     .word _off022_E9A7_01_unused_01
 - - - - - - 0x016924 05:E914: FF        .byte $FF   ; 
 
 
@@ -11977,9 +11977,9 @@ _off017_E911_01:
 _off017_E915_02_drink_potion:
 ; con_sfx_drink_potion
 - D 3 - I - 0x016925 05:E915: 0A        .byte $0A   ; 
-- D 3 - I - 0x016926 05:E916: ED E9     .word _off022_E9ED_02_00
+- D 3 - I - 0x016926 05:E916: ED E9     .word _off022_E9ED_02_00_drink_potion
 - D 3 - I - 0x016928 05:E918: 08        .byte $08   ; 
-- D 3 - I - 0x016929 05:E919: 20 EA     .word _off022_EA20_02_01
+- D 3 - I - 0x016929 05:E919: 20 EA     .word _off022_EA20_02_01_drink_potion
 - D 3 - I - 0x01692B 05:E91B: FF        .byte $FF   ; 
 
 
@@ -11987,7 +11987,7 @@ _off017_E915_02_drink_potion:
 _off017_E91C_03_pickup_item:
 ; con_sfx_pickup_item
 - D 3 - I - 0x01692C 05:E91C: 0A        .byte $0A   ; 
-- D 3 - I - 0x01692D 05:E91D: D7 E9     .word _off022_E9D7_03
+- D 3 - I - 0x01692D 05:E91D: D7 E9     .word _off022_E9D7_03_pickup_item
 - D 3 - I - 0x01692F 05:E91F: FF        .byte $FF   ; 
 
 
@@ -11995,7 +11995,7 @@ _off017_E91C_03_pickup_item:
 _off017_E920_04_drop_item:
 ; con_sfx_drop_item
 - D 3 - I - 0x016930 05:E920: 0A        .byte $0A   ; 
-- D 3 - I - 0x016931 05:E921: E2 E9     .word _off022_E9E2_04
+- D 3 - I - 0x016931 05:E921: E2 E9     .word _off022_E9E2_04_drop_item
 - D 3 - I - 0x016933 05:E923: FF        .byte $FF   ; 
 
 
@@ -12003,9 +12003,9 @@ _off017_E920_04_drop_item:
 _off017_E924_05_death:
 ; con_sfx_death
 - D 3 - I - 0x016934 05:E924: 00        .byte $00   ; 
-- D 3 - I - 0x016935 05:E925: 54 EA     .word _off022_EA54_05_00
+- D 3 - I - 0x016935 05:E925: 54 EA     .word _off022_EA54_05_00_death
 - D 3 - I - 0x016937 05:E927: 02        .byte $02   ; 
-- D 3 - I - 0x016938 05:E928: 64 EA     .word _off022_EA64_05_01
+- D 3 - I - 0x016938 05:E928: 64 EA     .word _off022_EA64_05_01_death
 - D 3 - I - 0x01693A 05:E92A: FF        .byte $FF   ; 
 
 
@@ -12013,7 +12013,7 @@ _off017_E924_05_death:
 _off017_E92B_07_paper:
 ; con_sfx_paper
 - D 3 - I - 0x01693B 05:E92B: 08        .byte $08   ; 
-- D 3 - I - 0x01693C 05:E92C: B9 EA     .word _off022_EAB9_07
+- D 3 - I - 0x01693C 05:E92C: B9 EA     .word _off022_EAB9_07_paper
 - D 3 - I - 0x01693E 05:E92E: FF        .byte $FF   ; 
 
 
@@ -12021,12 +12021,12 @@ _off017_E92B_07_paper:
 _off017_E92F_06:
 ; con_sfx_06
 - - - - - - 0x01693F 05:E92F: 0A        .byte $0A   ; 
-- - - - - - 0x016940 05:E930: B1 E9     .word _off022_E9B1_06
+- - - - - - 0x016940 05:E930: B1 E9     .word _off022_E9B1_06_unused_06
 - - - - - - 0x016942 05:E932: FF        .byte $FF   ; 
 
 
 
-_off022_E933_00:
+_off022_E933_00_teleport:
 - D 3 - I - 0x016943 05:E933: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x016945 05:E935: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12079,7 +12079,7 @@ _off022_E933_00:
 
 
 
-_off022_E989_09:
+_off022_E989_09_detonate:
 - D 3 - I - 0x016999 05:E989: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x01699B 05:E98B: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12116,7 +12116,7 @@ _off022_E989_09:
 
 
 
-_off022_E9A7_01:
+_off022_E9A7_01_unused_01:
 - - - - - - 0x0169B7 05:E9A7: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - - - - - - 0x0169B9 05:E9A9: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12131,7 +12131,7 @@ _off022_E9A7_01:
 
 
 
-_off022_E9B1_06:
+_off022_E9B1_06_unused_06:
 - - - - - - 0x0169C1 05:E9B1: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 - - - - - - 0x0169C3 05:E9B3: 8E        .byte con_se_cb_duty, $B0   ; 
 
@@ -12146,11 +12146,11 @@ _off022_E9B1_06:
 
 
 
-_off022_E9BC_08:
+_off022_E9BC_08_pickup_bonus_item:
 - D 3 - I - 0x0169CC 05:E9BC: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x0169CE 05:E9BE: 8E        .byte con_se_cb_duty, $30   ; 
 - D 3 - I - 0x0169D0 05:E9C0: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0169D2 05:E9C2: 6E DB     .word off_92_DB6E
+- D 3 - I - 0x0169D2 05:E9C2: 6E DB     .word off_92_DB6E_story_volume
 - D 3 - I - 0x0169D4 05:E9C4: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x0169D5 05:E9C5: 01        .byte $01   ; 
 - D 3 - I - 0x0169D6 05:E9C6: 93        .byte con_se_cb_release_min_length, $FF   ; 
@@ -12172,7 +12172,7 @@ _off022_E9BC_08:
 
 
 
-_off022_E9D7_03:
+_off022_E9D7_03_pickup_item:
 - D 3 - I - 0x0169E7 05:E9D7: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 - D 3 - I - 0x0169E9 05:E9D9: 8E        .byte con_se_cb_duty, $B0   ; 
 
@@ -12187,7 +12187,7 @@ _off022_E9D7_03:
 
 
 
-_off022_E9E2_04:
+_off022_E9E2_04_drop_item:
 - D 3 - I - 0x0169F2 05:E9E2: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 - D 3 - I - 0x0169F4 05:E9E4: 8E        .byte con_se_cb_duty, $B0   ; 
 
@@ -12202,7 +12202,7 @@ _off022_E9E2_04:
 
 
 
-_off022_E9ED_02_00:
+_off022_E9ED_02_00_drink_potion:
 - D 3 - I - 0x0169FD 05:E9ED: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x0169FF 05:E9EF: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12216,19 +12216,19 @@ _off022_E9ED_02_00:
 - D 3 - I - 0x016A0B 05:E9FB: 01        .byte $01   ; 
 - D 3 - I - 0x016A0C 05:E9FC: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x016A0E 05:E9FE: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016A0F 05:E9FF: 43 EA     .word sub_84_EA43
+- D 3 - I - 0x016A0F 05:E9FF: 43 EA     .word sub_84_EA43_drink_potion
 - D 3 - I - 0x016A11 05:EA01: 86        .byte con_se_cb_transpose, $01   ; 
 - D 3 - I - 0x016A13 05:EA03: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016A14 05:EA04: 43 EA     .word sub_84_EA43
+- D 3 - I - 0x016A14 05:EA04: 43 EA     .word sub_84_EA43_drink_potion
 - D 3 - I - 0x016A16 05:EA06: 86        .byte con_se_cb_transpose, $02   ; 
 - D 3 - I - 0x016A18 05:EA08: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016A19 05:EA09: 43 EA     .word sub_84_EA43
+- D 3 - I - 0x016A19 05:EA09: 43 EA     .word sub_84_EA43_drink_potion
 - D 3 - I - 0x016A1B 05:EA0B: 86        .byte con_se_cb_transpose, $03   ; 
 - D 3 - I - 0x016A1D 05:EA0D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016A1E 05:EA0E: 43 EA     .word sub_84_EA43
+- D 3 - I - 0x016A1E 05:EA0E: 43 EA     .word sub_84_EA43_drink_potion
 - D 3 - I - 0x016A20 05:EA10: 86        .byte con_se_cb_transpose, $04   ; 
 - D 3 - I - 0x016A22 05:EA12: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016A23 05:EA13: 43 EA     .word sub_84_EA43
+- D 3 - I - 0x016A23 05:EA13: 43 EA     .word sub_84_EA43_drink_potion
 - D 3 - I - 0x016A25 05:EA15: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x016A27 05:EA17: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x016A28 05:EA18: 00        .byte $00   ; 
@@ -12244,7 +12244,7 @@ _off022_E9ED_02_00:
 
 
 
-_off022_EA20_02_01:
+_off022_EA20_02_01_drink_potion:
 - D 3 - I - 0x016A30 05:EA20: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x016A32 05:EA22: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12284,7 +12284,7 @@ _off022_EA20_02_01:
 
 
 
-sub_84_EA43:
+sub_84_EA43_drink_potion:
 - D 3 - I - 0x016A53 05:EA43: 14        .byte $14   ; 
 - D 3 - I - 0x016A54 05:EA44: 18        .byte $18   ; 
 - D 3 - I - 0x016A55 05:EA45: 1C        .byte $1C   ; 
@@ -12305,7 +12305,7 @@ sub_84_EA43:
 
 
 
-_off022_EA54_05_00:
+_off022_EA54_05_00_death:
 - D 3 - I - 0x016A64 05:EA54: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x016A66 05:EA56: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12316,11 +12316,11 @@ _off022_EA54_05_00:
 - D 3 - I - 0x016A6A 05:EA5A: 8E        .byte con_se_cb_duty, $F0   ; 
 - D 3 - I - 0x016A6C 05:EA5C: 8F        .byte con_se_cb_vibrato, $00, $00, $00, $00   ; 
 - D 3 - I - 0x016A71 05:EA61: 88        .byte con_se_cb_jmp   ; 
-- D 3 - I - 0x016A72 05:EA62: 72 EA     .word loc_88_EA72
+- D 3 - I - 0x016A72 05:EA62: 72 EA     .word loc_88_EA72_death
 
 
 
-_off022_EA64_05_01:
+_off022_EA64_05_01_death:
 - D 3 - I - 0x016A74 05:EA64: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x016A76 05:EA66: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12337,7 +12337,7 @@ _off022_EA64_05_01:
 - D 3 - I - 0x016A80 05:EA70: 00        .byte $00 * $10 + $00   ; 
 - D 3 - I - 0x016A81 05:EA71: 02        .byte $02   ; 
 
-loc_88_EA72:
+loc_88_EA72_death:
 - D 3 - I - 0x016A82 05:EA72: 8F        .byte con_se_cb_vibrato, $01, $04, $00, $00   ; 
 - D 3 - I - 0x016A87 05:EA77: 28        .byte $28   ; 
 - D 3 - I - 0x016A88 05:EA78: 0F        .byte $0F   ; 
@@ -12388,7 +12388,7 @@ loc_88_EA72:
 
 
 
-_off022_EAB9_07:
+_off022_EAB9_07_paper:
 - D 3 - I - 0x016AC9 05:EAB9: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x016ACB 05:EABB: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12429,7 +12429,7 @@ _off018_EACE_05_logo:
 - D 3 - I - 0x016AEC 05:EADC: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x016AEE 05:EADE: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016AF0 05:EAE0: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016AF2 05:EAE2: 6A FA     .word off_92_FA6A
+- D 3 - I - 0x016AF2 05:EAE2: 6A FA     .word off_92_FA6A_title_volume
 - D 3 - I - 0x016AF4 05:EAE4: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x016AF6 05:EAE6: 1A        .byte $1A   ; 
 - D 3 - I - 0x016AF7 05:EAE7: 10        .byte $10   ; 
@@ -12477,7 +12477,7 @@ _off018_EACE_05_logo:
 - D 3 - I - 0x016B29 05:EB19: 20        .byte $20   ; 
 - D 3 - I - 0x016B2A 05:EB1A: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x016B2C 05:EB1C: 88        .byte con_se_cb_jmp   ; 
-- D 3 - I - 0x016B2D 05:EB1D: 2B EB     .word loc_88_EB2B
+- D 3 - I - 0x016B2D 05:EB1D: 2B EB     .word loc_88_EB2B_title_pulse_1
 
 
 
@@ -12493,7 +12493,7 @@ _off018_EB1F_06_title:
 - D 3 - I - 0x016B38 05:EB28: 08        .byte $08, $FF   ; 
 - D 3 - I - 0x016B3A 05:EB2A: FF        .byte $FF   ; 
 
-loc_88_EB2B:
+loc_88_EB2B_title_pulse_1:
 - D 3 - I - 0x016B3B 05:EB2B: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 3 - I - 0x016B3D 05:EB2D: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x016B3E 05:EB2E: 01        .byte $01   ; 
@@ -12543,7 +12543,7 @@ loc_88_EB2B:
 - D 3 - I - 0x016B6D 05:EB5D: 25        .byte $25   ; 
 - D 3 - I - 0x016B6E 05:EB5E: 21        .byte $21   ; 
 - D 3 - I - 0x016B6F 05:EB5F: 92        .byte con_se_cb_volume_table, $08   ; 
-- D 3 - I - 0x016B71 05:EB61: 76 FA     .word off_92_FA76
+- D 3 - I - 0x016B71 05:EB61: 76 FA     .word off_92_FA76_title_volume
 - D 3 - I - 0x016B73 05:EB63: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x016B75 05:EB65: 8E        .byte con_se_cb_duty, $F0   ; 
 - D 3 - I - 0x016B77 05:EB67: 82        .byte con_se_cb_fixed_length   ; 
@@ -12612,7 +12612,7 @@ loc_88_EB2B:
 - D 3 - I - 0x016BC0 05:EBB0: 01        .byte $01   ; 
 - D 3 - I - 0x016BC1 05:EBB1: 87        .byte con_se_cb_detune, $05   ; 
 - D 3 - I - 0x016BC3 05:EBB3: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016BC5 05:EBB5: 63 FA     .word off_92_FA63
+- D 3 - I - 0x016BC5 05:EBB5: 63 FA     .word off_92_FA63_title_volume
 - D 3 - I - 0x016BC7 05:EBB7: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x016BC9 05:EBB9: 30        .byte $30   ; 
 - D 3 - I - 0x016BCA 05:EBBA: 0C        .byte $0C   ; 
@@ -12646,7 +12646,7 @@ loc_88_EB2B:
 - D 3 - I - 0x016BEB 05:EBDB: 8C        .byte con_se_cb_trill, $00, $00, $00   ; 
 - D 3 - I - 0x016BEF 05:EBDF: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x016BF0 05:EBE0: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016BF2 05:EBE2: 6A FA     .word off_92_FA6A
+- D 3 - I - 0x016BF2 05:EBE2: 6A FA     .word off_92_FA6A_title_volume
 - D 3 - I - 0x016BF4 05:EBE4: 26        .byte $26   ; 
 - D 3 - I - 0x016BF5 05:EBE5: 0C        .byte $0C   ; 
 - D 3 - I - 0x016BF6 05:EBE6: 2A        .byte $2A   ; 
@@ -12702,7 +12702,7 @@ loc_88_EB2B:
 - D 3 - I - 0x016C2A 05:EC1A: 1E        .byte $1E   ; 
 - D 3 - I - 0x016C2B 05:EC1B: 0C        .byte $0C   ; 
 - D 3 - I - 0x016C2C 05:EC1C: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016C2E 05:EC1E: 71 FA     .word off_92_FA71
+- D 3 - I - 0x016C2E 05:EC1E: 71 FA     .word off_92_FA71_title_volume
 - D 3 - I - 0x016C30 05:EC20: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x016C31 05:EC21: FF        .byte $FF   ; 
 - D 3 - I - 0x016C32 05:EC22: 80        .byte con_se_cb_repeat_start   ; 
@@ -12837,7 +12837,7 @@ loc_88_EB2B:
 
 - D 3 - I - 0x016CDC 05:ECCC: 86        .byte con_se_cb_transpose, $FB   ; 
 - D 3 - I - 0x016CDE 05:ECCE: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016CDF 05:ECCF: 91 FD     .word sub_84_FD91
+- D 3 - I - 0x016CDF 05:ECCF: 91 FD     .word sub_84_FD91_title_pulse_1
 
 - D 3 - I - 0x016CE1 05:ECD1: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x016CE2 05:ECD2: 30        .byte $03 * $10 + $00   ; 
@@ -12846,10 +12846,10 @@ loc_88_EB2B:
 
 - D 3 - I - 0x016CE5 05:ECD5: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016CE7 05:ECD7: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016CE8 05:ECD8: 91 FD     .word sub_84_FD91
+- D 3 - I - 0x016CE8 05:ECD8: 91 FD     .word sub_84_FD91_title_pulse_1
 - D 3 - I - 0x016CEA 05:ECDA: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x016CEC 05:ECDC: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016CED 05:ECDD: 91 FD     .word sub_84_FD91
+- D 3 - I - 0x016CED 05:ECDD: 91 FD     .word sub_84_FD91_title_pulse_1
 
 - D 3 - I - 0x016CEF 05:ECDF: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x016CF0 05:ECE0: 40        .byte $04 * $10 + $00   ; 
@@ -12858,11 +12858,11 @@ loc_88_EB2B:
 
 - D 3 - I - 0x016CF3 05:ECE3: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016CF5 05:ECE5: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016CF6 05:ECE6: C9 FD     .word sub_84_FDC9
+- D 3 - I - 0x016CF6 05:ECE6: C9 FD     .word sub_84_FDC9_title_pulse_1
 - D 3 - I - 0x016CF8 05:ECE8: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016CF9 05:ECE9: C9 FD     .word sub_84_FDC9
+- D 3 - I - 0x016CF9 05:ECE9: C9 FD     .word sub_84_FDC9_title_pulse_1
 - D 3 - I - 0x016CFB 05:ECEB: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016CFC 05:ECEC: C9 FD     .word sub_84_FDC9
+- D 3 - I - 0x016CFC 05:ECEC: C9 FD     .word sub_84_FDC9_title_pulse_1
 - D 3 - I - 0x016CFE 05:ECEE: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x016CFF 05:ECEF: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x016D00 05:ECF0: 04        .byte $04   ; 
@@ -12876,7 +12876,7 @@ loc_88_EB2B:
 - D 3 - I - 0x016D07 05:ECF7: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x016D08 05:ECF8: 02        .byte $02   ; 
 - D 3 - I - 0x016D09 05:ECF9: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D0A 05:ECFA: 91 FD     .word sub_84_FD91
+- D 3 - I - 0x016D0A 05:ECFA: 91 FD     .word sub_84_FD91_title_pulse_1
 - D 3 - I - 0x016D0C 05:ECFC: 86        .byte con_se_cb_transpose, $03   ; 
 
 - D 3 - I - 0x016D0E 05:ECFE: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12887,13 +12887,13 @@ loc_88_EB2B:
 - D 3 - I - 0x016D12 05:ED02: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x016D13 05:ED03: 01        .byte $01   ; 
 - D 3 - I - 0x016D14 05:ED04: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D15 05:ED05: EB FD     .word sub_84_FDEB
+- D 3 - I - 0x016D15 05:ED05: EB FD     .word sub_84_FDEB_title_pulse_1
 - D 3 - I - 0x016D17 05:ED07: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D18 05:ED08: EB FD     .word sub_84_FDEB
+- D 3 - I - 0x016D18 05:ED08: EB FD     .word sub_84_FDEB_title_pulse_1
 - D 3 - I - 0x016D1A 05:ED0A: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D1B 05:ED0B: D6 FD     .word sub_84_FDD6
+- D 3 - I - 0x016D1B 05:ED0B: D6 FD     .word sub_84_FDD6_title_pulse_1
 - D 3 - I - 0x016D1D 05:ED0D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D1E 05:ED0E: D6 FD     .word sub_84_FDD6
+- D 3 - I - 0x016D1E 05:ED0E: D6 FD     .word sub_84_FDD6_title_pulse_1
 - D 3 - I - 0x016D20 05:ED10: 81        .byte con_se_cb_repeat_end   ; 
 
 - D 3 - I - 0x016D21 05:ED11: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -12913,61 +12913,61 @@ loc_88_EB2B:
 - D 3 - I - 0x016D2D 05:ED1D: 01        .byte $01   ; 
 
 - D 3 - I - 0x016D2E 05:ED1E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D2F 05:ED1F: EB FD     .word sub_84_FDEB
+- D 3 - I - 0x016D2F 05:ED1F: EB FD     .word sub_84_FDEB_title_pulse_1
 - D 3 - I - 0x016D31 05:ED21: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D32 05:ED22: EB FD     .word sub_84_FDEB
+- D 3 - I - 0x016D32 05:ED22: EB FD     .word sub_84_FDEB_title_pulse_1
 - D 3 - I - 0x016D34 05:ED24: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D35 05:ED25: D6 FD     .word sub_84_FDD6
+- D 3 - I - 0x016D35 05:ED25: D6 FD     .word sub_84_FDD6_title_pulse_1
 - D 3 - I - 0x016D37 05:ED27: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x016D38 05:ED28: 00        .byte $00   ; 
 - D 3 - I - 0x016D39 05:ED29: 86        .byte con_se_cb_transpose, $F4   ; 
 - D 3 - I - 0x016D3B 05:ED2B: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 3 - I - 0x016D3D 05:ED2D: 8C        .byte con_se_cb_trill, $00, $00, $00   ; 
 - D 3 - I - 0x016D41 05:ED31: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016D43 05:ED33: 6A FA     .word off_92_FA6A
+- D 3 - I - 0x016D43 05:ED33: 6A FA     .word off_92_FA6A_title_volume
 - D 3 - I - 0x016D45 05:ED35: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x016D46 05:ED36: 02        .byte $02   ; 
 - D 3 - I - 0x016D47 05:ED37: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D48 05:ED38: 17 FC     .word sub_84_FC17
+- D 3 - I - 0x016D48 05:ED38: 17 FC     .word sub_84_FC17_title_pulses
 - D 3 - I - 0x016D4A 05:ED3A: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x016D4B 05:ED3B: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 - D 3 - I - 0x016D4D 05:ED3D: 8E        .byte con_se_cb_duty, $F0   ; 
 - D 3 - I - 0x016D4F 05:ED3F: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x016D51 05:ED41: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D52 05:ED42: 59 FB     .word sub_84_FB59
+- D 3 - I - 0x016D52 05:ED42: 59 FB     .word sub_84_FB59_title_pulse_1
 - D 3 - I - 0x016D54 05:ED44: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016D56 05:ED46: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D57 05:ED47: 59 FB     .word sub_84_FB59
+- D 3 - I - 0x016D57 05:ED47: 59 FB     .word sub_84_FB59_title_pulse_1
 - D 3 - I - 0x016D59 05:ED49: 86        .byte con_se_cb_transpose, $FD   ; 
 - D 3 - I - 0x016D5B 05:ED4B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D5C 05:ED4C: 59 FB     .word sub_84_FB59
+- D 3 - I - 0x016D5C 05:ED4C: 59 FB     .word sub_84_FB59_title_pulse_1
 - D 3 - I - 0x016D5E 05:ED4E: 86        .byte con_se_cb_transpose, $FB   ; 
 - D 3 - I - 0x016D60 05:ED50: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D61 05:ED51: 59 FB     .word sub_84_FB59
+- D 3 - I - 0x016D61 05:ED51: 59 FB     .word sub_84_FB59_title_pulse_1
 - D 3 - I - 0x016D63 05:ED53: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 3 - I - 0x016D65 05:ED55: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x016D67 05:ED57: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D68 05:ED58: 72 FB     .word sub_84_FB72
+- D 3 - I - 0x016D68 05:ED58: 72 FB     .word sub_84_FB72_title_pulse_1
 - D 3 - I - 0x016D6A 05:ED5A: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016D6C 05:ED5C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D6D 05:ED5D: 72 FB     .word sub_84_FB72
+- D 3 - I - 0x016D6D 05:ED5D: 72 FB     .word sub_84_FB72_title_pulse_1
 - D 3 - I - 0x016D6F 05:ED5F: 86        .byte con_se_cb_transpose, $FD   ; 
 - D 3 - I - 0x016D71 05:ED61: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D72 05:ED62: 72 FB     .word sub_84_FB72
+- D 3 - I - 0x016D72 05:ED62: 72 FB     .word sub_84_FB72_title_pulse_1
 - D 3 - I - 0x016D74 05:ED64: 86        .byte con_se_cb_transpose, $FB   ; 
 - D 3 - I - 0x016D76 05:ED66: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D77 05:ED67: 72 FB     .word sub_84_FB72
+- D 3 - I - 0x016D77 05:ED67: 72 FB     .word sub_84_FB72_title_pulse_1
 - D 3 - I - 0x016D79 05:ED69: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 3 - I - 0x016D7B 05:ED6B: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016D7D 05:ED6D: 63 FA     .word off_92_FA63
+- D 3 - I - 0x016D7D 05:ED6D: 63 FA     .word off_92_FA63_title_volume
 - D 3 - I - 0x016D7F 05:ED6F: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x016D80 05:ED70: FF        .byte $FF   ; 
 - D 3 - I - 0x016D81 05:ED71: 86        .byte con_se_cb_transpose, $01   ; 
 - D 3 - I - 0x016D83 05:ED73: 8D        .byte con_se_cb_portamento, $02   ; 
 - D 3 - I - 0x016D85 05:ED75: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016D86 05:ED76: 17 FC     .word sub_84_FC17
+- D 3 - I - 0x016D86 05:ED76: 17 FC     .word sub_84_FC17_title_pulses
 - D 3 - I - 0x016D88 05:ED78: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016D8A 05:ED7A: 8A FA     .word off_92_FA8A
+- D 3 - I - 0x016D8A 05:ED7A: 8A FA     .word off_92_FA8A_title_volume
 - D 3 - I - 0x016D8C 05:ED7C: 86        .byte con_se_cb_transpose, $F4   ; 
 - D 3 - I - 0x016D8E 05:ED7E: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x016D90 05:ED80: 8D        .byte con_se_cb_portamento, $00   ; 
@@ -13108,28 +13108,28 @@ loc_88_EB2B:
 - D 3 - I - 0x016E1F 05:EE0F: 00        .byte $00   ; 
 - D 3 - I - 0x016E20 05:EE10: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016E22 05:EE12: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016E24 05:EE14: 6A FA     .word off_92_FA6A
+- D 3 - I - 0x016E24 05:EE14: 6A FA     .word off_92_FA6A_title_volume
 - D 3 - I - 0x016E26 05:EE16: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x016E27 05:EE17: 04        .byte $04   ; 
 - D 3 - I - 0x016E28 05:EE18: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016E29 05:EE19: 17 FC     .word sub_84_FC17
+- D 3 - I - 0x016E29 05:EE19: 17 FC     .word sub_84_FC17_title_pulses
 - D 3 - I - 0x016E2B 05:EE1B: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x016E2C 05:EE1C: 86        .byte con_se_cb_transpose, $F7   ; 
 - D 3 - I - 0x016E2E 05:EE1E: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x016E2F 05:EE1F: 04        .byte $04   ; 
 - D 3 - I - 0x016E30 05:EE20: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016E31 05:EE21: 68 FC     .word sub_84_FC68
+- D 3 - I - 0x016E31 05:EE21: 68 FC     .word sub_84_FC68_title_pulse_1
 - D 3 - I - 0x016E33 05:EE23: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x016E34 05:EE24: 86        .byte con_se_cb_transpose, $05   ; 
 - D 3 - I - 0x016E36 05:EE26: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x016E37 05:EE27: 02        .byte $02   ; 
 - D 3 - I - 0x016E38 05:EE28: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016E39 05:EE29: 68 FC     .word sub_84_FC68
+- D 3 - I - 0x016E39 05:EE29: 68 FC     .word sub_84_FC68_title_pulse_1
 - D 3 - I - 0x016E3B 05:EE2B: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x016E3C 05:EE2C: 8C        .byte con_se_cb_trill, $00, $00, $00   ; 
 - D 3 - I - 0x016E40 05:EE30: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016E42 05:EE32: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016E44 05:EE34: 63 FA     .word off_92_FA63
+- D 3 - I - 0x016E44 05:EE34: 63 FA     .word off_92_FA63_title_volume
 - D 3 - I - 0x016E46 05:EE36: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x016E47 05:EE37: 02        .byte $02   ; 
 - D 3 - I - 0x016E48 05:EE38: 93        .byte con_se_cb_release_min_length, $FF   ; 
@@ -13202,7 +13202,7 @@ loc_88_EB2B:
 - D 3 - I - 0x016E93 05:EE83: 86        .byte con_se_cb_transpose, $F2   ; 
 - D 3 - I - 0x016E95 05:EE85: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x016E96 05:EE86: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016E98 05:EE88: 8A FA     .word off_92_FA8A
+- D 3 - I - 0x016E98 05:EE88: 8A FA     .word off_92_FA8A_title_volume
 - D 3 - I - 0x016E9A 05:EE8A: 86        .byte con_se_cb_transpose, $F0   ; 
 - D 3 - I - 0x016E9C 05:EE8C: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x016E9E 05:EE8E: 80        .byte con_se_cb_repeat_start   ; 
@@ -13264,7 +13264,7 @@ loc_88_EB2B:
 - D 3 - I - 0x016EDA 05:EECA: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x016EDB 05:EECB: 00        .byte $00   ; 
 - D 3 - I - 0x016EDC 05:EECC: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016EDE 05:EECE: 63 FA     .word off_92_FA63
+- D 3 - I - 0x016EDE 05:EECE: 63 FA     .word off_92_FA63_title_volume
 - D 3 - I - 0x016EE0 05:EED0: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x016EE1 05:EED1: 02        .byte $02   ; 
 - D 3 - I - 0x016EE2 05:EED2: 8C        .byte con_se_cb_trill, $01, $04, $04   ; 
@@ -13377,14 +13377,14 @@ loc_88_EB2B:
 
 - D 3 - I - 0x016F93 05:EF83: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 - D 3 - I - 0x016F95 05:EF85: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016F96 05:EF86: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x016F96 05:EF86: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x016F98 05:EF88: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016F99 05:EF89: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x016F99 05:EF89: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x016F9B 05:EF8B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016F9C 05:EF8C: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x016F9C 05:EF8C: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x016F9E 05:EF8E: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x016FA0 05:EF90: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x016FA1 05:EF91: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x016FA1 05:EF91: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x016FA3 05:EF93: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x016FA5 05:EF95: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -13410,7 +13410,7 @@ _off019_EF9E_05_logo:
 - D 3 - I - 0x016FB4 05:EFA4: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x016FB6 05:EFA6: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x016FB8 05:EFA8: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016FBA 05:EFAA: 6A FA     .word off_92_FA6A
+- D 3 - I - 0x016FBA 05:EFAA: 6A FA     .word off_92_FA6A_title_volume
 - D 3 - I - 0x016FBC 05:EFAC: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x016FBE 05:EFAE: 1A        .byte $1A   ; 
 - D 3 - I - 0x016FBF 05:EFAF: 10        .byte $10   ; 
@@ -13452,7 +13452,7 @@ _off019_EF9E_05_logo:
 - D 3 - I - 0x016FEB 05:EFDB: 20        .byte $20   ; 
 - D 3 - I - 0x016FEC 05:EFDC: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x016FEE 05:EFDE: 88        .byte con_se_cb_jmp   ; 
-- D 3 - I - 0x016FEF 05:EFDF: E3 EF     .word loc_88_EFE3
+- D 3 - I - 0x016FEF 05:EFDF: E3 EF     .word loc_88_EFE3_title_pulse_2
 
 
 
@@ -13460,13 +13460,13 @@ _off019_EFE1_06_title:
 ; con_music_title
 - D 3 - I - 0x016FF1 05:EFE1: 60        .byte $60   ; 
 - D 3 - I - 0x016FF2 05:EFE2: 05        .byte $05   ; 
-loc_88_EFE3:
+loc_88_EFE3_title_pulse_2:
 - D 3 - I - 0x016FF3 05:EFE3: 8E        .byte con_se_cb_duty, $30   ; 
 - D 3 - I - 0x016FF5 05:EFE5: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x016FF6 05:EFE6: 01        .byte $01   ; 
 - D 3 - I - 0x016FF7 05:EFE7: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x016FF9 05:EFE9: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x016FFB 05:EFEB: 6A FA     .word off_92_FA6A
+- D 3 - I - 0x016FFB 05:EFEB: 6A FA     .word off_92_FA6A_title_volume
 
 - D 3 - I - 0x016FFD 05:EFED: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x016FFE 05:EFEE: 60        .byte $06 * $10 + $00   ; 
@@ -13480,23 +13480,23 @@ loc_88_EFE3:
 - D 3 - I - 0x017009 05:EFF9: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01700A 05:EFFA: 02        .byte $02   ; 
 - D 3 - I - 0x01700B 05:EFFB: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01700C 05:EFFC: 3A FD     .word sub_84_FD3A
+- D 3 - I - 0x01700C 05:EFFC: 3A FD     .word sub_84_FD3A_title_pulse_2
 - D 3 - I - 0x01700E 05:EFFE: 86        .byte con_se_cb_transpose, $02   ; 
 - D 3 - I - 0x017010 05:F000: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017011 05:F001: 57 FD     .word sub_84_FD57
+- D 3 - I - 0x017011 05:F001: 57 FD     .word sub_84_FD57_title_pulse_2
 - D 3 - I - 0x017013 05:F003: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017014 05:F004: 57 FD     .word sub_84_FD57
+- D 3 - I - 0x017014 05:F004: 57 FD     .word sub_84_FD57_title_pulse_2
 - D 3 - I - 0x017016 05:F006: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017017 05:F007: 57 FD     .word sub_84_FD57
+- D 3 - I - 0x017017 05:F007: 57 FD     .word sub_84_FD57_title_pulse_2
 - D 3 - I - 0x017019 05:F009: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x01701B 05:F00B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01701C 05:F00C: 3A FD     .word sub_84_FD3A
+- D 3 - I - 0x01701C 05:F00C: 3A FD     .word sub_84_FD3A_title_pulse_2
 - D 3 - I - 0x01701E 05:F00E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01701F 05:F00F: 57 FD     .word sub_84_FD57
+- D 3 - I - 0x01701F 05:F00F: 57 FD     .word sub_84_FD57_title_pulse_2
 - D 3 - I - 0x017021 05:F011: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017022 05:F012: 57 FD     .word sub_84_FD57
+- D 3 - I - 0x017022 05:F012: 57 FD     .word sub_84_FD57_title_pulse_2
 - D 3 - I - 0x017024 05:F014: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017025 05:F015: 57 FD     .word sub_84_FD57
+- D 3 - I - 0x017025 05:F015: 57 FD     .word sub_84_FD57_title_pulse_2
 - D 3 - I - 0x017027 05:F017: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x017029 05:F019: 81        .byte con_se_cb_repeat_end   ; 
 
@@ -13509,7 +13509,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017030 05:F020: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x017031 05:F021: 04        .byte $04   ; 
 - D 3 - I - 0x017032 05:F022: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017033 05:F023: 57 FD     .word sub_84_FD57
+- D 3 - I - 0x017033 05:F023: 57 FD     .word sub_84_FD57_title_pulse_2
 - D 3 - I - 0x017035 05:F025: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017037 05:F027: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017038 05:F028: 82        .byte con_se_cb_fixed_length   ; 
@@ -13526,7 +13526,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017047 05:F037: 34        .byte $34   ; 
 - D 3 - I - 0x017048 05:F038: 30        .byte $30   ; 
 - D 3 - I - 0x017049 05:F039: 92        .byte con_se_cb_volume_table, $10   ; 
-- D 3 - I - 0x01704B 05:F03B: 76 FA     .word off_92_FA76
+- D 3 - I - 0x01704B 05:F03B: 76 FA     .word off_92_FA76_title_volume
 - D 3 - I - 0x01704D 05:F03D: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x01704F 05:F03F: 34        .byte $34   ; 
 - D 3 - I - 0x017050 05:F040: 90        .byte $90   ; 
@@ -13534,7 +13534,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017053 05:F043: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x017054 05:F044: 02        .byte $02   ; 
 - D 3 - I - 0x017055 05:F045: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x017057 05:F047: 63 FA     .word off_92_FA63
+- D 3 - I - 0x017057 05:F047: 63 FA     .word off_92_FA63_title_volume
 - D 3 - I - 0x017059 05:F049: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x01705B 05:F04B: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x01705C 05:F04C: 08        .byte $08   ; 
@@ -13566,7 +13566,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017077 05:F067: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x017078 05:F068: 02        .byte $02   ; 
 - D 3 - I - 0x017079 05:F069: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x01707B 05:F06B: 83 FA     .word off_92_FA83
+- D 3 - I - 0x01707B 05:F06B: 83 FA     .word off_92_FA83_title_volume
 - D 3 - I - 0x01707D 05:F06D: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x01707E 05:F06E: 00        .byte $00   ; 
 - D 3 - I - 0x01707F 05:F06F: 80        .byte con_se_cb_repeat_start   ; 
@@ -13609,7 +13609,7 @@ loc_88_EFE3:
 - D 3 - I - 0x0170A4 05:F094: 94        .byte con_se_cb_release_before_end   ; 
 - D 3 - I - 0x0170A5 05:F095: 01        .byte $01   ; 
 - D 3 - I - 0x0170A6 05:F096: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0170A8 05:F098: 71 FA     .word off_92_FA71
+- D 3 - I - 0x0170A8 05:F098: 71 FA     .word off_92_FA71_title_volume
 - D 3 - I - 0x0170AA 05:F09A: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0170AB 05:F09B: 02        .byte $02   ; 
 - D 3 - I - 0x0170AC 05:F09C: 23        .byte $23   ; 
@@ -13653,7 +13653,7 @@ loc_88_EFE3:
 - D 3 - I - 0x0170D4 05:F0C4: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x0170D5 05:F0C5: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 3 - I - 0x0170D7 05:F0C7: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0170D9 05:F0C9: 8A FA     .word off_92_FA8A
+- D 3 - I - 0x0170D9 05:F0C9: 8A FA     .word off_92_FA8A_title_volume
 - D 3 - I - 0x0170DB 05:F0CB: 26        .byte $26   ; 
 - D 3 - I - 0x0170DC 05:F0CC: 10        .byte $10   ; 
 - D 3 - I - 0x0170DD 05:F0CD: 25        .byte $25   ; 
@@ -13760,7 +13760,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017158 05:F148: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x01715A 05:F14A: 8E        .byte con_se_cb_duty, $30   ; 
 - D 3 - I - 0x01715C 05:F14C: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x01715E 05:F14E: 90 FA     .word off_92_FA90
+- D 3 - I - 0x01715E 05:F14E: 90 FA     .word off_92_FA90_title_volume
 - D 3 - I - 0x017160 05:F150: 8F        .byte con_se_cb_vibrato, $00, $00, $00, $00   ; 
 - D 3 - I - 0x017165 05:F155: 87        .byte con_se_cb_detune, $01   ; 
 - D 3 - I - 0x017167 05:F157: 82        .byte con_se_cb_fixed_length   ; 
@@ -13798,7 +13798,7 @@ loc_88_EFE3:
 - D 3 - I - 0x01718C 05:F17C: FF        .byte $FF   ; 
 - D 3 - I - 0x01718D 05:F17D: 8E        .byte con_se_cb_duty, $B0   ; 
 - D 3 - I - 0x01718F 05:F17F: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x017191 05:F181: 8A FA     .word off_92_FA8A
+- D 3 - I - 0x017191 05:F181: 8A FA     .word off_92_FA8A_title_volume
 - D 3 - I - 0x017193 05:F183: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017194 05:F184: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x017196 05:F186: 8E        .byte con_se_cb_duty, $30   ; 
@@ -13806,13 +13806,13 @@ loc_88_EFE3:
 - D 3 - I - 0x01719A 05:F18A: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01719B 05:F18B: 02        .byte $02   ; 
 - D 3 - I - 0x01719C 05:F18C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01719D 05:F18D: 8B FB     .word sub_84_FB8B
+- D 3 - I - 0x01719D 05:F18D: 8B FB     .word sub_84_FB8B_title_pulse_2
 - D 3 - I - 0x01719F 05:F18F: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x0171A0 05:F190: 86        .byte con_se_cb_transpose, $0C   ; 
 - D 3 - I - 0x0171A2 05:F192: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0171A3 05:F193: 02        .byte $02   ; 
 - D 3 - I - 0x0171A4 05:F194: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0171A5 05:F195: 8B FB     .word sub_84_FB8B
+- D 3 - I - 0x0171A5 05:F195: 8B FB     .word sub_84_FB8B_title_pulse_2
 - D 3 - I - 0x0171A7 05:F197: 81        .byte con_se_cb_repeat_end   ; 
 
 - D 3 - I - 0x0171A8 05:F198: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -13847,11 +13847,11 @@ loc_88_EFE3:
 - D 3 - I - 0x0171CC 05:F1BC: 86        .byte con_se_cb_transpose, $0C   ; 
 - D 3 - I - 0x0171CE 05:F1BE: 87        .byte con_se_cb_detune, $01   ; 
 - D 3 - I - 0x0171D0 05:F1C0: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0171D2 05:F1C2: 6A FA     .word off_92_FA6A
+- D 3 - I - 0x0171D2 05:F1C2: 6A FA     .word off_92_FA6A_title_volume
 - D 3 - I - 0x0171D4 05:F1C4: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0171D5 05:F1C5: 02        .byte $02   ; 
 - D 3 - I - 0x0171D6 05:F1C6: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0171D7 05:F1C7: 17 FC     .word sub_84_FC17
+- D 3 - I - 0x0171D7 05:F1C7: 17 FC     .word sub_84_FC17_title_pulses
 - D 3 - I - 0x0171D9 05:F1C9: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x0171DA 05:F1CA: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x0171DC 05:F1CC: 82        .byte con_se_cb_fixed_length   ; 
@@ -13869,31 +13869,31 @@ loc_88_EFE3:
 - D 3 - I - 0x0171EC 05:F1DC: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0171ED 05:F1DD: 18        .byte $18   ; 
 - D 3 - I - 0x0171EE 05:F1DE: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0171EF 05:F1DF: F8 FD     .word sub_84_FDF8
+- D 3 - I - 0x0171EF 05:F1DF: F8 FD     .word sub_84_FDF8_title_pulse_2
 - D 3 - I - 0x0171F1 05:F1E1: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x0171F2 05:F1E2: 86        .byte con_se_cb_transpose, $04   ; 
 - D 3 - I - 0x0171F4 05:F1E4: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0171F5 05:F1E5: 06        .byte $06   ; 
 - D 3 - I - 0x0171F6 05:F1E6: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0171F7 05:F1E7: F8 FD     .word sub_84_FDF8
+- D 3 - I - 0x0171F7 05:F1E7: F8 FD     .word sub_84_FDF8_title_pulse_2
 - D 3 - I - 0x0171F9 05:F1E9: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x0171FA 05:F1EA: 86        .byte con_se_cb_transpose, $02   ; 
 - D 3 - I - 0x0171FC 05:F1EC: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0171FD 05:F1ED: 06        .byte $06   ; 
 - D 3 - I - 0x0171FE 05:F1EE: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0171FF 05:F1EF: F8 FD     .word sub_84_FDF8
+- D 3 - I - 0x0171FF 05:F1EF: F8 FD     .word sub_84_FDF8_title_pulse_2
 - D 3 - I - 0x017201 05:F1F1: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017202 05:F1F2: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x017204 05:F1F4: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x017205 05:F1F5: 06        .byte $06   ; 
 - D 3 - I - 0x017206 05:F1F6: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017207 05:F1F7: F8 FD     .word sub_84_FDF8
+- D 3 - I - 0x017207 05:F1F7: F8 FD     .word sub_84_FDF8_title_pulse_2
 - D 3 - I - 0x017209 05:F1F9: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x01720A 05:F1FA: 86        .byte con_se_cb_transpose, $FE   ; 
 - D 3 - I - 0x01720C 05:F1FC: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01720D 05:F1FD: 06        .byte $06   ; 
 - D 3 - I - 0x01720E 05:F1FE: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01720F 05:F1FF: F8 FD     .word sub_84_FDF8
+- D 3 - I - 0x01720F 05:F1FF: F8 FD     .word sub_84_FDF8_title_pulse_2
 - D 3 - I - 0x017211 05:F201: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017212 05:F202: 82        .byte con_se_cb_fixed_length   ; 
 - D 3 - I - 0x017213 05:F203: 00        .byte $00   ; 
@@ -13903,7 +13903,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017219 05:F209: 01        .byte $01   ; 
 - D 3 - I - 0x01721A 05:F20A: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x01721C 05:F20C: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x01721E 05:F20E: 6A FA     .word off_92_FA6A
+- D 3 - I - 0x01721E 05:F20E: 6A FA     .word off_92_FA6A_title_volume
 - D 3 - I - 0x017220 05:F210: 8F        .byte con_se_cb_vibrato, $0C, $01, $03, $00   ; 
 - D 3 - I - 0x017225 05:F215: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x017227 05:F217: 80        .byte con_se_cb_repeat_start   ; 
@@ -13954,7 +13954,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017267 05:F257: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017268 05:F258: 8E        .byte con_se_cb_duty, $30   ; 
 - D 3 - I - 0x01726A 05:F25A: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x01726C 05:F25C: 8A FA     .word off_92_FA8A
+- D 3 - I - 0x01726C 05:F25C: 8A FA     .word off_92_FA8A_title_volume
 - D 3 - I - 0x01726E 05:F25E: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01726F 05:F25F: 02        .byte $02   ; 
 - D 3 - I - 0x017270 05:F260: 36        .byte $36   ; 
@@ -13999,14 +13999,14 @@ loc_88_EFE3:
 - D 3 - I - 0x01729C 05:F28C: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x01729E 05:F28E: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x01729F 05:F28F: 92        .byte con_se_cb_volume_table, $24   ; 
-- D 3 - I - 0x0172A1 05:F291: 9D FA     .word off_92_FA9D
+- D 3 - I - 0x0172A1 05:F291: 9D FA     .word off_92_FA9D_title_volume
 - D 3 - I - 0x0172A3 05:F293: 8F        .byte con_se_cb_vibrato, $0C, $01, $03, $00   ; 
 - D 3 - I - 0x0172A8 05:F298: 3D        .byte $3D   ; 
 - D 3 - I - 0x0172A9 05:F299: 90        .byte $90   ; 
 - D 3 - I - 0x0172AA 05:F29A: 8E        .byte con_se_cb_duty, $F0   ; 
 - D 3 - I - 0x0172AC 05:F29C: 8B        .byte con_se_cb_envelope_mode, $FF   ; 
 - D 3 - I - 0x0172AE 05:F29E: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x0172B0 05:F2A0: 63 FA     .word off_92_FA63
+- D 3 - I - 0x0172B0 05:F2A0: 63 FA     .word off_92_FA63_title_volume
 - D 3 - I - 0x0172B2 05:F2A2: 3E        .byte $3E   ; 
 - D 3 - I - 0x0172B3 05:F2A3: 18        .byte $18   ; 
 - D 3 - I - 0x0172B4 05:F2A4: 40        .byte $40   ; 
@@ -14076,7 +14076,7 @@ loc_88_EFE3:
 - D 3 - I - 0x0172FE 05:F2EE: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0172FF 05:F2EF: 02        .byte $02   ; 
 - D 3 - I - 0x017300 05:F2F0: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017301 05:F2F1: CF FA     .word sub_84_FACF
+- D 3 - I - 0x017301 05:F2F1: CF FA     .word sub_84_FACF_title_pulse_2
 - D 3 - I - 0x017303 05:F2F3: 31        .byte $31   ; 
 - D 3 - I - 0x017304 05:F2F4: 18        .byte $18   ; 
 - D 3 - I - 0x017305 05:F2F5: 93        .byte con_se_cb_release_min_length, $06   ; 
@@ -14084,7 +14084,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017308 05:F2F8: 0C        .byte $0C   ; 
 - D 3 - I - 0x017309 05:F2F9: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x01730B 05:F2FB: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01730C 05:F2FC: CF FA     .word sub_84_FACF
+- D 3 - I - 0x01730C 05:F2FC: CF FA     .word sub_84_FACF_title_pulse_2
 - D 3 - I - 0x01730E 05:F2FE: 2A        .byte $2A   ; 
 - D 3 - I - 0x01730F 05:F2FF: 24        .byte $24   ; 
 - D 3 - I - 0x017310 05:F300: 93        .byte con_se_cb_release_min_length, $FF   ; 
@@ -14095,7 +14095,7 @@ loc_88_EFE3:
 - D 3 - I - 0x01731E 05:F30E: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01731F 05:F30F: 02        .byte $02   ; 
 - D 3 - I - 0x017320 05:F310: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017321 05:F311: CF FA     .word sub_84_FACF
+- D 3 - I - 0x017321 05:F311: CF FA     .word sub_84_FACF_title_pulse_2
 - D 3 - I - 0x017323 05:F313: 31        .byte $31   ; 
 - D 3 - I - 0x017324 05:F314: 18        .byte $18   ; 
 - D 3 - I - 0x017325 05:F315: 93        .byte con_se_cb_release_min_length, $06   ; 
@@ -14103,19 +14103,19 @@ loc_88_EFE3:
 - D 3 - I - 0x017328 05:F318: 0C        .byte $0C   ; 
 - D 3 - I - 0x017329 05:F319: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x01732B 05:F31B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01732C 05:F31C: CF FA     .word sub_84_FACF
+- D 3 - I - 0x01732C 05:F31C: CF FA     .word sub_84_FACF_title_pulse_2
 - D 3 - I - 0x01732E 05:F31E: 2A        .byte $2A   ; 
 - D 3 - I - 0x01732F 05:F31F: 24        .byte $24   ; 
 - D 3 - I - 0x017330 05:F320: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x017332 05:F322: 86        .byte con_se_cb_transpose, $EA   ; 
 - D 3 - I - 0x017334 05:F324: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017335 05:F325: 92        .byte con_se_cb_volume_table, $01   ; 
-- D 3 - I - 0x017337 05:F327: 8A FA     .word off_92_FA8A
+- D 3 - I - 0x017337 05:F327: 8A FA     .word off_92_FA8A_title_volume
 - D 3 - I - 0x017339 05:F329: 86        .byte con_se_cb_transpose, $EF   ; 
 - D 3 - I - 0x01733B 05:F32B: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01733C 05:F32C: 02        .byte $02   ; 
 - D 3 - I - 0x01733D 05:F32D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01733E 05:F32E: CF FA     .word sub_84_FACF
+- D 3 - I - 0x01733E 05:F32E: CF FA     .word sub_84_FACF_title_pulse_2
 - D 3 - I - 0x017340 05:F330: 31        .byte $31   ; 
 - D 3 - I - 0x017341 05:F331: 18        .byte $18   ; 
 - D 3 - I - 0x017342 05:F332: 93        .byte con_se_cb_release_min_length, $06   ; 
@@ -14123,7 +14123,7 @@ loc_88_EFE3:
 - D 3 - I - 0x017345 05:F335: 0C        .byte $0C   ; 
 - D 3 - I - 0x017346 05:F336: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x017348 05:F338: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017349 05:F339: CF FA     .word sub_84_FACF
+- D 3 - I - 0x017349 05:F339: CF FA     .word sub_84_FACF_title_pulse_2
 - D 3 - I - 0x01734B 05:F33B: 2A        .byte $2A   ; 
 - D 3 - I - 0x01734C 05:F33C: 24        .byte $24   ; 
 - D 3 - I - 0x01734D 05:F33D: 93        .byte con_se_cb_release_min_length, $FF   ; 
@@ -14199,9 +14199,9 @@ loc_88_EFE3:
 - D 3 - I - 0x01739D 05:F38D: 02        .byte $02   ; 
 
 - D 3 - I - 0x01739E 05:F38E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01739F 05:F38F: B0 FD     .word sub_84_FDB0
+- D 3 - I - 0x01739F 05:F38F: B0 FD     .word sub_84_FDB0_title_pulse_2
 - D 3 - I - 0x0173A1 05:F391: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173A2 05:F392: B0 FD     .word sub_84_FDB0
+- D 3 - I - 0x0173A2 05:F392: B0 FD     .word sub_84_FDB0_title_pulse_2
 - D 3 - I - 0x0173A4 05:F394: 86        .byte con_se_cb_transpose, $08   ; 
 
 - D 3 - I - 0x0173A6 05:F396: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -14210,14 +14210,14 @@ loc_88_EFE3:
 - D 3 - I - 0x0173A9 05:F399: 01        .byte $01   ; 
 
 - D 3 - I - 0x0173AA 05:F39A: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173AB 05:F39B: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173AB 05:F39B: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173AD 05:F39D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173AE 05:F39E: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173AE 05:F39E: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173B0 05:F3A0: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173B1 05:F3A1: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173B1 05:F3A1: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173B3 05:F3A3: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x0173B5 05:F3A5: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173B6 05:F3A6: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173B6 05:F3A6: BE FD     .word sub_84_FDBE_title_pulses
 
 - D 3 - I - 0x0173B8 05:F3A8: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x0173B9 05:F3A9: 20        .byte $02 * $10 + $00   ; 
@@ -14225,10 +14225,10 @@ loc_88_EFE3:
 - D 3 - I - 0x0173BB 05:F3AB: 02        .byte $02   ; 
 
 - D 3 - I - 0x0173BC 05:F3AC: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173BD 05:F3AD: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173BD 05:F3AD: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173BF 05:F3AF: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x0173C1 05:F3B1: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173C2 05:F3B2: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173C2 05:F3B2: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173C4 05:F3B4: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x0173C5 05:F3B5: 86        .byte con_se_cb_transpose, $07   ; 
 
@@ -14238,9 +14238,9 @@ loc_88_EFE3:
 - D 3 - I - 0x0173CA 05:F3BA: 02        .byte $02   ; 
 
 - D 3 - I - 0x0173CB 05:F3BB: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173CC 05:F3BC: B0 FD     .word sub_84_FDB0
+- D 3 - I - 0x0173CC 05:F3BC: B0 FD     .word sub_84_FDB0_title_pulse_2
 - D 3 - I - 0x0173CE 05:F3BE: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173CF 05:F3BF: B0 FD     .word sub_84_FDB0
+- D 3 - I - 0x0173CF 05:F3BF: B0 FD     .word sub_84_FDB0_title_pulse_2
 - D 3 - I - 0x0173D1 05:F3C1: 86        .byte con_se_cb_transpose, $14   ; 
 
 - D 3 - I - 0x0173D3 05:F3C3: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -14249,14 +14249,14 @@ loc_88_EFE3:
 - D 3 - I - 0x0173D6 05:F3C6: 01        .byte $01   ; 
 
 - D 3 - I - 0x0173D7 05:F3C7: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173D8 05:F3C8: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173D8 05:F3C8: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173DA 05:F3CA: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173DB 05:F3CB: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173DB 05:F3CB: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173DD 05:F3CD: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173DE 05:F3CE: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173DE 05:F3CE: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173E0 05:F3D0: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x0173E2 05:F3D2: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173E3 05:F3D3: BE FD     .word sub_84_FDBE
+- D 3 - I - 0x0173E3 05:F3D3: BE FD     .word sub_84_FDBE_title_pulses
 - D 3 - I - 0x0173E5 05:F3D5: 8B        .byte con_se_cb_envelope_mode, $01   ; 
 
 - D 3 - I - 0x0173E7 05:F3D7: 8A        .byte con_se_cb_adsr_envelope   ; 
@@ -14280,7 +14280,7 @@ _off020_F3E0_05_logo:
 - D 3 - I - 0x0173F3 05:F3E3: 80        .byte $80   ; 
 - D 3 - I - 0x0173F4 05:F3E4: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x0173F5 05:F3E5: 88        .byte con_se_cb_jmp   ; 
-- D 3 - I - 0x0173F6 05:F3E6: EA F3     .word loc_88_F3EA
+- D 3 - I - 0x0173F6 05:F3E6: EA F3     .word loc_88_F3EA_title_triangle
 
 
 
@@ -14288,144 +14288,144 @@ _off020_F3E8_06_title:
 ; con_music_title
 - D 3 - I - 0x0173F8 05:F3E8: 60        .byte $60   ; 
 - D 3 - I - 0x0173F9 05:F3E9: 05        .byte $05   ; 
-loc_88_F3EA:
+loc_88_F3EA_title_triangle:
 - D 3 - I - 0x0173FA 05:F3EA: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0173FB 05:F3EB: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x0173FB 05:F3EB: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x0173FD 05:F3ED: 10        .byte $10   ; 
 - D 3 - I - 0x0173FE 05:F3EE: 29        .byte $29   ; 
 - D 3 - I - 0x0173FF 05:F3EF: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017400 05:F3F0: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017400 05:F3F0: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017402 05:F3F2: 0D        .byte $0D   ; 
 - D 3 - I - 0x017403 05:F3F3: 89        .byte $89   ; 
 - D 3 - I - 0x017404 05:F3F4: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017405 05:F3F5: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017405 05:F3F5: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017407 05:F3F7: 0B        .byte $0B   ; 
 - D 3 - I - 0x017408 05:F3F8: 29        .byte $29   ; 
 - D 3 - I - 0x017409 05:F3F9: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01740A 05:F3FA: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x01740A 05:F3FA: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x01740C 05:F3FC: 0E        .byte $0E   ; 
 - D 3 - I - 0x01740D 05:F3FD: 89        .byte $89   ; 
 - D 3 - I - 0x01740E 05:F3FE: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01740F 05:F3FF: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x01740F 05:F3FF: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017411 05:F401: 0B        .byte $0B   ; 
 - D 3 - I - 0x017412 05:F402: 29        .byte $29   ; 
 - D 3 - I - 0x017413 05:F403: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017414 05:F404: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017414 05:F404: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017416 05:F406: 0D        .byte $0D   ; 
 - D 3 - I - 0x017417 05:F407: 89        .byte $89   ; 
 - D 3 - I - 0x017418 05:F408: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017419 05:F409: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017419 05:F409: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x01741B 05:F40B: 08        .byte $08   ; 
 - D 3 - I - 0x01741C 05:F40C: 29        .byte $29   ; 
 - D 3 - I - 0x01741D 05:F40D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01741E 05:F40E: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x01741E 05:F40E: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017420 05:F410: 0B        .byte $0B   ; 
 - D 3 - I - 0x017421 05:F411: 89        .byte $89   ; 
 - D 3 - I - 0x017422 05:F412: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017423 05:F413: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017423 05:F413: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017425 05:F415: 60        .byte $60   ; 
 - D 3 - I - 0x017426 05:F416: B9        .byte $B9   ; 
 - D 3 - I - 0x017427 05:F417: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x017428 05:F418: 04        .byte $04   ; 
 - D 3 - I - 0x017429 05:F419: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01742A 05:F41A: BB FA     .word sub_84_FABB
+- D 3 - I - 0x01742A 05:F41A: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01742C 05:F41C: 10        .byte $10   ; 
 - D 3 - I - 0x01742D 05:F41D: 0C        .byte $0C   ; 
 - D 3 - I - 0x01742E 05:F41E: 0E        .byte $0E   ; 
 - D 3 - I - 0x01742F 05:F41F: 08        .byte $08   ; 
 - D 3 - I - 0x017430 05:F420: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017431 05:F421: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017431 05:F421: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017433 05:F423: 10        .byte $10   ; 
 - D 3 - I - 0x017434 05:F424: 0E        .byte $0E   ; 
 - D 3 - I - 0x017435 05:F425: 13        .byte $13   ; 
 - D 3 - I - 0x017436 05:F426: 08        .byte $08   ; 
 - D 3 - I - 0x017437 05:F427: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017438 05:F428: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017438 05:F428: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01743A 05:F42A: 15        .byte $15   ; 
 - D 3 - I - 0x01743B 05:F42B: 0C        .byte $0C   ; 
 - D 3 - I - 0x01743C 05:F42C: 10        .byte $10   ; 
 - D 3 - I - 0x01743D 05:F42D: 08        .byte $08   ; 
 - D 3 - I - 0x01743E 05:F42E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01743F 05:F42F: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01743F 05:F42F: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017441 05:F431: 09        .byte $09   ; 
 - D 3 - I - 0x017442 05:F432: 0E        .byte $0E   ; 
 - D 3 - I - 0x017443 05:F433: 0E        .byte $0E   ; 
 - D 3 - I - 0x017444 05:F434: 08        .byte $08   ; 
 - D 3 - I - 0x017445 05:F435: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017446 05:F436: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017446 05:F436: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017448 05:F438: 07        .byte $07   ; 
 - D 3 - I - 0x017449 05:F439: 0C        .byte $0C   ; 
 - D 3 - I - 0x01744A 05:F43A: 0E        .byte $0E   ; 
 - D 3 - I - 0x01744B 05:F43B: 08        .byte $08   ; 
 - D 3 - I - 0x01744C 05:F43C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01744D 05:F43D: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01744D 05:F43D: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01744F 05:F43F: 13        .byte $13   ; 
 - D 3 - I - 0x017450 05:F440: 0E        .byte $0E   ; 
 - D 3 - I - 0x017451 05:F441: 07        .byte $07   ; 
 - D 3 - I - 0x017452 05:F442: 08        .byte $08   ; 
 - D 3 - I - 0x017453 05:F443: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017454 05:F444: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017454 05:F444: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017456 05:F446: 15        .byte $15   ; 
 - D 3 - I - 0x017457 05:F447: 0C        .byte $0C   ; 
 - D 3 - I - 0x017458 05:F448: 10        .byte $10   ; 
 - D 3 - I - 0x017459 05:F449: 08        .byte $08   ; 
 - D 3 - I - 0x01745A 05:F44A: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01745B 05:F44B: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01745B 05:F44B: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01745D 05:F44D: 09        .byte $09   ; 
 - D 3 - I - 0x01745E 05:F44E: 0E        .byte $0E   ; 
 - D 3 - I - 0x01745F 05:F44F: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017460 05:F450: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017460 05:F450: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017462 05:F452: 0E        .byte $0E   ; 
 - D 3 - I - 0x017463 05:F453: 06        .byte $06   ; 
 - D 3 - I - 0x017464 05:F454: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017465 05:F455: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x017466 05:F456: 04        .byte $04   ; 
 - D 3 - I - 0x017467 05:F457: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017468 05:F458: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017468 05:F458: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01746A 05:F45A: 0B        .byte $0B   ; 
 - D 3 - I - 0x01746B 05:F45B: 0C        .byte $0C   ; 
 - D 3 - I - 0x01746C 05:F45C: 09        .byte $09   ; 
 - D 3 - I - 0x01746D 05:F45D: 08        .byte $08   ; 
 - D 3 - I - 0x01746E 05:F45E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01746F 05:F45F: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01746F 05:F45F: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017471 05:F461: 0B        .byte $0B   ; 
 - D 3 - I - 0x017472 05:F462: 0E        .byte $0E   ; 
 - D 3 - I - 0x017473 05:F463: 0D        .byte $0D   ; 
 - D 3 - I - 0x017474 05:F464: 08        .byte $08   ; 
 - D 3 - I - 0x017475 05:F465: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017476 05:F466: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017476 05:F466: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017478 05:F468: 0E        .byte $0E   ; 
 - D 3 - I - 0x017479 05:F469: 04        .byte $04   ; 
 - D 3 - I - 0x01747A 05:F46A: 0D        .byte $0D   ; 
 - D 3 - I - 0x01747B 05:F46B: 08        .byte $08   ; 
 - D 3 - I - 0x01747C 05:F46C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01747D 05:F46D: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01747D 05:F46D: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01747F 05:F46F: 0B        .byte $0B   ; 
 - D 3 - I - 0x017480 05:F470: 08        .byte $08   ; 
 - D 3 - I - 0x017481 05:F471: 60        .byte $60   ; 
 - D 3 - I - 0x017482 05:F472: 06        .byte $06   ; 
 - D 3 - I - 0x017483 05:F473: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017484 05:F474: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017484 05:F474: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017486 05:F476: 09        .byte $09   ; 
 - D 3 - I - 0x017487 05:F477: 08        .byte $08   ; 
 - D 3 - I - 0x017488 05:F478: 60        .byte $60   ; 
 - D 3 - I - 0x017489 05:F479: 06        .byte $06   ; 
 - D 3 - I - 0x01748A 05:F47A: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01748B 05:F47B: BB FA     .word sub_84_FABB
+- D 3 - I - 0x01748B 05:F47B: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01748D 05:F47D: 0B        .byte $0B   ; 
 - D 3 - I - 0x01748E 05:F47E: 14        .byte $14   ; 
 - D 3 - I - 0x01748F 05:F47F: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017490 05:F480: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017490 05:F480: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017492 05:F482: 10        .byte $10   ; 
 - D 3 - I - 0x017493 05:F483: 0E        .byte $0E   ; 
 - D 3 - I - 0x017494 05:F484: 12        .byte $12   ; 
 - D 3 - I - 0x017495 05:F485: 08        .byte $08   ; 
 - D 3 - I - 0x017496 05:F486: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017497 05:F487: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017497 05:F487: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017499 05:F489: 0E        .byte $0E   ; 
 - D 3 - I - 0x01749A 05:F48A: 14        .byte $14   ; 
 - D 3 - I - 0x01749B 05:F48B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01749C 05:F48C: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01749C 05:F48C: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01749E 05:F48E: 0D        .byte $0D   ; 
 - D 3 - I - 0x01749F 05:F48F: 0E        .byte $0E   ; 
 - D 3 - I - 0x0174A0 05:F490: 0E        .byte $0E   ; 
@@ -14434,69 +14434,69 @@ loc_88_F3EA:
 - D 3 - I - 0x0174A3 05:F493: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0174A4 05:F494: 04        .byte $04   ; 
 - D 3 - I - 0x0174A5 05:F495: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174A6 05:F496: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0174A6 05:F496: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0174A8 05:F498: 06        .byte $06   ; 
 - D 3 - I - 0x0174A9 05:F499: 0C        .byte $0C   ; 
 - D 3 - I - 0x0174AA 05:F49A: 12        .byte $12   ; 
 - D 3 - I - 0x0174AB 05:F49B: 08        .byte $08   ; 
 - D 3 - I - 0x0174AC 05:F49C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174AD 05:F49D: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174AD 05:F49D: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174AF 05:F49F: 06        .byte $06   ; 
 - D 3 - I - 0x0174B0 05:F4A0: 0E        .byte $0E   ; 
 - D 3 - I - 0x0174B1 05:F4A1: 10        .byte $10   ; 
 - D 3 - I - 0x0174B2 05:F4A2: 08        .byte $08   ; 
 - D 3 - I - 0x0174B3 05:F4A3: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174B4 05:F4A4: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0174B4 05:F4A4: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0174B6 05:F4A6: 12        .byte $12   ; 
 - D 3 - I - 0x0174B7 05:F4A7: 04        .byte $04   ; 
 - D 3 - I - 0x0174B8 05:F4A8: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174B9 05:F4A9: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174B9 05:F4A9: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174BB 05:F4AB: 10        .byte $10   ; 
 - D 3 - I - 0x0174BC 05:F4AC: 06        .byte $06   ; 
 - D 3 - I - 0x0174BD 05:F4AD: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174BE 05:F4AE: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174BE 05:F4AE: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174C0 05:F4B0: 0D        .byte $0D   ; 
 - D 3 - I - 0x0174C1 05:F4B1: 06        .byte $06   ; 
 - D 3 - I - 0x0174C2 05:F4B2: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174C3 05:F4B3: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0174C3 05:F4B3: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0174C5 05:F4B5: 0B        .byte $0B   ; 
 - D 3 - I - 0x0174C6 05:F4B6: 04        .byte $04   ; 
 - D 3 - I - 0x0174C7 05:F4B7: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174C8 05:F4B8: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174C8 05:F4B8: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174CA 05:F4BA: 09        .byte $09   ; 
 - D 3 - I - 0x0174CB 05:F4BB: 06        .byte $06   ; 
 - D 3 - I - 0x0174CC 05:F4BC: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174CD 05:F4BD: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174CD 05:F4BD: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174CF 05:F4BF: 08        .byte $08   ; 
 - D 3 - I - 0x0174D0 05:F4C0: 06        .byte $06   ; 
 - D 3 - I - 0x0174D1 05:F4C1: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174D2 05:F4C2: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0174D2 05:F4C2: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0174D4 05:F4C4: 06        .byte $06   ; 
 - D 3 - I - 0x0174D5 05:F4C5: 0C        .byte $0C   ; 
 - D 3 - I - 0x0174D6 05:F4C6: 12        .byte $12   ; 
 - D 3 - I - 0x0174D7 05:F4C7: 08        .byte $08   ; 
 - D 3 - I - 0x0174D8 05:F4C8: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174D9 05:F4C9: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174D9 05:F4C9: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174DB 05:F4CB: 06        .byte $06   ; 
 - D 3 - I - 0x0174DC 05:F4CC: 0E        .byte $0E   ; 
 - D 3 - I - 0x0174DD 05:F4CD: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174DE 05:F4CE: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0174DE 05:F4CE: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0174E0 05:F4D0: 10        .byte $10   ; 
 - D 3 - I - 0x0174E1 05:F4D1: 04        .byte $04   ; 
 - D 3 - I - 0x0174E2 05:F4D2: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174E3 05:F4D3: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174E3 05:F4D3: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174E5 05:F4D5: 12        .byte $12   ; 
 - D 3 - I - 0x0174E6 05:F4D6: 09        .byte $09   ; 
 - D 3 - I - 0x0174E7 05:F4D7: 60        .byte $60   ; 
 - D 3 - I - 0x0174E8 05:F4D8: 05        .byte $05   ; 
 - D 3 - I - 0x0174E9 05:F4D9: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174EA 05:F4DA: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174EA 05:F4DA: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174EC 05:F4DC: 12        .byte $12   ; 
 - D 3 - I - 0x0174ED 05:F4DD: 09        .byte $09   ; 
 - D 3 - I - 0x0174EE 05:F4DE: 60        .byte $60   ; 
 - D 3 - I - 0x0174EF 05:F4DF: 05        .byte $05   ; 
 - D 3 - I - 0x0174F0 05:F4E0: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174F1 05:F4E1: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0174F1 05:F4E1: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0174F3 05:F4E3: 12        .byte $12   ; 
 - D 3 - I - 0x0174F4 05:F4E4: 09        .byte $09   ; 
 - D 3 - I - 0x0174F5 05:F4E5: 60        .byte $60   ; 
@@ -14505,7 +14505,7 @@ loc_88_F3EA:
 - D 3 - I - 0x0174F8 05:F4E8: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0174F9 05:F4E9: 04        .byte $04   ; 
 - D 3 - I - 0x0174FA 05:F4EA: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0174FB 05:F4EB: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x0174FB 05:F4EB: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x0174FD 05:F4ED: 0D        .byte $0D   ; 
 - D 3 - I - 0x0174FE 05:F4EE: 09        .byte $09   ; 
 - D 3 - I - 0x0174FF 05:F4EF: 0B        .byte $0B   ; 
@@ -14515,21 +14515,21 @@ loc_88_F3EA:
 - D 3 - I - 0x017503 05:F4F3: 10        .byte $10   ; 
 - D 3 - I - 0x017504 05:F4F4: 08        .byte $08   ; 
 - D 3 - I - 0x017505 05:F4F5: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017506 05:F4F6: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017506 05:F4F6: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017508 05:F4F8: 0E        .byte $0E   ; 
 - D 3 - I - 0x017509 05:F4F9: 06        .byte $06   ; 
 - D 3 - I - 0x01750A 05:F4FA: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01750B 05:F4FB: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01750B 05:F4FB: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01750D 05:F4FD: 0E        .byte $0E   ; 
 - D 3 - I - 0x01750E 05:F4FE: 06        .byte $06   ; 
 - D 3 - I - 0x01750F 05:F4FF: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017510 05:F500: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017510 05:F500: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017512 05:F502: 0E        .byte $0E   ; 
 - D 3 - I - 0x017513 05:F503: 07        .byte $07   ; 
 - D 3 - I - 0x017514 05:F504: 60        .byte $60   ; 
 - D 3 - I - 0x017515 05:F505: 07        .byte $07   ; 
 - D 3 - I - 0x017516 05:F506: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017517 05:F507: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017517 05:F507: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017519 05:F509: 0E        .byte $0E   ; 
 - D 3 - I - 0x01751A 05:F50A: 07        .byte $07   ; 
 - D 3 - I - 0x01751B 05:F50B: 60        .byte $60   ; 
@@ -14538,21 +14538,21 @@ loc_88_F3EA:
 - D 3 - I - 0x01751E 05:F50E: 60        .byte $60   ; 
 - D 3 - I - 0x01751F 05:F50F: 10        .byte $10   ; 
 - D 3 - I - 0x017520 05:F510: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017521 05:F511: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017521 05:F511: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017523 05:F513: 0E        .byte $0E   ; 
 - D 3 - I - 0x017524 05:F514: 06        .byte $06   ; 
 - D 3 - I - 0x017525 05:F515: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017526 05:F516: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017526 05:F516: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017528 05:F518: 0E        .byte $0E   ; 
 - D 3 - I - 0x017529 05:F519: 06        .byte $06   ; 
 - D 3 - I - 0x01752A 05:F51A: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01752B 05:F51B: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01752B 05:F51B: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01752D 05:F51D: 0E        .byte $0E   ; 
 - D 3 - I - 0x01752E 05:F51E: 07        .byte $07   ; 
 - D 3 - I - 0x01752F 05:F51F: 60        .byte $60   ; 
 - D 3 - I - 0x017530 05:F520: 07        .byte $07   ; 
 - D 3 - I - 0x017531 05:F521: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017532 05:F522: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017532 05:F522: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017534 05:F524: 60        .byte $60   ; 
 - D 3 - I - 0x017535 05:F525: 89        .byte $89   ; 
 - D 3 - I - 0x017536 05:F526: 60        .byte $60   ; 
@@ -14564,98 +14564,98 @@ loc_88_F3EA:
 - D 3 - I - 0x01753C 05:F52C: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01753D 05:F52D: 02        .byte $02   ; 
 - D 3 - I - 0x01753E 05:F52E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01753F 05:F52F: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x01753F 05:F52F: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017541 05:F531: 10        .byte $10   ; 
 - D 3 - I - 0x017542 05:F532: 7D        .byte $7D   ; 
 - D 3 - I - 0x017543 05:F533: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017544 05:F534: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017544 05:F534: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017546 05:F536: 0E        .byte $0E   ; 
 - D 3 - I - 0x017547 05:F537: 04        .byte $04   ; 
 - D 3 - I - 0x017548 05:F538: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017549 05:F539: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017549 05:F539: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01754B 05:F53B: 0E        .byte $0E   ; 
 - D 3 - I - 0x01754C 05:F53C: 04        .byte $04   ; 
 - D 3 - I - 0x01754D 05:F53D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01754E 05:F53E: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x01754E 05:F53E: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017550 05:F540: 10        .byte $10   ; 
 - D 3 - I - 0x017551 05:F541: 65        .byte $65   ; 
 - D 3 - I - 0x017552 05:F542: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017553 05:F543: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017553 05:F543: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017555 05:F545: 0D        .byte $0D   ; 
 - D 3 - I - 0x017556 05:F546: 02        .byte $02   ; 
 - D 3 - I - 0x017557 05:F547: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017558 05:F548: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017558 05:F548: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01755A 05:F54A: 0D        .byte $0D   ; 
 - D 3 - I - 0x01755B 05:F54B: 02        .byte $02   ; 
 - D 3 - I - 0x01755C 05:F54C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01755D 05:F54D: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01755D 05:F54D: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01755F 05:F54F: 0E        .byte $0E   ; 
 - D 3 - I - 0x017560 05:F550: 06        .byte $06   ; 
 - D 3 - I - 0x017561 05:F551: 60        .byte $60   ; 
 - D 3 - I - 0x017562 05:F552: 10        .byte $10   ; 
 - D 3 - I - 0x017563 05:F553: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017564 05:F554: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017565 05:F555: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017565 05:F555: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017567 05:F557: 08        .byte $08   ; 
 - D 3 - I - 0x017568 05:F558: 7D        .byte $7D   ; 
 - D 3 - I - 0x017569 05:F559: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01756A 05:F55A: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01756A 05:F55A: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01756C 05:F55C: 08        .byte $08   ; 
 - D 3 - I - 0x01756D 05:F55D: 04        .byte $04   ; 
 - D 3 - I - 0x01756E 05:F55E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01756F 05:F55F: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01756F 05:F55F: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017571 05:F561: 08        .byte $08   ; 
 - D 3 - I - 0x017572 05:F562: 04        .byte $04   ; 
 - D 3 - I - 0x017573 05:F563: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017574 05:F564: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017574 05:F564: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017576 05:F566: 0F        .byte $0F   ; 
 - D 3 - I - 0x017577 05:F567: 65        .byte $65   ; 
 - D 3 - I - 0x017578 05:F568: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017579 05:F569: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017579 05:F569: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01757B 05:F56B: 0F        .byte $0F   ; 
 - D 3 - I - 0x01757C 05:F56C: 02        .byte $02   ; 
 - D 3 - I - 0x01757D 05:F56D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01757E 05:F56E: BB FA     .word sub_84_FABB
+- D 3 - I - 0x01757E 05:F56E: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017580 05:F570: 0F        .byte $0F   ; 
 - D 3 - I - 0x017581 05:F571: 02        .byte $02   ; 
 - D 3 - I - 0x017582 05:F572: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017583 05:F573: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017583 05:F573: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017585 05:F575: 0F        .byte $0F   ; 
 - D 3 - I - 0x017586 05:F576: 16        .byte $16   ; 
 - D 3 - I - 0x017587 05:F577: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017588 05:F578: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017588 05:F578: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x01758A 05:F57A: 10        .byte $10   ; 
 - D 3 - I - 0x01758B 05:F57B: 7D        .byte $7D   ; 
 - D 3 - I - 0x01758C 05:F57C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01758D 05:F57D: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01758D 05:F57D: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01758F 05:F57F: 10        .byte $10   ; 
 - D 3 - I - 0x017590 05:F580: 04        .byte $04   ; 
 - D 3 - I - 0x017591 05:F581: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017592 05:F582: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017592 05:F582: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017594 05:F584: 10        .byte $10   ; 
 - D 3 - I - 0x017595 05:F585: 04        .byte $04   ; 
 - D 3 - I - 0x017596 05:F586: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017597 05:F587: AC FA     .word sub_84_FAAC
+- D 3 - I - 0x017597 05:F587: AC FA     .word sub_84_FAAC_title_triangle
 - D 3 - I - 0x017599 05:F589: 0E        .byte $0E   ; 
 - D 3 - I - 0x01759A 05:F58A: 65        .byte $65   ; 
 - D 3 - I - 0x01759B 05:F58B: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01759C 05:F58C: BB FA     .word sub_84_FABB
+- D 3 - I - 0x01759C 05:F58C: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01759E 05:F58E: 0E        .byte $0E   ; 
 - D 3 - I - 0x01759F 05:F58F: 02        .byte $02   ; 
 - D 3 - I - 0x0175A0 05:F590: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175A1 05:F591: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0175A1 05:F591: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0175A3 05:F593: 0E        .byte $0E   ; 
 - D 3 - I - 0x0175A4 05:F594: 02        .byte $02   ; 
 - D 3 - I - 0x0175A5 05:F595: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175A6 05:F596: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0175A6 05:F596: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0175A8 05:F598: 0E        .byte $0E   ; 
 - D 3 - I - 0x0175A9 05:F599: 16        .byte $16   ; 
 - D 3 - I - 0x0175AA 05:F59A: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0175AB 05:F59B: 02        .byte $02   ; 
 - D 3 - I - 0x0175AC 05:F59C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175AD 05:F59D: 1F FB     .word sub_84_FB1F
+- D 3 - I - 0x0175AD 05:F59D: 1F FB     .word sub_84_FB1F_title_triangle
 - D 3 - I - 0x0175AF 05:F59F: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175B0 05:F5A0: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0175B0 05:F5A0: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0175B2 05:F5A2: 0B        .byte $0B   ; 
 - D 3 - I - 0x0175B3 05:F5A3: 0A        .byte $0A   ; 
 - D 3 - I - 0x0175B4 05:F5A4: 0B        .byte $0B   ; 
@@ -14666,9 +14666,9 @@ loc_88_F3EA:
 - D 3 - I - 0x0175B9 05:F5A9: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0175BA 05:F5AA: 02        .byte $02   ; 
 - D 3 - I - 0x0175BB 05:F5AB: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175BC 05:F5AC: 1F FB     .word sub_84_FB1F
+- D 3 - I - 0x0175BC 05:F5AC: 1F FB     .word sub_84_FB1F_title_triangle
 - D 3 - I - 0x0175BE 05:F5AE: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175BF 05:F5AF: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0175BF 05:F5AF: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0175C1 05:F5B1: 10        .byte $10   ; 
 - D 3 - I - 0x0175C2 05:F5B2: 0A        .byte $0A   ; 
 - D 3 - I - 0x0175C3 05:F5B3: 10        .byte $10   ; 
@@ -14679,13 +14679,13 @@ loc_88_F3EA:
 - D 3 - I - 0x0175C8 05:F5B8: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x0175C9 05:F5B9: 04        .byte $04   ; 
 - D 3 - I - 0x0175CA 05:F5BA: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175CB 05:F5BB: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0175CB 05:F5BB: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0175CD 05:F5BD: 0B        .byte $0B   ; 
 - D 3 - I - 0x0175CE 05:F5BE: 14        .byte $14   ; 
 - D 3 - I - 0x0175CF 05:F5BF: 12        .byte $12   ; 
 - D 3 - I - 0x0175D0 05:F5C0: 0C        .byte $0C   ; 
 - D 3 - I - 0x0175D1 05:F5C1: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175D2 05:F5C2: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0175D2 05:F5C2: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0175D4 05:F5C4: 0B        .byte $0B   ; 
 - D 3 - I - 0x0175D5 05:F5C5: 0A        .byte $0A   ; 
 - D 3 - I - 0x0175D6 05:F5C6: 12        .byte $12   ; 
@@ -14693,41 +14693,41 @@ loc_88_F3EA:
 - D 3 - I - 0x0175D8 05:F5C8: 17        .byte $17   ; 
 - D 3 - I - 0x0175D9 05:F5C9: 0C        .byte $0C   ; 
 - D 3 - I - 0x0175DA 05:F5CA: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175DB 05:F5CB: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0175DB 05:F5CB: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0175DD 05:F5CD: 15        .byte $15   ; 
 - D 3 - I - 0x0175DE 05:F5CE: 14        .byte $14   ; 
 - D 3 - I - 0x0175DF 05:F5CF: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175E0 05:F5D0: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0175E0 05:F5D0: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0175E2 05:F5D2: 14        .byte $14   ; 
 - D 3 - I - 0x0175E3 05:F5D3: 14        .byte $14   ; 
 - D 3 - I - 0x0175E4 05:F5D4: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175E5 05:F5D5: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0175E5 05:F5D5: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0175E7 05:F5D7: 12        .byte $12   ; 
 - D 3 - I - 0x0175E8 05:F5D8: 14        .byte $14   ; 
 - D 3 - I - 0x0175E9 05:F5D9: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175EA 05:F5DA: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0175EA 05:F5DA: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0175EC 05:F5DC: 0B        .byte $0B   ; 
 - D 3 - I - 0x0175ED 05:F5DD: 14        .byte $14   ; 
 - D 3 - I - 0x0175EE 05:F5DE: 12        .byte $12   ; 
 - D 3 - I - 0x0175EF 05:F5DF: 0C        .byte $0C   ; 
 - D 3 - I - 0x0175F0 05:F5E0: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175F1 05:F5E1: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x0175F1 05:F5E1: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x0175F3 05:F5E3: 17        .byte $17   ; 
 - D 3 - I - 0x0175F4 05:F5E4: 0A        .byte $0A   ; 
 - D 3 - I - 0x0175F5 05:F5E5: 12        .byte $12   ; 
 - D 3 - I - 0x0175F6 05:F5E6: 0C        .byte $0C   ; 
 - D 3 - I - 0x0175F7 05:F5E7: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175F8 05:F5E8: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0175F8 05:F5E8: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0175FA 05:F5EA: 09        .byte $09   ; 
 - D 3 - I - 0x0175FB 05:F5EB: 08        .byte $08   ; 
 - D 3 - I - 0x0175FC 05:F5EC: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0175FD 05:F5ED: BB FA     .word sub_84_FABB
+- D 3 - I - 0x0175FD 05:F5ED: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x0175FF 05:F5EF: 0B        .byte $0B   ; 
 - D 3 - I - 0x017600 05:F5F0: 14        .byte $14   ; 
 - D 3 - I - 0x017601 05:F5F1: 17        .byte $17   ; 
 - D 3 - I - 0x017602 05:F5F2: 0C        .byte $0C   ; 
 - D 3 - I - 0x017603 05:F5F3: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017604 05:F5F4: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017604 05:F5F4: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017606 05:F5F6: 09        .byte $09   ; 
 - D 3 - I - 0x017607 05:F5F7: 0A        .byte $0A   ; 
 - D 3 - I - 0x017608 05:F5F8: 10        .byte $10   ; 
@@ -14739,99 +14739,99 @@ loc_88_F3EA:
 - D 3 - I - 0x01760F 05:F5FF: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x017610 05:F600: 04        .byte $04   ; 
 - D 3 - I - 0x017611 05:F601: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017612 05:F602: EA FA     .word sub_84_FAEA
+- D 3 - I - 0x017612 05:F602: EA FA     .word sub_84_FAEA_title_triangle
 - D 3 - I - 0x017614 05:F604: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017615 05:F605: 86        .byte con_se_cb_transpose, $07   ; 
 - D 3 - I - 0x017617 05:F607: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x017618 05:F608: 04        .byte $04   ; 
 - D 3 - I - 0x017619 05:F609: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01761A 05:F60A: EA FA     .word sub_84_FAEA
+- D 3 - I - 0x01761A 05:F60A: EA FA     .word sub_84_FAEA_title_triangle
 - D 3 - I - 0x01761C 05:F60C: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x01761D 05:F60D: 86        .byte con_se_cb_transpose, $00   ; 
 - D 3 - I - 0x01761F 05:F60F: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x017620 05:F610: 04        .byte $04   ; 
 - D 3 - I - 0x017621 05:F611: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017622 05:F612: EA FA     .word sub_84_FAEA
+- D 3 - I - 0x017622 05:F612: EA FA     .word sub_84_FAEA_title_triangle
 - D 3 - I - 0x017624 05:F614: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017625 05:F615: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x017626 05:F616: 03        .byte $03   ; 
 - D 3 - I - 0x017627 05:F617: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017628 05:F618: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017628 05:F618: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01762A 05:F61A: 12        .byte $12   ; 
 - D 3 - I - 0x01762B 05:F61B: 08        .byte $08   ; 
 - D 3 - I - 0x01762C 05:F61C: 06        .byte $06   ; 
 - D 3 - I - 0x01762D 05:F61D: 0C        .byte $0C   ; 
 - D 3 - I - 0x01762E 05:F61E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01762F 05:F61F: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01762F 05:F61F: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017631 05:F621: 10        .byte $10   ; 
 - D 3 - I - 0x017632 05:F622: 0A        .byte $0A   ; 
 - D 3 - I - 0x017633 05:F623: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017634 05:F624: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017634 05:F624: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017636 05:F626: 12        .byte $12   ; 
 - D 3 - I - 0x017637 05:F627: 08        .byte $08   ; 
 - D 3 - I - 0x017638 05:F628: 06        .byte $06   ; 
 - D 3 - I - 0x017639 05:F629: 0C        .byte $0C   ; 
 - D 3 - I - 0x01763A 05:F62A: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01763B 05:F62B: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01763B 05:F62B: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01763D 05:F62D: 12        .byte $12   ; 
 - D 3 - I - 0x01763E 05:F62E: 0A        .byte $0A   ; 
 - D 3 - I - 0x01763F 05:F62F: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017640 05:F630: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017640 05:F630: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017642 05:F632: 10        .byte $10   ; 
 - D 3 - I - 0x017643 05:F633: 0A        .byte $0A   ; 
 - D 3 - I - 0x017644 05:F634: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017645 05:F635: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017645 05:F635: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017647 05:F637: 10        .byte $10   ; 
 - D 3 - I - 0x017648 05:F638: 0A        .byte $0A   ; 
 - D 3 - I - 0x017649 05:F639: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01764A 05:F63A: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01764A 05:F63A: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01764C 05:F63C: 10        .byte $10   ; 
 - D 3 - I - 0x01764D 05:F63D: 0A        .byte $0A   ; 
 - D 3 - I - 0x01764E 05:F63E: 60        .byte $60   ; 
 - D 3 - I - 0x01764F 05:F63F: 0C        .byte $0C   ; 
 - D 3 - I - 0x017650 05:F640: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017651 05:F641: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017651 05:F641: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017653 05:F643: 0D        .byte $0D   ; 
 - D 3 - I - 0x017654 05:F644: 0A        .byte $0A   ; 
 - D 3 - I - 0x017655 05:F645: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017656 05:F646: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017656 05:F646: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017658 05:F648: 10        .byte $10   ; 
 - D 3 - I - 0x017659 05:F649: 04        .byte $04   ; 
 - D 3 - I - 0x01765A 05:F64A: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01765B 05:F64B: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01765B 05:F64B: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01765D 05:F64D: 10        .byte $10   ; 
 - D 3 - I - 0x01765E 05:F64E: 04        .byte $04   ; 
 - D 3 - I - 0x01765F 05:F64F: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017660 05:F650: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017661 05:F651: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017661 05:F651: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017663 05:F653: 12        .byte $12   ; 
 - D 3 - I - 0x017664 05:F654: 08        .byte $08   ; 
 - D 3 - I - 0x017665 05:F655: 06        .byte $06   ; 
 - D 3 - I - 0x017666 05:F656: 0C        .byte $0C   ; 
 - D 3 - I - 0x017667 05:F657: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017668 05:F658: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017668 05:F658: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01766A 05:F65A: 10        .byte $10   ; 
 - D 3 - I - 0x01766B 05:F65B: 0A        .byte $0A   ; 
 - D 3 - I - 0x01766C 05:F65C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01766D 05:F65D: BB FA     .word sub_84_FABB
+- D 3 - I - 0x01766D 05:F65D: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x01766F 05:F65F: 12        .byte $12   ; 
 - D 3 - I - 0x017670 05:F660: 08        .byte $08   ; 
 - D 3 - I - 0x017671 05:F661: 06        .byte $06   ; 
 - D 3 - I - 0x017672 05:F662: 0C        .byte $0C   ; 
 - D 3 - I - 0x017673 05:F663: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017674 05:F664: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017674 05:F664: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017676 05:F666: 12        .byte $12   ; 
 - D 3 - I - 0x017677 05:F667: 0A        .byte $0A   ; 
 - D 3 - I - 0x017678 05:F668: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017679 05:F669: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017679 05:F669: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x01767B 05:F66B: 10        .byte $10   ; 
 - D 3 - I - 0x01767C 05:F66C: 0A        .byte $0A   ; 
 - D 3 - I - 0x01767D 05:F66D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01767E 05:F66E: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x01767E 05:F66E: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017680 05:F670: 10        .byte $10   ; 
 - D 3 - I - 0x017681 05:F671: 0A        .byte $0A   ; 
 - D 3 - I - 0x017682 05:F672: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017683 05:F673: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017683 05:F673: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017685 05:F675: 10        .byte $10   ; 
 - D 3 - I - 0x017686 05:F676: 0A        .byte $0A   ; 
 - D 3 - I - 0x017687 05:F677: 8F        .byte con_se_cb_vibrato, $00, $00, $00, $00   ; 
@@ -15308,14 +15308,14 @@ _off021_F68F_06_title:
 - D 3 - I - 0x01780E 05:F7FE: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01780F 05:F7FF: 03        .byte $03   ; 
 - D 3 - I - 0x017810 05:F800: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017811 05:F801: B9 FC     .word sub_84_FCB9
+- D 3 - I - 0x017811 05:F801: B9 FC     .word sub_84_FCB9_title_noise
 - D 3 - I - 0x017813 05:F803: 07        .byte $07   ; 
 - D 3 - I - 0x017814 05:F804: 01        .byte $01   ; 
 - D 3 - I - 0x017815 05:F805: 05        .byte $05   ; 
 - D 3 - I - 0x017816 05:F806: 0F        .byte $0F   ; 
 - D 3 - I - 0x017817 05:F807: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x017818 05:F808: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017819 05:F809: B9 FC     .word sub_84_FCB9
+- D 3 - I - 0x017819 05:F809: B9 FC     .word sub_84_FCB9_title_noise
 - D 3 - I - 0x01781B 05:F80B: 07        .byte $07   ; 
 - D 3 - I - 0x01781C 05:F80C: 01        .byte $01   ; 
 - D 3 - I - 0x01781D 05:F80D: 05        .byte $05   ; 
@@ -15458,12 +15458,12 @@ _off021_F68F_06_title:
 - D 3 - I - 0x01789A 05:F88A: 80        .byte con_se_cb_repeat_start   ; 
 - D 3 - I - 0x01789B 05:F88B: 03        .byte $03   ; 
 - D 3 - I - 0x01789C 05:F88C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x01789D 05:F88D: AA FB     .word sub_84_FBAA
+- D 3 - I - 0x01789D 05:F88D: AA FB     .word sub_84_FBAA_title_noise
 - D 3 - I - 0x01789F 05:F88F: 05        .byte $05   ; 
 - D 3 - I - 0x0178A0 05:F890: 13        .byte $13   ; 
 - D 3 - I - 0x0178A1 05:F891: 81        .byte con_se_cb_repeat_end   ; 
 - D 3 - I - 0x0178A2 05:F892: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x0178A3 05:F893: AA FB     .word sub_84_FBAA
+- D 3 - I - 0x0178A3 05:F893: AA FB     .word sub_84_FBAA_title_noise
 - D 3 - I - 0x0178A5 05:F895: 05        .byte $05   ; 
 - D 3 - I - 0x0178A6 05:F896: 16        .byte $16   ; 
 - D 3 - I - 0x0178A7 05:F897: 80        .byte con_se_cb_repeat_start   ; 
@@ -16022,7 +16022,7 @@ _off021_F68F_06_title:
 
 
 
-off_92_FA63:
+off_92_FA63_title_volume:
 - D 3 - I - 0x017A73 05:FA63: 02        .byte $02   ; 
 - D 3 - I - 0x017A74 05:FA64: 04        .byte $04   ; 
 - D 3 - I - 0x017A75 05:FA65: FF        .byte $FF   ; 
@@ -16033,7 +16033,7 @@ off_92_FA63:
 
 
 
-off_92_FA6A:
+off_92_FA6A_title_volume:
 - D 3 - I - 0x017A7A 05:FA6A: 01        .byte $01   ; 
 - D 3 - I - 0x017A7B 05:FA6B: 02        .byte $02   ; 
 - D 3 - I - 0x017A7C 05:FA6C: FF        .byte $FF   ; 
@@ -16044,7 +16044,7 @@ off_92_FA6A:
 
 
 
-off_92_FA71:
+off_92_FA71_title_volume:
 - D 3 - I - 0x017A81 05:FA71: 03        .byte $03   ; 
 - D 3 - I - 0x017A82 05:FA72: FF        .byte $FF   ; 
 - D 3 - I - 0x017A83 05:FA73: 01        .byte $01   ; 
@@ -16053,7 +16053,7 @@ off_92_FA71:
 
 
 
-off_92_FA76:
+off_92_FA76_title_volume:
 - D 3 - I - 0x017A86 05:FA76: 02        .byte $02   ; 
 - D 3 - I - 0x017A87 05:FA77: 02        .byte $02   ; 
 - D 3 - I - 0x017A88 05:FA78: 03        .byte $03   ; 
@@ -16070,7 +16070,7 @@ off_92_FA76:
 
 
 
-off_92_FA83:
+off_92_FA83_title_volume:
 - D 3 - I - 0x017A93 05:FA83: 03        .byte $03   ; 
 - D 3 - I - 0x017A94 05:FA84: 06        .byte $06   ; 
 - D 3 - I - 0x017A95 05:FA85: FF        .byte $FF   ; 
@@ -16081,7 +16081,7 @@ off_92_FA83:
 
 
 
-off_92_FA8A:
+off_92_FA8A_title_volume:
 - D 3 - I - 0x017A9A 05:FA8A: 01        .byte $01   ; 
 - D 3 - I - 0x017A9B 05:FA8B: 03        .byte $03   ; 
 - D 3 - I - 0x017A9C 05:FA8C: FF        .byte $FF   ; 
@@ -16091,7 +16091,7 @@ off_92_FA8A:
 
 
 
-off_92_FA90:
+off_92_FA90_title_volume:
 - D 3 - I - 0x017AA0 05:FA90: 02        .byte $02   ; 
 - D 3 - I - 0x017AA1 05:FA91: 01        .byte $01   ; 
 - D 3 - I - 0x017AA2 05:FA92: 04        .byte $04   ; 
@@ -16108,7 +16108,7 @@ off_92_FA90:
 
 
 
-off_92_FA9D:
+off_92_FA9D_title_volume:
 - D 3 - I - 0x017AAD 05:FA9D: 01        .byte $01   ; 
 - D 3 - I - 0x017AAE 05:FA9E: 02        .byte $02   ; 
 - D 3 - I - 0x017AAF 05:FA9F: 03        .byte $03   ; 
@@ -16127,7 +16127,7 @@ off_92_FA9D:
 
 
 
-sub_84_FAAC:
+sub_84_FAAC_title_triangle:
 - D 3 - I - 0x017ABC 05:FAAC: 19        .byte $19   ; 
 - D 3 - I - 0x017ABD 05:FAAD: 01        .byte $01   ; 
 - D 3 - I - 0x017ABE 05:FAAE: 13        .byte $13   ; 
@@ -16146,7 +16146,7 @@ sub_84_FAAC:
 
 
 
-sub_84_FABB:
+sub_84_FABB_title_triangle:
 - D 3 - I - 0x017ACB 05:FABB: 90        .byte con_se_cb_skip_transpose   ; 
 - D 3 - I - 0x017ACC 05:FABC: 18        .byte $18   ; 
 - D 3 - I - 0x017ACD 05:FABD: 01        .byte $01   ; 
@@ -16163,7 +16163,7 @@ sub_84_FABB:
 
 
 
-sub_84_FAC8:
+sub_84_FAC8_title_triangle:
 - D 3 - I - 0x017AD8 05:FAC8: 90        .byte con_se_cb_skip_transpose   ; 
 - D 3 - I - 0x017AD9 05:FAC9: 1F        .byte $1F   ; 
 - D 3 - I - 0x017ADA 05:FACA: 01        .byte $01   ; 
@@ -16174,7 +16174,7 @@ sub_84_FAC8:
 
 
 
-sub_84_FACF:
+sub_84_FACF_title_pulse_2:
 - D 3 - I - 0x017ADF 05:FACF: 2F        .byte $2F   ; 
 - D 3 - I - 0x017AE0 05:FAD0: 18        .byte $18   ; 
 - D 3 - I - 0x017AE1 05:FAD1: 93        .byte con_se_cb_release_min_length, $06   ; 
@@ -16199,9 +16199,9 @@ sub_84_FACF:
 
 
 
-sub_84_FAEA:
+sub_84_FAEA_title_triangle:
 - D 3 - I - 0x017AFA 05:FAEA: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017AFB 05:FAEB: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017AFB 05:FAEB: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017AFD 05:FAED: 0B        .byte $0B   ; 
 - D 3 - I - 0x017AFE 05:FAEE: 08        .byte $08   ; 
 - D 3 - I - 0x017AFF 05:FAEF: 12        .byte $12   ; 
@@ -16209,17 +16209,17 @@ sub_84_FAEA:
 - D 3 - I - 0x017B01 05:FAF1: 09        .byte $09   ; 
 - D 3 - I - 0x017B02 05:FAF2: 0C        .byte $0C   ; 
 - D 3 - I - 0x017B03 05:FAF3: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B04 05:FAF4: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017B04 05:FAF4: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017B06 05:FAF6: 0B        .byte $0B   ; 
 - D 3 - I - 0x017B07 05:FAF7: 0A        .byte $0A   ; 
 - D 3 - I - 0x017B08 05:FAF8: 12        .byte $12   ; 
 - D 3 - I - 0x017B09 05:FAF9: 0C        .byte $0C   ; 
 - D 3 - I - 0x017B0A 05:FAFA: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B0B 05:FAFB: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B0B 05:FAFB: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B0D 05:FAFD: 09        .byte $09   ; 
 - D 3 - I - 0x017B0E 05:FAFE: 08        .byte $08   ; 
 - D 3 - I - 0x017B0F 05:FAFF: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B10 05:FB00: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B10 05:FB00: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B12 05:FB02: 0B        .byte $0B   ; 
 - D 3 - I - 0x017B13 05:FB03: 08        .byte $08   ; 
 - D 3 - I - 0x017B14 05:FB04: 0D        .byte $0D   ; 
@@ -16227,36 +16227,36 @@ sub_84_FAEA:
 - D 3 - I - 0x017B16 05:FB06: 0E        .byte $0E   ; 
 - D 3 - I - 0x017B17 05:FB07: 0C        .byte $0C   ; 
 - D 3 - I - 0x017B18 05:FB08: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B19 05:FB09: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017B19 05:FB09: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017B1B 05:FB0B: 0D        .byte $0D   ; 
 - D 3 - I - 0x017B1C 05:FB0C: 0A        .byte $0A   ; 
 - D 3 - I - 0x017B1D 05:FB0D: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B1E 05:FB0E: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017B1E 05:FB0E: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017B20 05:FB10: 0B        .byte $0B   ; 
 - D 3 - I - 0x017B21 05:FB11: 04        .byte $04   ; 
 - D 3 - I - 0x017B22 05:FB12: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B23 05:FB13: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017B23 05:FB13: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017B25 05:FB15: 0B        .byte $0B   ; 
 - D 3 - I - 0x017B26 05:FB16: 04        .byte $04   ; 
 - D 3 - I - 0x017B27 05:FB17: 09        .byte $09   ; 
 - D 3 - I - 0x017B28 05:FB18: 06        .byte $06   ; 
 - D 3 - I - 0x017B29 05:FB19: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B2A 05:FB1A: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017B2A 05:FB1A: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017B2C 05:FB1C: 09        .byte $09   ; 
 - D 3 - I - 0x017B2D 05:FB1D: 04        .byte $04   ; 
 - D 3 - I - 0x017B2E 05:FB1E: 85        .byte con_se_cb_rts   ; 
 
 
 
-sub_84_FB1F:
+sub_84_FB1F_title_triangle:
 - D 3 - I - 0x017B2F 05:FB1F: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B30 05:FB20: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B30 05:FB20: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B32 05:FB22: 12        .byte $12   ; 
 - D 3 - I - 0x017B33 05:FB23: 14        .byte $14   ; 
 - D 3 - I - 0x017B34 05:FB24: 0D        .byte $0D   ; 
 - D 3 - I - 0x017B35 05:FB25: 0C        .byte $0C   ; 
 - D 3 - I - 0x017B36 05:FB26: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B37 05:FB27: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017B37 05:FB27: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017B39 05:FB29: 12        .byte $12   ; 
 - D 3 - I - 0x017B3A 05:FB2A: 0A        .byte $0A   ; 
 - D 3 - I - 0x017B3B 05:FB2B: 0D        .byte $0D   ; 
@@ -16264,35 +16264,35 @@ sub_84_FB1F:
 - D 3 - I - 0x017B3D 05:FB2D: 0F        .byte $0F   ; 
 - D 3 - I - 0x017B3E 05:FB2E: 0C        .byte $0C   ; 
 - D 3 - I - 0x017B3F 05:FB2F: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B40 05:FB30: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B40 05:FB30: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B42 05:FB32: 0D        .byte $0D   ; 
 - D 3 - I - 0x017B43 05:FB33: 14        .byte $14   ; 
 - D 3 - I - 0x017B44 05:FB34: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B45 05:FB35: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B45 05:FB35: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B47 05:FB37: 0B        .byte $0B   ; 
 - D 3 - I - 0x017B48 05:FB38: 14        .byte $14   ; 
 - D 3 - I - 0x017B49 05:FB39: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B4A 05:FB3A: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B4A 05:FB3A: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B4C 05:FB3C: 12        .byte $12   ; 
 - D 3 - I - 0x017B4D 05:FB3D: 14        .byte $14   ; 
 - D 3 - I - 0x017B4E 05:FB3E: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B4F 05:FB3F: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B4F 05:FB3F: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B51 05:FB41: 12        .byte $12   ; 
 - D 3 - I - 0x017B52 05:FB42: 14        .byte $14   ; 
 - D 3 - I - 0x017B53 05:FB43: 0D        .byte $0D   ; 
 - D 3 - I - 0x017B54 05:FB44: 0C        .byte $0C   ; 
 - D 3 - I - 0x017B55 05:FB45: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B56 05:FB46: C8 FA     .word sub_84_FAC8
+- D 3 - I - 0x017B56 05:FB46: C8 FA     .word sub_84_FAC8_title_triangle
 - D 3 - I - 0x017B58 05:FB48: 12        .byte $12   ; 
 - D 3 - I - 0x017B59 05:FB49: 0A        .byte $0A   ; 
 - D 3 - I - 0x017B5A 05:FB4A: 12        .byte $12   ; 
 - D 3 - I - 0x017B5B 05:FB4B: 0C        .byte $0C   ; 
 - D 3 - I - 0x017B5C 05:FB4C: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B5D 05:FB4D: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B5D 05:FB4D: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B5F 05:FB4F: 0D        .byte $0D   ; 
 - D 3 - I - 0x017B60 05:FB50: 08        .byte $08   ; 
 - D 3 - I - 0x017B61 05:FB51: 84        .byte con_se_cb_jsr   ; 
-- D 3 - I - 0x017B62 05:FB52: BB FA     .word sub_84_FABB
+- D 3 - I - 0x017B62 05:FB52: BB FA     .word sub_84_FABB_title_triangle
 - D 3 - I - 0x017B64 05:FB54: 12        .byte $12   ; 
 - D 3 - I - 0x017B65 05:FB55: 14        .byte $14   ; 
 - D 3 - I - 0x017B66 05:FB56: 0D        .byte $0D   ; 
@@ -16301,7 +16301,7 @@ sub_84_FB1F:
 
 
 
-sub_84_FB59:
+sub_84_FB59_title_pulse_1:
 - D 3 - I - 0x017B69 05:FB59: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x017B6A 05:FB5A: 40        .byte $04 * $10 + $00   ; 
 - D 3 - I - 0x017B6B 05:FB5B: 00        .byte $00 * $10 + $00   ; 
@@ -16329,7 +16329,7 @@ sub_84_FB59:
 
 
 
-sub_84_FB72:
+sub_84_FB72_title_pulse_1:
 - D 3 - I - 0x017B82 05:FB72: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x017B83 05:FB73: 30        .byte $03 * $10 + $00   ; 
 - D 3 - I - 0x017B84 05:FB74: 00        .byte $00 * $10 + $00   ; 
@@ -16357,7 +16357,7 @@ sub_84_FB72:
 
 
 
-sub_84_FB8B:
+sub_84_FB8B_title_pulse_2:
 - D 3 - I - 0x017B9B 05:FB8B: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x017B9C 05:FB8C: 40        .byte $04 * $10 + $00   ; 
 - D 3 - I - 0x017B9D 05:FB8D: 00        .byte $00 * $10 + $00   ; 
@@ -16389,7 +16389,7 @@ sub_84_FB8B:
 
 
 
-sub_84_FBAA:
+sub_84_FBAA_title_noise:
 - D 3 - I - 0x017BBA 05:FBAA: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x017BBB 05:FBAB: 10        .byte $01 * $10 + $00   ; 
 - D 3 - I - 0x017BBC 05:FBAC: 00        .byte $00 * $10 + $00   ; 
@@ -16521,7 +16521,7 @@ sub_84_FBAA:
 
 
 
-sub_84_FC17:
+sub_84_FC17_title_pulses:
 - D 3 - I - 0x017C27 05:FC17: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x017C29 05:FC19: 33        .byte $33   ; 
 - D 3 - I - 0x017C2A 05:FC1A: 0C        .byte $0C   ; 
@@ -16594,7 +16594,7 @@ sub_84_FC17:
 
 
 
-sub_84_FC68:
+sub_84_FC68_title_pulse_1:
 - D 3 - I - 0x017C78 05:FC68: 93        .byte con_se_cb_release_min_length, $FF   ; 
 - D 3 - I - 0x017C7A 05:FC6A: 36        .byte $36   ; 
 - D 3 - I - 0x017C7B 05:FC6B: 0C        .byte $0C   ; 
@@ -16667,7 +16667,7 @@ sub_84_FC68:
 
 
 
-sub_84_FCB9:
+sub_84_FCB9_title_noise:
 - D 3 - I - 0x017CC9 05:FCB9: 8A        .byte con_se_cb_adsr_envelope   ; 
 - D 3 - I - 0x017CCA 05:FCBA: 50        .byte $05 * $10 + $00   ; 
 - D 3 - I - 0x017CCB 05:FCBB: 00        .byte $00 * $10 + $00   ; 
@@ -16831,7 +16831,7 @@ sub_84_FCB9:
 
 
 
-sub_84_FD3A:
+sub_84_FD3A_title_pulse_2:
 - D 3 - I - 0x017D4A 05:FD3A: 28        .byte $28   ; 
 - D 3 - I - 0x017D4B 05:FD3B: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017D4D 05:FD3D: 23        .byte $23   ; 
@@ -16862,7 +16862,7 @@ sub_84_FD3A:
 
 
 
-sub_84_FD57:
+sub_84_FD57_title_pulse_2:
 - D 3 - I - 0x017D67 05:FD57: 26        .byte $26   ; 
 - D 3 - I - 0x017D68 05:FD58: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017D6A 05:FD5A: 23        .byte $23   ; 
@@ -16925,7 +16925,7 @@ sub_84_FD57:
 
 
 
-sub_84_FD91:
+sub_84_FD91_title_pulse_1:
 - D 3 - I - 0x017DA1 05:FD91: 23        .byte $23   ; 
 - D 3 - I - 0x017DA2 05:FD92: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017DA4 05:FD94: 1E        .byte $1E   ; 
@@ -16957,7 +16957,7 @@ sub_84_FD91:
 
 
 
-sub_84_FDB0:
+sub_84_FDB0_title_pulse_2:
 - D 3 - I - 0x017DC0 05:FDB0: 23        .byte $23   ; 
 - D 3 - I - 0x017DC1 05:FDB1: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017DC3 05:FDB3: 1E        .byte $1E   ; 
@@ -16971,7 +16971,7 @@ sub_84_FDB0:
 - D 3 - I - 0x017DCB 05:FDBB: 23        .byte $23   ; 
 - D 3 - I - 0x017DCC 05:FDBC: 1E        .byte $1E   ; 
 - D 3 - I - 0x017DCD 05:FDBD: 19        .byte $19   ; 
-sub_84_FDBE:
+sub_84_FDBE_title_pulses:
 - D 3 - I - 0x017DCE 05:FDBE: 23        .byte $23   ; 
 - D 3 - I - 0x017DCF 05:FDBF: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017DD1 05:FDC1: 1E        .byte $1E   ; 
@@ -16984,7 +16984,7 @@ sub_84_FDBE:
 
 
 
-sub_84_FDC9:
+sub_84_FDC9_title_pulse_1:
 - D 3 - I - 0x017DD9 05:FDC9: 1E        .byte $1E   ; 
 - D 3 - I - 0x017DDA 05:FDCA: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017DDC 05:FDCC: 23        .byte $23   ; 
@@ -16999,7 +16999,7 @@ sub_84_FDC9:
 
 
 
-sub_84_FDD6:
+sub_84_FDD6_title_pulse_1:
 - D 3 - I - 0x017DE6 05:FDD6: 1E        .byte $1E   ; 
 - D 3 - I - 0x017DE7 05:FDD7: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017DE9 05:FDD9: 23        .byte $23   ; 
@@ -17022,7 +17022,7 @@ sub_84_FDD6:
 
 
 
-sub_84_FDEB:
+sub_84_FDEB_title_pulse_1:
 - D 3 - I - 0x017DFB 05:FDEB: 1E        .byte $1E   ; 
 - D 3 - I - 0x017DFC 05:FDEC: 8B        .byte con_se_cb_envelope_mode, $00   ; 
 - D 3 - I - 0x017DFE 05:FDEE: 23        .byte $23   ; 
@@ -17037,7 +17037,7 @@ sub_84_FDEB:
 
 
 
-sub_84_FDF8:
+sub_84_FDF8_title_pulse_2:
 - D 3 - I - 0x017E08 05:FDF8: 10        .byte $10   ; 
 - D 3 - I - 0x017E09 05:FDF9: 15        .byte $15   ; 
 - D 3 - I - 0x017E0A 05:FDFA: 19        .byte $19   ; 

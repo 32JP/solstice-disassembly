@@ -21,5 +21,8 @@ z_debug.txt
 /FCEUX/*
 !/FCEUX/movies/
 
+# Mesen is a third-party tool too.
+/Mesen*/
+
 # Archives that duplicate unpacked folders or hold bulky logs.
 *.zip
