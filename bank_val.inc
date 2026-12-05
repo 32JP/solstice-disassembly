@@ -54,23 +54,23 @@ con_bsw_set_bonus_picked_flag           = $12 * $03 ; 36
 con_bsw_clear_bonus_picked_flag         = $13 * $03 ; 39 
 con_bsw_check_if_bonus_was_picked       = $14 * $03 ; 3C 
 con_bsw_15                              = $15 * $03 ; 3F 
-con_bsw_16                              = $16 * $03 ; 42 
+con_bsw_load_logo_tiles                              = $16 * $03 ; 42 
 con_bsw_17                              = $17 * $03 ; 45 
-con_bsw_18                              = $18 * $03 ; 48 
+con_bsw_load_font_tiles                              = $18 * $03 ; 48 
 con_bsw_19                              = $19 * $03 ; 4B 
 con_bsw_1A                              = $1A * $03 ; 4E 
-con_bsw_1B                              = $1B * $03 ; 51 
-con_bsw_1C                              = $1C * $03 ; 54 
+con_bsw_load_presents_tiles                              = $1B * $03 ; 51 
+con_bsw_draw_game_over_text                              = $1C * $03 ; 54 
 con_bsw_1D                              = $1D * $03 ; 57 
 con_bsw_display_value                   = $1E * $03 ; 5A 
-con_bsw_1F                              = $1F * $03 ; 5D 
+con_bsw_draw_title_credits                              = $1F * $03 ; 5D 
 con_bsw_draw_static_screen              = $20 * $03 ; 60 
 con_bsw_21                              = $21 * $03 ; 63 
 con_bsw_22                              = $22 * $03 ; 66 
-con_bsw_23                              = $23 * $03 ; 69 
+con_bsw_draw_the_end_screen                              = $23 * $03 ; 69 
 con_bsw_24                              = $24 * $03 ; 6C 
 con_bsw_enter_cheat                     = $25 * $03 ; 6F 
-con_bsw_26                              = $26 * $03 ; 72 
+con_bsw_draw_credits_line                              = $26 * $03 ; 72 
 
 
 

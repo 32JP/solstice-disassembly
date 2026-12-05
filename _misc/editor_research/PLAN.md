@@ -197,6 +197,10 @@ and object rules were already named and commented (batch 01). New: the special-b
 changing-block timer and update, vanished/appeared block bits per room), `sub_957D_use_credit` and the used-credit
 bits, `sub_9310_pick_up_or_drop` and the carried slot, and `ram_076A_resume_room` ($FF when the room is re-entered
 from the item screen, keeping its objects).
+**Area pass 5, cut-scenes & text (2026-12-05):** `08_cutscenes_and_text.txt`, 22 names: seven bank-switched calls
+(`con_bsw_*` and their routines: font, logo and presents tiles, game over text, title credits, "The end" screen,
+one ending-credits line), the cut-scene text drawer, the big letters, the static-screen sequence and its timing
+table, the ending credits scroll and the title page counter. The text tables were named in batch 01.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

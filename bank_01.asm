@@ -24,8 +24,8 @@
 .export ofs_out_0x008299_06
 .export ofs_out_0x0082C3_00
 .export ofs_out_0x008531_20_draw_static_screen
-.export ofs_out_0x00BCD4_23
-.export ofs_out_0x00BE26_26
+.export ofs_out_0x00BCD4_23_draw_the_end_screen
+.export ofs_out_0x00BE26_26_draw_credits_line
 .export tbl_0x00BE86_ending_credits
 .export tbl_0x00C4BA
 
@@ -1033,7 +1033,7 @@ C - - - - - 0x008573 02:8563: BD B2 87  LDA tbl_87B2_cutscene_text_lo,X
 C - - - - - 0x008576 02:8566: 85 22     STA ram_0022_temp
 C - - - - - 0x008578 02:8568: BD BC 87  LDA tbl_87BC_cutscene_text_hi,X
 C - - - - - 0x00857B 02:856B: 85 23     STA ram_0023_temp
-C - - - - - 0x00857D 02:856D: 20 0F 87  JSR sub_870F
+C - - - - - 0x00857D 02:856D: 20 0F 87  JSR sub_870F_draw_text_lines
 C - - - - - 0x008580 02:8570: A6 09     LDX ram_0009_t02_table_index
 C - - - - - 0x008582 02:8572: BD 9E 87  LDA tbl_879E_cutscene_palette_lo,X
 C - - - - - 0x008585 02:8575: 85 22     STA ram_0022_temp
@@ -1290,7 +1290,7 @@ C - - - - - 0x00871E 02:870E: 60        RTS
 
 
 
-sub_870F:
+sub_870F_draw_text_lines:
 C - - - - - 0x00871F 02:870F: A0 00     LDY #$00
 loc_8711_loop:
 bra_8711_loop:
@@ -2857,26 +2857,26 @@ tbl_BAC4:
 
 
 
-tbl_BB54:
+tbl_BB54_the_end_letters:
     .incbin "incbin/chr/01___BB54_BCC3.chr"
 
 
 
-ofs_out_0x00BCD4_23:
-; con_bsw_23
+ofs_out_0x00BCD4_23_draw_the_end_screen:
+; con_bsw_draw_the_end_screen
 C - - - - - 0x00BCD4 02:BCC4: A2 00     LDX #> $0010
 C - - - - - 0x00BCD6 02:BCC6: 8E 06 20  STX $2006
 C - - - - - 0x00BCD9 02:BCC9: A2 10     LDX #< $0010
 C - - - - - 0x00BCDB 02:BCCB: 8E 06 20  STX $2006
 C - - - - - 0x00BCDE 02:BCCE: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
-- D 1 - I - 0x00BCE1 02:BCD1: 48        .byte con_bsw_18
+- D 1 - I - 0x00BCE1 02:BCD1: 48        .byte con_bsw_load_font_tiles
 bra_BCD2_loop:  ; X = 00
-C - - - - - 0x00BCE2 02:BCD2: BD 54 BB  LDA tbl_BB54,X
+C - - - - - 0x00BCE2 02:BCD2: BD 54 BB  LDA tbl_BB54_the_end_letters,X
 C - - - - - 0x00BCE5 02:BCD5: 8D 07 20  STA $2007
 C - - - - - 0x00BCE8 02:BCD8: E8        INX
 C - - - - - 0x00BCE9 02:BCD9: D0 F7     BNE bra_BCD2_loop
 bra_BCDB_loop:
-C - - - - - 0x00BCEB 02:BCDB: BD 54 BC  LDA tbl_BB54 + $100,X
+C - - - - - 0x00BCEB 02:BCDB: BD 54 BC  LDA tbl_BB54_the_end_letters + $100,X
 C - - - - - 0x00BCEE 02:BCDE: 8D 07 20  STA $2007
 C - - - - - 0x00BCF1 02:BCE1: E8        INX
 C - - - - - 0x00BCF2 02:BCE2: E0 70     CPX #$70
@@ -2885,7 +2885,7 @@ C - - - - - 0x00BCF6 02:BCE6: A9 BF     LDA #< tbl_BDBF_the_end_screen_text
 C - - - - - 0x00BCF8 02:BCE8: 85 22     STA ram_0022_temp
 C - - - - - 0x00BCFA 02:BCEA: A9 BD     LDA #> tbl_BDBF_the_end_screen_text
 C - - - - - 0x00BCFC 02:BCEC: 85 23     STA ram_0023_temp
-C - - - - - 0x00BCFE 02:BCEE: 20 0F 87  JSR sub_870F
+C - - - - - 0x00BCFE 02:BCEE: 20 0F 87  JSR sub_870F_draw_text_lines
 C - - - - - 0x00BD01 02:BCF1: A9 22     LDA #> $2249
 C - - - - - 0x00BD03 02:BCF3: 8D 06 20  STA $2006
 C - - - - - 0x00BD06 02:BCF6: A9 49     LDA #< $2249
@@ -3030,8 +3030,8 @@ tbl_BDBF_the_end_screen_text:
 
 
 
-ofs_out_0x00BE26_26:
-; con_bsw_26
+ofs_out_0x00BE26_26_draw_credits_line:
+; con_bsw_draw_credits_line
 C - - - - - 0x00BE26 02:BE16: A5 27     LDA ram_0027_temp
 C - - - - - 0x00BE28 02:BE18: 8D 06 20  STA $2006
 C - - - - - 0x00BE2B 02:BE1B: A5 26     LDA ram_0026_temp

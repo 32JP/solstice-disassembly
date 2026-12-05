@@ -8,12 +8,12 @@ Characters
 ----------
 Text table: "Solstice text table file.tbl" ($00 space, $01-$0A 0-9, $0B-$24 a-z, $25-$3E A-Z, $3F (c),
 $40 . $41 ! $42 opening quote $43 closing quote $44 ? $45 ,). The font is bank 2 $9A0C, $47 tiles
-(tbl_9A0C, loaded by con_bsw_18), one tile per character value. The routines add an offset to every
+(tbl_9A0C, loaded by con_bsw_load_font_tiles), one tile per character value. The routines add an offset to every
 value, space included, to get the tile number:
-  - cut-scenes, the "The end" screen, ending credits: +$01 (sub_870F / con_bsw_26)
+  - cut-scenes, the "The end" screen, ending credits: +$01 (sub_870F_draw_text_lines / con_bsw_draw_credits_line)
   - title credits: +$70 (sub_A5E4 with A = $70)
   - game over, continue, staff message, big picture: +$00 (sub_A5E4 with A = $00)
-On the "The end" screen values $48-$5E are the big "The end" letters (bank 1 tbl_BB54, loaded after the
+On the "The end" screen values $48-$5E are the big "The end" letters (bank 1 tbl_BB54_the_end_letters, loaded after the
 font).
 
 Line streams
@@ -22,7 +22,7 @@ Line streams
   xx ...      characters
   $FF         end
   $FE $C0/$D0 $23 $FD ...   attribute table, then the end:
-      sub_870F (cut-scenes): 32 bytes, then $FF (the other 32 attribute bytes become $55) or 32 more
+      sub_870F_draw_text_lines (cut-scenes): 32 bytes, then $FF (the other 32 attribute bytes become $55) or 32 more
       sub_A5E4 (title credits): 64 bytes, no end mark. The title pages only have 48: page 2's table
       runs on into page 1's first bytes and page 1's into the code at $A786 (writes past $23FF, into
       the top row; as in the original).

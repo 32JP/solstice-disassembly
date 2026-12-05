@@ -348,13 +348,13 @@ tbl_FF7B_hi:
 - - - - - - 0x007FCB 01:FFBB: FA 81     .word ofs_out_0x01820A_15 - $01
 ; 16 (42)
 - D 3 - - - 0x007FCD 01:FFBD: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FCE 01:FFBE: D0 99     .word ofs_out_0x0119E0_16 - $01
+- - - - - - 0x007FCE 01:FFBE: D0 99     .word ofs_out_0x0119E0_16_load_logo_tiles - $01
 ; 17 (45)
 - D 3 - - - 0x007FD0 01:FFC0: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FD1 01:FFC1: DD 99     .word ofs_out_0x0119ED_17 - $01
 ; 18 (48)
 - D 3 - - - 0x007FD3 01:FFC3: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FD4 01:FFC4: C3 99     .word ofs_out_0x0119D3_18 - $01
+- - - - - - 0x007FD4 01:FFC4: C3 99     .word ofs_out_0x0119D3_18_load_font_tiles - $01
 ; 19 (4B)
 - D 3 - - - 0x007FD6 01:FFC6: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FD7 01:FFC7: 7C A5     .word ofs_out_0x01258C_19 - $01
@@ -363,10 +363,10 @@ tbl_FF7B_hi:
 - - - - - - 0x007FDA 01:FFCA: F2 E5     .word ofs_out_0x01E602_1A - $01
 ; 1B (51)
 - D 3 - - - 0x007FDC 01:FFCC: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FDD 01:FFCD: 08 B0     .word ofs_out_0x013018_1B - $01
+- - - - - - 0x007FDD 01:FFCD: 08 B0     .word ofs_out_0x013018_1B_load_presents_tiles - $01
 ; 1C (54)
 - D 3 - - - 0x007FDF 01:FFCF: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FE0 01:FFD0: 86 A7     .word ofs_out_0x012796_1C - $01
+- - - - - - 0x007FE0 01:FFD0: 86 A7     .word ofs_out_0x012796_1C_draw_game_over_text - $01
 ; 1D (57)
 - D 3 - - - 0x007FE2 01:FFD2: 03        .byte con_prg_bank + $03   ; 
 - - - - - - 0x007FE3 01:FFD3: 79 82     .word ofs_out_0x018289_1D - $01
@@ -375,7 +375,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FE6 01:FFD6: 1E A8     .word ofs_out_0x01282E_1E_display_value - $01
 ; 1F (5D)
 - D 3 - - - 0x007FE8 01:FFD8: 02        .byte con_prg_bank + $02   ; 
-- - - - - - 0x007FE9 01:FFD9: 22 A6     .word ofs_out_0x012632_1F - $01
+- - - - - - 0x007FE9 01:FFD9: 22 A6     .word ofs_out_0x012632_1F_draw_title_credits - $01
 ; 20 (60)
 - D 3 - - - 0x007FEB 01:FFDB: 01        .byte con_prg_bank + $01   ; 
 - - - - - - 0x007FEC 01:FFDC: 21 85     .word ofs_out_0x008531_20_draw_static_screen - $01
@@ -387,7 +387,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FF2 01:FFE2: 64 B3     .word ofs_out_0x013374_22 - $01
 ; 23 (69)
 - D 3 - - - 0x007FF4 01:FFE4: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007FF5 01:FFE5: C4 BC     .word ofs_out_0x00BCD4_23 - $01
+- - - - - - 0x007FF5 01:FFE5: C4 BC     .word ofs_out_0x00BCD4_23_draw_the_end_screen - $01
 ; 24 (6C)
 - D 3 - - - 0x007FF7 01:FFE7: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FF8 01:FFE8: E4 86     .word ofs_out_0x0106F4_24 - $01
@@ -396,7 +396,7 @@ tbl_FF7B_hi:
 - - - - - - 0x007FFB 01:FFEB: E7 BB     .word ofs_out_0x013BF7_25_enter_cheat - $01
 ; 26 (72)
 - D 3 - - - 0x007FFD 01:FFED: 01        .byte con_prg_bank + $01   ; 
-- - - - - - 0x007FFE 01:FFEE: 16 BE     .word ofs_out_0x00BE26_26 - $01
+- - - - - - 0x007FFE 01:FFEE: 16 BE     .word ofs_out_0x00BE26_26_draw_credits_line - $01
 
 
 ; bzk garbage

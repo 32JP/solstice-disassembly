@@ -11,14 +11,14 @@
 .export ofs_out_0x0103BF_10_draw_scroll_content_2
 .export ofs_out_0x0106F4_24
 .export ofs_out_0x010939_11
-.export ofs_out_0x0119D3_18
-.export ofs_out_0x0119E0_16
+.export ofs_out_0x0119D3_18_load_font_tiles
+.export ofs_out_0x0119E0_16_load_logo_tiles
 .export ofs_out_0x0119ED_17
 .export ofs_out_0x01258C_19
-.export ofs_out_0x012632_1F
-.export ofs_out_0x012796_1C
+.export ofs_out_0x012632_1F_draw_title_credits
+.export ofs_out_0x012796_1C_draw_game_over_text
 .export ofs_out_0x01282E_1E_display_value
-.export ofs_out_0x013018_1B
+.export ofs_out_0x013018_1B_load_presents_tiles
 .export ofs_out_0x01332F_21
 .export ofs_out_0x013374_22
 .export ofs_out_0x013BF7_25_enter_cheat
@@ -1931,8 +1931,8 @@ tbl_8DC3:
 
 
 sub_99C3:
-ofs_out_0x0119D3_18:
-; con_bsw_18
+ofs_out_0x0119D3_18_load_font_tiles:
+; con_bsw_load_font_tiles
 ; tiles for numbers and alphabet
 C - - - - - 0x0119D3 04:99C3: A9 0C     LDA #< tbl_9A0C
 C - - - - - 0x0119D5 04:99C5: 85 22     STA ram_0022_temp
@@ -1943,8 +1943,8 @@ C - - - - - 0x0119DD 04:99CD: 4C F1 99  JMP loc_99F1_write_chr_to_ppu
 
 
 
-ofs_out_0x0119E0_16:
-; con_bsw_16
+ofs_out_0x0119E0_16_load_logo_tiles:
+; con_bsw_load_logo_tiles
 ; tiles for SOLSTICE logo
 C - - - - - 0x0119E0 04:99D0: A9 7C     LDA #< tbl_9E7C
 C - - - - - 0x0119E2 04:99D2: 85 22     STA ram_0022_temp
@@ -2109,9 +2109,9 @@ C D 1 - I - 0x012631 04:A621: 60        RTS
 
 ; title screen credits
 
-ofs_out_0x012632_1F:
-; con_bsw_1F
-C D 1 - I - 0x012632 04:A622: AE A7 07  LDX ram_07A7
+ofs_out_0x012632_1F_draw_title_credits:
+; con_bsw_draw_title_credits
+C D 1 - I - 0x012632 04:A622: AE A7 07  LDX ram_07A7_title_page
 C D 1 - I - 0x012635 04:A625: BD 39 A6  LDA tbl_A639_title_credits_hi,X
 C D 1 - I - 0x012638 04:A628: 85 23     STA ram_0023_temp
 C D 1 - I - 0x01263A 04:A62A: BD 35 A6  LDA tbl_A635_title_credits_lo,X
@@ -2243,8 +2243,8 @@ _off012_A6E8_02:
 _off012_A786_03:    ; bzk bug   
 ; unused, removed third page
 ; because of this sometimes on some emulators there is 1 frame odd flash
-ofs_out_0x012796_1C:
-; con_bsw_1C
+ofs_out_0x012796_1C_draw_game_over_text:
+; con_bsw_draw_game_over_text
 C D 1 - I - 0x012796 04:A786: A9 D5     LDA #< tbl_A7D5_game_over_text
 C D 1 - I - 0x012798 04:A788: 85 22     STA ram_0022_temp
 C D 1 - I - 0x01279A 04:A78A: A9 A7     LDA #> tbl_A7D5_game_over_text
@@ -3167,8 +3167,8 @@ _off010_AF78_48:
 
 
 
-ofs_out_0x013018_1B:
-; con_bsw_1B
+ofs_out_0x013018_1B_load_presents_tiles:
+; con_bsw_load_presents_tiles
 ; tiles for CSG IMAGESOFT INC PRESENTS
 C D 1 - I - 0x013018 04:B008: A9 58     LDA #< tbl_B058
 C D 1 - I - 0x01301A 04:B00A: 85 22     STA ram_0022_temp

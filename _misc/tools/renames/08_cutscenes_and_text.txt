@@ -1,0 +1,29 @@
+# Phase 3, area pass 5 (2026-12-05): cut-scenes, static screens and text drawing.
+# The text tables themselves were named in batch 01; their format is in _misc/documentation/in-game text.txt.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/08_cutscenes_and_text.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Bank-switched calls (con_bsw_* in bank_val.inc and the routines they reach)
+bank_val.inc  con_bsw_18     con_bsw_load_font_tiles
+bank_02.asm   ofs_out_0x0119D3_18   ofs_out_0x0119D3_18_load_font_tiles      # tbl_9A0C
+bank_val.inc  con_bsw_16     con_bsw_load_logo_tiles
+bank_02.asm   ofs_out_0x0119E0_16   ofs_out_0x0119E0_16_load_logo_tiles
+bank_val.inc  con_bsw_1B     con_bsw_load_presents_tiles
+bank_02.asm   ofs_out_0x013018_1B   ofs_out_0x013018_1B_load_presents_tiles  # CSG IMAGESOFT INC PRESENTS
+bank_val.inc  con_bsw_1C     con_bsw_draw_game_over_text
+bank_02.asm   ofs_out_0x012796_1C   ofs_out_0x012796_1C_draw_game_over_text
+bank_val.inc  con_bsw_1F     con_bsw_draw_title_credits
+bank_02.asm   ofs_out_0x012632_1F   ofs_out_0x012632_1F_draw_title_credits   # page ram_07A7
+bank_val.inc  con_bsw_23     con_bsw_draw_the_end_screen
+bank_01.asm   ofs_out_0x00BCD4_23   ofs_out_0x00BCD4_23_draw_the_end_screen  # letters, text, statistics
+bank_val.inc  con_bsw_26     con_bsw_draw_credits_line
+bank_01.asm   ofs_out_0x00BE26_26   ofs_out_0x00BE26_26_draw_credits_line    # one ending-credits line
+
+# Drawing
+bank_01.asm   sub_870F       sub_870F_draw_text_lines           # line stream at ($22), tiles = value + 1
+bank_01.asm   tbl_BB54       tbl_BB54_the_end_letters           # CHR of the big "The end" letters
+
+# Sequences (bank 0)
+bank_00.asm   sub_86F5       sub_86F5_show_static_screen        # X = screen (logo, cut-scene portraits)
+bank_00.asm   tbl_87BC       tbl_87BC_screen_time               # how long each static screen stays
+bank_00.asm   loc_838A       loc_838A_scroll_ending_credits
+bank_ram.inc  ram_07A7       ram_07A7_title_page                # which title credits page is shown

@@ -21,7 +21,7 @@ Misc. palettes (bank 0, 32 bytes each as written to $3F00-$3F1F; byte 16 mirrors
   tbl_86D5_intro_ending_room_palette            intro & ending rooms: room palette (0; 1-3 unused), demons, princess, Shadax,
                       teleport magic (sprites).
 
-"CSG Imagesoft Inc. presents" screen (con_bsw_1B, bank 2 $B008)
+"CSG Imagesoft Inc. presents" screen (con_bsw_load_presents_tiles, bank 2 $B008)
   Tiles: tbl_B058 = incbin/chr/02___B058_B2E7.chr, 41 tiles ($00-$28), uploaded to PPU $0000 (the routine
   goes on uploading up to $C047 because X is 0, a bug noted in the disassembly; tiles past $28 are code).
   Tilemaps via sub_8404_draw_tilemap (tables tbl_8452_tilemap_ppu_lo/tbl_849D_tilemap_ppu_hi, tbl_84E8_tilemap_data_lo/tbl_8533_tilemap_data_hi, width tbl_857E_tilemap_width,
@@ -30,7 +30,7 @@ Misc. palettes (bank 0, 32 bytes each as written to $3F00-$3F1F; byte 16 mirrors
     entry $4A  _off010_B318_4A   6 x 1 at $220D (row 16, column 13)   "presents"
   The rest of the nametable is tile 0. Attributes: $23D8-$23DF = $05 (rows 12-13 sub-palette 1),
   $23E0-$23E7 = $0A (rows 16-17 sub-palette 2), all other rows sub-palette 0.
-  A sprite over the tilemap (OAM entry 0, sprite palette 0), operands of LDA # in con_bsw_1B:
+  A sprite over the tilemap (OAM entry 0, sprite palette 0), operands of LDA # in con_bsw_load_presents_tiles:
     $B026  Y ($64; drawn one line lower, $EF and up hide it)
     $B02B  tile ($28, from the same 41 tiles)
     $B030  attributes ($00; not edited)
