@@ -1,0 +1,56 @@
+# Phase 3, second round, batch 1 (2026-12-05): bank 0 leftovers from the first round's passes.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/12_round2_bank0.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Solid map ($0300: a byte per room cell, 16 per row, a bit per 8-unit Z level). During the pause screen
+# the same RAM holds the map drawing (sub_8CD6 saves the room RAM to CHR-RAM first).
+bank_ram.inc  ram_0300       ram_0300_solid_map
+bank_00.asm  sub_B580        sub_B580_init_solid_map           # floor level everywhere, walls around the room
+bank_00.asm  sub_B65C        sub_B65C_clear_solid_cell
+bank_00.asm  sub_B67D        sub_B67D_set_solid_cell
+bank_00.asm  tbl_B698        tbl_B698_level_bits               # by Z level
+bank_00.asm  tbl_B676        tbl_B676_level_clear_masks
+bank_00.asm  sub_8CD6        sub_8CD6_save_room_ram_to_chr     # $0300 and $05D4 -> CHR-RAM $1D00 (pause)
+
+# Walls and exits drawn by the room loader
+bank_00.asm  sub_B208        sub_B208_draw_NW_wall_column
+bank_00.asm  sub_B211        sub_B211_draw_NW_wall_tiles
+bank_00.asm  sub_B22A        sub_B22A_draw_NE_wall_column
+bank_00.asm  sub_B233        sub_B233_draw_NE_wall_tiles
+bank_00.asm  tbl_B24C_tiles  tbl_B24C_NW_wall_tiles
+bank_00.asm  tbl_B268_tiles  tbl_B268_NE_wall_tiles
+bank_00.asm  sub_B1F0        sub_B1F0_ppu_addr_row_up          # $26/$27 - $20
+bank_00.asm  sub_B1FC        sub_B1FC_ppu_addr_row_down        # $26/$27 + $20
+bank_00.asm  sub_B12D        sub_B12D_merge_NW_wall_graphics   # into the tile buffers in tbl_B178
+bank_00.asm  sub_B0F2        sub_B0F2_merge_NE_wall_graphics   # into the tile buffers in tbl_B168
+bank_00.asm  tbl_B178        tbl_B178_NW_wall_tile_buffers
+bank_00.asm  tbl_B168        tbl_B168_NE_wall_tile_buffers
+bank_00.asm  sub_C056        sub_C056_load_wall_graphics       # A = wall graphics byte
+bank_00.asm  sub_B06B        sub_B06B_write_floor_tiles        # $0600-$067F -> CHR
+bank_00.asm  sub_AF40        sub_AF40_draw_exit_door_column    # NW / NE exits, tbl_B284
+bank_00.asm  tbl_B284_tiles  tbl_B284_exit_door_tiles
+bank_00.asm  sub_AF5B        sub_AF5B_load_room_ppu_addr       # $1D/$1E -> $26/$27
+bank_00.asm  tbl_D5D4        tbl_D5D4_SW_exit_graphics
+bank_00.asm  tbl_D590        tbl_D590_SE_exit_graphics
+
+# Room start, sprites, random numbers, fades
+bank_00.asm  sub_8E09        sub_8E09_start_room               # clears the per-room state unless resuming
+bank_00.asm  sub_8B4D        sub_8B4D_swap_sprite_chr_buffer   # $45-$47: the other half of the sprite CHR
+bank_ram.inc  ram_0046       ram_0046_sprite_chr_addr_lo
+bank_ram.inc  ram_0047       ram_0047_sprite_chr_addr_hi
+bank_00.asm  sub_BA5E        sub_BA5E_seed_random_if_zero
+bank_00.asm  sub_BA6C        sub_BA6C_seed_random
+bank_ram.inc  ram_07AA       ram_07AA_random                   # 4 bytes, $07AA-$07AD
+bank_00.asm  sub_C028        sub_C028_wait_fade_step           # ram_07A9 frames
+bank_ram.inc  ram_07A9       ram_07A9_fade_delay
+
+# Pause screen map
+bank_00.asm  sub_8EDE        sub_8EDE_draw_map_room
+
+# Enemy walk frames (one table per set_animation routine)
+bank_00.asm  tbl_A2AC        tbl_A2AC_leg_monster_frames
+bank_00.asm  tbl_A2C6        tbl_A2C6_tusk_demon_frames
+bank_00.asm  tbl_A2E0        tbl_A2E0_worm_frames
+bank_00.asm  tbl_A329        tbl_A329_skeleton_frames
+bank_00.asm  tbl_A343        tbl_A343_ghost_frames
+bank_00.asm  tbl_A362        tbl_A362_troll_frames
+bank_00.asm  tbl_A375        tbl_A375_slime_ball_frames

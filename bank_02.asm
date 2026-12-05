@@ -467,7 +467,7 @@ C - - - - - 0x01038C 04:837C: 99 02 03  STA ram_0302,Y
 C - - - - - 0x01038F 04:837F: 88        DEY
 C - - - - - 0x010390 04:8380: 10 F4     BPL bra_8376_loop
 C - - - - - 0x010392 04:8382: A5 26     LDA ram_0026_temp
-C - - - - - 0x010394 04:8384: 8D 00 03  STA ram_0300
+C - - - - - 0x010394 04:8384: 8D 00 03  STA ram_0300_solid_map
 C - - - - - 0x010397 04:8387: 18        CLC
 C - - - - - 0x010398 04:8388: 69 20     ADC #< $0020
 C - - - - - 0x01039A 04:838A: 85 26     STA ram_0026_temp
@@ -521,7 +521,7 @@ C - - - - - 0x0103E4 04:83D4: 69 01     ADC #> $01C0
 C - - - - - 0x0103E6 04:83D6: 85 27     STA ram_0027_temp
 bra_83D8_loop:
 C - - - - - 0x0103E8 04:83D8: A5 26     LDA ram_0026_temp
-C - - - - - 0x0103EA 04:83DA: 8D 00 03  STA ram_0300
+C - - - - - 0x0103EA 04:83DA: 8D 00 03  STA ram_0300_solid_map
 C - - - - - 0x0103ED 04:83DD: 38        SEC
 C - - - - - 0x0103EE 04:83DE: E9 20     SBC #< $0020
 C - - - - - 0x0103F0 04:83E0: 85 26     STA ram_0026_temp
@@ -3282,7 +3282,7 @@ C D 1 - I - 0x013373 04:B363: 60        RTS
 
 ofs_out_0x013374_22:
 ; con_bsw_22
-C D 1 - I - 0x013374 04:B364: BD 00 03  LDA ram_0300,X
+C D 1 - I - 0x013374 04:B364: BD 00 03  LDA ram_0300_solid_map,X
 C D 1 - I - 0x013377 04:B367: 85 13     STA ram_0013_temp
 C D 1 - I - 0x013379 04:B369: BD 05 03  LDA ram_0305,X
 C D 1 - I - 0x01337C 04:B36C: 85 14     STA ram_0014_temp

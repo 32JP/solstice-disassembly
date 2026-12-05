@@ -84,7 +84,7 @@ A hidden front exit is marked with `$FE` (instead of the usual `$FF` for "no exi
 `ram_0772_SW_exit_state` (SW) / `ram_0774_SE_exit_state` (SE). The exit-graphics step then advances the tile counter by 4
 without drawing, so tile numbers are the same whether the exit is open or closed. Both `$FE` and
 `$FF` are negative, so every existing `BMI` check behaves as before; the values are only used during
-the room build (`sub_8E09` clears the buffer afterwards).
+the room build (`sub_8E09_start_room` clears the buffer afterwards).
 
 ### Bytes
 
@@ -232,7 +232,7 @@ bra_8942:
     AND #$EF
     STA $2001
     LDA #$00                    ; was at $8931: now runs with the screen on
-    STA ram_0046
+    STA ram_0046_sprite_chr_addr_lo
     LDX #$00
     JSR sub_9482_special_block_check                ; special block check for Shadax + its effect (no PPU access)
     CLC

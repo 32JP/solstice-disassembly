@@ -22,7 +22,7 @@
   6. normal blocks: count + 4 bytes (auto, bit7 of byte 4 set) or 16 bytes (manual 12 tiles)
   7. special blocks: count + 16 bytes, **type 4 (disappearing) = 40 bytes** (after-tiles, priority, before-tiles)
 - Things the docs don't cover (found in data/code):
-  - **Wall gfx bit 7** = suppress the decoration overlay (windows/torches are OR'ed onto the base wall in `sub_B0F2`/`sub_B12D`); low bits = wall set. This explains the $81…$96 values.
+  - **Wall gfx bit 7** = suppress the decoration overlay (windows/torches are OR'ed onto the base wall in `sub_B0F2_merge_NE_wall_graphics`/`sub_B12D_merge_NW_wall_graphics`); low bits = wall set. This explains the $81…$96 values.
   - **Special block type bit 6** (`$41`, `$43`, `$46` seen in 11 blocks, rooms `$50`, `$B1`, `$C8`) = **object priority**: objects are drawn over the block. The room loader keeps the full type in `$1C` and the behaviour in `$07` = type `AND #$BF`; with the bit set it skips `STA $0380,Y` (bank 0 `$A9BF`/`$AB37`/`$AB7A`), so the block's tiles never cover objects. Only for escalators, large spikes and teleporters: the per-frame scan compares the whole type with `$04`/`$05`, so a disappearing or appearing block with the bit breaks. Resolved 2026-12-01 (editor: "object priority" in the Special tab).
   - **Disappearing block "priority" bytes** (the middle 12 of its 40): object depth of each tile shown after it disappears, written into the depth map at `$05D4` (bank 3 `sub_8304`). An object is drawn over a tile when its depth is at least the tile's: `$00` = always over, `$FF` = always behind. The originals have the depth of what is behind the block, filled in by the game's design helper (bank 0 `$A87C-$A882`); the editor regenerates them the same way, or keeps them `$00` with "object priority after touching".
 - Usage maxima in the original: 3 sprites, 33 normal blocks, 13 special blocks, 112 distinct object IDs.
@@ -179,7 +179,7 @@ around them are named.
 `sub_A754_load_room` and what it calls: walls, floor, exits, normal/special block building, CHR tile reuse and
 allocation, the solid map, the graphics/origin tables and the RAM they use (room size, wall/floor bytes, block
 header, `ram_07B3-07B5` grid position). Not named yet: `$0300`/`$0380` (shared by several uses), the CHR tile
-work buffers `$9D-$D4`, `sub_B580` and `sub_B49E`.
+work buffers `$9D-$D4`, `sub_B580_init_solid_map` and `sub_B49E`.
 **Area pass 2, objects & collision (2026-12-05):** `05_objects_and_collision.txt`, 30 names: the per-frame object
 update, carry/push after a move, the one-step move (C = moved), gravity, the solid-map index and solid-below
 check, the shared handler AIs (wall climber, up/down, fall when stood on, back and forth), the climber-route and
@@ -214,6 +214,12 @@ helpers and the bank-switch save slots.
 **First round of area passes done (2026-12-05).** Counts after it: sub/loc/tbl labels with a name: bank 0 266,
 bank 1 30, bank 2 86, bank FF 8, fixed bank 7; still address-only: 129 / 13 / 48 / 5 / 0. RAM: 114 named, ~1,500
 address-only. Each pass lists what it left unnamed; a second round can take those and the RAM per subsystem.
+**Second round, batch 1 (2026-12-05):** `12_round2_bank0.txt`, 44 names from bank 0's leftovers: `ram_0300_solid_map`
+and its init/set/clear routines and level tables (the pause screen reuses that RAM after `sub_8CD6` saves it to
+CHR-RAM), the wall and exit-door drawing helpers and tables, room start, the sprite CHR upload address, the random
+number seed, fade timing, the pause map's room drawer and the seven enemy walk-frame tables. Left: the pause map's
+line drawing (`sub_9127`-`sub_92AE`), the story/ending sprite scenes (`$83F1`-`$86D0`), `sub_B49E`, `sub_AE74`,
+`sub_AF64`, the floor-mask helpers `sub_B033`/`sub_B04B`, `sub_BE1F` and its tables, `$0380`, `ram_0748_obj`.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
