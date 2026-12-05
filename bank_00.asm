@@ -595,7 +595,7 @@ C - - - - - 0x00044D 00:843D: 98        TYA
 C - - - - - 0x00044E 00:843E: 48        PHA
 C - - - - - 0x00044F 00:843F: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x000452 00:8442: 20 CD B6  JSR sub_B6CD_clear_nametables_and_hide_all_sprites
-C - - - - - 0x000455 00:8445: 20 49 A7  JSR sub_A749
+C - - - - - 0x000455 00:8445: 20 49 A7  JSR sub_A749_load_ending_room
 C - - - - - 0x000458 00:8448: 20 F6 B6  JSR sub_B6F6_hide_all_sprites   ; bzk optimize, sprites are probably hidden already
 C - - - - - 0x00045B 00:844B: 20 19 BC  JSR sub_BC19_write_black_palette_to_buffer
 C - - - - - 0x00045E 00:844E: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
@@ -813,7 +813,7 @@ C - - - - - 0x000551 00:8541: 60        RTS
 sub_8542:
 C - - - - - 0x000552 00:8542: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x000555 00:8545: 20 CD B6  JSR sub_B6CD_clear_nametables_and_hide_all_sprites
-C - - - - - 0x000558 00:8548: 20 3E A7  JSR sub_A73E
+C - - - - - 0x000558 00:8548: 20 3E A7  JSR sub_A73E_load_intro_room
 C - - - - - 0x00055B 00:854B: 20 F6 B6  JSR sub_B6F6_hide_all_sprites   ; bzk optimize, sprites are probably hidden already
 C - - - - - 0x00055E 00:854E: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 - D 0 - I - 0x000561 00:8551: 63        .byte con_bsw_21
@@ -847,7 +847,7 @@ C - - - - - 0x000599 00:8589: 4C D3 85  JMP loc_85D3
 sub_858C:
 C - - - - - 0x00059C 00:858C: 20 A7 B6  JSR sub_B6A7_set_black_palette_and_wait
 C - - - - - 0x00059F 00:858F: 20 CD B6  JSR sub_B6CD_clear_nametables_and_hide_all_sprites
-C - - - - - 0x0005A2 00:8592: 20 3E A7  JSR sub_A73E
+C - - - - - 0x0005A2 00:8592: 20 3E A7  JSR sub_A73E_load_intro_room
 C - - - - - 0x0005A5 00:8595: 20 F6 B6  JSR sub_B6F6_hide_all_sprites   ; bzk optimize, sprites are probably hidden already
 C - - - - - 0x0005A8 00:8598: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 - D 0 - I - 0x0005AB 00:859B: 63        .byte con_bsw_21
@@ -1409,10 +1409,10 @@ C - - - - - 0x00090C 00:88FC: 38        SEC
 bra_88FD:
 C - - - - - 0x00090D 00:88FD: 6E 8C 07  ROR ram_078C_flag
 bra_8900:
-C - - - - - 0x000910 00:8900: 20 16 99  JSR sub_9916
+C - - - - - 0x000910 00:8900: 20 16 99  JSR sub_9916_sort_draw_order
 C - - - - - 0x000913 00:8903: A9 08     LDA #$08
 C - - - - - 0x000915 00:8905: 85 00     STA ram_0000_t03_oam_index
-C - - - - - 0x000917 00:8907: A6 39     LDX ram_0039
+C - - - - - 0x000917 00:8907: A6 39     LDX ram_0039_draw_order
 C - - - - - 0x000919 00:8909: 20 26 FE  JSR sub_inc_0x007E36_prg_bankswitch
 - D 0 - I - 0x00091C 00:890C: 00        .byte con_bsw_00
 C - - - - - 0x00091D 00:890D: 20 AB 98  JSR sub_98AB_copy_009D_00FC_to_sprites
@@ -3005,7 +3005,7 @@ C - - - - - 0x001380 00:9370: 20 74 A5  JSR sub_A574_object_map_index
 C - - - - - 0x001383 00:9373: A5 35     LDA ram_pos_Z_obj
 C - - - - - 0x001385 00:9375: 18        CLC
 C - - - - - 0x001386 00:9376: 69 20     ADC #$20
-C - - - - - 0x001388 00:9378: 20 FA A6  JSR sub_A6FA
+C - - - - - 0x001388 00:9378: 20 FA A6  JSR sub_A6FA_check_solid_at_z
 C - - - - - 0x00138B 00:937B: D0 50     BNE bra_93CD_RTS
 C - - - - - 0x00138D 00:937D: A5 35     LDA ram_pos_Z_obj
 C - - - - - 0x00138F 00:937F: 18        CLC
@@ -3972,11 +3972,11 @@ C - - - - - 0x001925 00:9915: 60        RTS
 
 
 
-sub_9916:
+sub_9916_sort_draw_order:
 C - - - - - 0x001926 00:9916: A2 03     LDX #$03
 bra_9918_loop:
 C - - - - - 0x001928 00:9918: 8A        TXA
-C - - - - - 0x001929 00:9919: 95 39     STA ram_0039,X
+C - - - - - 0x001929 00:9919: 95 39     STA ram_0039_draw_order,X
 C - - - - - 0x00192B 00:991B: CA        DEX
 C - - - - - 0x00192C 00:991C: 10 FA     BPL bra_9918_loop
 C - - - - - 0x00192E 00:991E: A2 06     LDX #$06
@@ -3989,7 +3989,7 @@ bra_9928_loop:
 ; bzk optimize, useless STX
 C - - - - - 0x001938 00:9928: 86 09     STX ram_0009_tFD_useless
 ; 
-C - - - - - 0x00193A 00:992A: B4 39     LDY ram_0039,X
+C - - - - - 0x00193A 00:992A: B4 39     LDY ram_0039_draw_order,X
 C - - - - - 0x00193C 00:992C: B9 35 00  LDA ram_pos_Z_obj,Y
 C - - - - - 0x00193F 00:992F: 85 0E     STA ram_000E_temp
 C - - - - - 0x001941 00:9931: B9 31 00  LDA ram_pos_Y_obj,Y
@@ -4024,10 +4024,10 @@ bra_9963:
 C - - - - - 0x001973 00:9963: A8        TAY
 C - - - - - 0x001974 00:9964: 10 0C     BPL bra_9972
 C - - - - - 0x001976 00:9966: E6 0D     INC ram_000D_temp
-C - - - - - 0x001978 00:9968: B5 39     LDA ram_0039,X
+C - - - - - 0x001978 00:9968: B5 39     LDA ram_0039_draw_order,X
 C - - - - - 0x00197A 00:996A: 48        PHA
 C - - - - - 0x00197B 00:996B: B5 3A     LDA ram_003A,X
-C - - - - - 0x00197D 00:996D: 95 39     STA ram_0039,X
+C - - - - - 0x00197D 00:996D: 95 39     STA ram_0039_draw_order,X
 C - - - - - 0x00197F 00:996F: 68        PLA
 C - - - - - 0x001980 00:9970: 95 3A     STA ram_003A,X
 bra_9972:
@@ -6242,11 +6242,11 @@ sub_A37C_move_object:
 C - - - - - 0x00238C 00:A37C: 48        PHA
 C - - - - - 0x00238D 00:A37D: BD 5C 07  LDA ram_obj_flags,X
 C - - - - - 0x002390 00:A380: 30 F7     BMI bra_A379_object_frozen
-C - - - - - 0x002392 00:A382: 20 4C A5  JSR sub_A54C
+C - - - - - 0x002392 00:A382: 20 4C A5  JSR sub_A54C_object_level_mask
 C - - - - - 0x002395 00:A385: 68        PLA
 C - - - - - 0x002396 00:A386: 29 03     AND #$03
 C - - - - - 0x002398 00:A388: D0 15     BNE bra_A39F
-C - - - - - 0x00239A 00:A38A: 20 87 A6  JSR sub_A687
+C - - - - - 0x00239A 00:A38A: 20 87 A6  JSR sub_A687_check_blocked_y_plus
 C - - - - - 0x00239D 00:A38D: D0 51     BNE bra_A3E0
 C - - - - - 0x00239F 00:A38F: B5 31     LDA ram_pos_Y_obj,X
 C - - - - - 0x0023A1 00:A391: 4A        LSR
@@ -6263,7 +6263,7 @@ bra_A39F:
 C - - - - - 0x0023AF 00:A39F: 38        SEC
 C - - - - - 0x0023B0 00:A3A0: E9 01     SBC #$01
 C - - - - - 0x0023B2 00:A3A2: D0 15     BNE bra_A3B9
-C - - - - - 0x0023B4 00:A3A4: 20 31 A6  JSR sub_A631
+C - - - - - 0x0023B4 00:A3A4: 20 31 A6  JSR sub_A631_check_blocked_x_plus
 C - - - - - 0x0023B7 00:A3A7: D0 37     BNE bra_A3E0
 C - - - - - 0x0023B9 00:A3A9: B5 2D     LDA ram_pos_X_obj,X
 C - - - - - 0x0023BB 00:A3AB: 4A        LSR
@@ -6280,7 +6280,7 @@ bra_A3B9:
 C - - - - - 0x0023C9 00:A3B9: 38        SEC
 C - - - - - 0x0023CA 00:A3BA: E9 01     SBC #$01
 C - - - - - 0x0023CC 00:A3BC: D0 11     BNE bra_A3CF
-C - - - - - 0x0023CE 00:A3BE: 20 85 A5  JSR sub_A585
+C - - - - - 0x0023CE 00:A3BE: 20 85 A5  JSR sub_A585_check_blocked_y_minus
 C - - - - - 0x0023D1 00:A3C1: D0 1D     BNE bra_A3E0
 C - - - - - 0x0023D3 00:A3C3: B5 31     LDA ram_pos_Y_obj,X
 C - - - - - 0x0023D5 00:A3C5: F0 19     BEQ bra_A3E0
@@ -6290,7 +6290,7 @@ C - - - - - 0x0023DB 00:A3CB: D6 31     DEC ram_pos_Y_obj,X
 C - - - - - 0x0023DD 00:A3CD: 38        SEC
 C - - - - - 0x0023DE 00:A3CE: 60        RTS
 bra_A3CF:
-C - - - - - 0x0023DF 00:A3CF: 20 DB A5  JSR sub_A5DB
+C - - - - - 0x0023DF 00:A3CF: 20 DB A5  JSR sub_A5DB_check_blocked_x_minus
 C - - - - - 0x0023E2 00:A3D2: D0 0C     BNE bra_A3E0
 C - - - - - 0x0023E4 00:A3D4: B5 2D     LDA ram_pos_X_obj,X
 C - - - - - 0x0023E6 00:A3D6: F0 08     BEQ bra_A3E0
@@ -6315,7 +6315,7 @@ C - - - - - 0x0023F9 00:A3E9: 29 FC     AND #$FC
 C - - - - - 0x0023FB 00:A3EB: 09 80     ORA #$80
 C - - - - - 0x0023FD 00:A3ED: 8D 40 07  STA ram_obj_direction_1
 C - - - - - 0x002400 00:A3F0: 8D 44 07  STA ram_obj_direction_2
-C - - - - - 0x002403 00:A3F3: 20 4C A5  JSR sub_A54C
+C - - - - - 0x002403 00:A3F3: 20 4C A5  JSR sub_A54C_object_level_mask
 C - - - - - 0x002406 00:A3F6: A5 0B     LDA ram_copy_buttons
 C - - - - - 0x002408 00:A3F8: 2D B6 07  AND ram_07B6_held_direction
 C - - - - - 0x00240B 00:A3FB: D0 0F     BNE bra_A40C
@@ -6331,7 +6331,7 @@ bra_A40C:
 C - - - - - 0x00241C 00:A40C: 85 0E     STA ram_000E_temp
 C - - - - - 0x00241E 00:A40E: 66 0E     ROR ram_000E_temp
 C - - - - - 0x002420 00:A410: 90 0D     BCC bra_A41F
-C - - - - - 0x002422 00:A412: 20 87 A6  JSR sub_A687
+C - - - - - 0x002422 00:A412: 20 87 A6  JSR sub_A687_check_blocked_y_plus
 C - - - - - 0x002425 00:A415: D0 47     BNE bra_A45E
 C - - - - - 0x002427 00:A417: E6 31     INC ram_pos_Y_obj
 C - - - - - 0x002429 00:A419: E6 31     INC ram_pos_Y_obj
@@ -6340,7 +6340,7 @@ C - - - - - 0x00242D 00:A41D: F0 31     BEQ bra_A450_set_direction    ; jmp
 bra_A41F:
 C - - - - - 0x00242F 00:A41F: 66 0E     ROR ram_000E_temp
 C - - - - - 0x002431 00:A421: 90 0D     BCC bra_A430
-C - - - - - 0x002433 00:A423: 20 85 A5  JSR sub_A585
+C - - - - - 0x002433 00:A423: 20 85 A5  JSR sub_A585_check_blocked_y_minus
 C - - - - - 0x002436 00:A426: D0 36     BNE bra_A45E
 C - - - - - 0x002438 00:A428: C6 31     DEC ram_pos_Y_obj
 C - - - - - 0x00243A 00:A42A: C6 31     DEC ram_pos_Y_obj
@@ -6349,7 +6349,7 @@ C - - - - - 0x00243E 00:A42E: D0 20     BNE bra_A450_set_direction    ; jmp
 bra_A430:
 C - - - - - 0x002440 00:A430: 66 0E     ROR ram_000E_temp
 C - - - - - 0x002442 00:A432: 90 0D     BCC bra_A441
-C - - - - - 0x002444 00:A434: 20 31 A6  JSR sub_A631
+C - - - - - 0x002444 00:A434: 20 31 A6  JSR sub_A631_check_blocked_x_plus
 C - - - - - 0x002447 00:A437: D0 25     BNE bra_A45E
 C - - - - - 0x002449 00:A439: E6 2D     INC ram_pos_X_obj
 C - - - - - 0x00244B 00:A43B: E6 2D     INC ram_pos_X_obj
@@ -6358,7 +6358,7 @@ C - - - - - 0x00244F 00:A43F: D0 0F     BNE bra_A450_set_direction    ; jmp
 bra_A441:
 C - - - - - 0x002451 00:A441: 66 0E     ROR ram_000E_temp
 C - - - - - 0x002453 00:A443: 90 1E     BCC bra_A463
-C - - - - - 0x002455 00:A445: 20 DB A5  JSR sub_A5DB
+C - - - - - 0x002455 00:A445: 20 DB A5  JSR sub_A5DB_check_blocked_x_minus
 C - - - - - 0x002458 00:A448: D0 14     BNE bra_A45E
 C - - - - - 0x00245A 00:A44A: C6 2D     DEC ram_pos_X_obj
 C - - - - - 0x00245C 00:A44C: C6 2D     DEC ram_pos_X_obj
@@ -6379,18 +6379,18 @@ C - - - - - 0x002475 00:A465: 29 0F     AND #con_btns_Dpad
 C - - - - - 0x002477 00:A467: D0 08     BNE bra_A471
 bra_A469:
 C - - - - - 0x002479 00:A469: A9 00     LDA #$00
-C - - - - - 0x00247B 00:A46B: 8D AE 07  STA ram_07AE
+C - - - - - 0x00247B 00:A46B: 8D AE 07  STA ram_07AE_walk_timer
 C - - - - - 0x00247E 00:A46E: 4C 80 A4  JMP loc_A480
 bra_A471:
-C - - - - - 0x002481 00:A471: EE AE 07  INC ram_07AE
-C - - - - - 0x002484 00:A474: AD AE 07  LDA ram_07AE
+C - - - - - 0x002481 00:A471: EE AE 07  INC ram_07AE_walk_timer
+C - - - - - 0x002484 00:A474: AD AE 07  LDA ram_07AE_walk_timer
 C - - - - - 0x002487 00:A477: C9 14     CMP #$14
 C - - - - - 0x002489 00:A479: 90 02     BCC bra_A47D
 C - - - - - 0x00248B 00:A47B: A9 04     LDA #$04
 bra_A47D:
-C - - - - - 0x00248D 00:A47D: 8D AE 07  STA ram_07AE
+C - - - - - 0x00248D 00:A47D: 8D AE 07  STA ram_07AE_walk_timer
 loc_A480:
-C D 1 - - - 0x002490 00:A480: AD AE 07  LDA ram_07AE
+C D 1 - - - 0x002490 00:A480: AD AE 07  LDA ram_07AE_walk_timer
 C - - - - - 0x002493 00:A483: 4A        LSR
 C - - - - - 0x002494 00:A484: 4A        LSR
 C - - - - - 0x002495 00:A485: AA        TAX
@@ -6400,21 +6400,21 @@ bra_A48B_loop:
 C - - - - - 0x00249B 00:A48B: C8        INY
 C - - - - - 0x00249C 00:A48C: 4A        LSR
 C - - - - - 0x00249D 00:A48D: D0 FC     BNE bra_A48B_loop
-C - - - - - 0x00249F 00:A48F: BD DE A4  LDA tbl_A4DE,X
+C - - - - - 0x00249F 00:A48F: BD DE A4  LDA tbl_A4DE_player_walk_frames,X
 C - - - - - 0x0024A2 00:A492: F0 04     BEQ bra_A498
 C - - - - - 0x0024A4 00:A494: C9 02     CMP #$02
 C - - - - - 0x0024A6 00:A496: D0 0A     BNE bra_A4A2
 bra_A498:
 C - - - - - 0x0024A8 00:A498: 4A        LSR
 C - - - - - 0x0024A9 00:A499: 85 0D     STA ram_000D_temp
-C - - - - - 0x0024AB 00:A49B: AD AE 07  LDA ram_07AE
+C - - - - - 0x0024AB 00:A49B: AD AE 07  LDA ram_07AE_walk_timer
 C - - - - - 0x0024AE 00:A49E: 29 03     AND #$03
 C - - - - - 0x0024B0 00:A4A0: D0 00     BNE bra_A4A2    ; bzk optimize, useless check
 bra_A4A2:
 ; set player animation
-C - - - - - 0x0024B2 00:A4A2: BD DE A4  LDA tbl_A4DE,X
+C - - - - - 0x0024B2 00:A4A2: BD DE A4  LDA tbl_A4DE_player_walk_frames,X
 C - - - - - 0x0024B5 00:A4A5: 18        CLC
-C - - - - - 0x0024B6 00:A4A6: 79 DA A4  ADC tbl_A4DA,Y
+C - - - - - 0x0024B6 00:A4A6: 79 DA A4  ADC tbl_A4DA_player_anim_by_direction,Y
 C - - - - - 0x0024B9 00:A4A9: 8D 38 07  STA ram_obj_anim_id
 C - - - - - 0x0024BC 00:A4AC: A2 00     LDX #$00
 C - - - - - 0x0024BE 00:A4AE: 20 74 A5  JSR sub_A574_object_map_index
@@ -6426,7 +6426,7 @@ C - - - - - 0x0024CA 00:A4BA: 2C 40 07  BIT ram_obj_direction_1
 C - - - - - 0x0024CD 00:A4BD: 70 0A     BVS bra_A4C9_start_jump
 C - - - - - 0x0024CF 00:A4BF: 20 EF A6  JSR sub_A6EF_check_solid_below
 C - - - - - 0x0024D2 00:A4C2: F0 0D     BEQ bra_A4D1
-C - - - - - 0x0024D4 00:A4C4: 20 E1 A6  JSR sub_A6E1
+C - - - - - 0x0024D4 00:A4C4: 20 E1 A6  JSR sub_A6E1_check_solid_above
 C - - - - - 0x0024D7 00:A4C7: D0 08     BNE bra_A4D1
 bra_A4C9_start_jump:
 C - - - - - 0x0024D9 00:A4C9: AD 91 07  LDA ram_jump_height
@@ -6440,7 +6440,7 @@ C - - - - - 0x0024E9 00:A4D9: 60        RTS
 
 
 
-tbl_A4DA:
+tbl_A4DA_player_anim_by_direction:
 - D 1 - - - 0x0024EA 00:A4DA: 00        .byte $00   ; 00 
 - D 1 - - - 0x0024EB 00:A4DB: 06        .byte $06   ; 01 
 - D 1 - - - 0x0024EC 00:A4DC: 03        .byte $03   ; 02 
@@ -6448,7 +6448,7 @@ tbl_A4DA:
 
 
 
-tbl_A4DE:
+tbl_A4DE_player_walk_frames:
 - D 1 - - - 0x0024EE 00:A4DE: 01        .byte $01   ; 00 
 - D 1 - - - 0x0024EF 00:A4DF: 00        .byte $00   ; 01 
 - D 1 - - - 0x0024F0 00:A4E0: 01        .byte $01   ; 02 
@@ -6458,7 +6458,7 @@ tbl_A4DE:
 
 
 bra_A4E3:
-C - - - - - 0x0024F3 00:A4E3: 20 E1 A6  JSR sub_A6E1
+C - - - - - 0x0024F3 00:A4E3: 20 E1 A6  JSR sub_A6E1_check_solid_above
 C - - - - - 0x0024F6 00:A4E6: F0 11     BEQ bra_A4F9
 C - - - - - 0x0024F8 00:A4E8: A9 00     LDA #$00
 C - - - - - 0x0024FA 00:A4EA: 9D 54 07  STA ram_gravity_hi,X
@@ -6509,7 +6509,7 @@ C - - - - - 0x002545 00:A535: 7D 54 07  ADC ram_gravity_hi,X
 C - - - - - 0x002548 00:A538: 9D 58 07  STA ram_gravity_lo,X
 C - - - - - 0x00254B 00:A53B: 90 07     BCC bra_A544
 C - - - - - 0x00254D 00:A53D: F6 35     INC ram_pos_Z_obj,X
-C - - - - - 0x00254F 00:A53F: 20 E1 A6  JSR sub_A6E1
+C - - - - - 0x00254F 00:A53F: 20 E1 A6  JSR sub_A6E1_check_solid_above
 C - - - - - 0x002552 00:A542: D0 E7     BNE bra_A52B
 bra_A544:
 C - - - - - 0x002554 00:A544: C6 0F     DEC ram_000F_temp
@@ -6518,20 +6518,20 @@ C - - - - - 0x002558 00:A548: 60        RTS
 
 
 
-tbl_A549:
+tbl_A549_height_level_mask:
 - D 1 - - - 0x002559 00:A549: 01        .byte $01   ; 00 (00)
 - D 1 - - - 0x00255A 00:A54A: 03        .byte $03   ; 01 (08)
 - D 1 - - - 0x00255B 00:A54B: 07        .byte $07   ; 02 (10)
 
 
 
-sub_A54C:
+sub_A54C_object_level_mask:
 C - - - - - 0x00255C 00:A54C: B5 41     LDA ram_0041_obj_height,X
 C - - - - - 0x00255E 00:A54E: 4A        LSR
 C - - - - - 0x00255F 00:A54F: 4A        LSR
 C - - - - - 0x002560 00:A550: 4A        LSR
 C - - - - - 0x002561 00:A551: A8        TAY
-C - - - - - 0x002562 00:A552: B9 49 A5  LDA tbl_A549,Y
+C - - - - - 0x002562 00:A552: B9 49 A5  LDA tbl_A549_height_level_mask,Y
 C - - - - - 0x002565 00:A555: 85 28     STA ram_0028
 C - - - - - 0x002567 00:A557: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x002569 00:A559: C9 38     CMP #$38
@@ -6571,7 +6571,7 @@ C - - - - - 0x002594 00:A584: 60        RTS
 
 
 
-sub_A585:   ; !!! 0300?
+sub_A585_check_blocked_y_minus:   ; !!! 0300?
 C - - - - - 0x002595 00:A585: A9 00     LDA #$00
 C - - - - - 0x002597 00:A587: 85 0F     STA ram_000F_temp
 C - - - - - 0x002599 00:A589: B5 31     LDA ram_pos_Y_obj,X
@@ -6630,7 +6630,7 @@ C - - - - - 0x0025EA 00:A5DA: 60        RTS
 
 
 
-sub_A5DB:
+sub_A5DB_check_blocked_x_minus:
 C - - - - - 0x0025EB 00:A5DB: A9 00     LDA #$00
 C - - - - - 0x0025ED 00:A5DD: 85 0F     STA ram_000F_temp
 C - - - - - 0x0025EF 00:A5DF: B5 2D     LDA ram_pos_X_obj,X
@@ -6685,7 +6685,7 @@ C - - - - - 0x002640 00:A630: 60        RTS
 
 
 
-sub_A631:
+sub_A631_check_blocked_x_plus:
 C - - - - - 0x002641 00:A631: A9 00     LDA #$00
 C - - - - - 0x002643 00:A633: 85 0F     STA ram_000F_temp
 C - - - - - 0x002645 00:A635: B5 2D     LDA ram_pos_X_obj,X
@@ -6738,7 +6738,7 @@ C - - - - - 0x002696 00:A686: 60        RTS
 
 
 
-sub_A687:
+sub_A687_check_blocked_y_plus:
 C - - - - - 0x002697 00:A687: A9 00     LDA #$00
 C - - - - - 0x002699 00:A689: 85 0F     STA ram_000F_temp
 C - - - - - 0x00269B 00:A68B: B5 31     LDA ram_pos_Y_obj,X
@@ -6795,14 +6795,14 @@ C - - - - - 0x0026F0 00:A6E0: 60        RTS
 
 
 
-sub_A6E1:
+sub_A6E1_check_solid_above:
 C - - - - - 0x0026F1 00:A6E1: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x0026F3 00:A6E3: 29 07     AND #$07
 C - - - - - 0x0026F5 00:A6E5: D0 2C     BNE bra_A713
 C - - - - - 0x0026F7 00:A6E7: B5 35     LDA ram_pos_Z_obj,X
 C - - - - - 0x0026F9 00:A6E9: 18        CLC
 C - - - - - 0x0026FA 00:A6EA: 69 20     ADC #$20
-C - - - - - 0x0026FC 00:A6EC: 4C FA A6  JMP loc_A6FA
+C - - - - - 0x0026FC 00:A6EC: 4C FA A6  JMP loc_A6FA_check_solid_at_z
 
 
 
@@ -6816,8 +6816,8 @@ C - - - - - 0x002701 00:A6F1: C9 40     CMP #$40
 C - - - - - 0x002703 00:A6F3: B0 1E     BCS bra_A713
 C - - - - - 0x002705 00:A6F5: 2C 16 A7  BIT tbl_A716_07
 C - - - - - 0x002708 00:A6F8: D0 19     BNE bra_A713
-loc_A6FA:
-sub_A6FA:
+loc_A6FA_check_solid_at_z:
+sub_A6FA_check_solid_at_z:
 ; out
     ; C
         ; 0 = 
@@ -6832,7 +6832,7 @@ C - - - - - 0x002713 00:A703: A6 09     LDX ram_0009_t04_save_X
 C - - - - - 0x002715 00:A705: 85 0E     STA ram_000E_temp
 C - - - - - 0x002717 00:A707: A9 00     LDA #$00
 C - - - - - 0x002719 00:A709: 85 0D     STA ram_000D_temp
-C - - - - - 0x00271B 00:A70B: 20 17 A7  JSR sub_A717
+C - - - - - 0x00271B 00:A70B: 20 17 A7  JSR sub_A717_solid_cells_under_object
 C - - - - - 0x00271E 00:A70E: A5 0D     LDA ram_000D_temp
 C - - - - - 0x002720 00:A710: 25 0E     AND ram_000E_temp
 C - - - - - 0x002722 00:A712: 60        RTS
@@ -6851,7 +6851,7 @@ tbl_A716_07:
 
 
 
-sub_A717:
+sub_A717_solid_cells_under_object:
 C - - - - - 0x002727 00:A717: B5 31     LDA ram_pos_Y_obj,X
 C - - - - - 0x002729 00:A719: 29 07     AND #$07
 C - - - - - 0x00272B 00:A71B: F0 0D     BEQ bra_A72A
@@ -6859,13 +6859,13 @@ C - - - - - 0x00272D 00:A71D: 98        TYA
 C - - - - - 0x00272E 00:A71E: 18        CLC
 C - - - - - 0x00272F 00:A71F: 69 10     ADC #$10
 C - - - - - 0x002731 00:A721: A8        TAY
-C - - - - - 0x002732 00:A722: 20 2A A7  JSR sub_A72A
+C - - - - - 0x002732 00:A722: 20 2A A7  JSR sub_A72A_solid_cells_in_row
 C - - - - - 0x002735 00:A725: 98        TYA
 C - - - - - 0x002736 00:A726: 38        SEC
 C - - - - - 0x002737 00:A727: E9 10     SBC #$10
 C - - - - - 0x002739 00:A729: A8        TAY
 bra_A72A:
-sub_A72A:
+sub_A72A_solid_cells_in_row:
 C - - - - - 0x00273A 00:A72A: B5 2D     LDA ram_pos_X_obj,X
 C - - - - - 0x00273C 00:A72C: 29 07     AND #$07
 C - - - - - 0x00273E 00:A72E: F0 06     BEQ bra_A736
@@ -6880,7 +6880,7 @@ C - - - - - 0x00274D 00:A73D: 60        RTS
 
 
 
-sub_A73E:
+sub_A73E_load_intro_room:
 C - - - - - 0x00274E 00:A73E: A9 6F     LDA #< tbl_0x01E57F_intro_cutscene_room_data
 C - - - - - 0x002750 00:A740: 85 16     STA ram_0016_temp
 C - - - - - 0x002752 00:A742: A9 E5     LDA #> tbl_0x01E57F_intro_cutscene_room_data
@@ -6889,7 +6889,7 @@ C - - - - - 0x002756 00:A746: 4C 64 A7  JMP loc_A764_analyze_room_data
 
 
 
-sub_A749:
+sub_A749_load_ending_room:
 C - - - - - 0x002759 00:A749: A9 88     LDA #< tbl_0x01E598_final_cutscene_room_data
 C - - - - - 0x00275B 00:A74B: 85 16     STA ram_0016_temp
 C - - - - - 0x00275D 00:A74D: A9 E5     LDA #> tbl_0x01E598_final_cutscene_room_data

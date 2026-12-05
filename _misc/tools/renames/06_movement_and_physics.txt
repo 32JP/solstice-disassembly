@@ -1,0 +1,33 @@
+# Phase 3, area pass 3 (2026-12-05): Shadax movement and physics (bank 0, $A3E2-$A754).
+# Directions (ram_obj_direction_1 bits 0-1): 0 = +Y (Right), 1 = +X (Down), 2 = -Y (Left), 3 = -X (Up).
+# The block checks return Z clear (BEQ) when the way is free. The solid map at $0300 has one byte per
+# room cell (16 per row), one bit per 8-unit Z level.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/06_movement_and_physics.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Blocked in a direction (the d-pad in sub_A3E2 and sub_A37C_move_object use these)
+bank_00.asm  sub_A687        sub_A687_check_blocked_y_plus
+bank_00.asm  sub_A631        sub_A631_check_blocked_x_plus
+bank_00.asm  sub_A585        sub_A585_check_blocked_y_minus
+bank_00.asm  sub_A5DB        sub_A5DB_check_blocked_x_minus
+bank_00.asm  sub_A54C        sub_A54C_object_level_mask        # ram_0028 = the Z levels the object fills
+bank_00.asm  tbl_A549        tbl_A549_height_level_mask        # by height / 8
+
+# Solid above / below
+bank_00.asm  sub_A6E1        sub_A6E1_check_solid_above        # 4 levels up (Shadax's head, when jumping)
+bank_00.asm  sub_A6FA        sub_A6FA_check_solid_at_z         # A = Z
+bank_00.asm  loc_A6FA        loc_A6FA_check_solid_at_z
+bank_00.asm  sub_A717        sub_A717_solid_cells_under_object # ORs the 1-4 cells the object overlaps
+bank_00.asm  sub_A72A        sub_A72A_solid_cells_in_row
+
+# Walking and jumping
+bank_00.asm  tbl_A4DA        tbl_A4DA_player_anim_by_direction
+bank_00.asm  tbl_A4DE        tbl_A4DE_player_walk_frames
+bank_ram.inc  ram_07AE       ram_07AE_walk_timer               # frames the d-pad has been held (animation)
+
+# Drawing order of the objects
+bank_00.asm  sub_9916        sub_9916_sort_draw_order          # sorts slots by X/Y/Z overlap
+bank_ram.inc  ram_0039       ram_0039_draw_order               # 4 slot numbers
+
+# Intro / ending rooms (cut-scenes), loaded with the room loader
+bank_00.asm  sub_A73E        sub_A73E_load_intro_room
+bank_00.asm  sub_A749        sub_A749_load_ending_room

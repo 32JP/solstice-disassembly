@@ -108,7 +108,7 @@ off block edges in a curve (drops 0, 1, 1, 2, 2, 2, 3... pixels per step).
 Collision uses the room's collision map at `$0300` (16x16 cells of 8 pixels, one bit per Z level).
 In editor terms an object at game X/Y covers `[X-8, X)` x `[Y-8, Y)`, a block cell n covers
 `[16n, 16n+16)` and block level b covers game Z `[8b+8, 8b+16)`. Climbers are 3 levels tall (`tbl_9CA3_object_height`
-= `$17` -> `tbl_A549` = `$07`); from Z `$38` up only level 6 is tested (`sub_A54C`). They stand on
+= `$17` -> `tbl_A549_height_level_mask` = `$07`); from Z `$38` up only level 6 is tested (`sub_A54C_object_level_mask`). They stand on
 something only at whole levels below Z `$40` (`sub_A6EF_check_solid_below`). Disappearing special blocks are solid for
 them; appearing blocks are not there yet.
 

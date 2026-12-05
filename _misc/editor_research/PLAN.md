@@ -185,7 +185,13 @@ update, carry/push after a move, the one-step move (C = moved), gravity, the sol
 check, the shared handler AIs (wall climber, up/down, fall when stood on, back and forth), the climber-route and
 height tables, and the object RAM (height, route/timer, route step, push directions, object under Shadax,
 `ram_0783_player_dying`). The ~65 per-ID handlers keep their labels (they already have comments). Not named yet:
-the per-direction block checks `sub_A585`/`A5DB`/`A631`/`A687`, `sub_A54C`, `sub_A6FA`, `ram_0748_obj`.
+the per-direction block checks `sub_A585`/`A5DB`/`A631`/`A687`, `sub_A54C`, `sub_A6FA`, `ram_0748_obj` (pass 3
+named all but the last).
+**Area pass 3, Shadax movement & physics (2026-12-05):** `06_movement_and_physics.txt`, 18 names: the four
+blocked-in-a-direction checks (directions 0-3 = +Y, +X, -Y, -X), the level mask, solid above/at Z/under an
+object, the walk animation tables and timer, the draw-order sort, and the intro/ending room loaders. Found:
+`$0772-$077F` (named for the SW/SE exit states at room load) is reused during play as a nametable update
+(`sub_96DF`). Still unnamed: `ram_0748_obj`, `sub_9756`, `sub_96DF`.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
