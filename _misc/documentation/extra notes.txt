@@ -9,7 +9,7 @@ Bank_00.asm:
 Bunch of initialization stuff
 
 Points of interests:
-"tbl_86D5:" palettes for story(room part)
+"tbl_86D5_intro_ending_room_palette:" palettes for story(room part)
 ";item stuff" - item table and code for items
 ";Teleporters" - table for teleporter pairs
 ";Credit checkpoints" - table for credits 
@@ -21,8 +21,8 @@ Points of interests:
 ";gameplay demo" - gameplay demo stuff (WIP)
 ";logo palettes" - palettes for csg presents, title screen, the end screen, etc
 ";room sizes table" - table for room sizes
-"sub_9CE4" or ";6 staff pieces check" - heres the check for what room(F3), and what exit to hide until all 6 staff pieces are obained.
-"sub_9D6F" or ";5 staff pieces check" - code that checks for hidden stuff in rooms, and the 5 staff piece check in room E0
+"sub_9CE4_check_hidden_exit" or ";6 staff pieces check" - heres the check for what room(F3), and what exit to hide until all 6 staff pieces are obained.
+"sub_9D6F_hide_objects" or ";5 staff pieces check" - code that checks for hidden stuff in rooms, and the 5 staff piece check in room E0
 
 
 bank_01.asm:

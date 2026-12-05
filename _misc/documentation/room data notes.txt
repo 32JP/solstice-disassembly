@@ -5,20 +5,20 @@
 ; Most of these were comments by bzk and the disassembly's author in the original bank_FF.asm.
 
 00: The 47 unused bytes after this room are an early version of room $00 with only one exit, to room $01.
-0C: The objects are hidden by tbl_9DD3 (bank 0) until the key is used.
+0C: The objects are hidden by tbl_9DD3_object_rules (bank 0) until the key is used.
 19: Fake spikes: special block 3 is a disappearing block drawn with spike graphics.
 1B: Normal blocks 5-7 are drawn with spike graphics ($0A) but are plain solid blocks.
 3E: Same object (hat) as room $3F, to make it look like the hat falls through several rooms.
 3F: Same object (hat) as room $3E, to make it look like the hat falls through several rooms.
-45: tbl_9DD3 (bank 0) hides the blasting bomb (object 1); the other two objects are left alone.
+45: tbl_9DD3_object_rules (bank 0) hides the blasting bomb (object 1); the other two objects are left alone.
 45: The second exit's position byte is $08: one step past the end of the wall wraps back to the start, one Z higher.
-45: That exit is hidden until a detonator is hit (tbl_9D42); which detonator is set in tbl_9DD3.
+45: That exit is hidden until a detonator is hit (tbl_9D42_exit_rules); which detonator is set in tbl_9DD3_object_rules.
 45: The 222 unused bytes after this room look like block data but make no sense as a room (free space).
-46: tbl_9DD3 (bank 0) makes the detonators work: hitting one shows object 1 and hides object 2; object 3 is left alone.
+46: tbl_9DD3_object_rules (bank 0) makes the detonators work: hitting one shows object 1 and hides object 2; object 3 is left alone.
 AC: 27 normal blocks. Special blocks 1-2 are escalators drawn as plain blocks.
 B2: The SE exit is revealed by a key. Entering before the key gave glitchy teleporter graphics in the original game:
 B2: the hidden exit allocates no tiles, so the special blocks' tiles shift. The editor's "Stable tiles for key-locked
 B2: exits" fix (GAME_CODE_CHANGES.md) keeps them in place.
-E0: The objects are hidden until Shadax has 5 staff pieces (sub_9D6F).
+E0: The objects are hidden until Shadax has 5 staff pieces (sub_9D6F_hide_objects).
 E5: The secondary floor rows have stray bits outside the room (hidden, unused).
 E5: The hole exit leads to room $FC; its second byte is not used.

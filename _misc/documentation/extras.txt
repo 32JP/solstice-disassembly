@@ -18,13 +18,13 @@ Misc. palettes (bank 0, 32 bytes each as written to $3F00-$3F1F; byte 16 mirrors
   tbl_B7D9_palette_1  bytes 16-19 Shadax. The rest is replaced by each room's palette.
   tbl_B7F9_palette_2  pause menu: map, hats, staff pieces, green boxes (background palettes), blue, purple,
                       yellow and green potion (sprite palettes).
-  tbl_86D5            intro & ending rooms: room palette (0; 1-3 unused), demons, princess, Shadax,
+  tbl_86D5_intro_ending_room_palette            intro & ending rooms: room palette (0; 1-3 unused), demons, princess, Shadax,
                       teleport magic (sprites).
 
 "CSG Imagesoft Inc. presents" screen (con_bsw_1B, bank 2 $B008)
   Tiles: tbl_B058 = incbin/chr/02___B058_B2E7.chr, 41 tiles ($00-$28), uploaded to PPU $0000 (the routine
   goes on uploading up to $C047 because X is 0, a bug noted in the disassembly; tiles past $28 are code).
-  Tilemaps via sub_8404 (tables tbl_8452_ppu_lo/tbl_849D_ppu_hi, tbl_84E8_lo/tbl_8533_hi, width tbl_857E,
+  Tilemaps via sub_8404 (tables tbl_8452_ppu_lo/tbl_849D_ppu_hi, tbl_84E8_lo/tbl_8533_hi, width tbl_857E_tilemap_width,
   rows tbl_85C9, tile offset tbl_8614, all 0 here):
     entry $49  _off010_B2E8_49  12 x 4 at $216A (row 11, column 10)   "CSG Imagesoft Inc."
     entry $4A  _off010_B318_4A   6 x 1 at $220D (row 16, column 13)   "presents"
@@ -35,7 +35,7 @@ Misc. palettes (bank 0, 32 bytes each as written to $3F00-$3F1F; byte 16 mirrors
     $B02B  tile ($28, from the same 41 tiles)
     $B030  attributes ($00; not edited)
     $B035  X ($8A)
-  Palettes (bank 0): tbl_BC30 first (also used by the game over and continue screens), tbl_BC50 once
+  Palettes (bank 0): tbl_BC30_presents_palette_before first (also used by the game over and continue screens), tbl_BC50_presents_palette_after once
   "presents" has faded in.
 
 Pause menu cheat (bank 2, ofs_out_0x013BF7_25_enter_cheat)

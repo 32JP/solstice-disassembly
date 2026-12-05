@@ -30,7 +30,7 @@ Line streams
 Where
 -----
 Bank 1
-  tbl_87B2_lo/tbl_87BC_hi   cut-scene text per entry 0-9 (entry 0 = $8A92, the title screen's attributes)
+  tbl_87B2_cutscene_text_lo/tbl_87BC_cutscene_text_hi   cut-scene text per entry 0-9 (entry 0 = $8A92, the title screen's attributes)
      1 $885C Princess "Shadax! help me!"          opening 1
      2 $88C8 Shadax "Princess Eleanor!"           opening 2 and ending 2
      3 $87C6 Morbius "Princess Eleanor is MINE."  opening 3
@@ -41,25 +41,25 @@ Bank 1
      8 $8A37 Shadax "No Morbius! For I ..."       ending 4
      9 $8A03 Morbius "No....NO!!"                 ending 5
      The texts fill $87C6-$8A91 (716 bytes) completely.
-  tbl_879E_palette_lo/tbl_87A8_palette_hi   portrait palettes (32 bytes; bytes 4-7 = text & border):
+  tbl_879E_cutscene_palette_lo/tbl_87A8_cutscene_palette_hi   portrait palettes (32 bytes; bytes 4-7 = text & border):
      Morbius $8AD7, Princess (opening) $8AF7, Princess (ending) $8B17, Shadax $8B37.
-  tbl_BDBF   "The end" screen with the statistics, $BDBF-$BE15 (87 bytes). The game writes the rooms
+  tbl_BDBF_the_end_screen_text   "The end" screen with the statistics, $BDBF-$BE15 (87 bytes). The game writes the rooms
      visited at $21EB and the percentage at $2249.
   tbl_0x00BE86_ending_credits ($BE76)   ending credits, $BE76-$C03F (458 bytes): each line is $FE (blank)
      or exactly 24 characters (drawn from column 4); $FF ends. Scrolls up (bank 0 $8364).
 Bank 0
-  tbl_BC70   ending palette (sub-palette 0 = "the end" & text)
-  tbl_BC90   title credits palette (0 logo, 1-3 the text rows; which rows use which is in the pages'
+  tbl_BC70_the_end_palette   ending palette (sub-palette 0 = "the end" & text)
+  tbl_BC90_title_palette_2   title credits palette (0 logo, 1-3 the text rows; which rows use which is in the pages'
              attribute tables)
 Bank 2
   $8000-$806F   hidden message, plain ASCII, 7 x 16: "SOLSTICE V1.00  COPYRIGHT 1989  SOFTWARE CREATIO
                 NS LTD.         PHONE ENGLAND ON010 44 61 236   1154            ". Never read by the game.
-  tbl_8786      "all staff pieces collected" message, $8786-$87D9 (84 bytes)
-  tbl_A635_lo/tbl_A639_hi   title credits: entries 0 and 1 page 2 ($A63D), 2 page 1 ($A6E8), 3 points
+  tbl_8786_staff_pieces_text      "all staff pieces collected" message, $8786-$87D9 (84 bytes)
+  tbl_A635_title_credits_lo/tbl_A639_title_credits_hi   title credits: entries 0 and 1 page 2 ($A63D), 2 page 1 ($A6E8), 3 points
                 at code ($A786, unused). The pages fill $A63D-$A785 (329 bytes).
   tbl_A7D5      game over, $A7D5-$A81D (73 bytes). The game writes the rooms visited at $21AB (3 digits)
                 and the percentage at $2209 (2 digits, skip one, 2 digits) after drawing it.
-  tbl_A85E      continue, $A85E-$A895 (56 bytes). Its last line ($FE $2110, no characters) only sets
+  tbl_A85E_continue_text      continue, $A85E-$A895 (56 bytes). Its last line ($FE $2110, no characters) only sets
                 where the game writes the number of credits; with 1 credit it blanks the 7th character
                 after it (the "s" of credits).
   tbl_AA8A_item_pickup_text_lo/tbl_AABD_item_pickup_text_hi   big picture text per object ID $00-$32;

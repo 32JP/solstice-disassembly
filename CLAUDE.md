@@ -31,6 +31,14 @@ assemble.bat          # Windows; runs preparations.lua, ca65/ld65, checks size a
 sees the code. Write new asm as plain instructions. Comments marked `bzk` are the disassembler author's notes.
 `assemble.sh` expects a `../_scripts` folder that is not in this repo.
 
+- **Running `assemble.bat` from Claude's shells:** they set `NoDefaultCurrentDirectoryInExePath`, so cmd can't
+  find the bundled `ca65.exe`, and the failed build overwrites `_solstice.nes`. Unset that variable first, and
+  back up `_solstice.nes` before running.
+- **Renaming labels:** `python _misc/tools/rename_labels.py <list> --also _misc/documentation
+  _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md` (rename lists are in
+  `_misc/tools/renames/`). It writes only if the ROM stays byte-identical. Keep the address in new names
+  (`tbl_9D42_exit_rules`). Afterwards, check that any editor UI text showing a renamed label still fits.
+
 ### Editor (MSYS2 MinGW64; the tools are not on PATH by default)
 
 ```bash
@@ -78,7 +86,8 @@ Libraries, as split in `editor/CMakeLists.txt`:
     `; @soledit begin/end <name>` markers; every other changed byte is edited in place in its own line; game
     fixes become `.if FIX_<NAME>` blocks with switches in `bank_val.inc` (`fix_switches` region). The result is
     assembled in a temporary copy and must equal the ROM before any file is written. Don't hand-edit inside the
-    markers; test: `asm_export_assembles` (needs `SOLSTICE_DISASM`, default `..`).
+    markers; test: `asm_export_assembles` (needs `SOLSTICE_DISASM`, default `..`). In a patch's ca65 text
+    (`PatchAsmBlock::code`), refer to disassembly names as `{name@XXXX}` so label renames can't break it.
 - **`solemu` (`src/emu`):** a headless NES (6502, scanline PPU with sprite-0 hit, mapper 7, no audio).
   - `emu::Nes` is a plain value type: copying it is a save state.
   - It has breakpoints by (bank, PC), `peek`/`poke` and direct PPU state access.

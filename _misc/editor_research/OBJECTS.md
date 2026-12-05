@@ -134,7 +134,7 @@ shared by every climber with the same route number (and route numbers sharing da
 
 ## Credits
 
-Credit checkpoints `tbl_9674` (bank 0): 8 × `room, X, Y, Z`, where X/Y are the credit's game X/Y
+Credit checkpoints `tbl_9674_credit_checkpoints` (bank 0): 8 × `room, X, Y, Z`, where X/Y are the credit's game X/Y
 (nibble × 8 + 12) and Z is Shadax's respawn height: `$18` on the floor, `$18 + 8 × (z + 1)` on top of a
 block at level z (room `$A8`: block at z 4 → `$40`). The editor keeps this table in sync with placed credits.
 
@@ -144,41 +144,41 @@ Hats `$C0-$CF`, magic boots `$D0`, potions `$DB-$EA`, staff pieces `$D5-$DA`: co
 copy elsewhere disappears too. The original game uses this on purpose for Hat `$C2` in rooms `$36`, `$3E`
 and `$3F`. Credits `$EB-$F2` must be unique (each has one checkpoint entry).
 
-## Objects hidden by keys, detonators and the staff (`sub_9D6F`, bank 0)
+## Objects hidden by keys, detonators and the staff (`sub_9D6F_hide_objects`, bank 0)
 
 Called from the room loader (`$A78E`) after the objects are loaded. The room's objects fill game slots
 1..n in room-data order (`sub_9AB4`), and hiding a slot clears its object ID (`sub_9E92`).
 
 - Room `$E0` (operand of `CMP` at `$9D80`): every object is hidden until all five staff pieces
   (`ram_staff_pieces & $1F == $1F`) are collected.
-- `tbl_9DD3`, 4-byte entries `room, item, state, slot bits`, `$FF` ends. The item's collected state
+- `tbl_9DD3_object_rules`, 4-byte entries `room, item, state, slot bits`, `$FF` ends. The item's collected state
   (`$00` not collected, `$FF` collected) is compared with `state`; on a match the slots in `slot bits`
   are hidden. Bit 0 = slot 1 (the room's first object), bit 1 = slot 2, bit 2 = slot 3. So `state $00`
   means "hidden until collected" and `$FF` "hidden once collected".
   Checked in the emulator: room `$0C` (key `$D1`, bits `$03`) hides its objects 1 and 2. The comment in
   `bank_00.asm` that lists `$03` as "slots 2 & 3" does not match the code.
 
-- When the five pieces are collected, `sub_9D6F` returns at once for room `$E0`, so `tbl_9DD3` is not
+- When the five pieces are collected, `sub_9D6F_hide_objects` returns at once for room `$E0`, so `tbl_9DD3_object_rules` is not
   used there.
 
-## Exits hidden by keys, detonators and the staff (`sub_9CE4`, bank 0)
+## Exits hidden by keys, detonators and the staff (`sub_9CE4_check_hidden_exit`, bank 0)
 
 Called once per wall exit with A = the exit's bit (`$01` SW, `$02` SE, `$04` NE, `$08` NW); returns
 Z = 1 to hide it.
 
 - Room `$F3` (operand of `CMP` at `$9CEA`): the exit given at `$9CEF` (`$08` = NW) is hidden until all
   six staff pieces (`ram_staff_pieces == $3F`) are collected. For that room the table below is not read.
-- `tbl_9D42`, 4-byte entries `room, item, state, exit bit`, `$FF` ends (11 entries). The first entry of
+- `tbl_9D42_exit_rules`, 4-byte entries `room, item, state, exit bit`, `$FF` ends (11 entries). The first entry of
   the room whose state matches the item's collected state decides: that exit is hidden, every other
   exit shown. So a room can have several rules, but only one is in effect at a time.
 
 Items in both tables are bonus IDs (the code subtracts `$C0` and checks the "picked up" flag): keys
 `$D1-$D4`, and the detonators: `$FE` = detonator #1 (objects `$29`/`$2A`), `$FF` = #2 (`$2B`/`$2C`),
 `$FD` = #3 (`$2D`/`$2E`). A detonator room holds the detonator and its triggered version at the same
-spot (triggered first); `tbl_9DD3` hides the triggered one until the detonator is triggered and the
+spot (triggered first); `tbl_9DD3_object_rules` hides the triggered one until the detonator is triggered and the
 detonator after it.
 
-The tables are directly followed by code (`sub_9D6F`, `sub_9DF8`), so they cannot hold more entries
+The tables are directly followed by code (`sub_9D6F_hide_objects`, `sub_9DF8`), so they cannot hold more entries
 than the original 11 and 9.
 
 ## In the editor
@@ -190,6 +190,6 @@ than the original 11 and 9.
 - Triggered detonators are not drawn and cannot be selected: adding a detonator adds its triggered
   detonator right before it with the two rules above, moving it moves both, removing it removes both.
 - Objects and exits that change state are drawn half transparent (View > Hidden objects and exits):
-  the renderer (emulator copy only) skips `sub_9D6F` and hides objects itself, and replaces
-  `sub_9CE4` with a stub to render the room once with those exits open and once closed. Hovering an
+  the renderer (emulator copy only) skips `sub_9D6F_hide_objects` and hides objects itself, and replaces
+  `sub_9CE4_check_hidden_exit` with a stub to render the room once with those exits open and once closed. Hovering an
   object shows what changes it.

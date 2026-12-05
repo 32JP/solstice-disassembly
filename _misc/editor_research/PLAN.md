@@ -156,6 +156,12 @@ changes in the `.asm` files.
   edits to that code are the user's responsibility (the emulator will still show what the code does).
 
 ### Phase 3 — Improve the disassembly (ongoing, can be interleaved)
+**Progress (2026-12-05):** the real disassembly is converted to the export's marker format; tooling done
+(`_misc/tools/rename_labels.py`); first batch of editor labels done (`_misc/tools/renames/01_editor_tables.txt`,
+39 names: room loader, tile allocation, exit/object rules, teleporters, credits, demos, palettes, texts). Game fix
+code refers to labels as `{name@XXXX}`, so renames never break the export. Still to do for step 1: the remaining
+address-only names around the editor's PC breakpoints and bank-2 screen tables, and RAM names the editor pokes
+(`$07A2`, `$15`, `$2D/$31/$35`, ...).
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
@@ -164,8 +170,9 @@ changes in the `.asm` files.
   room loading & rendering → objects & collision → Shadax movement & physics → keys/detonators/teleporters →
   cut-scenes & text → title/pause/menus → music & sound (bank 2) → NMI/bank switching.
 - **RAM:** name the variables per subsystem at the same time (`bank_ram.inc`; ~1,600 are address-only).
-- **Tooling:** a rename script (whole-word, across all `.asm`/`.inc` files, refuses collisions) that assembles and
-  checks the SHA-1 after each batch; the `.nl` files for FCEUX come from `preparations.lua` as now (Mesen labels
+- **Tooling:** `_misc/tools/rename_labels.py` (whole-word, refuses collisions, assembles before and after and
+  writes only if the ROM is identical; `--also` updates docs and editor sources); one rename list per batch in
+  `_misc/tools/renames/`; the `.nl` files for FCEUX come from `preparations.lua` as now (Mesen labels
   could be added).
 - Keep `bzk` comments; mark our comments so they can be told apart.
 
@@ -203,10 +210,10 @@ phase 2 → the rest of phase 3, alongside the small editor items. Reasons:
   priorities) to the empty helper `sub_inc_0x007F0B` (`$FEFB`, called from `$A854/$A882/$A9A9/$AB64`) just before
   reading the stored byte; trapping it reproduces all 297 originals, but only with key-locked exits revealed (the
   renderer's private copy patches the exit-reveal table `$9D42` to status `$01`). Tile counter `ram_0000_t04` from
-  `$81`, allocation `sub_AC01`, overflow check at `$A81B`; 127 block tiles (`$81–$FF`) per room.
-- **Key-locked front exits** allocate 4 threshold tiles (`sub_AA64`) between normal and special blocks; the
+  `$81`, allocation `sub_AC01_allocate_chr_tile`, overflow check at `$A81B`; 127 block tiles (`$81–$FF`) per room.
+- **Key-locked front exits** allocate 4 threshold tiles (`sub_AA64_SW_SE_exit_tiles`) between normal and special blocks; the
   "stable tiles" fix keeps the counter in step (`GAME_CODE_CHANGES.md`).
-- **Manual-tile check:** trap at `sub_AB4F` + probe up to `$AB5D`, built tile in RAM `$BD–$CC`.
+- **Manual-tile check:** trap at `sub_AB4F_build_block_tile` + probe up to `$AB5D`, built tile in RAM `$BD–$CC`.
 - **For the ASM export:** trigger staff-check operands are at bank 0 `$9CEA`/`$9CEF`/`$9D81`; climber routes are
   `_off016_E66C_00` … `tbl_E65A_hi` in `bank_FF.asm` (shared routes point at one label); room data written with
   `con_obj_id_*` names needs the "(unused)" constants in `bank_val.inc` uncommented.

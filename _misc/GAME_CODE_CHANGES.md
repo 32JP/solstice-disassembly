@@ -5,40 +5,40 @@ data). Keep it up to date whenever a patch is added, changed or removed.
 
 - Room data edits (bank 3 / `bank_FF.asm` room region) are *not* listed here.
 - Game **data tables** the editor rewrites outside the room region (no code changes):
-  credit checkpoints `tbl_9674` (bank 0, follows placed credits) and wall-climber routes
+  credit checkpoints `tbl_9674_credit_checkpoints` (bank 0, follows placed credits) and wall-climber routes
   `tbl_E648_lo`/`tbl_E65A_hi` + route data `$E66C-$E6E3` (bank 3, repacked when routes are edited),
-  and the key/detonator tables `tbl_9D42` (exits, `$9D42-$9D6E`, 11 entries) and `tbl_9DD3`
+  and the key/detonator tables `tbl_9D42_exit_rules` (exits, `$9D42-$9D6E`, 11 entries) and `tbl_9DD3_object_rules`
   (objects, `$9DD3-$9DF7`, 9 entries) in bank 0 (Room/Objects tab "Hidden exits"/"Hidden objects";
   unused entries after the `$FF` end mark are filled with `$FF`).
-  Gameplay demos: rooms `tbl_BAB2`, exits `tbl_BAB9`, pointers `tbl_BAC0_lo`/`tbl_BAC7_hi` and the input
+  Gameplay demos: rooms `tbl_BAB2`, exits `tbl_BAB9_demo_entry_exit`, pointers `tbl_BAC0_demo_input_lo`/`tbl_BAC7_demo_input_hi` and the input
   commands `$BACE-$BB9F` (bank 0, repacked from the start, unused bytes filled with `$FF`; Tools > Gameplay demos).
   In-game text (Tools > Edit text; formats in `documentation/in-game text.txt`):
-  bank 1 cut-scene text pointers `tbl_87B2_lo`/`tbl_87BC_hi` entries 1-9 and the texts `$87C6-$8A91` (repacked
+  bank 1 cut-scene text pointers `tbl_87B2_cutscene_text_lo`/`tbl_87BC_cutscene_text_hi` entries 1-9 and the texts `$87C6-$8A91` (repacked
   in their original order), the portrait palettes' text & border colours (`_off003_8AD7`/`8AF7`/`8B17`/`8B37`,
-  bytes 5-7), the "The end" screen `tbl_BDBF` (`$BDBF-$BE15`) and the ending credits `$BE76-$C03F`; bank 0
-  palettes `tbl_BC70` (ending) and `tbl_BC90` (title credits); bank 2 the hidden message `$8000-$806F`, the
-  staff message `tbl_8786` (`$8786-$87D9`), title credit pointers `tbl_A635_lo`/`tbl_A639_hi` entries 0-2 and
+  bytes 5-7), the "The end" screen `tbl_BDBF_the_end_screen_text` (`$BDBF-$BE15`) and the ending credits `$BE76-$C03F`; bank 0
+  palettes `tbl_BC70_the_end_palette` (ending) and `tbl_BC90_title_palette_2` (title credits); bank 2 the hidden message `$8000-$806F`, the
+  staff message `tbl_8786_staff_pieces_text` (`$8786-$87D9`), title credit pointers `tbl_A635_title_credits_lo`/`tbl_A639_title_credits_hi` entries 0-2 and
   pages `$A63D-$A785` (packed against `$A786`, page 2 first), game over `tbl_A7D5` (`$A7D5-$A81D`), continue
-  `tbl_A85E` (`$A85E-$A895`), big picture text pointers `tbl_AA8A`/`tbl_AABD` and texts `$AAF0-$AB87`, and the
+  `tbl_A85E_continue_text` (`$A85E-$A895`), big picture text pointers `tbl_AA8A`/`tbl_AABD` and texts `$AAF0-$AB87`, and the
   big picture palettes (16 bytes after each block's 25 attribute bytes, `$A942-$AA89`). Fixed-size texts are
   padded with `$FF`.
   Extras (Tools > Extras; addresses in `documentation/extras.txt`): bank 0 palettes `tbl_B7D9_palette_1` (only
-  Shadax's sprite palette is edited), `tbl_B7F9_palette_2` (pause menu), `tbl_86D5` (intro & ending rooms),
-  `tbl_BC30` and `tbl_BC50` (presents screen; `tbl_BC30` is also the game over and continue palette); bank 2 the
+  Shadax's sprite palette is edited), `tbl_B7F9_palette_2` (pause menu), `tbl_86D5_intro_ending_room_palette` (intro & ending rooms),
+  `tbl_BC30_presents_palette_before` and `tbl_BC50_presents_palette_after` (presents screen; `tbl_BC30_presents_palette_before` is also the game over and continue palette); bank 2 the
   presents screen tilemaps `_off010_B2E8_49` (`$B2E8-$B317`) and `_off010_B318_4A` (`$B318-$B31D`) and the cheat
   sequence `tbl_BC3F_cheat_combination` (`$BC3F`, up to 64 entries; unused entries up to `$BC7E` are `$FF`, which
   the original already has there).
 - **Operands of existing instructions** the editor rewrites (values only, the code is unchanged):
-  `CMP #room` at `$9D81` (5 staff pieces room, `sub_9D6F`), `CMP #room` at `$9CEA` and `CMP #exit` at
-  `$9CEF` (6 staff pieces room and exit, `sub_9CE4`), all bank 0. `$FF` as the room turns a check off
+  `CMP #room` at `$9D81` (5 staff pieces room, `sub_9D6F_hide_objects`), `CMP #room` at `$9CEA` and `CMP #exit` at
+  `$9CEF` (6 staff pieces room and exit, `sub_9CE4_check_hidden_exit`), all bank 0. `$FF` as the room turns a check off
   (room IDs end at `$FC`). Tools > Extras: bank 0 `LDA #potions` at `$8D1A` (operand `$8D1B`, starting potions),
   `ADC #potions` at `$814B` (`$814C`, added after a continue and when all staff pieces are found), `LDA #lives` at
   `$8D45` (`$8D46`, starting lives) and `$812A` (`$812B`, lives after a continue); bank 2 `CMP #length` at `$BC1A`
   (`$BC1B`, cheat sequence length), `LDA #lives` at `$BC1E` (`$BC1F`) and `LDA #potions` at `$BC23` (`$BC24`), the
   cheat's lives and potions; bank 2 `LDA #` at `$B025`, `$B02A` and `$B034` in `ofs_out_0x013018_1B` (operands
   `$B026` Y, `$B02B` tile, `$B035` X of the presents screen's sprite). The ASM export writes these values into the original instruction lines (in place).
-- The editor's renderer patches its **emulator copy** only (never the saved ROM): `sub_9D6F` → `RTS` and
-  `sub_9CE4` → a stub hiding a chosen set of exits, to draw objects/exits that change state see-through.
+- The editor's renderer patches its **emulator copy** only (never the saved ROM): `sub_9D6F_hide_objects` → `RTS` and
+  `sub_9CE4_check_hidden_exit` → a stub hiding a chosen set of exits, to draw objects/exits that change state see-through.
 - **In the disassembly** (File > Export to disassembly, `editor/src/core/asm_export.cpp`): each fix's code is an
   `.if FIX_<NAME>` block in `bank_00.asm` between `; @soledit begin fix_<id>_<n> at <file offsets>` / `; @soledit end ...`
   markers, with the fixed code (the ca65 source below, kept in `patches.cpp` as `asmBlocks`) and the original lines in
@@ -69,10 +69,10 @@ data). Keep it up to date whenever a patch is added, changed or removed.
 
 While building a room, the loader allocates CHR tiles for blocks from a counter (`ram_0000_t04`,
 starting at `$81`) in this order: normal blocks (`sub_A9E1`), then the threshold graphics of the
-SE/SW exits (`sub_AA64`, 4 tiles per visible front exit), then special blocks (`sub_A826`).
+SE/SW exits (`sub_AA64_SW_SE_exit_tiles`, 4 tiles per visible front exit), then special blocks (`sub_A826_build_special_blocks`).
 Special blocks store fixed tile numbers in the room data.
 
-When a key or detonator hides a SE/SW exit ("Keys and detonators" table `tbl_9D42`), the exit's 4
+When a key or detonator hides a SE/SW exit ("Keys and detonators" table `tbl_9D42_exit_rules`), the exit's 4
 tiles are not allocated, so every special block's tiles land 4 numbers lower than the numbers in the
 room data and are drawn with the wrong tiles. In the original game this garbles the teleporter in
 room `$B2` until key `$D2` is picked up. Rooms with key-locked front exits: `$B2`, `$B0`, `$A6`,
@@ -92,8 +92,8 @@ the room build (`sub_8E09` clears the buffer afterwards).
 |---|---|---|---|---|
 | `$AA64` | `0x002A74` | `AD 72 07` (`LDA ram_0772`) | `20 D3 FC` (`JSR $FCD3`) | SW exit graphics step |
 | `$AA92` | `0x002AA2` | `AD 74 07` (`LDA ram_0774`) | `20 E5 FC` (`JSR $FCE5`) | SE exit graphics step |
-| `$AD0C` | `0x002D1C` | `20 E4 9C` (`JSR sub_9CE4`) | `20 B9 FC` (`JSR $FCB9`) | SE exit visibility check |
-| `$AD84` | `0x002D94` | `20 E4 9C` (`JSR sub_9CE4`) | `20 C6 FC` (`JSR $FCC6`) | SW exit visibility check |
+| `$AD0C` | `0x002D1C` | `20 E4 9C` (`JSR sub_9CE4_check_hidden_exit`) | `20 B9 FC` (`JSR $FCB9`) | SE exit visibility check |
+| `$AD84` | `0x002D94` | `20 E4 9C` (`JSR sub_9CE4_check_hidden_exit`) | `20 C6 FC` (`JSR $FCC6`) | SW exit visibility check |
 | `$FCB9-$FCF6` | `0x007CC9-0x007D06` | 62 × `FF` (unused) | new code below | |
 
 `$FCB9-$FCFF` is unused (`$FF`) in the original bank 0; `$FCF7-$FCFF` stays free.
@@ -104,17 +104,17 @@ the room build (`sub_8E09` clears the buffer afterwards).
 ; Stable tiles for key-locked exits -- see _misc/GAME_CODE_CHANGES.md #1
 ; bank 0, $FCB9 (previously unused $FF bytes)
 
-sub_FCB9_check_SE_exit:         ; replaces JSR sub_9CE4 at $AD0C
-    JSR sub_9CE4                ; Z = 1 if the exit is hidden
+sub_FCB9_check_SE_exit:         ; replaces JSR sub_9CE4_check_hidden_exit at $AD0C
+    JSR sub_9CE4_check_hidden_exit                ; Z = 1 if the exit is hidden
     BNE @done
-    LDA #$FE                    ; hidden: remember it for sub_AA64
+    LDA #$FE                    ; hidden: remember it for sub_AA64_SW_SE_exit_tiles
     STA ram_0774
     LDA #$00                    ; Z = 1 again for the caller's BEQ
 @done:
     RTS
 
-sub_FCC6_check_SW_exit:         ; replaces JSR sub_9CE4 at $AD84
-    JSR sub_9CE4
+sub_FCC6_check_SW_exit:         ; replaces JSR sub_9CE4_check_hidden_exit at $AD84
+    JSR sub_9CE4_check_hidden_exit
     BNE @done
     LDA #$FE
     STA ram_0772
@@ -147,7 +147,7 @@ sub_FCE5_SE_exit_tiles:         ; replaces LDA ram_0774 at $AA92
     RTS
 ```
 
-Call sites in `bank_00.asm`: `JSR sub_9CE4` -> `JSR sub_FCB9_check_SE_exit` at `$AD0C` and
+Call sites in `bank_00.asm`: `JSR sub_9CE4_check_hidden_exit` -> `JSR sub_FCB9_check_SE_exit` at `$AD0C` and
 `JSR sub_FCC6_check_SW_exit` at `$AD84`; `LDA ram_0772` -> `JSR sub_FCD3_SW_exit_tiles` at `$AA64`;
 `LDA ram_0774` -> `JSR sub_FCE5_SE_exit_tiles` at `$AA92`. All replacements are 3 bytes, so no
 other code moves.
@@ -174,9 +174,9 @@ same in both states for every key-locked room.
 The main loop runs at 30 fps. In its first frame (bank 0 `$8890`-`$896A`) it waits for the sprite 0
 hit just below the room (`$8916`), turns rendering off (`$8922`) and, while the screen is blank, runs
 `sub_B979`, copies and hides sprites, then the special block check for Shadax and its effect
-(`sub_9482`: bank 3 `con_bsw_15` walks the special block list until it finds his block, about 115
+(`sub_9482_special_block_check`: bank 3 `con_bsw_15` walks the special block list until it finds his block, about 115
 cycles per block before it; an escalator then moves him), and the death / teleport step
-(`sub_9694`). Only then does it turn rendering back on with `$2006` = `$2340` (`$8959-$8969`).
+(`sub_9694_check_death_or_teleport`). Only then does it turn rendering back on with `$2006` = `$2340` (`$8959-$8969`).
 
 All that has to finish before the NMI at line 241 (about 4,500-5,200 cycles after the sprite 0 hit,
 depending on the room's graphics under the sprite). With Shadax on an escalator late in the list,
@@ -197,9 +197,9 @@ and written through `$2006/$2007`, and a real PPU breaks `$2007` accesses while 
 
 The 57 bytes are three pieces, reordered from check, bonus, on to **bonus, on, check**:
 
-- *check* (23 bytes): `sub_9482`, `sub_9694`, `JMP loc_87F4`. Its two branches stay inside it; its
+- *check* (23 bytes): `sub_9482_special_block_check`, `sub_9694_check_death_or_teleport`, `JMP loc_87F4_reload_room`. Its two branches stay inside it; its
   final `BCC +3` now lands on `$896A` (the wait for the NMI) instead of on *bonus*.
-  `JMP loc_87F4` (a room reload after dying or teleporting) starts with `sub_B6A7`, which waits for the
+  `JMP loc_87F4_reload_room` (a room reload after dying or teleporting) starts with `sub_B6A7`, which waits for the
   NMI that turns rendering off.
 - *bonus* (17 bytes): its `BEQ +12` skips to the next piece, which is now *on*.
 - *on* (17 bytes): `$2006` = `$2340`, `$2001` = `ram_for_2001 & $EF`. `STA $2001` moves from `$8967` to `$8950`.
@@ -234,14 +234,14 @@ bra_8942:
     LDA #$00                    ; was at $8931: now runs with the screen on
     STA ram_0046
     LDX #$00
-    JSR sub_9482                ; special block check for Shadax + its effect (no PPU access)
+    JSR sub_9482_special_block_check                ; special block check for Shadax + its effect (no PPU access)
     CLC
     LDA ram_0799_flag
     BEQ bra_8965
-    JSR sub_9694                ; dying / teleporting (no PPU access)
+    JSR sub_9694_check_death_or_teleport                ; dying / teleporting (no PPU access)
 bra_8965:
     BCC bra_896A_infinite_loop
-    JMP loc_87F4
+    JMP loc_87F4_reload_room
 bra_896A_infinite_loop:         ; unchanged from here
 ```
 
@@ -280,14 +280,14 @@ demos the count is the same with and without the patch.
 ## Not code changes (for reference)
 
 - **Exit reveal in the editor's emulator:** to render and number tiles the way the original data was
-  made, the editor sets the status byte of every `tbl_9D42` entry to `$01` in its *private emulator
+  made, the editor sets the status byte of every `tbl_9D42_exit_rules` entry to `$01` in its *private emulator
   copy* of the ROM. This never reaches a saved ROM.
 - **Shadax hidden in the editor:** outside room `$00` the renderer clears Shadax's object ID (`ram $073C`,
   slot 0) in its emulator while the captured frames run, so the game does not draw him. RAM only; never saved.
 - **Block tile numbers:** derived by trapping the game's empty helper `sub_inc_0x007F0B` ($FEFB) in the
   emulator; this changes room data only, not code.
-- **Clear all room data:** changes data and two operands, no instructions. Bank 0: `tbl_9D42` and `tbl_9DD3`
+- **Clear all room data:** changes data and two operands, no instructions. Bank 0: `tbl_9D42_exit_rules` and `tbl_9DD3_object_rules`
   filled with `$FF` (no rules), staff check room operands at `$9D81` and `$9CEA` set to `$FF` (never matches), demo
   tables at `$BAB2`-`$BACD` (room `$00`, exit `$01`, one pointer per demo) and input data from `$BACE`
-  (`FE 01 FE 40 FF` x 7, rest `$FF`), teleporter table `tbl_9564` (`$9564`-`$957C`) filled with `$FF` (no pairs; the teleporter table window also rewrites these bytes, data only). Bank 3: room pointers and room data below `$E56F`, climber route
+  (`FE 01 FE 40 FF` x 7, rest `$FF`), teleporter table `tbl_9564_teleporter_pairs` (`$9564`-`$957C`) filled with `$FF` (no pairs; the teleporter table window also rewrites these bytes, data only). Bank 3: room pointers and room data below `$E56F`, climber route
   pointers/data `$E648`-`$E6E3` (each route just `$FF`).

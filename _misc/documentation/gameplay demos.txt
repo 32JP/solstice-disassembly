@@ -4,7 +4,7 @@ Gameplay demos explained.
 tbl_BAB2:
 Theres the starting rooms for each one, 6 plus one unused.
 
-tbl_BAB9:
+tbl_BAB9_demo_entry_exit:
 In which exit Shadax appears at, same order as above. Uses same format as keys/detonators:
 
 01 = bottom-left
@@ -12,7 +12,7 @@ In which exit Shadax appears at, same order as above. Uses same format as keys/d
 04 = top-right
 08 = top-left 
 
-tbl_BAC0_lo: & tbl_BAC7_hi:
+tbl_BAC0_demo_input_lo: & tbl_BAC7_demo_input_hi:
 Pointers
 
 And below that are the input data for each demo, two bytes for each command.
@@ -42,7 +42,7 @@ If Shadax dies, the room restarts(and music stops) and continues the sequence if
 A or B button commands dont need anything specif for their second byte, the boots room is the only time the original game had anything besides $00 for them, but from my testing it makes no difference what you type them as, and the other ones only uses $00 past the first one.
 
 
-Measured in the editor's emulator (sub_BBA0, played against all 6 original demos tick for tick:
+Measured in the editor's emulator (sub_BBA0_demo_buttons, played against all 6 original demos tick for tick:
 editor/tests/demo_test.cpp)
 
 The second byte of a direction is not a distance but a coordinate: the direction is held until Shadax's
@@ -59,7 +59,7 @@ than one frame per tick.
   command is read on the following tick. The second byte is not used.
 - $00 with a coordinate works like a direction that gives no buttons.
 - Every room entry (a new room, a restart after death, the end of an item's message) reads one more
-  command whose buttons are not used (loc_880A). Starting the demo reads the first one (sub_BA8F),
+  command whose buttons are not used (loc_880A_start_room). Starting the demo reads the first one (sub_BA8F),
   which is why the demos start with two waits: the first is skipped.
 - $FF ends the demo (and Start on the controller). During a demo the jump height is always $5F (as with
   the magic boots).

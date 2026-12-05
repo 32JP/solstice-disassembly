@@ -1278,7 +1278,7 @@ room_data_0B:
 
 room_data_0C:
 ; room $0C
-; note (original game): The objects are hidden by tbl_9DD3 (bank 0) until the key is used.
+; note (original game): The objects are hidden by tbl_9DD3_object_rules (bank 0) until the key is used.
     .byte $28, $18, $38                 ; palette
     .byte $18                           ; size: 3 x 3
 ; objects
@@ -3280,9 +3280,9 @@ room_data_44:
 
 room_data_45:
 ; room $45
-; note (original game): tbl_9DD3 (bank 0) hides the blasting bomb (object 1); the other two objects are left alone.
+; note (original game): tbl_9DD3_object_rules (bank 0) hides the blasting bomb (object 1); the other two objects are left alone.
 ; note (original game): The second exit's position byte is $08: one step past the end of the wall wraps back to the start, one Z higher.
-; note (original game): That exit is hidden until a detonator is hit (tbl_9D42); which detonator is set in tbl_9DD3.
+; note (original game): That exit is hidden until a detonator is hit (tbl_9D42_exit_rules); which detonator is set in tbl_9DD3_object_rules.
 ; note (original game): The 222 unused bytes after this room look like block data but make no sense as a room (free space).
     .byte $2A, $1A, $3A                 ; palette
     .byte $0F                           ; size: 3 x 6
@@ -3325,7 +3325,7 @@ room_data_45:
 
 room_data_46:
 ; room $46
-; note (original game): tbl_9DD3 (bank 0) makes the detonators work: hitting one shows object 1 and hides object 2; object 3 is left alone.
+; note (original game): tbl_9DD3_object_rules (bank 0) makes the detonators work: hitting one shows object 1 and hides object 2; object 3 is left alone.
     .byte $29, $19, $39                 ; palette
     .byte $18                           ; size: 3 x 3
 ; objects
@@ -7967,7 +7967,7 @@ room_data_DF:
 
 room_data_E0:
 ; room $E0
-; note (original game): The objects are hidden until Shadax has 5 staff pieces (sub_9D6F).
+; note (original game): The objects are hidden until Shadax has 5 staff pieces (sub_9D6F_hide_objects).
     .byte $1A, $0A, $2A                 ; palette
     .byte $18                           ; size: 3 x 3
 ; objects

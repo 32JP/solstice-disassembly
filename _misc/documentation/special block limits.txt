@@ -5,7 +5,7 @@ Found in the code and checked in the emulator (editor/tests/special_limits_test.
 The editor enforces these limits (core/room.hpp specialUsage / specialLimitProblems / specialFits).
 
 
-The per-frame check: bank 3 con_bsw_15 ($81FA, called from bank 0 sub_9482)
+The per-frame check: bank 3 con_bsw_15 ($81FA, called from bank 0 sub_9482_special_block_check)
 ---------------------------------------------------------------------------
 Every frame, for Shadax and for each object, the game looks through the room's special block
 data for the block it is standing on or touching. When the room is loaded, $1A/$1B is left
@@ -61,11 +61,11 @@ The main loop runs at 30 fps. In its first frame (bank 0 $8890-$896A) it moves e
 waits for the sprite 0 hit ($8916; sprite 0 is the fixed sprite at X 64, Y 193, tile $FF, under
 the room), turns rendering off ($8922) and, with the screen blank below the room, does:
     sub_B979, copy and hide sprites                       about 2,000 cycles
-    sub_9482: the special block check for Shadax           (bank 3 con_bsw_15, see above)
+    sub_9482_special_block_check: the special block check for Shadax           (bank 3 con_bsw_15, see above)
         - about 115 cycles for every block before the one he is on (the scan stops there;
           when he is on none it reads them all)
         - an escalator then moves him (sub_A37C / sub_997E)       about 1,300 cycles
-    sub_9694 while he dies or teleports ($0799 set)         about 3,200-4,200 cycles
+    sub_9694_check_death_or_teleport while he dies or teleports ($0799 set)         about 3,200-4,200 cycles
 and then turns rendering back on with $2006 = $2340 ($8967).
 All of that has to be done before the NMI at line 241: the NMI handler then runs in the middle
 of it, and rendering comes back on after line 261, in the next frame, with $2006 pointing into

@@ -596,7 +596,7 @@ C - - - - - 0x01043C 04:842C: 7D 14 86  ADC tbl_8614,X
 C - - - - - 0x01043F 04:842F: 8D 07 20  STA $2007
 C - - - - - 0x010442 04:8432: C8        INY
 C - - - - - 0x010443 04:8433: 98        TYA
-C - - - - - 0x010444 04:8434: DD 7E 85  CMP tbl_857E,X
+C - - - - - 0x010444 04:8434: DD 7E 85  CMP tbl_857E_tilemap_width,X
 C - - - - - 0x010447 04:8437: D0 F0     BNE bra_8429_loop
 C - - - - - 0x010449 04:8439: 18        CLC
 C - - - - - 0x01044A 04:843A: 65 22     ADC ram_0022_temp
@@ -933,7 +933,7 @@ tbl_8533_hi:
 
 
 
-tbl_857E:
+tbl_857E_tilemap_width:
 - D 0 - - - 0x01058E 04:857E: 0A        .byte $0A   ; 00 
 - D 0 - - - 0x01058F 04:857F: 0C        .byte $0C   ; 01 
 - D 0 - - - 0x010590 04:8580: 0A        .byte $0A   ; 02 
@@ -1335,9 +1335,9 @@ C - - - - - 0x010784 04:8774: E8        INX
 C - - - - - 0x010785 04:8775: E8        INX
 C - - - - - 0x010786 04:8776: E8        INX
 C - - - - - 0x010787 04:8777: D0 F1     BNE bra_876A_loop
-C - - - - - 0x010789 04:8779: A9 86     LDA #< tbl_8786
+C - - - - - 0x010789 04:8779: A9 86     LDA #< tbl_8786_staff_pieces_text
 C - - - - - 0x01078B 04:877B: 85 22     STA ram_0022_temp
-C - - - - - 0x01078D 04:877D: A9 87     LDA #> tbl_8786
+C - - - - - 0x01078D 04:877D: A9 87     LDA #> tbl_8786_staff_pieces_text
 C - - - - - 0x01078F 04:877F: 85 23     STA ram_0023_temp
 C - - - - - 0x010791 04:8781: A9 00     LDA #$00
 C - - - - - 0x010793 04:8783: 4C E4 A5  JMP loc_A5E4_write_to_ppu
@@ -1345,7 +1345,7 @@ C - - - - - 0x010793 04:8783: 4C E4 A5  JMP loc_A5E4_write_to_ppu
 
 
 ; all staff pieces are collected message
-tbl_8786:
+tbl_8786_staff_pieces_text:
 - D 0 - I - 0x010796 04:8786: FE        .byte $FE   ; next line
 - D 0 - I - 0x010797 04:8787: 08 21     .word $2108 ; 
 ; The staff of DEMNOS
@@ -2112,9 +2112,9 @@ C D 1 - I - 0x012631 04:A621: 60        RTS
 ofs_out_0x012632_1F:
 ; con_bsw_1F
 C D 1 - I - 0x012632 04:A622: AE A7 07  LDX ram_07A7
-C D 1 - I - 0x012635 04:A625: BD 39 A6  LDA tbl_A639_hi,X
+C D 1 - I - 0x012635 04:A625: BD 39 A6  LDA tbl_A639_title_credits_hi,X
 C D 1 - I - 0x012638 04:A628: 85 23     STA ram_0023_temp
-C D 1 - I - 0x01263A 04:A62A: BD 35 A6  LDA tbl_A635_lo,X
+C D 1 - I - 0x01263A 04:A62A: BD 35 A6  LDA tbl_A635_title_credits_lo,X
 C D 1 - I - 0x01263D 04:A62D: 85 22     STA ram_0022_temp
 C D 1 - I - 0x01263F 04:A62F: A9 70     LDA #$70
 ; bzk optimize, JMP
@@ -2123,7 +2123,7 @@ C D 1 - I - 0x012644 04:A634: 60        RTS
 
 
 
-tbl_A635_lo:
+tbl_A635_title_credits_lo:
 - D 1 - I - 0x012645 04:A635: 3D        .byte < _off012_A63D_00   ; removed page, unused
 - D 1 - I - 0x012646 04:A636: 3D        .byte < _off012_A63D_01   ; page 2
 - D 1 - I - 0x012647 04:A637: E8        .byte < _off012_A6E8_02   ; page 1
@@ -2131,7 +2131,7 @@ tbl_A635_lo:
 
 
 
-tbl_A639_hi:
+tbl_A639_title_credits_hi:
 - D 1 - I - 0x012649 04:A639: A6        .byte > _off012_A63D_00   ; see above
 - D 1 - I - 0x01264A 04:A63A: A6        .byte > _off012_A63D_01   ; 
 - D 1 - I - 0x01264B 04:A63B: A6        .byte > _off012_A6E8_02   ; 
@@ -2321,9 +2321,9 @@ tbl_A7D5_game_over_text:
 ofs_out_0x01282E_1E_display_value:
 ; con_bsw_display_value
 ; game over counter
-C D 1 - I - 0x01282E 04:A81E: A9 5E     LDA #< tbl_A85E
+C D 1 - I - 0x01282E 04:A81E: A9 5E     LDA #< tbl_A85E_continue_text
 C D 1 - I - 0x012830 04:A820: 85 22     STA ram_0022_temp
-C D 1 - I - 0x012832 04:A822: A9 A8     LDA #> tbl_A85E
+C D 1 - I - 0x012832 04:A822: A9 A8     LDA #> tbl_A85E_continue_text
 C D 1 - I - 0x012834 04:A824: 85 23     STA ram_0023_temp
 C D 1 - I - 0x012836 04:A826: A9 00     LDA #$00
 C D 1 - I - 0x012838 04:A828: 20 E4 A5  JSR sub_A5E4_write_to_ppu
@@ -2356,7 +2356,7 @@ C D 1 - I - 0x01286D 04:A85D: 60        RTS
 
 
 
-tbl_A85E:
+tbl_A85E_continue_text:
 - D 1 - I - 0x01286E 04:A85E: FE        .byte $FE   ; line break
 - D 1 - I - 0x01286F 04:A85F: 07 21     .word $2107    ; position
 ; You have x credits    (Last letter / byte, "s" / "1D", seems to be overwritten(or not drawn?) if there is only one credit left)

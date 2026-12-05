@@ -1,5 +1,5 @@
 Teleporters: what the game's code allows
-(bank 0 $950A-$9563 and tbl_9564; each result was also played in the editor's emulator, see editor/tests/teleporter_test.cpp)
+(bank 0 $950A-$9563 and tbl_9564_teleporter_pairs; each result was also played in the editor's emulator, see editor/tests/teleporter_test.cpp)
 
 How it works
 - Standing on a teleporter special block and pressing B searches the table for the CURRENT ROOM ID only. The position

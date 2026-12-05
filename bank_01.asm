@@ -1029,15 +1029,15 @@ bra_855E_not_overflow:
 C - - - - - 0x00856E 02:855E: CA        DEX
 C - - - - - 0x00856F 02:855F: D0 E6     BNE bra_8547_loop
 C - - - - - 0x008571 02:8561: A6 09     LDX ram_0009_t02_table_index
-C - - - - - 0x008573 02:8563: BD B2 87  LDA tbl_87B2_lo,X
+C - - - - - 0x008573 02:8563: BD B2 87  LDA tbl_87B2_cutscene_text_lo,X
 C - - - - - 0x008576 02:8566: 85 22     STA ram_0022_temp
-C - - - - - 0x008578 02:8568: BD BC 87  LDA tbl_87BC_hi,X
+C - - - - - 0x008578 02:8568: BD BC 87  LDA tbl_87BC_cutscene_text_hi,X
 C - - - - - 0x00857B 02:856B: 85 23     STA ram_0023_temp
 C - - - - - 0x00857D 02:856D: 20 0F 87  JSR sub_870F
 C - - - - - 0x008580 02:8570: A6 09     LDX ram_0009_t02_table_index
-C - - - - - 0x008582 02:8572: BD 9E 87  LDA tbl_879E_palette_lo,X
+C - - - - - 0x008582 02:8572: BD 9E 87  LDA tbl_879E_cutscene_palette_lo,X
 C - - - - - 0x008585 02:8575: 85 22     STA ram_0022_temp
-C - - - - - 0x008587 02:8577: BD A8 87  LDA tbl_87A8_palette_hi,X
+C - - - - - 0x008587 02:8577: BD A8 87  LDA tbl_87A8_cutscene_palette_hi,X
 C - - - - - 0x00858A 02:857A: 85 23     STA ram_0023_temp
 C - - - - - 0x00858C 02:857C: A0 1F     LDY #$1F
 bra_857E_loop:
@@ -1433,7 +1433,7 @@ tbl_8794_screen_data_hi:
 
 
 
-tbl_879E_palette_lo:
+tbl_879E_cutscene_palette_lo:
 - D 0 - - - 0x0087AE 02:879E: 57        .byte < _off003_8B57_00   ; 
 - D 0 - - - 0x0087AF 02:879F: F7        .byte < _off003_8AF7_02   ; 
 - D 0 - - - 0x0087B0 02:87A0: 37        .byte < _off003_8B37_04   ; 
@@ -1447,7 +1447,7 @@ tbl_879E_palette_lo:
 
 
 
-tbl_87A8_palette_hi:
+tbl_87A8_cutscene_palette_hi:
 - D 0 - - - 0x0087B8 02:87A8: 8B        .byte > _off003_8B57_00   ; 
 - D 0 - - - 0x0087B9 02:87A9: 8A        .byte > _off003_8AF7_02   ; 
 - D 0 - - - 0x0087BA 02:87AA: 8B        .byte > _off003_8B37_04   ; 
@@ -1461,7 +1461,7 @@ tbl_87A8_palette_hi:
 
 
 
-tbl_87B2_lo:
+tbl_87B2_cutscene_text_lo:
 - D 0 - - - 0x0087C2 02:87B2: 92        .byte < _off002_8A92_00   ; 
 - D 0 - - - 0x0087C3 02:87B3: 5C        .byte < _off002_885C_02   ; 
 - D 0 - - - 0x0087C4 02:87B4: C8        .byte < _off002_88C8_04   ; 
@@ -1475,7 +1475,7 @@ tbl_87B2_lo:
 
 
 
-tbl_87BC_hi:
+tbl_87BC_cutscene_text_hi:
 - D 0 - - - 0x0087CC 02:87BC: 8A        .byte > _off002_8A92_00   ; 
 - D 0 - - - 0x0087CD 02:87BD: 88        .byte > _off002_885C_02   ; 
 - D 0 - - - 0x0087CE 02:87BE: 88        .byte > _off002_88C8_04   ; 
@@ -2881,9 +2881,9 @@ C - - - - - 0x00BCEE 02:BCDE: 8D 07 20  STA $2007
 C - - - - - 0x00BCF1 02:BCE1: E8        INX
 C - - - - - 0x00BCF2 02:BCE2: E0 70     CPX #$70
 C - - - - - 0x00BCF4 02:BCE4: D0 F5     BNE bra_BCDB_loop
-C - - - - - 0x00BCF6 02:BCE6: A9 BF     LDA #< tbl_BDBF
+C - - - - - 0x00BCF6 02:BCE6: A9 BF     LDA #< tbl_BDBF_the_end_screen_text
 C - - - - - 0x00BCF8 02:BCE8: 85 22     STA ram_0022_temp
-C - - - - - 0x00BCFA 02:BCEA: A9 BD     LDA #> tbl_BDBF
+C - - - - - 0x00BCFA 02:BCEA: A9 BD     LDA #> tbl_BDBF_the_end_screen_text
 C - - - - - 0x00BCFC 02:BCEC: 85 23     STA ram_0023_temp
 C - - - - - 0x00BCFE 02:BCEE: 20 0F 87  JSR sub_870F
 C - - - - - 0x00BD01 02:BCF1: A9 22     LDA #> $2249
@@ -2985,7 +2985,7 @@ C - - - - - 0x00BDCE 02:BDBE: 60        RTS
 
 
 ; ending stats text
-tbl_BDBF:
+tbl_BDBF_the_end_screen_text:
 - D 1 - I - 0x00BDCF 02:BDBF: FE        .byte $FE   ; line break 
 - D 1 - I - 0x00BDD0 02:BDC0: 4A 21     .word $214A ; position
 ; "The end" 16x16 font/text upper

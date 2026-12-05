@@ -1,0 +1,56 @@
+# Phase 3, step 1 (2026-12-05): names for the tables and routines the editor reads, writes or stops at.
+# The address stays in every name, so old notes that say "tbl_9D42" still find the label.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/01_editor_tables.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# bank 0: room loading and building (editor renderer, tile solver)
+bank_00.asm  bra_8E3A        bra_8E3A_load_current_room
+bank_00.asm  sub_A754        sub_A754_load_room
+bank_00.asm  sub_A826        sub_A826_build_special_blocks
+bank_00.asm  sub_AB4F        sub_AB4F_build_block_tile
+bank_00.asm  sub_AC01        sub_AC01_allocate_chr_tile
+bank_00.asm  sub_AA64        sub_AA64_SW_SE_exit_tiles
+bank_00.asm  sub_AD04        sub_AD04_read_SE_exit
+bank_00.asm  sub_AD7C        sub_AD7C_read_SW_exit
+bank_00.asm  tbl_86D5        tbl_86D5_intro_ending_room_palette
+
+# bank 0: game loop (special block timing fix, demos)
+bank_00.asm  loc_87F4        loc_87F4_reload_room
+bank_00.asm  loc_880A        loc_880A_start_room
+bank_00.asm  sub_9482        sub_9482_special_block_check
+bank_00.asm  sub_9694        sub_9694_check_death_or_teleport
+
+# bank 0: keys, detonators, staff pieces, teleporters, credits
+bank_00.asm  sub_9CE4        sub_9CE4_check_hidden_exit
+bank_00.asm  tbl_9D42        tbl_9D42_exit_rules
+bank_00.asm  sub_9D6F        sub_9D6F_hide_objects
+bank_00.asm  tbl_9DD3        tbl_9DD3_object_rules
+bank_00.asm  tbl_9564        tbl_9564_teleporter_pairs
+bank_00.asm  tbl_9674        tbl_9674_credit_checkpoints
+
+# bank 0: gameplay demos
+bank_00.asm  tbl_BAB2_starting_room  tbl_BAB2_demo_starting_room
+bank_00.asm  tbl_BAB9        tbl_BAB9_demo_entry_exit
+bank_00.asm  tbl_BAC0_lo     tbl_BAC0_demo_input_lo
+bank_00.asm  tbl_BAC7_hi     tbl_BAC7_demo_input_hi
+bank_00.asm  sub_BBA0        sub_BBA0_demo_buttons
+bank_00.asm  sub_BBE2        sub_BBE2_read_demo_command
+
+# bank 0: palettes (Extras, Edit text)
+bank_00.asm  tbl_BC30        tbl_BC30_presents_palette_before
+bank_00.asm  tbl_BC50        tbl_BC50_presents_palette_after
+bank_00.asm  tbl_BC70        tbl_BC70_the_end_palette
+bank_00.asm  tbl_BC90        tbl_BC90_title_palette_2
+
+# bank 1: cut-scene texts, ending
+bank_01.asm  tbl_87B2_lo           tbl_87B2_cutscene_text_lo
+bank_01.asm  tbl_87BC_hi           tbl_87BC_cutscene_text_hi
+bank_01.asm  tbl_879E_palette_lo   tbl_879E_cutscene_palette_lo
+bank_01.asm  tbl_87A8_palette_hi   tbl_87A8_cutscene_palette_hi
+bank_01.asm  tbl_BDBF              tbl_BDBF_the_end_screen_text
+
+# bank 2: texts, static screens
+bank_02.asm  tbl_8786        tbl_8786_staff_pieces_text
+bank_02.asm  tbl_A635_lo     tbl_A635_title_credits_lo
+bank_02.asm  tbl_A639_hi     tbl_A639_title_credits_hi
+bank_02.asm  tbl_A85E        tbl_A85E_continue_text
+bank_02.asm  tbl_857E        tbl_857E_tilemap_width
