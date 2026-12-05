@@ -1293,7 +1293,7 @@ C - - - - - 0x00081D 00:880D: F0 03     BEQ bra_8812
 C - - - - - 0x00081F 00:880F: 20 E2 BB  JSR sub_BBE2_read_demo_command
 bra_8812:
 C - - - - - 0x000822 00:8812: 20 09 8E  JSR sub_8E09_start_room
-C - - - - - 0x000825 00:8815: 20 85 8D  JSR sub_8D85
+C - - - - - 0x000825 00:8815: 20 85 8D  JSR sub_8D85_setup_sprite_0_hit
 C - - - - - 0x000828 00:8818: 2C 6A 07  BIT ram_076A_resume_room
 C - - - - - 0x00082B 00:881B: 30 16     BMI bra_8833
 C - - - - - 0x00082D 00:881D: A5 2D     LDA ram_pos_X_obj
@@ -2041,7 +2041,7 @@ C - - - - - 0x000D94 00:8D84: 60        RTS
 
 
 
-sub_8D85:
+sub_8D85_setup_sprite_0_hit:
 C - - - - - 0x000D95 00:8D85: 20 F6 B6  JSR sub_B6F6_hide_all_sprites
 C - - - - - 0x000D98 00:8D88: A9 C1     LDA #$C1
 C - - - - - 0x000D9A 00:8D8A: 8D 00 02  STA ram_spr_Y
@@ -7803,7 +7803,7 @@ C - - - - - 0x002D36 00:AD26: 38        SEC
 C - - - - - 0x002D37 00:AD27: E5 0D     SBC ram_000D_temp
 C - - - - - 0x002D39 00:AD29: 85 0D     STA ram_000D_temp
 C - - - - - 0x002D3B 00:AD2B: 68        PLA
-C - - - - - 0x002D3C 00:AD2C: 20 74 AE  JSR sub_AE74
+C - - - - - 0x002D3C 00:AD2C: 20 74 AE  JSR sub_AE74_exit_opening_mask
 C - - - - - 0x002D3F 00:AD2F: 2C 6A 07  BIT ram_076A_resume_room
 C - - - - - 0x002D42 00:AD32: 30 09     BMI bra_AD3D
 C - - - - - 0x002D44 00:AD34: 3D 0E 03  AND ram_030E,X
@@ -7882,7 +7882,7 @@ C - - - - - 0x002DA6 00:AD96: 18        CLC
 C - - - - - 0x002DA7 00:AD97: 65 2A     ADC ram_002A_room_size_x
 C - - - - - 0x002DA9 00:AD99: 85 0D     STA ram_000D_temp
 C - - - - - 0x002DAB 00:AD9B: 68        PLA
-C - - - - - 0x002DAC 00:AD9C: 20 74 AE  JSR sub_AE74
+C - - - - - 0x002DAC 00:AD9C: 20 74 AE  JSR sub_AE74_exit_opening_mask
 C - - - - - 0x002DAF 00:AD9F: 2C 6A 07  BIT ram_076A_resume_room
 C - - - - - 0x002DB2 00:ADA2: 30 09     BMI bra_ADAD
 C - - - - - 0x002DB4 00:ADA4: 3D 31 03  AND ram_0331,X
@@ -7942,7 +7942,7 @@ C - - - - - 0x002DF9 00:ADE9: 48        PHA
 C - - - - - 0x002DFA 00:ADEA: A9 04     LDA #$04
 C - - - - - 0x002DFC 00:ADEC: 20 E4 9C  JSR sub_9CE4_check_hidden_exit
 C - - - - - 0x002DFF 00:ADEF: F0 F1     BEQ bra_ADE2
-C - - - - - 0x002E01 00:ADF1: 20 64 AF  JSR sub_AF64
+C - - - - - 0x002E01 00:ADF1: 20 64 AF  JSR sub_AF64_NE_exit_ppu_addr
 C - - - - - 0x002E04 00:ADF4: 68        PLA
 C - - - - - 0x002E05 00:ADF5: 48        PHA
 C - - - - - 0x002E06 00:ADF6: 48        PHA
@@ -7997,7 +7997,7 @@ C - - - - - 0x002E4D 00:AE3D: 0A        ASL
 C - - - - - 0x002E4E 00:AE3E: 0A        ASL
 C - - - - - 0x002E4F 00:AE3F: 85 0D     STA ram_000D_temp
 C - - - - - 0x002E51 00:AE41: 68        PLA
-C - - - - - 0x002E52 00:AE42: 20 74 AE  JSR sub_AE74
+C - - - - - 0x002E52 00:AE42: 20 74 AE  JSR sub_AE74_exit_opening_mask
 C - - - - - 0x002E55 00:AE45: 2C 6A 07  BIT ram_076A_resume_room
 C - - - - - 0x002E58 00:AE48: 30 09     BMI bra_AE53
 C - - - - - 0x002E5A 00:AE4A: 3D 30 03  AND ram_0330,X
@@ -8029,7 +8029,7 @@ C - - - - - 0x002E83 00:AE73: 60        RTS
 
 
 
-sub_AE74:
+sub_AE74_exit_opening_mask:
 C - - - - - 0x002E84 00:AE74: 29 38     AND #$38
 C - - - - - 0x002E86 00:AE76: 4A        LSR
 C - - - - - 0x002E87 00:AE77: 4A        LSR
@@ -8190,7 +8190,7 @@ C - - - - - 0x002F73 00:AF63: 60        RTS
 
 
 
-sub_AF64:
+sub_AF64_NE_exit_ppu_addr:
 C - - - - - 0x002F74 00:AF64: 20 5B AF  JSR sub_AF5B_load_room_ppu_addr
 C - - - - - 0x002F77 00:AF67: A6 2A     LDX ram_002A_room_size_x
 bra_AF69_loop:
@@ -8217,10 +8217,10 @@ C - - - - - 0x002F94 00:AF84: 60        RTS
 
 sub_AF85_build_floor_tiles:
 C - - - - - 0x002F95 00:AF85: A5 E9     LDA ram_00E9_primary_floor
-C - - - - - 0x002F97 00:AF87: 20 4B B0  JSR sub_B04B
+C - - - - - 0x002F97 00:AF87: 20 4B B0  JSR sub_B04B_merge_floor_edges
 C - - - - - 0x002F9A 00:AF8A: A5 E9     LDA ram_00E9_primary_floor
 C - - - - - 0x002F9C 00:AF8C: 20 88 B1  JSR sub_B188_load_floor_graphics
-C - - - - - 0x002F9F 00:AF8F: 20 33 B0  JSR sub_B033
+C - - - - - 0x002F9F 00:AF8F: 20 33 B0  JSR sub_B033_mask_floor_edges
 C - - - - - 0x002FA2 00:AF92: A0 00     LDY #$00
 bra_AF94_loop:
 C - - - - - 0x002FA4 00:AF94: B9 00 06  LDA ram_0600,Y
@@ -8229,7 +8229,7 @@ C - - - - - 0x002FAA 00:AF9A: C8        INY
 C - - - - - 0x002FAB 00:AF9B: 10 F7     BPL bra_AF94_loop
 C - - - - - 0x002FAD 00:AF9D: A5 EA     LDA ram_00EA_secondary_floor
 C - - - - - 0x002FAF 00:AF9F: 20 88 B1  JSR sub_B188_load_floor_graphics
-C - - - - - 0x002FB2 00:AFA2: 20 33 B0  JSR sub_B033
+C - - - - - 0x002FB2 00:AFA2: 20 33 B0  JSR sub_B033_mask_floor_edges
 C - - - - - 0x002FB5 00:AFA5: A0 1F     LDY #$1F
 bra_AFA7_loop:
 C - - - - - 0x002FB7 00:AFA7: B9 60 06  LDA ram_0660,Y
@@ -8248,7 +8248,7 @@ C - - - - - 0x002FDB 00:AFCB: 88        DEY
 C - - - - - 0x002FDC 00:AFCC: 10 D9     BPL bra_AFA7_loop
 C - - - - - 0x002FDE 00:AFCE: 20 6B B0  JSR sub_B06B_write_floor_tiles
 C - - - - - 0x002FE1 00:AFD1: A5 EA     LDA ram_00EA_secondary_floor
-C - - - - - 0x002FE3 00:AFD3: 20 4B B0  JSR sub_B04B
+C - - - - - 0x002FE3 00:AFD3: 20 4B B0  JSR sub_B04B_merge_floor_edges
 C - - - - - 0x002FE6 00:AFD6: A5 E9     LDA ram_00E9_primary_floor
 C - - - - - 0x002FE8 00:AFD8: 20 88 B1  JSR sub_B188_load_floor_graphics
 C - - - - - 0x002FEB 00:AFDB: A9 07     LDA #> $07D0
@@ -8266,7 +8266,7 @@ C - - - - - 0x003002 00:AFF2: 60        RTS
 
 
 
-tbl_AFF3:
+tbl_AFF3_floor_edge_mask_0640:
 - D 1 - - - 0x003003 00:AFF3: 7F        .byte $7F   ; 00 
 - D 1 - - - 0x003004 00:AFF4: 1F        .byte $1F   ; 01 
 - D 1 - - - 0x003005 00:AFF5: 07        .byte $07   ; 02 
@@ -8302,7 +8302,7 @@ tbl_AFF3:
 
 
 
-tbl_B013:
+tbl_B013_floor_edge_mask_0660:
 - D 1 - - - 0x003023 00:B013: FF        .byte $FF   ; 00 
 - D 1 - - - 0x003024 00:B014: FF        .byte $FF   ; 01 
 - D 1 - - - 0x003025 00:B015: FF        .byte $FF   ; 02 
@@ -8338,14 +8338,14 @@ tbl_B013:
 
 
 
-sub_B033:
+sub_B033_mask_floor_edges:
 C - - - - - 0x003043 00:B033: A0 1F     LDY #$1F
 bra_B035_loop:
 C - - - - - 0x003045 00:B035: B9 60 06  LDA ram_0660,Y
-C - - - - - 0x003048 00:B038: 39 13 B0  AND tbl_B013,Y
+C - - - - - 0x003048 00:B038: 39 13 B0  AND tbl_B013_floor_edge_mask_0660,Y
 C - - - - - 0x00304B 00:B03B: 99 60 06  STA ram_0660,Y
 C - - - - - 0x00304E 00:B03E: B9 40 06  LDA ram_0640,Y
-C - - - - - 0x003051 00:B041: 39 F3 AF  AND tbl_AFF3,Y
+C - - - - - 0x003051 00:B041: 39 F3 AF  AND tbl_AFF3_floor_edge_mask_0640,Y
 C - - - - - 0x003054 00:B044: 99 40 06  STA ram_0640,Y
 C - - - - - 0x003057 00:B047: 88        DEY
 C - - - - - 0x003058 00:B048: 10 EB     BPL bra_B035_loop
@@ -8353,16 +8353,16 @@ C - - - - - 0x00305A 00:B04A: 60        RTS
 
 
 
-sub_B04B:
+sub_B04B_merge_floor_edges:
 C - - - - - 0x00305B 00:B04B: 20 88 B1  JSR sub_B188_load_floor_graphics
 C - - - - - 0x00305E 00:B04E: A0 1F     LDY #$1F
 bra_B050_loop:
 C - - - - - 0x003060 00:B050: B9 60 06  LDA ram_0660,Y
-C - - - - - 0x003063 00:B053: 39 13 B0  AND tbl_B013,Y
+C - - - - - 0x003063 00:B053: 39 13 B0  AND tbl_B013_floor_edge_mask_0660,Y
 C - - - - - 0x003066 00:B056: 19 00 06  ORA ram_0600,Y
 C - - - - - 0x003069 00:B059: 99 00 06  STA ram_0600,Y
 C - - - - - 0x00306C 00:B05C: B9 40 06  LDA ram_0640,Y
-C - - - - - 0x00306F 00:B05F: 39 F3 AF  AND tbl_AFF3,Y
+C - - - - - 0x00306F 00:B05F: 39 F3 AF  AND tbl_AFF3_floor_edge_mask_0640,Y
 C - - - - - 0x003072 00:B062: 19 20 06  ORA ram_0620,Y
 C - - - - - 0x003075 00:B065: 99 20 06  STA ram_0620,Y
 C - - - - - 0x003078 00:B068: 88        DEY
@@ -8919,7 +8919,7 @@ C - - - - - 0x003417 00:B407: 85 DD     STA ram_00DD
 C - - - - - 0x003419 00:B409: A9 40     LDA #$40
 C - - - - - 0x00341B 00:B40B: 85 E6     STA ram_00E6
 bra_B40D_loop:
-C - - - - - 0x00341D 00:B40D: 20 9E B4  JSR sub_B49E
+C - - - - - 0x00341D 00:B40D: 20 9E B4  JSR sub_B49E_draw_floor_cell
 C - - - - - 0x003420 00:B410: A5 24     LDA ram_0024_temp
 C - - - - - 0x003422 00:B412: 38        SEC
 C - - - - - 0x003423 00:B413: E9 1E     SBC #$1E
@@ -9006,7 +9006,7 @@ C - - - - - 0x0034AD 00:B49D: 60        RTS
 
 
 
-sub_B49E:
+sub_B49E_draw_floor_cell:
 C - - - - - 0x0034AE 00:B49E: 20 D9 FE  JSR sub_inc_0x007EE9_read_byte_from_room_data_1
 C - - - - - 0x0034B1 00:B4A1: C9 FF     CMP #$FF
 C - - - - - 0x0034B3 00:B4A3: F0 F8     BEQ bra_B49D_RTS
@@ -10460,7 +10460,7 @@ C - - - - - 0x003D65 00:BD55: 85 9E     STA ram_009E
 C - - - - - 0x003D67 00:BD57: 85 AE     STA ram_00AE
 C - - - - - 0x003D69 00:BD59: A0 00     LDY #$00
 bra_BD5B_loop:
-C - - - - - 0x003D6B 00:BD5B: 20 1F BE  JSR sub_BE1F
+C - - - - - 0x003D6B 00:BD5B: 20 1F BE  JSR sub_BE1F_draw_title_logo_column
 C - - - - - 0x003D6E 00:BD5E: C8        INY
 C - - - - - 0x003D6F 00:BD5F: C0 15     CPY #$15
 C - - - - - 0x003D71 00:BD61: D0 F8     BNE bra_BD5B_loop
@@ -10578,7 +10578,7 @@ C - - - - - 0x003E2E 00:BE1E: 60        RTS
 
 
 
-sub_BE1F:
+sub_BE1F_draw_title_logo_column:
 C - - - - - 0x003E2F 00:BE1F: 98        TYA
 C - - - - - 0x003E30 00:BE20: 18        CLC
 C - - - - - 0x003E31 00:BE21: 69 45     ADC #< $2045
@@ -10589,21 +10589,21 @@ C - - - - - 0x003E38 00:BE28: 8D 06 20  STA $2006
 C - - - - - 0x003E3B 00:BE2B: 8E 06 20  STX $2006
 C - - - - - 0x003E3E 00:BE2E: A9 CC     LDA #$CC    ; write to ppu vertically
 C - - - - - 0x003E40 00:BE30: 8D 00 20  STA $2000
-C - - - - - 0x003E43 00:BE33: B9 6A BE  LDA tbl_BE6A,Y
+C - - - - - 0x003E43 00:BE33: B9 6A BE  LDA tbl_BE6A_title_logo_row_0,Y
 C - - - - - 0x003E46 00:BE36: 8D 07 20  STA $2007
-C - - - - - 0x003E49 00:BE39: B9 7F BE  LDA tbl_BE7F,Y
+C - - - - - 0x003E49 00:BE39: B9 7F BE  LDA tbl_BE7F_title_logo_row_1,Y
 C - - - - - 0x003E4C 00:BE3C: 8D 07 20  STA $2007
-C - - - - - 0x003E4F 00:BE3F: B9 94 BE  LDA tbl_BE94,Y
+C - - - - - 0x003E4F 00:BE3F: B9 94 BE  LDA tbl_BE94_title_logo_row_2,Y
 C - - - - - 0x003E52 00:BE42: 8D 07 20  STA $2007
-C - - - - - 0x003E55 00:BE45: B9 A9 BE  LDA tbl_BEA9,Y
+C - - - - - 0x003E55 00:BE45: B9 A9 BE  LDA tbl_BEA9_title_logo_row_3,Y
 C - - - - - 0x003E58 00:BE48: 8D 07 20  STA $2007
-C - - - - - 0x003E5B 00:BE4B: B9 BE BE  LDA tbl_BEBE,Y
+C - - - - - 0x003E5B 00:BE4B: B9 BE BE  LDA tbl_BEBE_title_logo_row_4,Y
 C - - - - - 0x003E5E 00:BE4E: 8D 07 20  STA $2007
-C - - - - - 0x003E61 00:BE51: B9 D3 BE  LDA tbl_BED3,Y
+C - - - - - 0x003E61 00:BE51: B9 D3 BE  LDA tbl_BED3_title_logo_row_5,Y
 C - - - - - 0x003E64 00:BE54: 8D 07 20  STA $2007
-C - - - - - 0x003E67 00:BE57: B9 E8 BE  LDA tbl_BEE8,Y
+C - - - - - 0x003E67 00:BE57: B9 E8 BE  LDA tbl_BEE8_title_logo_row_6,Y
 C - - - - - 0x003E6A 00:BE5A: 8D 07 20  STA $2007
-C - - - - - 0x003E6D 00:BE5D: B9 FD BE  LDA tbl_BEFD,Y
+C - - - - - 0x003E6D 00:BE5D: B9 FD BE  LDA tbl_BEFD_title_logo_row_7,Y
 C - - - - - 0x003E70 00:BE60: 8D 07 20  STA $2007
 C - - - - - 0x003E73 00:BE63: A9 C8     LDA #$C8
 C - - - - - 0x003E75 00:BE65: 8D 00 20  STA $2000
@@ -10617,7 +10617,7 @@ sub_BE69_RTS:
 
 
 
-tbl_BE6A:
+tbl_BE6A_title_logo_row_0:
 - D 1 - - - 0x003E7A 00:BE6A: 00        .byte $00   ; 00 
 - D 1 - - - 0x003E7B 00:BE6B: 00        .byte $00   ; 01 
 - D 1 - - - 0x003E7C 00:BE6C: 00        .byte $00   ; 02 
@@ -10642,7 +10642,7 @@ tbl_BE6A:
 
 
 
-tbl_BE7F:
+tbl_BE7F_title_logo_row_1:
 - D 1 - - - 0x003E8F 00:BE7F: 00        .byte $00   ; 00 
 - D 1 - - - 0x003E90 00:BE80: 00        .byte $00   ; 01 
 - D 1 - - - 0x003E91 00:BE81: 00        .byte $00   ; 02 
@@ -10667,7 +10667,7 @@ tbl_BE7F:
 
 
 
-tbl_BE94:
+tbl_BE94_title_logo_row_2:
 - D 1 - - - 0x003EA4 00:BE94: 00        .byte $00   ; 00 
 - D 1 - - - 0x003EA5 00:BE95: 09        .byte $09   ; 01 
 - D 1 - - - 0x003EA6 00:BE96: 0A        .byte $0A   ; 02 
@@ -10692,7 +10692,7 @@ tbl_BE94:
 
 
 
-tbl_BEA9:
+tbl_BEA9_title_logo_row_3:
 - D 1 - - - 0x003EB9 00:BEA9: 00        .byte $00   ; 00 
 - D 1 - - - 0x003EBA 00:BEAA: 16        .byte $16   ; 01 
 - D 1 - - - 0x003EBB 00:BEAB: 17        .byte $17   ; 02 
@@ -10717,7 +10717,7 @@ tbl_BEA9:
 
 
 
-tbl_BEBE:
+tbl_BEBE_title_logo_row_4:
 - D 1 - - - 0x003ECE 00:BEBE: 00        .byte $00   ; 00 
 - D 1 - - - 0x003ECF 00:BEBF: 2A        .byte $2A   ; 01 
 - D 1 - - - 0x003ED0 00:BEC0: 2B        .byte $2B   ; 02 
@@ -10742,7 +10742,7 @@ tbl_BEBE:
 
 
 
-tbl_BED3:
+tbl_BED3_title_logo_row_5:
 - D 1 - - - 0x003EE3 00:BED3: 3C        .byte $3C   ; 00 
 - D 1 - - - 0x003EE4 00:BED4: 3D        .byte $3D   ; 01 
 - D 1 - - - 0x003EE5 00:BED5: 3E        .byte $3E   ; 02 
@@ -10767,7 +10767,7 @@ tbl_BED3:
 
 
 
-tbl_BEE8:
+tbl_BEE8_title_logo_row_6:
 - D 1 - - - 0x003EF8 00:BEE8: 50        .byte $50   ; 00 
 - D 1 - - - 0x003EF9 00:BEE9: 51        .byte $51   ; 01 
 - D 1 - - - 0x003EFA 00:BEEA: 52        .byte $52   ; 02 
@@ -10792,7 +10792,7 @@ tbl_BEE8:
 
 
 
-tbl_BEFD:
+tbl_BEFD_title_logo_row_7:
 - D 1 - - - 0x003F0D 00:BEFD: 00        .byte $00   ; 00 
 - D 1 - - - 0x003F0E 00:BEFE: 65        .byte $65   ; 01 
 - D 1 - - - 0x003F0F 00:BEFF: 66        .byte $66   ; 02 

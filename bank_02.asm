@@ -45,7 +45,7 @@ ofs_out_0x010080_0B_prepare_static_screen:
 ; pause, game over
 C - - - - - 0x010080 04:8070: 20 7C 81  JSR sub_817C_draw_scroll_screen
 C - - - - - 0x010083 04:8073: A2 00     LDX #$00
-C - - - - - 0x010085 04:8075: 20 07 83  JSR sub_8307
+C - - - - - 0x010085 04:8075: 20 07 83  JSR sub_8307_draw_10x9_tile_block
 C - - - - - 0x010088 04:8078: A2 00     LDX #$00
 C - - - - - 0x01008A 04:807A: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x01008D 04:807D: A2 01     LDX #$01
@@ -117,7 +117,7 @@ C - - - - - 0x010121 04:8111: 8D 52 02  STA ram_spr_A + $50
 C - - - - - 0x010124 04:8114: 20 29 89  JSR sub_8929
 C - - - - - 0x010127 04:8117: A2 64     LDX #$64
 bra_8119_loop:
-C - - - - - 0x010129 04:8119: BD 6C 8B  LDA tbl_8B6D - $01,X
+C - - - - - 0x010129 04:8119: BD 6C 8B  LDA tbl_8B6D_stats_text - $01,X
 C - - - - - 0x01012C 04:811C: 9D 33 03  STA ram_0334 - $01,X
 C - - - - - 0x01012F 04:811F: CA        DEX
 C - - - - - 0x010130 04:8120: D0 F7     BNE bra_8119_loop
@@ -136,7 +136,7 @@ C - - - - - 0x010143 04:8133: A8        TAY
 C - - - - - 0x010144 04:8134: F0 07     BEQ bra_813D_next   ; if was not visited
 C - - - - - 0x010146 04:8136: E6 11     INC ram_0011_temp    ; walkthrough counter lo
 C - - - - - 0x010148 04:8138: A9 01     LDA #$01
-C - - - - - 0x01014A 04:813A: 20 B8 81  JSR sub_81B8
+C - - - - - 0x01014A 04:813A: 20 B8 81  JSR sub_81B8_add_bcd
 bra_813D_next:
 C - - - - - 0x01014D 04:813D: CA        DEX
 C - - - - - 0x01014E 04:813E: D0 EE     BNE bra_812E_loop
@@ -215,7 +215,7 @@ C - - - - - 0x0101C7 04:81B7: 60        RTS
 
 
 
-sub_81B8:
+sub_81B8_add_bcd:
 C - - - - - 0x0101C8 04:81B8: 18        CLC
 C - - - - - 0x0101C9 04:81B9: 65 0D     ADC ram_000D_temp
 C - - - - - 0x0101CB 04:81BB: 85 0D     STA ram_000D_temp
@@ -389,14 +389,14 @@ tbl_82C7_nametable_attributes:
 
 
 
-sub_8307:
+sub_8307_draw_10x9_tile_block:
 C - - - - - 0x010317 04:8307: BD FC 83  LDA tbl_83FC_ppu_hi,X
 C - - - - - 0x01031A 04:830A: 85 27     STA ram_0027_temp
 C - - - - - 0x01031C 04:830C: BD FA 83  LDA tbl_83FA_ppu_lo,X
 C - - - - - 0x01031F 04:830F: 85 26     STA ram_0026_temp
-C - - - - - 0x010321 04:8311: A9 AF     LDA #< tbl_8AAF
+C - - - - - 0x010321 04:8311: A9 AF     LDA #< tbl_8AAF_10x9_block_tiles
 C - - - - - 0x010323 04:8313: 85 22     STA ram_0022_temp
-C - - - - - 0x010325 04:8315: A9 8A     LDA #> tbl_8AAF
+C - - - - - 0x010325 04:8315: A9 8A     LDA #> tbl_8AAF_10x9_block_tiles
 C - - - - - 0x010327 04:8317: 85 23     STA ram_0023_temp
 C - - - - - 0x010329 04:8319: A2 09     LDX #$09
 bra_831B_loop:
@@ -1487,7 +1487,7 @@ C - - - - - 0x0108A9 04:8899: 8D 06 20  STA $2006
 bra_889C_loop:
 C - - - - - 0x0108AC 04:889C: A0 31     LDY #$31
 bra_889E_loop:
-C - - - - - 0x0108AE 04:889E: B9 5F 89  LDA tbl_895F,Y
+C - - - - - 0x0108AE 04:889E: B9 5F 89  LDA tbl_895F_potion_bottle_chr,Y
 C - - - - - 0x0108B1 04:88A1: 99 9D 00  STA ram_009D,Y
 C - - - - - 0x0108B4 04:88A4: 88        DEY
 C - - - - - 0x0108B5 04:88A5: 10 F7     BPL bra_889E_loop
@@ -1498,9 +1498,9 @@ bra_88AE_loop:
 C - - - - - 0x0108BE 04:88AE: A5 0D     LDA ram_000D_temp
 C - - - - - 0x0108C0 04:88B0: C9 04     CMP #$04
 C - - - - - 0x0108C2 04:88B2: F0 0C     BEQ bra_88C0
-C - - - - - 0x0108C4 04:88B4: 20 E7 88  JSR sub_88E7
+C - - - - - 0x0108C4 04:88B4: 20 E7 88  JSR sub_88E7_empty_potion_row
 C - - - - - 0x0108C7 04:88B7: C8        INY
-C - - - - - 0x0108C8 04:88B8: 20 E7 88  JSR sub_88E7
+C - - - - - 0x0108C8 04:88B8: 20 E7 88  JSR sub_88E7_empty_potion_row
 C - - - - - 0x0108CB 04:88BB: C8        INY
 C - - - - - 0x0108CC 04:88BC: E6 0D     INC ram_000D_temp
 C - - - - - 0x0108CE 04:88BE: D0 EE     BNE bra_88AE_loop
@@ -1516,12 +1516,12 @@ C - - - - - 0x0108DD 04:88CD: CA        DEX
 C - - - - - 0x0108DE 04:88CE: 10 CC     BPL bra_889C_loop
 C - - - - - 0x0108E0 04:88D0: A0 00     LDY #$00
 bra_88D2_loop:
-C - - - - - 0x0108E2 04:88D2: B9 7F 89  LDA tbl_897F,Y
+C - - - - - 0x0108E2 04:88D2: B9 7F 89  LDA tbl_897F_pause_chr,Y
 C - - - - - 0x0108E5 04:88D5: 8D 07 20  STA $2007
 C - - - - - 0x0108E8 04:88D8: C8        INY
 C - - - - - 0x0108E9 04:88D9: D0 F7     BNE bra_88D2_loop
 bra_88DB_loop:
-C - - - - - 0x0108EB 04:88DB: B9 7F 89  LDA tbl_897F,Y
+C - - - - - 0x0108EB 04:88DB: B9 7F 89  LDA tbl_897F_pause_chr,Y
 C - - - - - 0x0108EE 04:88DE: 8D 07 20  STA $2007
 C - - - - - 0x0108F1 04:88E1: C8        INY
 C - - - - - 0x0108F2 04:88E2: C0 40     CPY #$40
@@ -1530,7 +1530,7 @@ C - - - - - 0x0108F6 04:88E6: 60        RTS
 
 
 
-sub_88E7:
+sub_88E7_empty_potion_row:
 C - - - - - 0x0108F7 04:88E7: C0 08     CPY #$08
 C - - - - - 0x0108F9 04:88E9: B0 27     BCS bra_8912
 C - - - - - 0x0108FB 04:88EB: A5 A2     LDA ram_00A2
@@ -1608,10 +1608,10 @@ tbl_895B_spr_Y:
 
 
 
-tbl_895F:
+tbl_895F_potion_bottle_chr:
 - D 0 - - - 0x01096F 04:895F: 00        .byte $00, $00, $00, $00, $00, $C0, $E0, $F0, $00, $00, $D0, $A0, $20, $D0, $E8, $F4   ; 
 - D 0 - - - 0x01097F 04:896F: F0        .byte $F0, $F8, $F8, $F8, $F8, $F0, $00, $00, $F4, $FA, $FA, $FA, $FA, $F2, $04, $F8   ; 
-tbl_897F:   ; tbl_895F continues here, up to 8990 (12h bytes starting from 0x01098F)
+tbl_897F_pause_chr:   ; tbl_895F_potion_bottle_chr continues here, up to 8990 (12h bytes starting from 0x01098F)
 - D 0 - - - 0x01098F 04:897F: 7F        .byte $7F, $FF, $E0, $C0, $C0, $C0, $C0, $C0, $00, $00, $00, $00, $00, $00, $00, $00   ; 
 - D 0 - - - 0x01099F 04:898F: 00        .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $03   ; 
 - D 0 - - - 0x0109AF 04:899F: 00        .byte $00, $38, $42, $42, $42, $04, $78, $80, $38, $44, $84, $84, $84, $F8, $80, $00   ; 
@@ -1638,7 +1638,7 @@ tbl_897F:   ; tbl_895F continues here, up to 8990 (12h bytes starting from 0x010
 
 
 _off010_8AAF_00:    ; reads 0A * 03 bytes (first 3 lines)
-tbl_8AAF:   ; reads 5Ah (90) bytes (all 9 lines)
+tbl_8AAF_10x9_block_tiles:   ; reads 5Ah (90) bytes (all 9 lines)
 - D 0 - I - 0x010ABF 04:8AAF: 0B        .byte $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14   ; 
 - D 0 - I - 0x010AC9 04:8AB9: 15        .byte $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E   ; 
 - D 0 - I - 0x010AD3 04:8AC3: 1F        .byte $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28   ; 
@@ -1666,7 +1666,7 @@ tbl_8B09_map_tiles:
 
 
 
-tbl_8B6D:   ; 64h (100) bytes
+tbl_8B6D_stats_text:   ; 64h (100) bytes
 - D 0 - - - 0x010B7D 04:8B6D: 2E        .byte $2E   ; 
 - D 0 - - - 0x010B7E 04:8B6E: 2F        .byte $2F   ; 
 - D 0 - - - 0x010B7F 04:8B6F: 2F        .byte $2F   ; 

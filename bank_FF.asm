@@ -681,7 +681,7 @@ C - - - - - 0x0182E0 06:82D0: A5 14     LDA ram_0014_temp
 C - - - - - 0x0182E2 06:82D2: 38        SEC
 C - - - - - 0x0182E3 06:82D3: E9 03     SBC #$03
 C - - - - - 0x0182E5 06:82D5: 85 14     STA ram_0014_temp
-C - - - - - 0x0182E7 06:82D7: 20 04 83  JSR sub_8304
+C - - - - - 0x0182E7 06:82D7: 20 04 83  JSR sub_8304_write_block_depths
 C - - - - - 0x0182EA 06:82DA: A9 00     LDA #$00
 C - - - - - 0x0182EC 06:82DC: 85 0D     STA ram_000D_temp
 C - - - - - 0x0182EE 06:82DE: A5 14     LDA ram_0014_temp
@@ -710,7 +710,7 @@ C - - - - - 0x018313 06:8303: 60        RTS
 
 
 
-sub_8304:
+sub_8304_write_block_depths:
 C - - - - - 0x018314 06:8304: A5 0F     LDA ram_000F_temp
 C - - - - - 0x018316 06:8306: C9 05     CMP #$05
 C - - - - - 0x018318 06:8308: F0 29     BEQ bra_8333_RTS

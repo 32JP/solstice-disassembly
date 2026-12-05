@@ -221,7 +221,7 @@ For 2nd:
 if they are set to "FF", sprites go behind the block.
 if they are set to "00" sprites go above the block.
 In between is a depth: when the block disappears the 12 bytes are written into the game's per-tile depth
-map ($05D4, bank 3 sub_8304), and an object is drawn over a tile when its own depth is at least the tile's.
+map ($05D4, bank 3 sub_8304_write_block_depths), and an object is drawn over a tile when its own depth is at least the tile's.
 The original rooms have the depth of whatever is behind the block there (e.g. 42, 33, 91; all 00 when only
 the floor is behind it, as in 25 of the 58 disappearing blocks). The game's own design helper fills them in
 (bank 0 $A87C-$A882 reads the depth map under each tile), and the editor regenerates them the same way.

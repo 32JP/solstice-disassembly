@@ -24,7 +24,7 @@
 - Things the docs don't cover (found in data/code):
   - **Wall gfx bit 7** = suppress the decoration overlay (windows/torches are OR'ed onto the base wall in `sub_B0F2_merge_NE_wall_graphics`/`sub_B12D_merge_NW_wall_graphics`); low bits = wall set. This explains the $81…$96 values.
   - **Special block type bit 6** (`$41`, `$43`, `$46` seen in 11 blocks, rooms `$50`, `$B1`, `$C8`) = **object priority**: objects are drawn over the block. The room loader keeps the full type in `$1C` and the behaviour in `$07` = type `AND #$BF`; with the bit set it skips `STA $0380,Y` (bank 0 `$A9BF`/`$AB37`/`$AB7A`), so the block's tiles never cover objects. Only for escalators, large spikes and teleporters: the per-frame scan compares the whole type with `$04`/`$05`, so a disappearing or appearing block with the bit breaks. Resolved 2026-12-01 (editor: "object priority" in the Special tab).
-  - **Disappearing block "priority" bytes** (the middle 12 of its 40): object depth of each tile shown after it disappears, written into the depth map at `$05D4` (bank 3 `sub_8304`). An object is drawn over a tile when its depth is at least the tile's: `$00` = always over, `$FF` = always behind. The originals have the depth of what is behind the block, filled in by the game's design helper (bank 0 `$A87C-$A882`); the editor regenerates them the same way, or keeps them `$00` with "object priority after touching".
+  - **Disappearing block "priority" bytes** (the middle 12 of its 40): object depth of each tile shown after it disappears, written into the depth map at `$05D4` (bank 3 `sub_8304_write_block_depths`). An object is drawn over a tile when its depth is at least the tile's: `$00` = always over, `$FF` = always behind. The originals have the depth of what is behind the block, filled in by the game's design helper (bank 0 `$A87C-$A882`); the editor regenerates them the same way, or keeps them `$00` with "object priority after touching".
 - Usage maxima in the original: 3 sprites, 33 normal blocks, 13 special blocks, 112 distinct object IDs.
 
 ### Rendering is procedural (key finding for WYSIWYG)
@@ -179,7 +179,7 @@ around them are named.
 `sub_A754_load_room` and what it calls: walls, floor, exits, normal/special block building, CHR tile reuse and
 allocation, the solid map, the graphics/origin tables and the RAM they use (room size, wall/floor bytes, block
 header, `ram_07B3-07B5` grid position). Not named yet: `$0300`/`$0380` (shared by several uses), the CHR tile
-work buffers `$9D-$D4`, `sub_B580_init_solid_map` and `sub_B49E`.
+work buffers `$9D-$D4`, `sub_B580_init_solid_map` and `sub_B49E_draw_floor_cell`.
 **Area pass 2, objects & collision (2026-12-05):** `05_objects_and_collision.txt`, 30 names: the per-frame object
 update, carry/push after a move, the one-step move (C = moved), gravity, the solid-map index and solid-below
 check, the shared handler AIs (wall climber, up/down, fall when stood on, back and forth), the climber-route and
@@ -242,6 +242,13 @@ scenes move up to 5 sprite actors (X at `$0300`, then Y, attributes, frame, mirr
 `$0305`-`$031E`) from per-scene tables. Start skips the story (`sub_87C6_check_start_to_skip`,
 `ram_07A6_skip_scene`), except once all staff pieces are collected; `$076E`/`$076F`/`$0770` are the B, Select and
 Start press histories (bit 7 now, bit 6 last frame).
+
+**Second round, batch 5 (2026-12-05):** `16_round2_leftovers.txt`, 25 names: the floor drawing helpers (a cell's
+primary/secondary tiles, the diamond-edge masks for the floor CHR built at `$0600`), the solid-map opening of an exit
+and the NE exit's PPU address, the sprite-0 setup for the status-bar split, the title logo (21 columns of 8 tiles
+written vertically), the pause screen's 10×9 tile block, BCD adder, stats text, potion bottle CHR, and bank 3's
+block-depth writer. The second round's list of leftovers is now done except `con_bsw_17` and `tbl_A57C` (bzk: a
+broken loader that reads past its data) and `tbl_8AD7` in bank 2. Most RAM is still address-only.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

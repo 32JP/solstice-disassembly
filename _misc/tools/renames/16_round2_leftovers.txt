@@ -1,0 +1,40 @@
+# Phase 3, second round, batch 5 (2026-12-05): leftovers in banks 0, 2 and 3 (floor drawing, exit openings,
+# sprite-0 setup, title logo, pause screen data).
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/16_round2_leftovers.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Floor (bank 0). $0600-$067F holds the 8 floor CHR tiles being built; the masks cut the diamond edges.
+bank_00.asm  sub_B49E        sub_B49E_draw_floor_cell          # picks the primary/secondary tiles from the floor bits
+bank_00.asm  sub_B033        sub_B033_mask_floor_edges
+bank_00.asm  sub_B04B        sub_B04B_merge_floor_edges        # load floor graphics A, add the masked edges
+bank_00.asm  tbl_AFF3        tbl_AFF3_floor_edge_mask_0640
+bank_00.asm  tbl_B013        tbl_B013_floor_edge_mask_0660
+
+# Exits (bank 0)
+bank_00.asm  sub_AE74        sub_AE74_exit_opening_mask        # solid-map levels cleared for an exit at Z level A
+bank_00.asm  sub_AF64        sub_AF64_NE_exit_ppu_addr
+
+# Room start: sprite 0 for the status-bar split (bank 0)
+bank_00.asm  sub_8D85        sub_8D85_setup_sprite_0_hit       # solid sprite tile, BG tile $7F at $2328
+
+# Title screen logo (bank 0): 21 columns of 8 tiles from $2045, written vertically
+bank_00.asm  sub_BE1F        sub_BE1F_draw_title_logo_column
+bank_00.asm  tbl_BE6A        tbl_BE6A_title_logo_row_0
+bank_00.asm  tbl_BE7F        tbl_BE7F_title_logo_row_1
+bank_00.asm  tbl_BE94        tbl_BE94_title_logo_row_2
+bank_00.asm  tbl_BEA9        tbl_BEA9_title_logo_row_3
+bank_00.asm  tbl_BEBE        tbl_BEBE_title_logo_row_4
+bank_00.asm  tbl_BED3        tbl_BED3_title_logo_row_5
+bank_00.asm  tbl_BEE8        tbl_BEE8_title_logo_row_6
+bank_00.asm  tbl_BEFD        tbl_BEFD_title_logo_row_7
+
+# Pause / game over screen (bank 2)
+bank_02.asm  sub_8307        sub_8307_draw_10x9_tile_block     # at $2043
+bank_02.asm  tbl_8AAF        tbl_8AAF_10x9_block_tiles
+bank_02.asm  sub_81B8        sub_81B8_add_bcd                  # A + $0D/$0E (rooms visited)
+bank_02.asm  tbl_8B6D        tbl_8B6D_stats_text               # 100 bytes -> $0334, digits filled in
+bank_02.asm  tbl_895F        tbl_895F_potion_bottle_chr
+bank_02.asm  sub_88E7        sub_88E7_empty_potion_row         # one pixel row of the bottle
+bank_02.asm  tbl_897F        tbl_897F_pause_chr                # written after the bottles
+
+# Bank 3
+bank_FF.asm  sub_8304        sub_8304_write_block_depths       # 4 cells per row
