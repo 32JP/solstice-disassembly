@@ -26,3 +26,6 @@ z_debug.txt
 
 # Archives that duplicate unpacked folders or hold bulky logs.
 *.zip
+
+# FCEUX code/data logs (kept locally, not published).
+*.cdl
