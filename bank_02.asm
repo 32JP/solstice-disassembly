@@ -3621,7 +3621,7 @@ C D 1 - I - 0x013BFD 04:BBED: 6E 6E 07  ROR ram_076E_B_history    ; B
 C D 1 - I - 0x013C00 04:BBF0: 0A        ASL
 C D 1 - I - 0x013C01 04:BBF1: 0A        ASL
 C D 1 - I - 0x013C02 04:BBF2: 6E 70 07  ROR ram_0770_start_history    ; Start
-C D 1 - I - 0x013C05 04:BBF5: AE BA 07  LDX ram_07BA    ; combination counter
+C D 1 - I - 0x013C05 04:BBF5: AE BA 07  LDX ram_07BA_cheat_input_count    ; combination counter
 C D 1 - I - 0x013C08 04:BBF8: 2C 70 07  BIT ram_0770_start_history    ; Start
 C D 1 - I - 0x013C0B 04:BBFB: 10 0B     BPL bra_BC08_start_not_pressed
 C D 1 - I - 0x013C0D 04:BBFD: 70 09     BVS bra_BC08_start_not_pressed
@@ -3636,9 +3636,9 @@ C D 1 - I - 0x013C1D 04:BC0D: 70 08     BVS bra_BC17_B_not_pressed
 C D 1 - I - 0x013C1F 04:BC0F: BD 3F BC  LDA tbl_BC3F_cheat_combination,X
 C D 1 - I - 0x013C22 04:BC12: D0 23     BNE bra_BC37_incorret_input
 bra_BC14_corret_input:
-C D 1 - I - 0x013C24 04:BC14: EE BA 07  INC ram_07BA    ; combination counter
+C D 1 - I - 0x013C24 04:BC14: EE BA 07  INC ram_07BA_cheat_input_count    ; combination counter
 bra_BC17_B_not_pressed:
-C D 1 - I - 0x013C27 04:BC17: AD BA 07  LDA ram_07BA    ; combination counter
+C D 1 - I - 0x013C27 04:BC17: AD BA 07  LDA ram_07BA_cheat_input_count    ; combination counter
 C D 1 - I - 0x013C2A 04:BC1A: C9 20     CMP #$20
 C D 1 - I - 0x013C2C 04:BC1C: D0 16     BNE bra_BC34_combination_is_not_complete
 C D 1 - I - 0x013C2E 04:BC1E: A9 5A     LDA #$5A    ; 90 lives
@@ -3656,7 +3656,7 @@ C D 1 - I - 0x013C46 04:BC36: 60        RTS
 bra_BC37_incorret_input:
 ; reset input counter
 C D 1 - I - 0x013C47 04:BC37: A9 00     LDA #$00
-C D 1 - I - 0x013C49 04:BC39: 8D BA 07  STA ram_07BA
+C D 1 - I - 0x013C49 04:BC39: 8D BA 07  STA ram_07BA_cheat_input_count
 C D 1 - I - 0x013C4C 04:BC3C: 68        PLA
 C D 1 - I - 0x013C4D 04:BC3D: AA        TAX
 C D 1 - I - 0x013C4E 04:BC3E: 60        RTS
@@ -3935,7 +3935,7 @@ C - - - - - 0x014303 05:C2F3: 60        RTS
 
 sub_out_0x014304_update_music_driver:
 ; out
-    ; A for ram_0790_flag (0x014E85)
+    ; A for ram_0790_music_playing (0x014E85)
         ; 00 = 
         ; not 00 = 
 C - - - - - 0x014304 05:C2F4: AD E1 07  LDA ram_07E1_pulse_1_on

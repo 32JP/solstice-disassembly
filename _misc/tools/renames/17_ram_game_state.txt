@@ -1,0 +1,29 @@
+# Phase 3, RAM pass 1 (2026-12-05): game-state variables and the block-building work RAM (bank 0).
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/17_ram_game_state.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Main loop timers and state
+bank_ram.inc  ram_078A           ram_078A_picked_item          # item id shown in the item picture after pick-up
+bank_ram.inc  ram_078B_counter   ram_078B_potion_flash_timer   # $19 frames after drinking; flashes the palette
+bank_ram.inc  ram_078C_flag      ram_078C_on_object_history    # bit 7 = Shadax stands on an object (bit 6 last frame)
+bank_ram.inc  ram_0797_counter   ram_0797_pickup_delay         # $0A frames after a pick-up
+bank_ram.inc  ram_0798_counter   ram_0798_death_timer
+bank_ram.inc  ram_0790_flag      ram_0790_music_playing        # from the music driver
+bank_ram.inc  ram_07A4           ram_07A4_demo_wait_y          # demo: next command waits for this Y
+bank_ram.inc  ram_07A8           ram_07A8_split_ppu_ctrl       # $2000 above the sprite-0 split (0 = no split)
+bank_ram.inc  ram_07BA           ram_07BA_cheat_input_count
+
+# Sprites
+bank_ram.inc  ram_0045           ram_0045_next_sprite_tile     # $00 or $40 (sprite CHR half), +6 per object
+
+# Collision
+bank_ram.inc  ram_0028           ram_0028_obj_level_mask       # sub_A54C_object_level_mask
+
+# Block and wall building
+bank_ram.inc  ram_00ED           ram_00ED_block_column_count   # 4 per block
+bank_ram.inc  ram_00EE           ram_00EE_block_row_count      # 3 per block
+bank_ram.inc  ram_00E3           ram_00E3_gfx_ptr_lo           # wall / floor graphics source
+bank_ram.inc  ram_00E4           ram_00E4_gfx_ptr_hi
+bank_ram.inc  ram_00BD           ram_00BD_tile_buffer          # 16 bytes: CHR tile being built (sub_B548_write_chr_tile)
+bank_ram.inc  ram_00C5           ram_00C5_tile_buffer_plane_1
+bank_ram.inc  ram_00CD           ram_00CD_tile_buffer_2        # 16 bytes: the tile merged in
+bank_ram.inc  ram_00D5           ram_00D5_tile_buffer_2_plane_1

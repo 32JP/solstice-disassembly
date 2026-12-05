@@ -637,11 +637,11 @@ C - - - - - 0x0082C5 02:82B5: 9D 34 07  STA ram_spr_index,X
 C - - - - - 0x0082C8 02:82B8: 18        CLC
 C - - - - - 0x0082C9 02:82B9: 69 18     ADC #$18
 C - - - - - 0x0082CB 02:82BB: 85 00     STA ram_0000_t03_oam_index
-C - - - - - 0x0082CD 02:82BD: A5 45     LDA ram_0045
+C - - - - - 0x0082CD 02:82BD: A5 45     LDA ram_0045_next_sprite_tile
 C - - - - - 0x0082CF 02:82BF: 9D 30 07  STA ram_tile_for_spr,X
 C - - - - - 0x0082D2 02:82C2: 18        CLC
 C - - - - - 0x0082D3 02:82C3: 69 06     ADC #$06
-C - - - - - 0x0082D5 02:82C5: 85 45     STA ram_0045
+C - - - - - 0x0082D5 02:82C5: 85 45     STA ram_0045_next_sprite_tile
 C - - - - - 0x0082D7 02:82C7: A4 29     LDY ram_0029_room_size
 C - - - - - 0x0082D9 02:82C9: B9 FE 80  LDA tbl_80FE_sprite_origin_x,Y
 C - - - - - 0x0082DC 02:82CC: 0A        ASL
@@ -846,13 +846,13 @@ bra_8416_loop:
 C - - - - - 0x008426 02:8416: B5 DD     LDA ram_00DD,X
 C - - - - - 0x008428 02:8418: 6A        ROR
 C - - - - - 0x008429 02:8419: 76 9D     ROR ram_009D,X
-C - - - - - 0x00842B 02:841B: 76 BD     ROR ram_00BD,X
+C - - - - - 0x00842B 02:841B: 76 BD     ROR ram_00BD_tile_buffer,X
 C - - - - - 0x00842D 02:841D: 6A        ROR
 C - - - - - 0x00842E 02:841E: 76 9D     ROR ram_009D,X
-C - - - - - 0x008430 02:8420: 76 BD     ROR ram_00BD,X
+C - - - - - 0x008430 02:8420: 76 BD     ROR ram_00BD_tile_buffer,X
 C - - - - - 0x008432 02:8422: 6A        ROR
 C - - - - - 0x008433 02:8423: 76 9D     ROR ram_009D,X
-C - - - - - 0x008435 02:8425: 76 BD     ROR ram_00BD,X
+C - - - - - 0x008435 02:8425: 76 BD     ROR ram_00BD_tile_buffer,X
 C - - - - - 0x008437 02:8427: E8        INX
 C - - - - - 0x008438 02:8428: 88        DEY
 C - - - - - 0x008439 02:8429: D0 EB     BNE bra_8416_loop
@@ -861,7 +861,7 @@ bra_842D:
 bra_842D_loop:
 C - - - - - 0x00843D 02:842D: 76 DD     ROR ram_00DD,X
 C - - - - - 0x00843F 02:842F: 76 9D     ROR ram_009D,X
-C - - - - - 0x008441 02:8431: 76 BD     ROR ram_00BD,X
+C - - - - - 0x008441 02:8431: 76 BD     ROR ram_00BD_tile_buffer,X
 C - - - - - 0x008443 02:8433: E8        INX
 C - - - - - 0x008444 02:8434: 88        DEY
 C - - - - - 0x008445 02:8435: D0 F6     BNE bra_842D_loop
@@ -873,7 +873,7 @@ C - - - - - 0x00844D 02:843D: C9 01     CMP #$01
 C - - - - - 0x00844F 02:843F: D0 0C     BNE bra_844D
 bra_8441_loop:
 C - - - - - 0x008451 02:8441: 36 DD     ROL ram_00DD,X
-C - - - - - 0x008453 02:8443: 36 BD     ROL ram_00BD,X
+C - - - - - 0x008453 02:8443: 36 BD     ROL ram_00BD_tile_buffer,X
 C - - - - - 0x008455 02:8445: 36 9D     ROL ram_009D,X
 C - - - - - 0x008457 02:8447: E8        INX
 C - - - - - 0x008458 02:8448: 88        DEY
@@ -883,13 +883,13 @@ bra_844D:
 bra_844D_loop:
 C - - - - - 0x00845D 02:844D: B5 DD     LDA ram_00DD,X
 C - - - - - 0x00845F 02:844F: 2A        ROL
-C - - - - - 0x008460 02:8450: 36 BD     ROL ram_00BD,X
+C - - - - - 0x008460 02:8450: 36 BD     ROL ram_00BD_tile_buffer,X
 C - - - - - 0x008462 02:8452: 36 9D     ROL ram_009D,X
 C - - - - - 0x008464 02:8454: 2A        ROL
-C - - - - - 0x008465 02:8455: 36 BD     ROL ram_00BD,X
+C - - - - - 0x008465 02:8455: 36 BD     ROL ram_00BD_tile_buffer,X
 C - - - - - 0x008467 02:8457: 36 9D     ROL ram_009D,X
 C - - - - - 0x008469 02:8459: 2A        ROL
-C - - - - - 0x00846A 02:845A: 36 BD     ROL ram_00BD,X
+C - - - - - 0x00846A 02:845A: 36 BD     ROL ram_00BD_tile_buffer,X
 C - - - - - 0x00846C 02:845C: 36 9D     ROL ram_009D,X
 C - - - - - 0x00846E 02:845E: E8        INX
 C - - - - - 0x00846F 02:845F: 88        DEY
@@ -909,7 +909,7 @@ C - - - - - 0x008486 02:8476: A0 00     LDY #$00
 bra_8478_loop:
 C - - - - - 0x008488 02:8478: B5 9D     LDA ram_009D,X
 C - - - - - 0x00848A 02:847A: 31 22     AND (ram_0022_temp),Y
-C - - - - - 0x00848C 02:847C: 95 CD     STA ram_00CD,X
+C - - - - - 0x00848C 02:847C: 95 CD     STA ram_00CD_tile_buffer_2,X
 C - - - - - 0x00848E 02:847E: B5 9D     LDA ram_009D,X
 C - - - - - 0x008490 02:8480: 31 24     AND (ram_0024_temp),Y
 C - - - - - 0x008492 02:8482: 95 9D     STA ram_009D,X

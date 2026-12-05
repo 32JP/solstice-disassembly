@@ -114,7 +114,7 @@ bra_FEA3:
 bra_FEAB:
 - - - - - - 0x007EBB 01:FEAB: 20 F4 C2  JSR sub_out_0x014304_update_music_driver
 ; A from 0x014E85
-- - - - - - 0x007EBE 01:FEAE: 8D 90 07  STA ram_0790_flag
+- - - - - - 0x007EBE 01:FEAE: 8D 90 07  STA ram_0790_music_playing
 - - - - - - 0x007EC1 01:FEB1: 68        PLA
 - - - - - - 0x007EC2 01:FEB2: 85 FF     STA ram_prg_bank
 - - - - - - 0x007EC4 01:FEB4: 8D F8 FF  STA $FFF8
@@ -245,7 +245,7 @@ C - - - - - 0x007F72 01:FF62: 60        RTS
 
 
 sub_inc_0x007F73_stop_music:
-C - - - - - 0x007F73 01:FF63: AD 90 07  LDA ram_0790_flag
+C - - - - - 0x007F73 01:FF63: AD 90 07  LDA ram_0790_music_playing
 C - - - - - 0x007F76 01:FF66: F0 FA     BEQ bra_FF62_RTS
 C - - - - - 0x007F78 01:FF68: A5 FF     LDA ram_prg_bank
 C - - - - - 0x007F7A 01:FF6A: 48        PHA

@@ -249,6 +249,15 @@ and the NE exit's PPU address, the sprite-0 setup for the status-bar split, the 
 written vertically), the pause screen's 10×9 tile block, BCD adder, stats text, potion bottle CHR, and bank 3's
 block-depth writer. The second round's list of leftovers is now done except `con_bsw_17` and `tbl_A57C` (bzk: a
 broken loader that reads past its data) and `tbl_8AD7` in bank 2. Most RAM is still address-only.
+
+**RAM pass 1 (2026-12-05):** `17_ram_game_state.txt`, 19 names: main-loop timers and state (picked-up item, potion
+flash, pick-up delay, death timer, standing-on-object history, music playing, demo wait, split `$2000` value, cheat
+input count), the next sprite tile, the object level mask, the block row/column counters, the wall/floor graphics
+pointer and the two 16-byte CHR tile buffers at `$BD`/`$CD`. Of ~1,490 address-only RAM names, about 390 are used in
+the code at all; about 200 of those are the music driver's per-voice copies (`$0065`-`$009C`, `$0120`-`$01BF`,
+`$07BD`-`$07EC`), the natural next RAM pass. `$0772`-`$077F` hold the SW/SE exit states and the Z of the SW exit while
+a room loads, but in play the pending changing-block write (PPU address `$0773`/`$0772`, 12 tiles from `$0774`), so they
+need names that say both.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
