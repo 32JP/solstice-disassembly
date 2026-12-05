@@ -204,6 +204,10 @@ table, the ending credits scroll and the title page counter. The text tables wer
 **Area pass 6, title/pause/menus (2026-12-05):** `09_title_pause_menus.txt`, 18 names: the top-level flow (presents,
 title, story and its two room scenes, ending room scene, play, demo start), the pause screen, the item message,
 the item picture and staff-pieces screen calls, palette fade in/out and stop music.
+**Area pass 7, music & sound (2026-12-05):** `10_music_and_sound.txt`, 45 names. The driver runs six voices (music
+on pulse 1, pulse 2, triangle, noise; effects on noise and pulse 1), each with its own byte reader and control-byte
+table: named the voice blocks, the six command tables, the song start tables per channel, the note period tables,
+and per voice the data pointer, note timer and on/off flag.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge

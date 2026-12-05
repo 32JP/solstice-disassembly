@@ -1,0 +1,60 @@
+# Phase 3, area pass 7 (2026-12-05): the music and sound driver (bank 2, $C1E6-$D74D).
+# Six voices, each with its own copy of the byte reader and command table (control bytes $80-$94):
+#   music: pulse 1 ($4000), pulse 2 ($4004), triangle ($4008), noise ($400C)
+#   sound effects: on noise, and on pulse 1 (they take the channel over from the music while they play)
+# sub_out_0x014304_update_music_driver runs them in this order each frame; the music tracks per song are
+# _off018 (pulse 1), _off019 (pulse 2), _off020 (triangle), _off021 (noise); the effects are _off017.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/10_music_and_sound.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Where each voice's part of the frame update starts (the first, music pulse 1, at the entry point)
+bank_02.asm  loc_C556        loc_C556_sfx_pulse_1
+bank_02.asm  loc_C79A        loc_C79A_music_pulse_2
+bank_02.asm  loc_C9DE        loc_C9DE_music_triangle
+bank_02.asm  loc_CB61        loc_CB61_music_noise
+bank_02.asm  loc_CCEB        loc_CCEB_sfx_noise
+
+# Control byte tables per voice
+bank_02.asm  tbl_CE76_lo     tbl_CE76_pulse_1_commands_lo
+bank_02.asm  tbl_CE8B_hi     tbl_CE8B_pulse_1_commands_hi
+bank_02.asm  tbl_CFE7_lo     tbl_CFE7_pulse_2_commands_lo
+bank_02.asm  tbl_CFFC_hi     tbl_CFFC_pulse_2_commands_hi
+bank_02.asm  tbl_D158_lo     tbl_D158_triangle_commands_lo
+bank_02.asm  tbl_D16B_hi     tbl_D16B_triangle_commands_hi
+bank_02.asm  tbl_D25F_lo     tbl_D25F_noise_commands_lo
+bank_02.asm  tbl_D274_hi     tbl_D274_noise_commands_hi
+bank_02.asm  tbl_D38F_lo     tbl_D38F_sfx_noise_commands_lo
+bank_02.asm  tbl_D3A4_hi     tbl_D3A4_sfx_noise_commands_hi
+bank_02.asm  tbl_D4C8_lo     tbl_D4C8_sfx_pulse_1_commands_lo
+bank_02.asm  tbl_D4DD_hi     tbl_D4DD_sfx_pulse_1_commands_hi
+
+# Songs and notes
+bank_02.asm  tbl_D70B_lo     tbl_D70B_music_pulse_1_lo        # per con_music_*
+bank_02.asm  tbl_D712_hi     tbl_D712_music_pulse_1_hi
+bank_02.asm  tbl_D719_lo     tbl_D719_music_pulse_2_lo
+bank_02.asm  tbl_D720_hi     tbl_D720_music_pulse_2_hi
+bank_02.asm  tbl_D727_lo     tbl_D727_music_triangle_lo
+bank_02.asm  tbl_D72E_hi     tbl_D72E_music_triangle_hi
+bank_02.asm  tbl_D735_lo     tbl_D735_music_noise_lo
+bank_02.asm  tbl_D73C_hi     tbl_D73C_music_noise_hi
+bank_02.asm  tbl_D649        tbl_D649_note_period_hi
+bank_02.asm  tbl_D6AA        tbl_D6AA_note_period_lo
+
+# RAM per voice (bank_ram.inc): data pointer (lo byte; the hi byte follows), note timer, on/off
+bank_ram.inc  ram_004F_temp  ram_004F_pulse_1_ptr
+bank_ram.inc  ram_0051_temp  ram_0051_pulse_2_ptr
+bank_ram.inc  ram_0053_temp  ram_0053_triangle_ptr
+bank_ram.inc  ram_0055_temp  ram_0055_noise_ptr
+bank_ram.inc  ram_0057_temp  ram_0057_sfx_noise_ptr
+bank_ram.inc  ram_0059_temp  ram_0059_sfx_pulse_1_ptr
+bank_ram.inc  ram_0083       ram_0083_pulse_1_timer          # frames left of the current note
+bank_ram.inc  ram_0084       ram_0084_pulse_2_timer
+bank_ram.inc  ram_0085       ram_0085_triangle_timer
+bank_ram.inc  ram_0086       ram_0086_noise_timer
+bank_ram.inc  ram_0087       ram_0087_sfx_noise_timer
+bank_ram.inc  ram_0088       ram_0088_sfx_pulse_1_timer
+bank_ram.inc  ram_07E1       ram_07E1_pulse_1_on             # $FF = playing
+bank_ram.inc  ram_07E2       ram_07E2_pulse_2_on
+bank_ram.inc  ram_07E3       ram_07E3_triangle_on
+bank_ram.inc  ram_07E4       ram_07E4_noise_on
+bank_ram.inc  ram_07E5       ram_07E5_sfx_noise_on
+bank_ram.inc  ram_07E6       ram_07E6_sfx_pulse_1_on

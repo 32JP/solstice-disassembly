@@ -1593,8 +1593,8 @@ bra_8A7C_RTS:
 C - - - - - 0x000A8C 00:8A7C: 60        RTS
 bra_8A7D:
 C - - - - - 0x000A8D 00:8A7D: A9 00     LDA #$00
-C - - - - - 0x000A8F 00:8A7F: 8D E5 07  STA ram_07E5
-C - - - - - 0x000A92 00:8A82: 8D E6 07  STA ram_07E6
+C - - - - - 0x000A8F 00:8A7F: 8D E5 07  STA ram_07E5_sfx_noise_on
+C - - - - - 0x000A92 00:8A82: 8D E6 07  STA ram_07E6_sfx_pulse_1_on
 C - - - - - 0x000A95 00:8A85: A9 0F     LDA #$0F
 C - - - - - 0x000A97 00:8A87: 8D 10 01  STA ram_buffer_palette + $10
 C - - - - - 0x000A9A 00:8A8A: 20 D6 8C  JSR sub_8CD6
@@ -1731,8 +1731,8 @@ C - - - - - 0x000B73 00:8B63: 60        RTS
 
 loc_8B64_pause_screen:
 C D 0 - - - 0x000B74 00:8B64: A9 00     LDA #$00
-C - - - - - 0x000B76 00:8B66: 8D E5 07  STA ram_07E5
-C - - - - - 0x000B79 00:8B69: 8D E6 07  STA ram_07E6
+C - - - - - 0x000B76 00:8B66: 8D E5 07  STA ram_07E5_sfx_noise_on
+C - - - - - 0x000B79 00:8B69: 8D E6 07  STA ram_07E6_sfx_pulse_1_on
 C - - - - - 0x000B7C 00:8B6C: AD 88 07  LDA ram_potion_id
 C - - - - - 0x000B7F 00:8B6F: 29 7F     AND #$7F    ; clear potion usage flag
 C - - - - - 0x000B81 00:8B71: 8D 88 07  STA ram_potion_id
@@ -2978,8 +2978,8 @@ bra_9341:
 C - - - - - 0x001351 00:9341: 8D 6D 07  STA ram_copy_obj_id
 C - - - - - 0x001354 00:9344: A9 00     LDA #$00
 C - - - - - 0x001356 00:9346: 9D 3C 07  STA ram_obj_id,X
-C - - - - - 0x001359 00:9349: AD E5 07  LDA ram_07E5
-C - - - - - 0x00135C 00:934C: 0D E6 07  ORA ram_07E6
+C - - - - - 0x001359 00:9349: AD E5 07  LDA ram_07E5_sfx_noise_on
+C - - - - - 0x00135C 00:934C: 0D E6 07  ORA ram_07E6_sfx_pulse_1_on
 C - - - - - 0x00135F 00:934F: D0 05     BNE bra_9356
 C - - - - - 0x001361 00:9351: A9 03     LDA #con_sfx_pickup_item
 C - - - - - 0x001363 00:9353: 8D 8E 07  STA ram_sfx_1
@@ -3038,8 +3038,8 @@ C - - - - - 0x0013C6 00:93B6: A9 00     LDA #$00
 C - - - - - 0x0013C8 00:93B8: 8D 6C 07  STA ram_076C_carried_slot
 C - - - - - 0x0013CB 00:93BB: A9 0A     LDA #$0A
 C - - - - - 0x0013CD 00:93BD: 8D 97 07  STA ram_0797_counter
-C - - - - - 0x0013D0 00:93C0: AD E5 07  LDA ram_07E5
-C - - - - - 0x0013D3 00:93C3: 0D E6 07  ORA ram_07E6
+C - - - - - 0x0013D0 00:93C0: AD E5 07  LDA ram_07E5_sfx_noise_on
+C - - - - - 0x0013D3 00:93C3: 0D E6 07  ORA ram_07E6_sfx_pulse_1_on
 C - - - - - 0x0013D6 00:93C6: D0 05     BNE bra_93CD_RTS
 C - - - - - 0x0013D8 00:93C8: A9 04     LDA #con_sfx_drop_item
 C - - - - - 0x0013DA 00:93CA: 8D 8E 07  STA ram_sfx_1

@@ -3794,21 +3794,21 @@ tbl_BC3F_cheat_combination:
 
 sub_out_0x0141F6_play_music:
 C - - - - - 0x0141F6 05:C1E6: 20 12 C2  JSR sub_C212_clear_music_driver_addresses
-C - - - - - 0x0141F9 05:C1E9: BD 0B D7  LDA tbl_D70B_lo,X
-C - - - - - 0x0141FC 05:C1EC: 85 4F     STA ram_004F_temp
-C - - - - - 0x0141FE 05:C1EE: BD 12 D7  LDA tbl_D712_hi,X
+C - - - - - 0x0141F9 05:C1E9: BD 0B D7  LDA tbl_D70B_music_pulse_1_lo,X
+C - - - - - 0x0141FC 05:C1EC: 85 4F     STA ram_004F_pulse_1_ptr
+C - - - - - 0x0141FE 05:C1EE: BD 12 D7  LDA tbl_D712_music_pulse_1_hi,X
 C - - - - - 0x014201 05:C1F1: 85 50     STA ram_0050_temp
-C - - - - - 0x014203 05:C1F3: BD 19 D7  LDA tbl_D719_lo,X
-C - - - - - 0x014206 05:C1F6: 85 51     STA ram_0051_temp
-C - - - - - 0x014208 05:C1F8: BD 20 D7  LDA tbl_D720_hi,X
+C - - - - - 0x014203 05:C1F3: BD 19 D7  LDA tbl_D719_music_pulse_2_lo,X
+C - - - - - 0x014206 05:C1F6: 85 51     STA ram_0051_pulse_2_ptr
+C - - - - - 0x014208 05:C1F8: BD 20 D7  LDA tbl_D720_music_pulse_2_hi,X
 C - - - - - 0x01420B 05:C1FB: 85 52     STA ram_0052_temp
-C - - - - - 0x01420D 05:C1FD: BD 27 D7  LDA tbl_D727_lo,X
-C - - - - - 0x014210 05:C200: 85 53     STA ram_0053_temp
-C - - - - - 0x014212 05:C202: BD 2E D7  LDA tbl_D72E_hi,X
+C - - - - - 0x01420D 05:C1FD: BD 27 D7  LDA tbl_D727_music_triangle_lo,X
+C - - - - - 0x014210 05:C200: 85 53     STA ram_0053_triangle_ptr
+C - - - - - 0x014212 05:C202: BD 2E D7  LDA tbl_D72E_music_triangle_hi,X
 C - - - - - 0x014215 05:C205: 85 54     STA ram_0054_temp
-C - - - - - 0x014217 05:C207: BD 35 D7  LDA tbl_D735_lo,X
-C - - - - - 0x01421A 05:C20A: 85 55     STA ram_0055_temp
-C - - - - - 0x01421C 05:C20C: BD 3C D7  LDA tbl_D73C_hi,X
+C - - - - - 0x014217 05:C207: BD 35 D7  LDA tbl_D735_music_noise_lo,X
+C - - - - - 0x01421A 05:C20A: 85 55     STA ram_0055_noise_ptr
+C - - - - - 0x01421C 05:C20C: BD 3C D7  LDA tbl_D73C_music_noise_hi,X
 C - - - - - 0x01421F 05:C20F: 85 56     STA ram_0056_temp
 C - - - - - 0x014221 05:C211: 60        RTS
 
@@ -3819,27 +3819,27 @@ C - - - - - 0x014222 05:C212: A9 00     LDA #$00
 C - - - - - 0x014224 05:C214: A0 4E     LDY #$4E
 bra_C216_loop:
 ; 004F-009C
-C - - - - - 0x014226 05:C216: 99 4E 00  STA ram_004F_temp - $01,Y
+C - - - - - 0x014226 05:C216: 99 4E 00  STA ram_004F_pulse_1_ptr - $01,Y
 C - - - - - 0x014229 05:C219: 88        DEY
 C - - - - - 0x01422A 05:C21A: D0 FA     BNE bra_C216_loop
 C - - - - - 0x01422C 05:C21C: C8        INY ; 01
-C - - - - - 0x01422D 05:C21D: 84 83     STY ram_0083
-C - - - - - 0x01422F 05:C21F: 84 84     STY ram_0084
-C - - - - - 0x014231 05:C221: 84 85     STY ram_0085
-C - - - - - 0x014233 05:C223: 84 86     STY ram_0086
-C - - - - - 0x014235 05:C225: 84 87     STY ram_0087
+C - - - - - 0x01422D 05:C21D: 84 83     STY ram_0083_pulse_1_timer
+C - - - - - 0x01422F 05:C21F: 84 84     STY ram_0084_pulse_2_timer
+C - - - - - 0x014231 05:C221: 84 85     STY ram_0085_triangle_timer
+C - - - - - 0x014233 05:C223: 84 86     STY ram_0086_noise_timer
+C - - - - - 0x014235 05:C225: 84 87     STY ram_0087_sfx_noise_timer
 C - - - - - 0x014237 05:C227: A0 A0     LDY #$A0
 bra_C229_loop:
 C - - - - - 0x014239 05:C229: 99 1F 01  STA ram_0120 - $01,Y
 C - - - - - 0x01423C 05:C22C: 88        DEY
 C - - - - - 0x01423D 05:C22D: D0 FA     BNE bra_C229_loop
 ; Y = 00
-C - - - - - 0x01423F 05:C22F: 8C E5 07  STY ram_07E5
+C - - - - - 0x01423F 05:C22F: 8C E5 07  STY ram_07E5_sfx_noise_on
 C - - - - - 0x014242 05:C232: 88        DEY ; FF
-C - - - - - 0x014243 05:C233: 8C E1 07  STY ram_07E1
-C - - - - - 0x014246 05:C236: 8C E2 07  STY ram_07E2
-C - - - - - 0x014249 05:C239: 8C E3 07  STY ram_07E3
-C - - - - - 0x01424C 05:C23C: 8C E4 07  STY ram_07E4
+C - - - - - 0x014243 05:C233: 8C E1 07  STY ram_07E1_pulse_1_on
+C - - - - - 0x014246 05:C236: 8C E2 07  STY ram_07E2_pulse_2_on
+C - - - - - 0x014249 05:C239: 8C E3 07  STY ram_07E3_triangle_on
+C - - - - - 0x01424C 05:C23C: 8C E4 07  STY ram_07E4_noise_on
 C - - - - - 0x01424F 05:C23F: 84 89     STY ram_0089
 C - - - - - 0x014251 05:C241: 84 8A     STY ram_008A
 C - - - - - 0x014253 05:C243: 84 8B     STY ram_008B
@@ -3863,12 +3863,12 @@ C - - - - - 0x014275 05:C265: 8D 0A 40  STA $400A
 C - - - - - 0x014278 05:C268: 8D 0B 40  STA $400B
 C - - - - - 0x01427B 05:C26B: 8D 0E 40  STA $400E
 C - - - - - 0x01427E 05:C26E: 8D 0F 40  STA $400F
-C - - - - - 0x014281 05:C271: 8D E1 07  STA ram_07E1
-C - - - - - 0x014284 05:C274: 8D E2 07  STA ram_07E2
-C - - - - - 0x014287 05:C277: 8D E3 07  STA ram_07E3
-C - - - - - 0x01428A 05:C27A: 8D E4 07  STA ram_07E4
-C - - - - - 0x01428D 05:C27D: 8D E5 07  STA ram_07E5
-C - - - - - 0x014290 05:C280: 8D E6 07  STA ram_07E6
+C - - - - - 0x014281 05:C271: 8D E1 07  STA ram_07E1_pulse_1_on
+C - - - - - 0x014284 05:C274: 8D E2 07  STA ram_07E2_pulse_2_on
+C - - - - - 0x014287 05:C277: 8D E3 07  STA ram_07E3_triangle_on
+C - - - - - 0x01428A 05:C27A: 8D E4 07  STA ram_07E4_noise_on
+C - - - - - 0x01428D 05:C27D: 8D E5 07  STA ram_07E5_sfx_noise_on
+C - - - - - 0x014290 05:C280: 8D E6 07  STA ram_07E6_sfx_pulse_1_on
 C - - - - - 0x014293 05:C283: A9 0F     LDA #$0F
 C - - - - - 0x014295 05:C285: 8D 15 40  STA $4015
 C - - - - - 0x014298 05:C288: 60        RTS
@@ -3887,7 +3887,7 @@ C - - - - - 0x0142A7 05:C297: 30 5A     BMI bra_C2F3_RTS
 C - - - - - 0x0142A9 05:C299: AA        TAX
 C - - - - - 0x0142AA 05:C29A: C8        INY
 C - - - - - 0x0142AB 05:C29B: B1 9B     LDA (ram_009B),Y
-C - - - - - 0x0142AD 05:C29D: 95 4F     STA ram_004F_temp,X
+C - - - - - 0x0142AD 05:C29D: 95 4F     STA ram_004F_pulse_1_ptr,X
 C - - - - - 0x0142AF 05:C29F: C8        INY
 C - - - - - 0x0142B0 05:C2A0: B1 9B     LDA (ram_009B),Y
 C - - - - - 0x0142B2 05:C2A2: 95 50     STA ram_0050_temp,X
@@ -3895,9 +3895,9 @@ C - - - - - 0x0142B4 05:C2A4: 8A        TXA
 C - - - - - 0x0142B5 05:C2A5: 4A        LSR
 C - - - - - 0x0142B6 05:C2A6: AA        TAX
 C - - - - - 0x0142B7 05:C2A7: A9 FF     LDA #$FF
-C - - - - - 0x0142B9 05:C2A9: 9D E1 07  STA ram_07E1,X
+C - - - - - 0x0142B9 05:C2A9: 9D E1 07  STA ram_07E1_pulse_1_on,X
 C - - - - - 0x0142BC 05:C2AC: A9 01     LDA #$01
-C - - - - - 0x0142BE 05:C2AE: 95 83     STA ram_0083,X
+C - - - - - 0x0142BE 05:C2AE: 95 83     STA ram_0083_pulse_1_timer,X
 C - - - - - 0x0142C0 05:C2B0: E0 04     CPX #$04
 C - - - - - 0x0142C2 05:C2B2: D0 13     BNE bra_C2C7
 C - - - - - 0x0142C4 05:C2B4: A9 00     LDA #$00
@@ -3938,18 +3938,18 @@ sub_out_0x014304_update_music_driver:
     ; A for ram_0790_flag (0x014E85)
         ; 00 = 
         ; not 00 = 
-C - - - - - 0x014304 05:C2F4: AD E1 07  LDA ram_07E1
+C - - - - - 0x014304 05:C2F4: AD E1 07  LDA ram_07E1_pulse_1_on
 C - - - - - 0x014307 05:C2F7: 30 03     BMI bra_C2FC
-C - - - - - 0x014309 05:C2F9: 4C 56 C5  JMP loc_C556
+C - - - - - 0x014309 05:C2F9: 4C 56 C5  JMP loc_C556_sfx_pulse_1
 bra_C2FC:
-C - - - - - 0x01430C 05:C2FC: C6 83     DEC ram_0083
+C - - - - - 0x01430C 05:C2FC: C6 83     DEC ram_0083_pulse_1_timer
 C - - - - - 0x01430E 05:C2FE: F0 0D     BEQ bra_C30D
 C - - - - - 0x014310 05:C300: 4C E3 C3  JMP loc_C3E3
 loc_C303_read_next_byte:
 C D 2 - - - 0x014313 05:C303: 98        TYA
 C - - - - - 0x014314 05:C304: 18        CLC
-C - - - - - 0x014315 05:C305: 65 4F     ADC ram_004F_temp
-C - - - - - 0x014317 05:C307: 85 4F     STA ram_004F_temp
+C - - - - - 0x014315 05:C305: 65 4F     ADC ram_004F_pulse_1_ptr
+C - - - - - 0x014317 05:C307: 85 4F     STA ram_004F_pulse_1_ptr
 C - - - - - 0x014319 05:C309: 90 02     BCC bra_C30D    ; if not overflow
 ; if overflow
 C - - - - - 0x01431B 05:C30B: E6 50     INC ram_0050_temp
@@ -3957,15 +3957,15 @@ bra_C30D:
 loc_C30D_read_byte_from_new_location:
 C D 2 - - - 0x01431D 05:C30D: A0 00     LDY #$00
 ; bzk bug, can refer to ram_0000_t03_oam_index
-C - - - - - 0x01431F 05:C30F: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x01431F 05:C30F: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014321 05:C311: 10 0B     BPL bra_C31E_00_7F
 ; control bytes 80-FF
 ; see con_se_cb
 C - - - - - 0x014323 05:C313: C8        INY
 C - - - - - 0x014324 05:C314: AA        TAX
-C - - - - - 0x014325 05:C315: BD 0B CE  LDA tbl_CE8B_hi - $80,X
+C - - - - - 0x014325 05:C315: BD 0B CE  LDA tbl_CE8B_pulse_1_commands_hi - $80,X
 C - - - - - 0x014328 05:C318: 48        PHA
-C - - - - - 0x014329 05:C319: BD F6 CD  LDA tbl_CE76_lo - $80,X
+C - - - - - 0x014329 05:C319: BD F6 CD  LDA tbl_CE76_pulse_1_commands_lo - $80,X
 C - - - - - 0x01432C 05:C31C: 48        PHA
 C - - - - - 0x01432D 05:C31D: 60        RTS
 bra_C31E_00_7F:
@@ -3984,23 +3984,23 @@ C - - - - - 0x014341 05:C331: 8E 5F 01  STX ram_015F
 C - - - - - 0x014344 05:C334: A6 93     LDX ram_0093
 bra_C336:
 C - - - - - 0x014346 05:C336: 86 93     STX ram_0093
-C - - - - - 0x014348 05:C338: BD AA D6  LDA tbl_D6AA,X
+C - - - - - 0x014348 05:C338: BD AA D6  LDA tbl_D6AA_note_period_lo,X
 C - - - - - 0x01434B 05:C33B: 6D A7 01  ADC ram_01A7
 C - - - - - 0x01434E 05:C33E: 85 77     STA ram_0077
-C - - - - - 0x014350 05:C340: BD 49 D6  LDA tbl_D649,X
+C - - - - - 0x014350 05:C340: BD 49 D6  LDA tbl_D649_note_period_hi,X
 C - - - - - 0x014353 05:C343: 69 00     ADC #$00
 C - - - - - 0x014355 05:C345: 85 78     STA ram_0078
 C - - - - - 0x014357 05:C347: AD AB 01  LDA ram_01AB
 C - - - - - 0x01435A 05:C34A: D0 03     BNE bra_C34F
 C - - - - - 0x01435C 05:C34C: C8        INY
-C - - - - - 0x01435D 05:C34D: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x01435D 05:C34D: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 bra_C34F:
-C - - - - - 0x01435F 05:C34F: 85 83     STA ram_0083
+C - - - - - 0x01435F 05:C34F: 85 83     STA ram_0083_pulse_1_timer
 C - - - - - 0x014361 05:C351: C8        INY
 C - - - - - 0x014362 05:C352: 98        TYA
 C - - - - - 0x014363 05:C353: 18        CLC
-C - - - - - 0x014364 05:C354: 65 4F     ADC ram_004F_temp
-C - - - - - 0x014366 05:C356: 85 4F     STA ram_004F_temp
+C - - - - - 0x014364 05:C354: 65 4F     ADC ram_004F_pulse_1_ptr
+C - - - - - 0x014366 05:C356: 85 4F     STA ram_004F_pulse_1_ptr
 C - - - - - 0x014368 05:C358: 90 02     BCC bra_C35C_not_overflow
 C - - - - - 0x01436A 05:C35A: E6 50     INC ram_0050_temp
 bra_C35C_not_overflow:
@@ -4020,12 +4020,12 @@ C - - - - - 0x014389 05:C379: F0 3A     BEQ bra_C3B5
 C - - - - - 0x01438B 05:C37B: 10 26     BPL bra_C3A3
 C - - - - - 0x01438D 05:C37D: AD 94 01  LDA ram_0194
 C - - - - - 0x014390 05:C380: F0 04     BEQ bra_C386
-C - - - - - 0x014392 05:C382: C5 83     CMP ram_0083
+C - - - - - 0x014392 05:C382: C5 83     CMP ram_0083_pulse_1_timer
 C - - - - - 0x014394 05:C384: 90 0B     BCC bra_C391
 bra_C386:
 C - - - - - 0x014396 05:C386: AD 99 01  LDA ram_0199
 C - - - - - 0x014399 05:C389: F0 06     BEQ bra_C391
-C - - - - - 0x01439B 05:C38B: A5 83     LDA ram_0083
+C - - - - - 0x01439B 05:C38B: A5 83     LDA ram_0083_pulse_1_timer
 C - - - - - 0x01439D 05:C38D: 38        SEC
 C - - - - - 0x01439E 05:C38E: ED 99 01  SBC ram_0199
 bra_C391:
@@ -4048,14 +4048,14 @@ bra_C3B5:
 C - - - - - 0x0143C5 05:C3B5: AD 7E 01  LDA ram_017E
 C - - - - - 0x0143C8 05:C3B8: F0 14     BEQ bra_C3CE
 - - - - - - 0x0143CA 05:C3BA: 8D 8E 01  STA ram_018E
-- - - - - - 0x0143CD 05:C3BD: AC E6 07  LDY ram_07E6
+- - - - - - 0x0143CD 05:C3BD: AC E6 07  LDY ram_07E6_sfx_pulse_1_on
 - - - - - - 0x0143D0 05:C3C0: 30 21     BMI bra_C3E3
 - - - - - - 0x0143D2 05:C3C2: AD 84 01  LDA ram_0184
 - - - - - - 0x0143D5 05:C3C5: 8D 02 40  STA $4002
 - - - - - - 0x0143D8 05:C3C8: AD 85 01  LDA ram_0185
 - - - - - - 0x0143DB 05:C3CB: 4C E0 C3  JMP loc_C3E0
 bra_C3CE:
-C - - - - - 0x0143DE 05:C3CE: AC E6 07  LDY ram_07E6
+C - - - - - 0x0143DE 05:C3CE: AC E6 07  LDY ram_07E6_sfx_pulse_1_on
 C - - - - - 0x0143E1 05:C3D1: 30 10     BMI bra_C3E3
 C - - - - - 0x0143E3 05:C3D3: A5 77     LDA ram_0077
 C - - - - - 0x0143E5 05:C3D5: 8D 02 40  STA $4002
@@ -4130,9 +4130,9 @@ C - - - - - 0x014478 05:C468: F0 1E     BEQ bra_C488
 - - - - - - 0x01447D 05:C46D: F0 19     BEQ bra_C488
 - - - - - - 0x01447F 05:C46F: CE 8E 01  DEC ram_018E
 - - - - - - 0x014482 05:C472: F0 03     BEQ bra_C477
-- - - - - - 0x014484 05:C474: 4C 56 C5  JMP loc_C556
+- - - - - - 0x014484 05:C474: 4C 56 C5  JMP loc_C556_sfx_pulse_1
 bra_C477:
-- - - - - - 0x014487 05:C477: AC E6 07  LDY ram_07E6
+- - - - - - 0x014487 05:C477: AC E6 07  LDY ram_07E6_sfx_pulse_1_on
 - - - - - - 0x01448A 05:C47A: 30 0C     BMI bra_C488
 - - - - - - 0x01448C 05:C47C: A5 77     LDA ram_0077
 - - - - - - 0x01448E 05:C47E: 8D 02 40  STA $4002
@@ -4164,7 +4164,7 @@ C - - - - - 0x0144BE 05:C4AE: CA        DEX
 bra_C4AF:
 C - - - - - 0x0144BF 05:C4AF: 85 77     STA ram_0077
 C - - - - - 0x0144C1 05:C4B1: 86 78     STX ram_0078
-C - - - - - 0x0144C3 05:C4B3: AC E6 07  LDY ram_07E6
+C - - - - - 0x0144C3 05:C4B3: AC E6 07  LDY ram_07E6_sfx_pulse_1_on
 C - - - - - 0x0144C6 05:C4B6: 30 0C     BMI bra_C4C4
 C - - - - - 0x0144C8 05:C4B8: 8D 02 40  STA $4002
 C - - - - - 0x0144CB 05:C4BB: E4 89     CPX ram_0089
@@ -4226,50 +4226,50 @@ bra_C52E:
 loc_C52E:
 C D 2 - - - 0x01453E 05:C52E: 85 93     STA ram_0093
 C - - - - - 0x014540 05:C530: AA        TAX
-C - - - - - 0x014541 05:C531: BD AA D6  LDA tbl_D6AA,X
+C - - - - - 0x014541 05:C531: BD AA D6  LDA tbl_D6AA_note_period_lo,X
 C - - - - - 0x014544 05:C534: 6D A7 01  ADC ram_01A7
 C - - - - - 0x014547 05:C537: 85 77     STA ram_0077
-C - - - - - 0x014549 05:C539: AC E6 07  LDY ram_07E6
+C - - - - - 0x014549 05:C539: AC E6 07  LDY ram_07E6_sfx_pulse_1_on
 C - - - - - 0x01454C 05:C53C: 30 03     BMI bra_C541
 C - - - - - 0x01454E 05:C53E: 8D 02 40  STA $4002
 bra_C541:
-C - - - - - 0x014551 05:C541: BD 49 D6  LDA tbl_D649,X
+C - - - - - 0x014551 05:C541: BD 49 D6  LDA tbl_D649_note_period_hi,X
 C - - - - - 0x014554 05:C544: 69 00     ADC #$00
 C - - - - - 0x014556 05:C546: 85 78     STA ram_0078
 C - - - - - 0x014558 05:C548: C5 89     CMP ram_0089
 C - - - - - 0x01455A 05:C54A: F0 0A     BEQ bra_C556
 C - - - - - 0x01455C 05:C54C: 85 89     STA ram_0089
-C - - - - - 0x01455E 05:C54E: AC E6 07  LDY ram_07E6
+C - - - - - 0x01455E 05:C54E: AC E6 07  LDY ram_07E6_sfx_pulse_1_on
 C - - - - - 0x014561 05:C551: 30 0B     BMI bra_C55E
 C - - - - - 0x014563 05:C553: 8D 03 40  STA $4003
 bra_C556:
-loc_C556:
-C D 2 - - - 0x014566 05:C556: AD E6 07  LDA ram_07E6
+loc_C556_sfx_pulse_1:
+C D 2 - - - 0x014566 05:C556: AD E6 07  LDA ram_07E6_sfx_pulse_1_on
 C - - - - - 0x014569 05:C559: 30 03     BMI bra_C55E
-C - - - - - 0x01456B 05:C55B: 4C 9A C7  JMP loc_C79A
+C - - - - - 0x01456B 05:C55B: 4C 9A C7  JMP loc_C79A_music_pulse_2
 bra_C55E:
-C - - - - - 0x01456E 05:C55E: C6 88     DEC ram_0088
+C - - - - - 0x01456E 05:C55E: C6 88     DEC ram_0088_sfx_pulse_1_timer
 C - - - - - 0x014570 05:C560: F0 0D     BEQ bra_C56F
 C - - - - - 0x014572 05:C562: 4C 3B C6  JMP loc_C63B
 loc_C565_read_next_byte:
 C D 2 - - - 0x014575 05:C565: 98        TYA
 C - - - - - 0x014576 05:C566: 18        CLC
-C - - - - - 0x014577 05:C567: 65 59     ADC ram_0059_temp
-C - - - - - 0x014579 05:C569: 85 59     STA ram_0059_temp
+C - - - - - 0x014577 05:C567: 65 59     ADC ram_0059_sfx_pulse_1_ptr
+C - - - - - 0x014579 05:C569: 85 59     STA ram_0059_sfx_pulse_1_ptr
 C - - - - - 0x01457B 05:C56B: 90 02     BCC bra_C56F    ; if not overflow
 - - - - - - 0x01457D 05:C56D: E6 5A     INC ram_005A_temp
 bra_C56F:
 loc_C56F_read_byte_from_new_location:
 C D 2 - - - 0x01457F 05:C56F: A0 00     LDY #$00
-C - - - - - 0x014581 05:C571: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x014581 05:C571: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x014583 05:C573: 10 0B     BPL bra_C580_00_7F
 ; control bytes 80-FF
 ; see con_se_cb
 C - - - - - 0x014585 05:C575: C8        INY
 C - - - - - 0x014586 05:C576: AA        TAX
-C - - - - - 0x014587 05:C577: BD 5D D4  LDA tbl_D4DD_hi - $80,X
+C - - - - - 0x014587 05:C577: BD 5D D4  LDA tbl_D4DD_sfx_pulse_1_commands_hi - $80,X
 C - - - - - 0x01458A 05:C57A: 48        PHA
-C - - - - - 0x01458B 05:C57B: BD 48 D4  LDA tbl_D4C8_lo - $80,X
+C - - - - - 0x01458B 05:C57B: BD 48 D4  LDA tbl_D4C8_sfx_pulse_1_commands_lo - $80,X
 C - - - - - 0x01458E 05:C57E: 48        PHA
 C - - - - - 0x01458F 05:C57F: 60        RTS
 bra_C580_00_7F:
@@ -4288,23 +4288,23 @@ C - - - - - 0x0145A1 05:C591: F0 05     BEQ bra_C598
 - - - - - - 0x0145A6 05:C596: A6 98     LDX ram_0098
 bra_C598:
 C - - - - - 0x0145A8 05:C598: 86 98     STX ram_0098
-C - - - - - 0x0145AA 05:C59A: BD AA D6  LDA tbl_D6AA,X
+C - - - - - 0x0145AA 05:C59A: BD AA D6  LDA tbl_D6AA_note_period_lo,X
 C - - - - - 0x0145AD 05:C59D: 6D AA 01  ADC ram_01AA
 C - - - - - 0x0145B0 05:C5A0: 85 7D     STA ram_007D
-C - - - - - 0x0145B2 05:C5A2: BD 49 D6  LDA tbl_D649,X
+C - - - - - 0x0145B2 05:C5A2: BD 49 D6  LDA tbl_D649_note_period_hi,X
 C - - - - - 0x0145B5 05:C5A5: 69 00     ADC #$00
 C - - - - - 0x0145B7 05:C5A7: 85 7E     STA ram_007E
 C - - - - - 0x0145B9 05:C5A9: AD B0 01  LDA ram_01B0
 C - - - - - 0x0145BC 05:C5AC: D0 03     BNE bra_C5B1
 C - - - - - 0x0145BE 05:C5AE: C8        INY
-C - - - - - 0x0145BF 05:C5AF: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0145BF 05:C5AF: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 bra_C5B1:
-C - - - - - 0x0145C1 05:C5B1: 85 88     STA ram_0088
+C - - - - - 0x0145C1 05:C5B1: 85 88     STA ram_0088_sfx_pulse_1_timer
 C - - - - - 0x0145C3 05:C5B3: C8        INY
 C - - - - - 0x0145C4 05:C5B4: 98        TYA
 C - - - - - 0x0145C5 05:C5B5: 18        CLC
-C - - - - - 0x0145C6 05:C5B6: 65 59     ADC ram_0059_temp
-C - - - - - 0x0145C8 05:C5B8: 85 59     STA ram_0059_temp
+C - - - - - 0x0145C6 05:C5B6: 65 59     ADC ram_0059_sfx_pulse_1_ptr
+C - - - - - 0x0145C8 05:C5B8: 85 59     STA ram_0059_sfx_pulse_1_ptr
 C - - - - - 0x0145CA 05:C5BA: 90 02     BCC bra_C5BE_not_overflow
 - - - - - - 0x0145CC 05:C5BC: E6 5A     INC ram_005A_temp
 bra_C5BE_not_overflow:
@@ -4324,12 +4324,12 @@ C - - - - - 0x0145EB 05:C5DB: F0 3A     BEQ bra_C617
 C - - - - - 0x0145ED 05:C5DD: 10 26     BPL bra_C605
 C - - - - - 0x0145EF 05:C5DF: AD 98 01  LDA ram_0198
 C - - - - - 0x0145F2 05:C5E2: F0 04     BEQ bra_C5E8
-C - - - - - 0x0145F4 05:C5E4: C5 88     CMP ram_0088
+C - - - - - 0x0145F4 05:C5E4: C5 88     CMP ram_0088_sfx_pulse_1_timer
 C - - - - - 0x0145F6 05:C5E6: 90 0B     BCC bra_C5F3
 bra_C5E8:
 C - - - - - 0x0145F8 05:C5E8: AD 9D 01  LDA ram_019D
 C - - - - - 0x0145FB 05:C5EB: F0 06     BEQ bra_C5F3
-C - - - - - 0x0145FD 05:C5ED: A5 88     LDA ram_0088
+C - - - - - 0x0145FD 05:C5ED: A5 88     LDA ram_0088_sfx_pulse_1_timer
 C - - - - - 0x0145FF 05:C5EF: 38        SEC
 C - - - - - 0x014600 05:C5F0: ED 9D 01  SBC ram_019D
 bra_C5F3:
@@ -4430,7 +4430,7 @@ C - - - - - 0x0146D0 05:C6C0: F0 19     BEQ bra_C6DB
 - - - - - - 0x0146D5 05:C6C5: F0 14     BEQ bra_C6DB
 - - - - - - 0x0146D7 05:C6C7: CE 93 01  DEC ram_0193
 - - - - - - 0x0146DA 05:C6CA: F0 03     BEQ bra_C6CF
-- - - - - - 0x0146DC 05:C6CC: 4C 9A C7  JMP loc_C79A
+- - - - - - 0x0146DC 05:C6CC: 4C 9A C7  JMP loc_C79A_music_pulse_2
 bra_C6CF:
 - - - - - - 0x0146DF 05:C6CF: A5 7D     LDA ram_007D
 - - - - - - 0x0146E1 05:C6D1: 8D 02 40  STA $4002
@@ -4522,11 +4522,11 @@ loc_C77C:
 bra_C77C:
 C D 2 - - - 0x01478C 05:C77C: 85 98     STA ram_0098
 C - - - - - 0x01478E 05:C77E: AA        TAX
-C - - - - - 0x01478F 05:C77F: BD AA D6  LDA tbl_D6AA,X
+C - - - - - 0x01478F 05:C77F: BD AA D6  LDA tbl_D6AA_note_period_lo,X
 C - - - - - 0x014792 05:C782: 6D AA 01  ADC ram_01AA
 C - - - - - 0x014795 05:C785: 85 7D     STA ram_007D
 C - - - - - 0x014797 05:C787: 8D 02 40  STA $4002
-C - - - - - 0x01479A 05:C78A: BD 49 D6  LDA tbl_D649,X
+C - - - - - 0x01479A 05:C78A: BD 49 D6  LDA tbl_D649_note_period_hi,X
 C - - - - - 0x01479D 05:C78D: 69 00     ADC #$00
 C - - - - - 0x01479F 05:C78F: 85 7E     STA ram_007E
 C - - - - - 0x0147A1 05:C791: C5 8C     CMP ram_008C
@@ -4534,19 +4534,19 @@ C - - - - - 0x0147A3 05:C793: F0 05     BEQ bra_C79A
 - - - - - - 0x0147A5 05:C795: 85 8C     STA ram_008C
 - - - - - - 0x0147A7 05:C797: 8D 03 40  STA $4003
 bra_C79A:
-loc_C79A:
-C D 2 - - - 0x0147AA 05:C79A: AD E2 07  LDA ram_07E2
+loc_C79A_music_pulse_2:
+C D 2 - - - 0x0147AA 05:C79A: AD E2 07  LDA ram_07E2_pulse_2_on
 C - - - - - 0x0147AD 05:C79D: 30 03     BMI bra_C7A2
-C - - - - - 0x0147AF 05:C79F: 4C DE C9  JMP loc_C9DE
+C - - - - - 0x0147AF 05:C79F: 4C DE C9  JMP loc_C9DE_music_triangle
 bra_C7A2:
-C - - - - - 0x0147B2 05:C7A2: C6 84     DEC ram_0084
+C - - - - - 0x0147B2 05:C7A2: C6 84     DEC ram_0084_pulse_2_timer
 C - - - - - 0x0147B4 05:C7A4: F0 0D     BEQ bra_C7B3
 C - - - - - 0x0147B6 05:C7A6: 4C 7F C8  JMP loc_C87F
 loc_C7A9_read_next_byte:
 C D 2 - - - 0x0147B9 05:C7A9: 98        TYA
 C - - - - - 0x0147BA 05:C7AA: 18        CLC
-C - - - - - 0x0147BB 05:C7AB: 65 51     ADC ram_0051_temp
-C - - - - - 0x0147BD 05:C7AD: 85 51     STA ram_0051_temp
+C - - - - - 0x0147BB 05:C7AB: 65 51     ADC ram_0051_pulse_2_ptr
+C - - - - - 0x0147BD 05:C7AD: 85 51     STA ram_0051_pulse_2_ptr
 C - - - - - 0x0147BF 05:C7AF: 90 02     BCC bra_C7B3    ; if not overflow
 ; if overflow
 C - - - - - 0x0147C1 05:C7B1: E6 52     INC ram_0052_temp
@@ -4554,15 +4554,15 @@ bra_C7B3:
 loc_C7B3_read_byte_from_new_location:
 C D 2 - - - 0x0147C3 05:C7B3: A0 00     LDY #$00
 ; bzk bug, can refer to ram_0000_t03_oam_index
-C - - - - - 0x0147C5 05:C7B5: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0147C5 05:C7B5: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0147C7 05:C7B7: 10 0B     BPL bra_C7C4_00_7F
 ; control bytes 80-FF
 ; see con_se_cb
 C - - - - - 0x0147C9 05:C7B9: C8        INY
 C - - - - - 0x0147CA 05:C7BA: AA        TAX
-C - - - - - 0x0147CB 05:C7BB: BD 7C CF  LDA tbl_CFFC_hi - $80,X
+C - - - - - 0x0147CB 05:C7BB: BD 7C CF  LDA tbl_CFFC_pulse_2_commands_hi - $80,X
 C - - - - - 0x0147CE 05:C7BE: 48        PHA
-C - - - - - 0x0147CF 05:C7BF: BD 67 CF  LDA tbl_CFE7_lo - $80,X
+C - - - - - 0x0147CF 05:C7BF: BD 67 CF  LDA tbl_CFE7_pulse_2_commands_lo - $80,X
 C - - - - - 0x0147D2 05:C7C2: 48        PHA
 C - - - - - 0x0147D3 05:C7C3: 60        RTS
 bra_C7C4_00_7F:
@@ -4581,23 +4581,23 @@ C - - - - - 0x0147E7 05:C7D7: 8E 60 01  STX ram_0160
 C - - - - - 0x0147EA 05:C7DA: A6 94     LDX ram_0094
 bra_C7DC:
 C - - - - - 0x0147EC 05:C7DC: 86 94     STX ram_0094
-C - - - - - 0x0147EE 05:C7DE: BD AA D6  LDA tbl_D6AA,X
+C - - - - - 0x0147EE 05:C7DE: BD AA D6  LDA tbl_D6AA_note_period_lo,X
 C - - - - - 0x0147F1 05:C7E1: 6D A8 01  ADC ram_01A8
 C - - - - - 0x0147F4 05:C7E4: 85 79     STA ram_0079
-C - - - - - 0x0147F6 05:C7E6: BD 49 D6  LDA tbl_D649,X
+C - - - - - 0x0147F6 05:C7E6: BD 49 D6  LDA tbl_D649_note_period_hi,X
 C - - - - - 0x0147F9 05:C7E9: 69 00     ADC #$00
 C - - - - - 0x0147FB 05:C7EB: 85 7A     STA ram_007A
 C - - - - - 0x0147FD 05:C7ED: AD AC 01  LDA ram_01AC
 C - - - - - 0x014800 05:C7F0: D0 03     BNE bra_C7F5
 C - - - - - 0x014802 05:C7F2: C8        INY
-C - - - - - 0x014803 05:C7F3: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x014803 05:C7F3: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 bra_C7F5:
-C - - - - - 0x014805 05:C7F5: 85 84     STA ram_0084
+C - - - - - 0x014805 05:C7F5: 85 84     STA ram_0084_pulse_2_timer
 C - - - - - 0x014807 05:C7F7: C8        INY
 C - - - - - 0x014808 05:C7F8: 98        TYA
 C - - - - - 0x014809 05:C7F9: 18        CLC
-C - - - - - 0x01480A 05:C7FA: 65 51     ADC ram_0051_temp
-C - - - - - 0x01480C 05:C7FC: 85 51     STA ram_0051_temp
+C - - - - - 0x01480A 05:C7FA: 65 51     ADC ram_0051_pulse_2_ptr
+C - - - - - 0x01480C 05:C7FC: 85 51     STA ram_0051_pulse_2_ptr
 C - - - - - 0x01480E 05:C7FE: 90 02     BCC bra_C802_not_overflow
 C - - - - - 0x014810 05:C800: E6 52     INC ram_0052_temp
 bra_C802_not_overflow:
@@ -4617,12 +4617,12 @@ C - - - - - 0x01482F 05:C81F: F0 3A     BEQ bra_C85B
 C - - - - - 0x014831 05:C821: 10 26     BPL bra_C849
 C - - - - - 0x014833 05:C823: AD 95 01  LDA ram_0195
 C - - - - - 0x014836 05:C826: F0 04     BEQ bra_C82C
-C - - - - - 0x014838 05:C828: C5 84     CMP ram_0084
+C - - - - - 0x014838 05:C828: C5 84     CMP ram_0084_pulse_2_timer
 C - - - - - 0x01483A 05:C82A: 90 0B     BCC bra_C837
 bra_C82C:
 C - - - - - 0x01483C 05:C82C: AD 9A 01  LDA ram_019A
 C - - - - - 0x01483F 05:C82F: F0 06     BEQ bra_C837
-C - - - - - 0x014841 05:C831: A5 84     LDA ram_0084
+C - - - - - 0x014841 05:C831: A5 84     LDA ram_0084_pulse_2_timer
 C - - - - - 0x014843 05:C833: 38        SEC
 C - - - - - 0x014844 05:C834: ED 9A 01  SBC ram_019A
 bra_C837:
@@ -4723,7 +4723,7 @@ C - - - - - 0x014914 05:C904: F0 19     BEQ bra_C91F
 - - - - - - 0x014919 05:C909: F0 14     BEQ bra_C91F
 - - - - - - 0x01491B 05:C90B: CE 8F 01  DEC ram_018F
 - - - - - - 0x01491E 05:C90E: F0 03     BEQ bra_C913
-- - - - - - 0x014920 05:C910: 4C DE C9  JMP loc_C9DE
+- - - - - - 0x014920 05:C910: 4C DE C9  JMP loc_C9DE_music_triangle
 bra_C913:
 - - - - - - 0x014923 05:C913: A5 79     LDA ram_0079
 - - - - - - 0x014925 05:C915: 8D 06 40  STA $4006
@@ -4815,11 +4815,11 @@ bra_C9C0:
 loc_C9C0:
 C D 2 - - - 0x0149D0 05:C9C0: 85 94     STA ram_0094
 C - - - - - 0x0149D2 05:C9C2: AA        TAX
-C - - - - - 0x0149D3 05:C9C3: BD AA D6  LDA tbl_D6AA,X
+C - - - - - 0x0149D3 05:C9C3: BD AA D6  LDA tbl_D6AA_note_period_lo,X
 C - - - - - 0x0149D6 05:C9C6: 6D A8 01  ADC ram_01A8
 C - - - - - 0x0149D9 05:C9C9: 85 79     STA ram_0079
 C - - - - - 0x0149DB 05:C9CB: 8D 06 40  STA $4006
-C - - - - - 0x0149DE 05:C9CE: BD 49 D6  LDA tbl_D649,X
+C - - - - - 0x0149DE 05:C9CE: BD 49 D6  LDA tbl_D649_note_period_hi,X
 C - - - - - 0x0149E1 05:C9D1: 69 00     ADC #$00
 C - - - - - 0x0149E3 05:C9D3: 85 7A     STA ram_007A
 C - - - - - 0x0149E5 05:C9D5: C5 8A     CMP ram_008A
@@ -4827,19 +4827,19 @@ C - - - - - 0x0149E7 05:C9D7: F0 05     BEQ bra_C9DE
 C - - - - - 0x0149E9 05:C9D9: 85 8A     STA ram_008A
 C - - - - - 0x0149EB 05:C9DB: 8D 07 40  STA $4007
 bra_C9DE:
-loc_C9DE:
-C D 2 - - - 0x0149EE 05:C9DE: AD E3 07  LDA ram_07E3
+loc_C9DE_music_triangle:
+C D 2 - - - 0x0149EE 05:C9DE: AD E3 07  LDA ram_07E3_triangle_on
 C - - - - - 0x0149F1 05:C9E1: 30 03     BMI bra_C9E6
-C - - - - - 0x0149F3 05:C9E3: 4C 61 CB  JMP loc_CB61
+C - - - - - 0x0149F3 05:C9E3: 4C 61 CB  JMP loc_CB61_music_noise
 bra_C9E6:
-C - - - - - 0x0149F6 05:C9E6: C6 85     DEC ram_0085
+C - - - - - 0x0149F6 05:C9E6: C6 85     DEC ram_0085_triangle_timer
 C - - - - - 0x0149F8 05:C9E8: F0 0D     BEQ bra_C9F7
 C - - - - - 0x0149FA 05:C9EA: 4C 84 CA  JMP loc_CA84
 loc_C9ED_read_next_byte:
 C D 2 - - - 0x0149FD 05:C9ED: 98        TYA
 C - - - - - 0x0149FE 05:C9EE: 18        CLC
-C - - - - - 0x0149FF 05:C9EF: 65 53     ADC ram_0053_temp
-C - - - - - 0x014A01 05:C9F1: 85 53     STA ram_0053_temp
+C - - - - - 0x0149FF 05:C9EF: 65 53     ADC ram_0053_triangle_ptr
+C - - - - - 0x014A01 05:C9F1: 85 53     STA ram_0053_triangle_ptr
 C - - - - - 0x014A03 05:C9F3: 90 02     BCC bra_C9F7    ; if not overflow
 ; if overflow
 - - - - - - 0x014A05 05:C9F5: E6 54     INC ram_0054_temp
@@ -4847,15 +4847,15 @@ bra_C9F7:
 loc_C9F7_read_byte_from_new_location:
 C D 2 - - - 0x014A07 05:C9F7: A0 00     LDY #$00
 ; bzk bug, can refer to ram_0000_t03_oam_index
-C - - - - - 0x014A09 05:C9F9: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x014A09 05:C9F9: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x014A0B 05:C9FB: 10 0B     BPL bra_CA08_00_7F
 ; control bytes 80-FF
 ; see con_se_cb
 C - - - - - 0x014A0D 05:C9FD: C8        INY
 C - - - - - 0x014A0E 05:C9FE: AA        TAX
-C - - - - - 0x014A0F 05:C9FF: BD EB D0  LDA tbl_D16B_hi - $80,X
+C - - - - - 0x014A0F 05:C9FF: BD EB D0  LDA tbl_D16B_triangle_commands_hi - $80,X
 C - - - - - 0x014A12 05:CA02: 48        PHA
-C - - - - - 0x014A13 05:CA03: BD D8 D0  LDA tbl_D158_lo - $80,X
+C - - - - - 0x014A13 05:CA03: BD D8 D0  LDA tbl_D158_triangle_commands_lo - $80,X
 C - - - - - 0x014A16 05:CA06: 48        PHA
 C - - - - - 0x014A17 05:CA07: 60        RTS
 bra_CA08_00_7F:
@@ -4874,23 +4874,23 @@ C - - - - - 0x014A29 05:CA19: F0 05     BEQ bra_CA20
 - - - - - - 0x014A2E 05:CA1E: A6 95     LDX ram_0095
 bra_CA20:
 C - - - - - 0x014A30 05:CA20: 86 95     STX ram_0095
-C - - - - - 0x014A32 05:CA22: BD AA D6  LDA tbl_D6AA,X
+C - - - - - 0x014A32 05:CA22: BD AA D6  LDA tbl_D6AA_note_period_lo,X
 C - - - - - 0x014A35 05:CA25: 6D A9 01  ADC ram_01A9
 C - - - - - 0x014A38 05:CA28: 85 7B     STA ram_007B
-C - - - - - 0x014A3A 05:CA2A: BD 49 D6  LDA tbl_D649,X
+C - - - - - 0x014A3A 05:CA2A: BD 49 D6  LDA tbl_D649_note_period_hi,X
 C - - - - - 0x014A3D 05:CA2D: 69 00     ADC #$00
 C - - - - - 0x014A3F 05:CA2F: 85 7C     STA ram_007C
 C - - - - - 0x014A41 05:CA31: AD AD 01  LDA ram_01AD
 C - - - - - 0x014A44 05:CA34: D0 03     BNE bra_CA39
 C - - - - - 0x014A46 05:CA36: C8        INY
-C - - - - - 0x014A47 05:CA37: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x014A47 05:CA37: B1 53     LDA (ram_0053_triangle_ptr),Y
 bra_CA39:
-C - - - - - 0x014A49 05:CA39: 85 85     STA ram_0085
+C - - - - - 0x014A49 05:CA39: 85 85     STA ram_0085_triangle_timer
 C - - - - - 0x014A4B 05:CA3B: C8        INY
 C - - - - - 0x014A4C 05:CA3C: 98        TYA
 C - - - - - 0x014A4D 05:CA3D: 18        CLC
-C - - - - - 0x014A4E 05:CA3E: 65 53     ADC ram_0053_temp
-C - - - - - 0x014A50 05:CA40: 85 53     STA ram_0053_temp
+C - - - - - 0x014A4E 05:CA3E: 65 53     ADC ram_0053_triangle_ptr
+C - - - - - 0x014A50 05:CA40: 85 53     STA ram_0053_triangle_ptr
 C - - - - - 0x014A52 05:CA42: 90 02     BCC bra_CA46_not_overflow
 C - - - - - 0x014A54 05:CA44: E6 54     INC ram_0054_temp
 bra_CA46_not_overflow:
@@ -4929,7 +4929,7 @@ C - - - - - 0x014A97 05:CA87: F0 19     BEQ bra_CAA2
 - - - - - - 0x014A9C 05:CA8C: F0 14     BEQ bra_CAA2
 - - - - - - 0x014A9E 05:CA8E: CE 90 01  DEC ram_0190
 - - - - - - 0x014AA1 05:CA91: F0 03     BEQ bra_CA96
-- - - - - - 0x014AA3 05:CA93: 4C 61 CB  JMP loc_CB61
+- - - - - - 0x014AA3 05:CA93: 4C 61 CB  JMP loc_CB61_music_noise
 bra_CA96:
 - - - - - - 0x014AA6 05:CA96: A5 7B     LDA ram_007B
 - - - - - - 0x014AA8 05:CA98: 8D 0A 40  STA $400A
@@ -5021,11 +5021,11 @@ loc_CB43:
 bra_CB43:
 C D 2 - - - 0x014B53 05:CB43: 85 95     STA ram_0095
 C - - - - - 0x014B55 05:CB45: AA        TAX
-C - - - - - 0x014B56 05:CB46: BD AA D6  LDA tbl_D6AA,X
+C - - - - - 0x014B56 05:CB46: BD AA D6  LDA tbl_D6AA_note_period_lo,X
 C - - - - - 0x014B59 05:CB49: 6D A9 01  ADC ram_01A9
 C - - - - - 0x014B5C 05:CB4C: 85 7B     STA ram_007B
 C - - - - - 0x014B5E 05:CB4E: 8D 0A 40  STA $400A
-C - - - - - 0x014B61 05:CB51: BD 49 D6  LDA tbl_D649,X
+C - - - - - 0x014B61 05:CB51: BD 49 D6  LDA tbl_D649_note_period_hi,X
 C - - - - - 0x014B64 05:CB54: 69 00     ADC #$00
 C - - - - - 0x014B66 05:CB56: 85 7C     STA ram_007C
 C - - - - - 0x014B68 05:CB58: C5 8B     CMP ram_008B
@@ -5033,19 +5033,19 @@ C - - - - - 0x014B6A 05:CB5A: F0 05     BEQ bra_CB61
 C - - - - - 0x014B6C 05:CB5C: 85 8B     STA ram_008B
 C - - - - - 0x014B6E 05:CB5E: 8D 0B 40  STA $400B
 bra_CB61:
-loc_CB61:
-C D 2 - - - 0x014B71 05:CB61: AD E4 07  LDA ram_07E4
+loc_CB61_music_noise:
+C D 2 - - - 0x014B71 05:CB61: AD E4 07  LDA ram_07E4_noise_on
 C - - - - - 0x014B74 05:CB64: 30 03     BMI bra_CB69
-C - - - - - 0x014B76 05:CB66: 4C EB CC  JMP loc_CCEB
+C - - - - - 0x014B76 05:CB66: 4C EB CC  JMP loc_CCEB_sfx_noise
 bra_CB69:
-C - - - - - 0x014B79 05:CB69: C6 86     DEC ram_0086
+C - - - - - 0x014B79 05:CB69: C6 86     DEC ram_0086_noise_timer
 C - - - - - 0x014B7B 05:CB6B: F0 0D     BEQ bra_CB7A
 C - - - - - 0x014B7D 05:CB6D: 4C 0D CC  JMP loc_CC0D
 loc_CB70_read_next_byte:
 C D 2 - - - 0x014B80 05:CB70: 98        TYA
 C - - - - - 0x014B81 05:CB71: 18        CLC
-C - - - - - 0x014B82 05:CB72: 65 55     ADC ram_0055_temp
-C - - - - - 0x014B84 05:CB74: 85 55     STA ram_0055_temp
+C - - - - - 0x014B82 05:CB72: 65 55     ADC ram_0055_noise_ptr
+C - - - - - 0x014B84 05:CB74: 85 55     STA ram_0055_noise_ptr
 C - - - - - 0x014B86 05:CB76: 90 02     BCC bra_CB7A    ; if not overflow
 ; if overflow
 C - - - - - 0x014B88 05:CB78: E6 56     INC ram_0056_temp
@@ -5053,15 +5053,15 @@ bra_CB7A:
 loc_CB7A_read_byte_from_new_location:
 C D 2 - - - 0x014B8A 05:CB7A: A0 00     LDY #$00
 ; bzk bug, can refer to ram_0000_t03_oam_index
-C - - - - - 0x014B8C 05:CB7C: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x014B8C 05:CB7C: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x014B8E 05:CB7E: 10 0B     BPL bra_CB8B_00_7F
 ; control bytes 80-FF
 ; see con_se_cb
 C - - - - - 0x014B90 05:CB80: C8        INY
 C - - - - - 0x014B91 05:CB81: AA        TAX
-C - - - - - 0x014B92 05:CB82: BD F4 D1  LDA tbl_D274_hi - $80,X
+C - - - - - 0x014B92 05:CB82: BD F4 D1  LDA tbl_D274_noise_commands_hi - $80,X
 C - - - - - 0x014B95 05:CB85: 48        PHA
-C - - - - - 0x014B96 05:CB86: BD DF D1  LDA tbl_D25F_lo - $80,X
+C - - - - - 0x014B96 05:CB86: BD DF D1  LDA tbl_D25F_noise_commands_lo - $80,X
 C - - - - - 0x014B99 05:CB89: 48        PHA
 C - - - - - 0x014B9A 05:CB8A: 60        RTS
 bra_CB8B_00_7F:
@@ -5070,14 +5070,14 @@ C - - - - - 0x014B9D 05:CB8D: 85 96     STA ram_0096
 C - - - - - 0x014B9F 05:CB8F: AD AE 01  LDA ram_01AE
 C - - - - - 0x014BA2 05:CB92: D0 03     BNE bra_CB97
 C - - - - - 0x014BA4 05:CB94: C8        INY
-C - - - - - 0x014BA5 05:CB95: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x014BA5 05:CB95: B1 55     LDA (ram_0055_noise_ptr),Y
 bra_CB97:
-C - - - - - 0x014BA7 05:CB97: 85 86     STA ram_0086
+C - - - - - 0x014BA7 05:CB97: 85 86     STA ram_0086_noise_timer
 C - - - - - 0x014BA9 05:CB99: C8        INY
 C - - - - - 0x014BAA 05:CB9A: 98        TYA
 C - - - - - 0x014BAB 05:CB9B: 18        CLC
-C - - - - - 0x014BAC 05:CB9C: 65 55     ADC ram_0055_temp
-C - - - - - 0x014BAE 05:CB9E: 85 55     STA ram_0055_temp
+C - - - - - 0x014BAC 05:CB9C: 65 55     ADC ram_0055_noise_ptr
+C - - - - - 0x014BAE 05:CB9E: 85 55     STA ram_0055_noise_ptr
 C - - - - - 0x014BB0 05:CBA0: 90 02     BCC bra_CBA4_not_overflow
 C - - - - - 0x014BB2 05:CBA2: E6 56     INC ram_0056_temp
 bra_CBA4_not_overflow:
@@ -5091,12 +5091,12 @@ C - - - - - 0x014BC2 05:CBB2: F0 3A     BEQ bra_CBEE
 C - - - - - 0x014BC4 05:CBB4: 10 26     BPL bra_CBDC
 C - - - - - 0x014BC6 05:CBB6: AD 96 01  LDA ram_0196
 C - - - - - 0x014BC9 05:CBB9: F0 04     BEQ bra_CBBF
-C - - - - - 0x014BCB 05:CBBB: C5 86     CMP ram_0086
+C - - - - - 0x014BCB 05:CBBB: C5 86     CMP ram_0086_noise_timer
 C - - - - - 0x014BCD 05:CBBD: 90 0B     BCC bra_CBCA
 bra_CBBF:
 C - - - - - 0x014BCF 05:CBBF: AD 9B 01  LDA ram_019B
 C - - - - - 0x014BD2 05:CBC2: F0 06     BEQ bra_CBCA
-C - - - - - 0x014BD4 05:CBC4: A5 86     LDA ram_0086
+C - - - - - 0x014BD4 05:CBC4: A5 86     LDA ram_0086_noise_timer
 C - - - - - 0x014BD6 05:CBC6: 38        SEC
 C - - - - - 0x014BD7 05:CBC7: ED 9B 01  SBC ram_019B
 bra_CBCA:
@@ -5126,7 +5126,7 @@ C - - - - - 0x014C05 05:CBF5: F0 07     BEQ bra_CBFE
 bra_CBFE:
 C - - - - - 0x014C0E 05:CBFE: A5 96     LDA ram_0096
 bra_CC00:
-C - - - - - 0x014C10 05:CC00: AC E5 07  LDY ram_07E5
+C - - - - - 0x014C10 05:CC00: AC E5 07  LDY ram_07E5_sfx_noise_on
 C - - - - - 0x014C13 05:CC03: 30 08     BMI bra_CC0D
 C - - - - - 0x014C15 05:CC05: 8D 0E 40  STA $400E
 C - - - - - 0x014C18 05:CC08: A9 03     LDA #$03
@@ -5200,9 +5200,9 @@ C - - - - - 0x014CA1 05:CC91: F0 0D     BEQ bra_CCA0
 - - - - - - 0x014CA6 05:CC96: F0 17     BEQ bra_CCAF
 - - - - - - 0x014CA8 05:CC98: CE 91 01  DEC ram_0191
 - - - - - - 0x014CAB 05:CC9B: F0 03     BEQ bra_CCA0
-- - - - - - 0x014CAD 05:CC9D: 4C EB CC  JMP loc_CCEB
+- - - - - - 0x014CAD 05:CC9D: 4C EB CC  JMP loc_CCEB_sfx_noise
 bra_CCA0:
-C - - - - - 0x014CB0 05:CCA0: AC E5 07  LDY ram_07E5
+C - - - - - 0x014CB0 05:CCA0: AC E5 07  LDY ram_07E5_sfx_noise_on
 C - - - - - 0x014CB3 05:CCA3: 30 0A     BMI bra_CCAF
 C - - - - - 0x014CB5 05:CCA5: A5 96     LDA ram_0096
 C - - - - - 0x014CB7 05:CCA7: 8D 0E 40  STA $400E
@@ -5231,39 +5231,39 @@ C - - - - - 0x014CE8 05:CCD8: 38        SEC
 C - - - - - 0x014CE9 05:CCD9: ED 58 01  SBC ram_0158
 loc_CCDC:
 C D 2 - - - 0x014CEC 05:CCDC: 85 96     STA ram_0096
-C - - - - - 0x014CEE 05:CCDE: AC E5 07  LDY ram_07E5
+C - - - - - 0x014CEE 05:CCDE: AC E5 07  LDY ram_07E5_sfx_noise_on
 C - - - - - 0x014CF1 05:CCE1: 30 10     BMI bra_CCF3
 C - - - - - 0x014CF3 05:CCE3: 8D 0E 40  STA $400E
 C - - - - - 0x014CF6 05:CCE6: A9 03     LDA #$03
 C - - - - - 0x014CF8 05:CCE8: 8D 0F 40  STA $400F
 bra_CCEB:
-loc_CCEB:
-C D 2 - - - 0x014CFB 05:CCEB: AD E5 07  LDA ram_07E5
+loc_CCEB_sfx_noise:
+C D 2 - - - 0x014CFB 05:CCEB: AD E5 07  LDA ram_07E5_sfx_noise_on
 C - - - - - 0x014CFE 05:CCEE: 30 03     BMI bra_CCF3
 C - - - - - 0x014D00 05:CCF0: 4C 66 CE  JMP loc_CE66
 bra_CCF3:
-C - - - - - 0x014D03 05:CCF3: C6 87     DEC ram_0087
+C - - - - - 0x014D03 05:CCF3: C6 87     DEC ram_0087_sfx_noise_timer
 C - - - - - 0x014D05 05:CCF5: F0 0D     BEQ bra_CD04
 C - - - - - 0x014D07 05:CCF7: 4C 92 CD  JMP loc_CD92
 loc_CCFA_read_next_byte:
 C D 2 - - - 0x014D0A 05:CCFA: 98        TYA
 C - - - - - 0x014D0B 05:CCFB: 18        CLC
-C - - - - - 0x014D0C 05:CCFC: 65 57     ADC ram_0057_temp
-C - - - - - 0x014D0E 05:CCFE: 85 57     STA ram_0057_temp
+C - - - - - 0x014D0C 05:CCFC: 65 57     ADC ram_0057_sfx_noise_ptr
+C - - - - - 0x014D0E 05:CCFE: 85 57     STA ram_0057_sfx_noise_ptr
 C - - - - - 0x014D10 05:CD00: 90 02     BCC bra_CD04    ; if not overflow
 - - - - - - 0x014D12 05:CD02: E6 58     INC ram_0058_temp
 bra_CD04:
 loc_CD04_read_byte_from_new_location:
 C D 2 - - - 0x014D14 05:CD04: A0 00     LDY #$00
-C - - - - - 0x014D16 05:CD06: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x014D16 05:CD06: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 C - - - - - 0x014D18 05:CD08: 10 0B     BPL bra_CD15_00_7F
 ; control bytes 80-FF
 ; see con_se_cb
 C - - - - - 0x014D1A 05:CD0A: C8        INY
 C - - - - - 0x014D1B 05:CD0B: AA        TAX
-C - - - - - 0x014D1C 05:CD0C: BD 24 D3  LDA tbl_D3A4_hi - $80,X
+C - - - - - 0x014D1C 05:CD0C: BD 24 D3  LDA tbl_D3A4_sfx_noise_commands_hi - $80,X
 C - - - - - 0x014D1F 05:CD0F: 48        PHA
-C - - - - - 0x014D20 05:CD10: BD 0F D3  LDA tbl_D38F_lo - $80,X
+C - - - - - 0x014D20 05:CD10: BD 0F D3  LDA tbl_D38F_sfx_noise_commands_lo - $80,X
 C - - - - - 0x014D23 05:CD13: 48        PHA
 C - - - - - 0x014D24 05:CD14: 60        RTS
 bra_CD15_00_7F:
@@ -5272,14 +5272,14 @@ C - - - - - 0x014D27 05:CD17: 85 97     STA ram_0097
 C - - - - - 0x014D29 05:CD19: AD AF 01  LDA ram_01AF
 C - - - - - 0x014D2C 05:CD1C: D0 03     BNE bra_CD21
 C - - - - - 0x014D2E 05:CD1E: C8        INY
-C - - - - - 0x014D2F 05:CD1F: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x014D2F 05:CD1F: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 bra_CD21:
-C - - - - - 0x014D31 05:CD21: 85 87     STA ram_0087
+C - - - - - 0x014D31 05:CD21: 85 87     STA ram_0087_sfx_noise_timer
 C - - - - - 0x014D33 05:CD23: C8        INY
 C - - - - - 0x014D34 05:CD24: 98        TYA
 C - - - - - 0x014D35 05:CD25: 18        CLC
-C - - - - - 0x014D36 05:CD26: 65 57     ADC ram_0057_temp
-C - - - - - 0x014D38 05:CD28: 85 57     STA ram_0057_temp
+C - - - - - 0x014D36 05:CD26: 65 57     ADC ram_0057_sfx_noise_ptr
+C - - - - - 0x014D38 05:CD28: 85 57     STA ram_0057_sfx_noise_ptr
 C - - - - - 0x014D3A 05:CD2A: 90 02     BCC bra_CD2E_not_overflow
 - - - - - - 0x014D3C 05:CD2C: E6 58     INC ram_0058_temp
 bra_CD2E_not_overflow:
@@ -5293,12 +5293,12 @@ C - - - - - 0x014D4C 05:CD3C: F0 3A     BEQ bra_CD78
 C - - - - - 0x014D4E 05:CD3E: 10 26     BPL bra_CD66
 - - - - - - 0x014D50 05:CD40: AD 97 01  LDA ram_0197
 - - - - - - 0x014D53 05:CD43: F0 04     BEQ bra_CD49
-- - - - - - 0x014D55 05:CD45: C5 87     CMP ram_0087
+- - - - - - 0x014D55 05:CD45: C5 87     CMP ram_0087_sfx_noise_timer
 - - - - - - 0x014D57 05:CD47: 90 0B     BCC bra_CD54
 bra_CD49:
 - - - - - - 0x014D59 05:CD49: AD 9C 01  LDA ram_019C
 - - - - - - 0x014D5C 05:CD4C: F0 06     BEQ bra_CD54
-- - - - - - 0x014D5E 05:CD4E: A5 87     LDA ram_0087
+- - - - - - 0x014D5E 05:CD4E: A5 87     LDA ram_0087_sfx_noise_timer
 - - - - - - 0x014D60 05:CD50: 38        SEC
 - - - - - - 0x014D61 05:CD51: ED 9C 01  SBC ram_019C
 bra_CD54:
@@ -5429,16 +5429,16 @@ C - - - - - 0x014E71 05:CE61: A9 03     LDA #$03
 C - - - - - 0x014E73 05:CE63: 8D 0F 40  STA $400F
 bra_CE66:
 loc_CE66:
-C D 2 - - - 0x014E76 05:CE66: AD E1 07  LDA ram_07E1
-C - - - - - 0x014E79 05:CE69: 0D E2 07  ORA ram_07E2
-C - - - - - 0x014E7C 05:CE6C: 0D E3 07  ORA ram_07E3
-C - - - - - 0x014E7F 05:CE6F: 0D E4 07  ORA ram_07E4
-C - - - - - 0x014E82 05:CE72: 0D E5 07  ORA ram_07E5
+C D 2 - - - 0x014E76 05:CE66: AD E1 07  LDA ram_07E1_pulse_1_on
+C - - - - - 0x014E79 05:CE69: 0D E2 07  ORA ram_07E2_pulse_2_on
+C - - - - - 0x014E7C 05:CE6C: 0D E3 07  ORA ram_07E3_triangle_on
+C - - - - - 0x014E7F 05:CE6F: 0D E4 07  ORA ram_07E4_noise_on
+C - - - - - 0x014E82 05:CE72: 0D E5 07  ORA ram_07E5_sfx_noise_on
 C - - - - - 0x014E85 05:CE75: 60        RTS
 
 
 
-tbl_CE76_lo:
+tbl_CE76_pulse_1_commands_lo:
 ; see con_se_cb
 - D 2 - - - 0x014E86 05:CE76: 9F        .byte < ( ofs_000_CEA0_80 - $01 )
 - D 2 - - - 0x014E87 05:CE77: B9        .byte < ( ofs_000_CEBA_81 - $01 )
@@ -5464,7 +5464,7 @@ tbl_CE76_lo:
 
 
 
-tbl_CE8B_hi:
+tbl_CE8B_pulse_1_commands_hi:
 ; see con_se_cb
 - D 2 - - - 0x014E9B 05:CE8B: CE        .byte > ( ofs_000_CEA0_80 - $01 )
 - D 2 - - - 0x014E9C 05:CE8C: CE        .byte > ( ofs_000_CEBA_81 - $01 )
@@ -5492,14 +5492,14 @@ tbl_CE8B_hi:
 
 ofs_000_CEA0_80:
 ; con_se_cb_80
-C - - - - - 0x014EB0 05:CEA0: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014EB0 05:CEA0: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014EB2 05:CEA2: C8        INY
 C - - - - - 0x014EB3 05:CEA3: 8D E7 07  STA ram_07E7
-C - - - - - 0x014EB6 05:CEA6: A5 4F     LDA ram_004F_temp
+C - - - - - 0x014EB6 05:CEA6: A5 4F     LDA ram_004F_pulse_1_ptr
 C - - - - - 0x014EB8 05:CEA8: 18        CLC
 C - - - - - 0x014EB9 05:CEA9: 69 02     ADC #< $0002
 C - - - - - 0x014EBB 05:CEAB: 85 6B     STA ram_006B
-C - - - - - 0x014EBD 05:CEAD: 85 4F     STA ram_004F_temp
+C - - - - - 0x014EBD 05:CEAD: 85 4F     STA ram_004F_pulse_1_ptr
 C - - - - - 0x014EBF 05:CEAF: A5 50     LDA ram_0050_temp
 C - - - - - 0x014EC1 05:CEB1: 69 00     ADC #> $0002
 C - - - - - 0x014EC3 05:CEB3: 85 6C     STA ram_006C
@@ -5513,7 +5513,7 @@ ofs_000_CEBA_81:
 C - - - - - 0x014ECA 05:CEBA: CE E7 07  DEC ram_07E7
 C - - - - - 0x014ECD 05:CEBD: F0 11     BEQ bra_CED0
 C - - - - - 0x014ECF 05:CEBF: A5 6B     LDA ram_006B
-C - - - - - 0x014ED1 05:CEC1: 85 4F     STA ram_004F_temp
+C - - - - - 0x014ED1 05:CEC1: 85 4F     STA ram_004F_pulse_1_ptr
 C - - - - - 0x014ED3 05:CEC3: A5 6C     LDA ram_006C
 C - - - - - 0x014ED5 05:CEC5: 85 50     STA ram_0050_temp
 C - - - - - 0x014ED7 05:CEC7: 4C 0D C3  JMP loc_C30D_read_byte_from_new_location
@@ -5522,7 +5522,7 @@ C - - - - - 0x014ED7 05:CEC7: 4C 0D C3  JMP loc_C30D_read_byte_from_new_location
 
 ofs_000_CECA_82:
 ; con_se_cb_82
-C - - - - - 0x014EDA 05:CECA: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014EDA 05:CECA: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014EDC 05:CECC: 8D AB 01  STA ram_01AB
 C - - - - - 0x014EDF 05:CECF: C8        INY
 bra_CED0:
@@ -5532,15 +5532,15 @@ C - - - - - 0x014EE0 05:CED0: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CED3_83_stop:
 ; con_se_cb_stop
-C - - - - - 0x014EE3 05:CED3: EE E1 07  INC ram_07E1
-C - - - - - 0x014EE6 05:CED6: 4C 56 C5  JMP loc_C556
+C - - - - - 0x014EE3 05:CED3: EE E1 07  INC ram_07E1_pulse_1_on
+C - - - - - 0x014EE6 05:CED6: 4C 56 C5  JMP loc_C556_sfx_pulse_1
 
 
 
 ofs_000_CED9_84_jsr:
 ; con_se_cb_jsr
 C - - - - - 0x014EE9 05:CED9: A6 65     LDX ram_0065
-C - - - - - 0x014EEB 05:CEDB: A5 4F     LDA ram_004F_temp
+C - - - - - 0x014EEB 05:CEDB: A5 4F     LDA ram_004F_pulse_1_ptr
 C - - - - - 0x014EED 05:CEDD: 18        CLC
 C - - - - - 0x014EEE 05:CEDE: 69 03     ADC #< $0003
 C - - - - - 0x014EF0 05:CEE0: 9D BD 07  STA ram_07BD,X
@@ -5551,12 +5551,12 @@ C - - - - - 0x014EFA 05:CEEA: E8        INX
 C - - - - - 0x014EFB 05:CEEB: 86 65     STX ram_0065
 ofs_000_CEED_88_jmp:
 ; con_se_cb_jmp
-C - - - - - 0x014EFD 05:CEED: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014EFD 05:CEED: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014EFF 05:CEEF: AA        TAX
 C - - - - - 0x014F00 05:CEF0: C8        INY
-C - - - - - 0x014F01 05:CEF1: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F01 05:CEF1: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F03 05:CEF3: 85 50     STA ram_0050_temp
-C - - - - - 0x014F05 05:CEF5: 86 4F     STX ram_004F_temp
+C - - - - - 0x014F05 05:CEF5: 86 4F     STX ram_004F_pulse_1_ptr
 C - - - - - 0x014F07 05:CEF7: 4C 0D C3  JMP loc_C30D_read_byte_from_new_location
 
 
@@ -5566,7 +5566,7 @@ ofs_000_CEFA_85_rts:
 C - - - - - 0x014F0A 05:CEFA: C6 65     DEC ram_0065
 C - - - - - 0x014F0C 05:CEFC: A6 65     LDX ram_0065
 C - - - - - 0x014F0E 05:CEFE: BD BD 07  LDA ram_07BD,X
-C - - - - - 0x014F11 05:CF01: 85 4F     STA ram_004F_temp
+C - - - - - 0x014F11 05:CF01: 85 4F     STA ram_004F_pulse_1_ptr
 C - - - - - 0x014F13 05:CF03: BD CF 07  LDA ram_07CF,X
 C - - - - - 0x014F16 05:CF06: 85 50     STA ram_0050_temp
 C - - - - - 0x014F18 05:CF08: 4C 0D C3  JMP loc_C30D_read_byte_from_new_location
@@ -5575,7 +5575,7 @@ C - - - - - 0x014F18 05:CF08: 4C 0D C3  JMP loc_C30D_read_byte_from_new_location
 
 ofs_000_CF0B_86:
 ; con_se_cb_86
-C - - - - - 0x014F1B 05:CF0B: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F1B 05:CF0B: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F1D 05:CF0D: 85 7F     STA ram_007F
 C - - - - - 0x014F1F 05:CF0F: C8        INY
 C - - - - - 0x014F20 05:CF10: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5584,7 +5584,7 @@ C - - - - - 0x014F20 05:CF10: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CF13_87:
 ; con_se_cb_87
-C - - - - - 0x014F23 05:CF13: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F23 05:CF13: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F25 05:CF15: 8D A7 01  STA ram_01A7
 bra_CF18:
 C - - - - - 0x014F28 05:CF18: C8        INY
@@ -5595,11 +5595,11 @@ C - - - - - 0x014F29 05:CF19: 4C 03 C3  JMP loc_C303_read_next_byte
 ofs_000_CF1C_89:
 ; con_se_cb_89
 bra_CF1C_loop:
-C - - - - - 0x014F2C 05:CF1C: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F2C 05:CF1C: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F2E 05:CF1E: 30 F8     BMI bra_CF18
 C - - - - - 0x014F30 05:CF20: AA        TAX
 C - - - - - 0x014F31 05:CF21: C8        INY
-C - - - - - 0x014F32 05:CF22: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F32 05:CF22: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F34 05:CF24: 9D 00 40  STA $4000,X  ; 4001 4005 4008 4015
 C - - - - - 0x014F37 05:CF27: C8        INY
 C - - - - - 0x014F38 05:CF28: D0 F2     BNE bra_CF1C_loop   ; jmp
@@ -5608,27 +5608,27 @@ C - - - - - 0x014F38 05:CF28: D0 F2     BNE bra_CF1C_loop   ; jmp
 
 ofs_000_CF2A_8A:
 ; con_se_cb_8A
-C - - - - - 0x014F3A 05:CF2A: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F3A 05:CF2A: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F3C 05:CF2C: 4A        LSR
 C - - - - - 0x014F3D 05:CF2D: 4A        LSR
 C - - - - - 0x014F3E 05:CF2E: 4A        LSR
 C - - - - - 0x014F3F 05:CF2F: 4A        LSR
 C - - - - - 0x014F40 05:CF30: 8D 20 01  STA ram_0120
-C - - - - - 0x014F43 05:CF33: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F43 05:CF33: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F45 05:CF35: 29 0F     AND #$0F
 C - - - - - 0x014F47 05:CF37: 8D 2F 01  STA ram_012F
 C - - - - - 0x014F4A 05:CF3A: C8        INY
-C - - - - - 0x014F4B 05:CF3B: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F4B 05:CF3B: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F4D 05:CF3D: 4A        LSR
 C - - - - - 0x014F4E 05:CF3E: 4A        LSR
 C - - - - - 0x014F4F 05:CF3F: 4A        LSR
 C - - - - - 0x014F50 05:CF40: 4A        LSR
 C - - - - - 0x014F51 05:CF41: 8D 25 01  STA ram_0125
-C - - - - - 0x014F54 05:CF44: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F54 05:CF44: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F56 05:CF46: 29 0F     AND #$0F
 C - - - - - 0x014F58 05:CF48: 8D 26 01  STA ram_0126
 C - - - - - 0x014F5B 05:CF4B: C8        INY
-C - - - - - 0x014F5C 05:CF4C: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F5C 05:CF4C: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F5E 05:CF4E: 8D 34 01  STA ram_0134
 C - - - - - 0x014F61 05:CF51: C8        INY
 C - - - - - 0x014F62 05:CF52: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5637,7 +5637,7 @@ C - - - - - 0x014F62 05:CF52: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CF55_8B:
 ; con_se_cb_8B
-C - - - - - 0x014F65 05:CF55: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F65 05:CF55: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F67 05:CF57: 8D B1 01  STA ram_01B1
 C - - - - - 0x014F6A 05:CF5A: C8        INY
 C - - - - - 0x014F6B 05:CF5B: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5646,13 +5646,13 @@ C - - - - - 0x014F6B 05:CF5B: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CF5E_8C:
 ; con_se_cb_8C
-C - - - - - 0x014F6E 05:CF5E: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F6E 05:CF5E: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F70 05:CF60: 8D 55 01  STA ram_0155
 C - - - - - 0x014F73 05:CF63: C8        INY
-C - - - - - 0x014F74 05:CF64: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F74 05:CF64: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F76 05:CF66: 8D 49 01  STA ram_0149
 C - - - - - 0x014F79 05:CF69: C8        INY
-C - - - - - 0x014F7A 05:CF6A: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F7A 05:CF6A: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F7C 05:CF6C: 8D 4F 01  STA ram_014F
 C - - - - - 0x014F7F 05:CF6F: C8        INY
 C - - - - - 0x014F80 05:CF70: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5661,7 +5661,7 @@ C - - - - - 0x014F80 05:CF70: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CF73_8D:
 ; con_se_cb_8D
-C - - - - - 0x014F83 05:CF73: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F83 05:CF73: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F85 05:CF75: 8D 5B 01  STA ram_015B
 C - - - - - 0x014F88 05:CF78: C8        INY
 C - - - - - 0x014F89 05:CF79: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5670,7 +5670,7 @@ C - - - - - 0x014F89 05:CF79: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CF7C_8E:
 ; con_se_cb_8E
-C - - - - - 0x014F8C 05:CF7C: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F8C 05:CF7C: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F8E 05:CF7E: 8D 63 01  STA ram_0163
 C - - - - - 0x014F91 05:CF81: C8        INY
 C - - - - - 0x014F92 05:CF82: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5679,16 +5679,16 @@ C - - - - - 0x014F92 05:CF82: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CF85_8F:
 ; con_se_cb_8F
-C - - - - - 0x014F95 05:CF85: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F95 05:CF85: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F97 05:CF87: 8D 66 01  STA ram_0166
 C - - - - - 0x014F9A 05:CF8A: C8        INY
-C - - - - - 0x014F9B 05:CF8B: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014F9B 05:CF8B: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014F9D 05:CF8D: 8D 6E 01  STA ram_016E
 C - - - - - 0x014FA0 05:CF90: C8        INY
-C - - - - - 0x014FA1 05:CF91: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014FA1 05:CF91: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014FA3 05:CF93: 8D 76 01  STA ram_0176
 C - - - - - 0x014FA6 05:CF96: C8        INY
-C - - - - - 0x014FA7 05:CF97: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014FA7 05:CF97: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014FA9 05:CF99: 8D 7A 01  STA ram_017A
 C - - - - - 0x014FAC 05:CF9C: C8        INY
 C - - - - - 0x014FAD 05:CF9D: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5706,13 +5706,13 @@ ofs_000_CFA0_90:
 ofs_000_CFA8_91:
 ; con_se_cb_91
 ; bzk garbage
-- - - - - - 0x014FB8 05:CFA8: B1 4F     LDA (ram_004F_temp),Y
+- - - - - - 0x014FB8 05:CFA8: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 - - - - - - 0x014FBA 05:CFAA: 8D 7E 01  STA ram_017E
 - - - - - - 0x014FBD 05:CFAD: C8        INY
-- - - - - - 0x014FBE 05:CFAE: B1 4F     LDA (ram_004F_temp),Y
+- - - - - - 0x014FBE 05:CFAE: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 - - - - - - 0x014FC0 05:CFB0: 8D 84 01  STA ram_0184
 - - - - - - 0x014FC3 05:CFB3: C8        INY
-- - - - - - 0x014FC4 05:CFB4: B1 4F     LDA (ram_004F_temp),Y
+- - - - - - 0x014FC4 05:CFB4: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 - - - - - - 0x014FC6 05:CFB6: 8D 85 01  STA ram_0185
 - - - - - - 0x014FC9 05:CFB9: C8        INY
 - - - - - - 0x014FCA 05:CFBA: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5721,13 +5721,13 @@ ofs_000_CFA8_91:
 
 ofs_000_CFBD_92_loop:
 ; con_se_cb_loop
-C - - - - - 0x014FCD 05:CFBD: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014FCD 05:CFBD: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014FCF 05:CFBF: 8D BB 01  STA ram_01BB
 C - - - - - 0x014FD2 05:CFC2: C8        INY
-C - - - - - 0x014FD3 05:CFC3: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014FD3 05:CFC3: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014FD5 05:CFC5: 85 5B     STA ram_005B_se_t01_data
 C - - - - - 0x014FD7 05:CFC7: C8        INY
-C - - - - - 0x014FD8 05:CFC8: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014FD8 05:CFC8: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014FDA 05:CFCA: 85 5C     STA ram_005B_se_t01_data + $01
 C - - - - - 0x014FDC 05:CFCC: C8        INY
 C - - - - - 0x014FDD 05:CFCD: A9 FF     LDA #$FF
@@ -5738,7 +5738,7 @@ C - - - - - 0x014FE2 05:CFD2: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CFD5_93:
 ; con_se_cb_93
-C - - - - - 0x014FE5 05:CFD5: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014FE5 05:CFD5: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014FE7 05:CFD7: 8D 94 01  STA ram_0194
 C - - - - - 0x014FEA 05:CFDA: C8        INY
 C - - - - - 0x014FEB 05:CFDB: 4C 03 C3  JMP loc_C303_read_next_byte
@@ -5747,14 +5747,14 @@ C - - - - - 0x014FEB 05:CFDB: 4C 03 C3  JMP loc_C303_read_next_byte
 
 ofs_000_CFDE_94:
 ; con_se_cb_94
-C - - - - - 0x014FEE 05:CFDE: B1 4F     LDA (ram_004F_temp),Y
+C - - - - - 0x014FEE 05:CFDE: B1 4F     LDA (ram_004F_pulse_1_ptr),Y
 C - - - - - 0x014FF0 05:CFE0: 8D 99 01  STA ram_0199
 C - - - - - 0x014FF3 05:CFE3: C8        INY
 C - - - - - 0x014FF4 05:CFE4: 4C 03 C3  JMP loc_C303_read_next_byte
 
 
 
-tbl_CFE7_lo:
+tbl_CFE7_pulse_2_commands_lo:
 ; see con_se_cb
 - D 2 - - - 0x014FF7 05:CFE7: 10        .byte < ( ofs_007_D011_80 - $01 )
 - D 2 - - - 0x014FF8 05:CFE8: 2A        .byte < ( ofs_007_D02B_81 - $01 )
@@ -5780,7 +5780,7 @@ tbl_CFE7_lo:
 
 
 
-tbl_CFFC_hi:
+tbl_CFFC_pulse_2_commands_hi:
 ; see con_se_cb
 - D 2 - - - 0x01500C 05:CFFC: D0        .byte > ( ofs_007_D011_80 - $01 )
 - D 2 - - - 0x01500D 05:CFFD: D0        .byte > ( ofs_007_D02B_81 - $01 )
@@ -5808,14 +5808,14 @@ tbl_CFFC_hi:
 
 ofs_007_D011_80:
 ; con_se_cb_80
-C - - - - - 0x015021 05:D011: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015021 05:D011: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015023 05:D013: C8        INY
 C - - - - - 0x015024 05:D014: 8D E8 07  STA ram_07E8
-C - - - - - 0x015027 05:D017: A5 51     LDA ram_0051_temp
+C - - - - - 0x015027 05:D017: A5 51     LDA ram_0051_pulse_2_ptr
 C - - - - - 0x015029 05:D019: 18        CLC
 C - - - - - 0x01502A 05:D01A: 69 02     ADC #< $0002
 C - - - - - 0x01502C 05:D01C: 85 6D     STA ram_006D
-C - - - - - 0x01502E 05:D01E: 85 51     STA ram_0051_temp
+C - - - - - 0x01502E 05:D01E: 85 51     STA ram_0051_pulse_2_ptr
 C - - - - - 0x015030 05:D020: A5 52     LDA ram_0052_temp
 C - - - - - 0x015032 05:D022: 69 00     ADC #> $0002
 C - - - - - 0x015034 05:D024: 85 6E     STA ram_006E
@@ -5829,7 +5829,7 @@ ofs_007_D02B_81:
 C - - - - - 0x01503B 05:D02B: CE E8 07  DEC ram_07E8
 C - - - - - 0x01503E 05:D02E: F0 11     BEQ bra_D041
 C - - - - - 0x015040 05:D030: A5 6D     LDA ram_006D
-C - - - - - 0x015042 05:D032: 85 51     STA ram_0051_temp
+C - - - - - 0x015042 05:D032: 85 51     STA ram_0051_pulse_2_ptr
 C - - - - - 0x015044 05:D034: A5 6E     LDA ram_006E
 C - - - - - 0x015046 05:D036: 85 52     STA ram_0052_temp
 C - - - - - 0x015048 05:D038: 4C B3 C7  JMP loc_C7B3_read_byte_from_new_location
@@ -5838,7 +5838,7 @@ C - - - - - 0x015048 05:D038: 4C B3 C7  JMP loc_C7B3_read_byte_from_new_location
 
 ofs_007_D03B_82:
 ; con_se_cb_82
-C - - - - - 0x01504B 05:D03B: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x01504B 05:D03B: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x01504D 05:D03D: 8D AC 01  STA ram_01AC
 C - - - - - 0x015050 05:D040: C8        INY
 bra_D041:
@@ -5848,15 +5848,15 @@ C - - - - - 0x015051 05:D041: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D044_83_stop:
 ; con_se_cb_stop
-C - - - - - 0x015054 05:D044: EE E2 07  INC ram_07E2
-C - - - - - 0x015057 05:D047: 4C DE C9  JMP loc_C9DE
+C - - - - - 0x015054 05:D044: EE E2 07  INC ram_07E2_pulse_2_on
+C - - - - - 0x015057 05:D047: 4C DE C9  JMP loc_C9DE_music_triangle
 
 
 
 ofs_007_D04A_84_jsr:
 ; con_se_cb_jsr
 C - - - - - 0x01505A 05:D04A: A6 66     LDX ram_0066
-C - - - - - 0x01505C 05:D04C: A5 51     LDA ram_0051_temp
+C - - - - - 0x01505C 05:D04C: A5 51     LDA ram_0051_pulse_2_ptr
 C - - - - - 0x01505E 05:D04E: 18        CLC
 C - - - - - 0x01505F 05:D04F: 69 03     ADC #< $0003
 C - - - - - 0x015061 05:D051: 9D C0 07  STA ram_07C0,X
@@ -5867,12 +5867,12 @@ C - - - - - 0x01506B 05:D05B: E8        INX
 C - - - - - 0x01506C 05:D05C: 86 66     STX ram_0066
 ofs_007_D05E_88_jmp:
 ; con_se_cb_jmp
-C - - - - - 0x01506E 05:D05E: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x01506E 05:D05E: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015070 05:D060: AA        TAX
 C - - - - - 0x015071 05:D061: C8        INY
-C - - - - - 0x015072 05:D062: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015072 05:D062: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015074 05:D064: 85 52     STA ram_0052_temp
-C - - - - - 0x015076 05:D066: 86 51     STX ram_0051_temp
+C - - - - - 0x015076 05:D066: 86 51     STX ram_0051_pulse_2_ptr
 C - - - - - 0x015078 05:D068: 4C B3 C7  JMP loc_C7B3_read_byte_from_new_location
 
 
@@ -5882,7 +5882,7 @@ ofs_007_D06B_85_rts:
 C - - - - - 0x01507B 05:D06B: C6 66     DEC ram_0066
 C - - - - - 0x01507D 05:D06D: A6 66     LDX ram_0066
 C - - - - - 0x01507F 05:D06F: BD C0 07  LDA ram_07C0,X
-C - - - - - 0x015082 05:D072: 85 51     STA ram_0051_temp
+C - - - - - 0x015082 05:D072: 85 51     STA ram_0051_pulse_2_ptr
 C - - - - - 0x015084 05:D074: BD D2 07  LDA ram_07D2,X
 C - - - - - 0x015087 05:D077: 85 52     STA ram_0052_temp
 C - - - - - 0x015089 05:D079: 4C B3 C7  JMP loc_C7B3_read_byte_from_new_location
@@ -5891,7 +5891,7 @@ C - - - - - 0x015089 05:D079: 4C B3 C7  JMP loc_C7B3_read_byte_from_new_location
 
 ofs_007_D07C_86:
 ; con_se_cb_86
-C - - - - - 0x01508C 05:D07C: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x01508C 05:D07C: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x01508E 05:D07E: 85 80     STA ram_0080
 C - - - - - 0x015090 05:D080: C8        INY
 C - - - - - 0x015091 05:D081: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -5900,7 +5900,7 @@ C - - - - - 0x015091 05:D081: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D084_87:
 ; con_se_cb_87
-C - - - - - 0x015094 05:D084: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015094 05:D084: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015096 05:D086: 8D A8 01  STA ram_01A8
 bra_D089:
 C - - - - - 0x015099 05:D089: C8        INY
@@ -5911,11 +5911,11 @@ C - - - - - 0x01509A 05:D08A: 4C A9 C7  JMP loc_C7A9_read_next_byte
 ofs_007_D08D_89:
 ; con_se_cb_89
 bra_D08D_loop:
-- - - - - - 0x01509D 05:D08D: B1 51     LDA (ram_0051_temp),Y
+- - - - - - 0x01509D 05:D08D: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 - - - - - - 0x01509F 05:D08F: 30 F8     BMI bra_D089
 - - - - - - 0x0150A1 05:D091: AA        TAX
 - - - - - - 0x0150A2 05:D092: C8        INY
-- - - - - - 0x0150A3 05:D093: B1 51     LDA (ram_0051_temp),Y
+- - - - - - 0x0150A3 05:D093: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 - - - - - - 0x0150A5 05:D095: 9D 00 40  STA $4000,X
 - - - - - - 0x0150A8 05:D098: C8        INY
 - - - - - - 0x0150A9 05:D099: D0 F2     BNE bra_D08D_loop   ; jmp
@@ -5924,27 +5924,27 @@ bra_D08D_loop:
 
 ofs_007_D09B_8A:
 ; con_se_cb_8A
-C - - - - - 0x0150AB 05:D09B: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150AB 05:D09B: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150AD 05:D09D: 4A        LSR
 C - - - - - 0x0150AE 05:D09E: 4A        LSR
 C - - - - - 0x0150AF 05:D09F: 4A        LSR
 C - - - - - 0x0150B0 05:D0A0: 4A        LSR
 C - - - - - 0x0150B1 05:D0A1: 8D 21 01  STA ram_0121
-C - - - - - 0x0150B4 05:D0A4: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150B4 05:D0A4: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150B6 05:D0A6: 29 0F     AND #$0F
 C - - - - - 0x0150B8 05:D0A8: 8D 30 01  STA ram_0130
 C - - - - - 0x0150BB 05:D0AB: C8        INY
-C - - - - - 0x0150BC 05:D0AC: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150BC 05:D0AC: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150BE 05:D0AE: 4A        LSR
 C - - - - - 0x0150BF 05:D0AF: 4A        LSR
 C - - - - - 0x0150C0 05:D0B0: 4A        LSR
 C - - - - - 0x0150C1 05:D0B1: 4A        LSR
 C - - - - - 0x0150C2 05:D0B2: 8D 27 01  STA ram_0127
-C - - - - - 0x0150C5 05:D0B5: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150C5 05:D0B5: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150C7 05:D0B7: 29 0F     AND #$0F
 C - - - - - 0x0150C9 05:D0B9: 8D 28 01  STA ram_0128
 C - - - - - 0x0150CC 05:D0BC: C8        INY
-C - - - - - 0x0150CD 05:D0BD: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150CD 05:D0BD: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150CF 05:D0BF: 8D 35 01  STA ram_0135
 C - - - - - 0x0150D2 05:D0C2: C8        INY
 C - - - - - 0x0150D3 05:D0C3: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -5953,7 +5953,7 @@ C - - - - - 0x0150D3 05:D0C3: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D0C6_8B:
 ; con_se_cb_8B
-C - - - - - 0x0150D6 05:D0C6: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150D6 05:D0C6: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150D8 05:D0C8: 8D B2 01  STA ram_01B2
 C - - - - - 0x0150DB 05:D0CB: C8        INY
 C - - - - - 0x0150DC 05:D0CC: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -5962,13 +5962,13 @@ C - - - - - 0x0150DC 05:D0CC: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D0CF_8C:
 ; con_se_cb_8C
-C - - - - - 0x0150DF 05:D0CF: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150DF 05:D0CF: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150E1 05:D0D1: 8D 56 01  STA ram_0156
 C - - - - - 0x0150E4 05:D0D4: C8        INY
-C - - - - - 0x0150E5 05:D0D5: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150E5 05:D0D5: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150E7 05:D0D7: 8D 4A 01  STA ram_014A
 C - - - - - 0x0150EA 05:D0DA: C8        INY
-C - - - - - 0x0150EB 05:D0DB: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150EB 05:D0DB: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150ED 05:D0DD: 8D 50 01  STA ram_0150
 C - - - - - 0x0150F0 05:D0E0: C8        INY
 C - - - - - 0x0150F1 05:D0E1: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -5977,7 +5977,7 @@ C - - - - - 0x0150F1 05:D0E1: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D0E4_8D:
 ; con_se_cb_8D
-C - - - - - 0x0150F4 05:D0E4: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150F4 05:D0E4: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150F6 05:D0E6: 8D 5C 01  STA ram_015C
 C - - - - - 0x0150F9 05:D0E9: C8        INY
 C - - - - - 0x0150FA 05:D0EA: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -5986,7 +5986,7 @@ C - - - - - 0x0150FA 05:D0EA: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D0ED_8E:
 ; con_se_cb_8E
-C - - - - - 0x0150FD 05:D0ED: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x0150FD 05:D0ED: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x0150FF 05:D0EF: 8D 64 01  STA ram_0164
 C - - - - - 0x015102 05:D0F2: C8        INY
 C - - - - - 0x015103 05:D0F3: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -5995,16 +5995,16 @@ C - - - - - 0x015103 05:D0F3: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D0F6_8F:
 ; con_se_cb_8F
-C - - - - - 0x015106 05:D0F6: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015106 05:D0F6: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015108 05:D0F8: 8D 67 01  STA ram_0167
 C - - - - - 0x01510B 05:D0FB: C8        INY
-C - - - - - 0x01510C 05:D0FC: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x01510C 05:D0FC: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x01510E 05:D0FE: 8D 6F 01  STA ram_016F
 C - - - - - 0x015111 05:D101: C8        INY
-C - - - - - 0x015112 05:D102: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015112 05:D102: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015114 05:D104: 8D 77 01  STA ram_0177
 C - - - - - 0x015117 05:D107: C8        INY
-C - - - - - 0x015118 05:D108: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015118 05:D108: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x01511A 05:D10A: 8D 7B 01  STA ram_017B
 C - - - - - 0x01511D 05:D10D: C8        INY
 C - - - - - 0x01511E 05:D10E: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -6022,13 +6022,13 @@ ofs_007_D111_90:
 ofs_007_D119_91:
 ; con_se_cb_91
 ; bzk garbage
-- - - - - - 0x015129 05:D119: B1 51     LDA (ram_0051_temp),Y
+- - - - - - 0x015129 05:D119: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 - - - - - - 0x01512B 05:D11B: 8D 7F 01  STA ram_017F
 - - - - - - 0x01512E 05:D11E: C8        INY
-- - - - - - 0x01512F 05:D11F: B1 51     LDA (ram_0051_temp),Y
+- - - - - - 0x01512F 05:D11F: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 - - - - - - 0x015131 05:D121: 8D 86 01  STA ram_0186
 - - - - - - 0x015134 05:D124: C8        INY
-- - - - - - 0x015135 05:D125: B1 51     LDA (ram_0051_temp),Y
+- - - - - - 0x015135 05:D125: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 - - - - - - 0x015137 05:D127: 8D 87 01  STA ram_0187
 - - - - - - 0x01513A 05:D12A: C8        INY
 - - - - - - 0x01513B 05:D12B: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -6037,13 +6037,13 @@ ofs_007_D119_91:
 
 ofs_007_D12E_92_loop:
 ; con_se_cb_loop
-C - - - - - 0x01513E 05:D12E: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x01513E 05:D12E: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015140 05:D130: 8D BC 01  STA ram_01BC
 C - - - - - 0x015143 05:D133: C8        INY
-C - - - - - 0x015144 05:D134: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015144 05:D134: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015146 05:D136: 85 5D     STA ram_005D_se_t01_data
 C - - - - - 0x015148 05:D138: C8        INY
-C - - - - - 0x015149 05:D139: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015149 05:D139: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x01514B 05:D13B: 85 5E     STA ram_005D_se_t01_data + $01
 C - - - - - 0x01514D 05:D13D: C8        INY
 C - - - - - 0x01514E 05:D13E: A9 FF     LDA #$FF
@@ -6054,7 +6054,7 @@ C - - - - - 0x015153 05:D143: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D146_93:
 ; con_se_cb_93
-C - - - - - 0x015156 05:D146: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x015156 05:D146: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015158 05:D148: 8D 95 01  STA ram_0195
 C - - - - - 0x01515B 05:D14B: C8        INY
 C - - - - - 0x01515C 05:D14C: 4C A9 C7  JMP loc_C7A9_read_next_byte
@@ -6063,14 +6063,14 @@ C - - - - - 0x01515C 05:D14C: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 ofs_007_D14F_94:
 ; con_se_cb_94
-C - - - - - 0x01515F 05:D14F: B1 51     LDA (ram_0051_temp),Y
+C - - - - - 0x01515F 05:D14F: B1 51     LDA (ram_0051_pulse_2_ptr),Y
 C - - - - - 0x015161 05:D151: 8D 9A 01  STA ram_019A
 C - - - - - 0x015164 05:D154: C8        INY
 C - - - - - 0x015165 05:D155: 4C A9 C7  JMP loc_C7A9_read_next_byte
 
 
 
-tbl_D158_lo:
+tbl_D158_triangle_commands_lo:
 ; see con_se_cb
 - D 2 - - - 0x015168 05:D158: 7E        .byte < ( ofs_006_D17F_80 - $01 )
 - D 2 - - - 0x015169 05:D159: 98        .byte < ( ofs_006_D199_81 - $01 )
@@ -6094,7 +6094,7 @@ tbl_D158_lo:
 
 
 
-tbl_D16B_hi:
+tbl_D16B_triangle_commands_hi:
 ; see con_se_cb
 - D 2 - - - 0x01517B 05:D16B: D1        .byte > ( ofs_006_D17F_80 - $01 )
 - D 2 - - - 0x01517C 05:D16C: D1        .byte > ( ofs_006_D199_81 - $01 )
@@ -6132,14 +6132,14 @@ ofs_006_D17E_92_RTS:
 
 ofs_006_D17F_80:
 ; con_se_cb_80
-C - - - - - 0x01518F 05:D17F: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x01518F 05:D17F: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x015191 05:D181: C8        INY
 C - - - - - 0x015192 05:D182: 8D E9 07  STA ram_07E9
-C - - - - - 0x015195 05:D185: A5 53     LDA ram_0053_temp
+C - - - - - 0x015195 05:D185: A5 53     LDA ram_0053_triangle_ptr
 C - - - - - 0x015197 05:D187: 18        CLC
 C - - - - - 0x015198 05:D188: 69 02     ADC #< $0002
 C - - - - - 0x01519A 05:D18A: 85 6F     STA ram_006F
-C - - - - - 0x01519C 05:D18C: 85 53     STA ram_0053_temp
+C - - - - - 0x01519C 05:D18C: 85 53     STA ram_0053_triangle_ptr
 C - - - - - 0x01519E 05:D18E: A5 54     LDA ram_0054_temp
 C - - - - - 0x0151A0 05:D190: 69 00     ADC #> $0002
 C - - - - - 0x0151A2 05:D192: 85 70     STA ram_0070
@@ -6153,7 +6153,7 @@ ofs_006_D199_81:
 C - - - - - 0x0151A9 05:D199: CE E9 07  DEC ram_07E9
 C - - - - - 0x0151AC 05:D19C: F0 11     BEQ bra_D1AF
 C - - - - - 0x0151AE 05:D19E: A5 6F     LDA ram_006F
-C - - - - - 0x0151B0 05:D1A0: 85 53     STA ram_0053_temp
+C - - - - - 0x0151B0 05:D1A0: 85 53     STA ram_0053_triangle_ptr
 C - - - - - 0x0151B2 05:D1A2: A5 70     LDA ram_0070
 C - - - - - 0x0151B4 05:D1A4: 85 54     STA ram_0054_temp
 C - - - - - 0x0151B6 05:D1A6: 4C F7 C9  JMP loc_C9F7_read_byte_from_new_location
@@ -6162,7 +6162,7 @@ C - - - - - 0x0151B6 05:D1A6: 4C F7 C9  JMP loc_C9F7_read_byte_from_new_location
 
 ofs_006_D1A9_82:
 ; con_se_cb_82
-C - - - - - 0x0151B9 05:D1A9: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x0151B9 05:D1A9: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x0151BB 05:D1AB: 8D AD 01  STA ram_01AD
 C - - - - - 0x0151BE 05:D1AE: C8        INY
 bra_D1AF:
@@ -6172,15 +6172,15 @@ C - - - - - 0x0151BF 05:D1AF: 4C ED C9  JMP loc_C9ED_read_next_byte
 
 ofs_006_D1B2_83_stop:
 ; con_se_cb_stop
-C - - - - - 0x0151C2 05:D1B2: EE E3 07  INC ram_07E3
-C - - - - - 0x0151C5 05:D1B5: 4C 61 CB  JMP loc_CB61
+C - - - - - 0x0151C2 05:D1B2: EE E3 07  INC ram_07E3_triangle_on
+C - - - - - 0x0151C5 05:D1B5: 4C 61 CB  JMP loc_CB61_music_noise
 
 
 
 ofs_006_D1B8_84_jsr:
 ; con_se_cb_jsr
 C - - - - - 0x0151C8 05:D1B8: A6 67     LDX ram_0067
-C - - - - - 0x0151CA 05:D1BA: A5 53     LDA ram_0053_temp
+C - - - - - 0x0151CA 05:D1BA: A5 53     LDA ram_0053_triangle_ptr
 C - - - - - 0x0151CC 05:D1BC: 18        CLC
 C - - - - - 0x0151CD 05:D1BD: 69 03     ADC #< $0003
 C - - - - - 0x0151CF 05:D1BF: 9D C3 07  STA ram_07C3,X
@@ -6191,12 +6191,12 @@ C - - - - - 0x0151D9 05:D1C9: E8        INX
 C - - - - - 0x0151DA 05:D1CA: 86 67     STX ram_0067
 ofs_006_D1CC_88_jmp:
 ; con_se_cb_jmp
-C - - - - - 0x0151DC 05:D1CC: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x0151DC 05:D1CC: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x0151DE 05:D1CE: AA        TAX
 C - - - - - 0x0151DF 05:D1CF: C8        INY
-C - - - - - 0x0151E0 05:D1D0: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x0151E0 05:D1D0: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x0151E2 05:D1D2: 85 54     STA ram_0054_temp
-C - - - - - 0x0151E4 05:D1D4: 86 53     STX ram_0053_temp
+C - - - - - 0x0151E4 05:D1D4: 86 53     STX ram_0053_triangle_ptr
 C - - - - - 0x0151E6 05:D1D6: 4C F7 C9  JMP loc_C9F7_read_byte_from_new_location
 
 
@@ -6206,7 +6206,7 @@ ofs_006_D1D9_85_rts:
 C - - - - - 0x0151E9 05:D1D9: C6 67     DEC ram_0067
 C - - - - - 0x0151EB 05:D1DB: A6 67     LDX ram_0067
 C - - - - - 0x0151ED 05:D1DD: BD C3 07  LDA ram_07C3,X
-C - - - - - 0x0151F0 05:D1E0: 85 53     STA ram_0053_temp
+C - - - - - 0x0151F0 05:D1E0: 85 53     STA ram_0053_triangle_ptr
 C - - - - - 0x0151F2 05:D1E2: BD D5 07  LDA ram_07D5,X
 C - - - - - 0x0151F5 05:D1E5: 85 54     STA ram_0054_temp
 C - - - - - 0x0151F7 05:D1E7: 4C F7 C9  JMP loc_C9F7_read_byte_from_new_location
@@ -6215,7 +6215,7 @@ C - - - - - 0x0151F7 05:D1E7: 4C F7 C9  JMP loc_C9F7_read_byte_from_new_location
 
 ofs_006_D1EA_86:
 ; con_se_cb_86
-C - - - - - 0x0151FA 05:D1EA: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x0151FA 05:D1EA: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x0151FC 05:D1EC: 85 81     STA ram_0081
 C - - - - - 0x0151FE 05:D1EE: C8        INY
 C - - - - - 0x0151FF 05:D1EF: 4C ED C9  JMP loc_C9ED_read_next_byte
@@ -6224,7 +6224,7 @@ C - - - - - 0x0151FF 05:D1EF: 4C ED C9  JMP loc_C9ED_read_next_byte
 
 ofs_006_D1F2_87:
 ; con_se_cb_87
-- - - - - - 0x015202 05:D1F2: B1 53     LDA (ram_0053_temp),Y
+- - - - - - 0x015202 05:D1F2: B1 53     LDA (ram_0053_triangle_ptr),Y
 - - - - - - 0x015204 05:D1F4: 8D A9 01  STA ram_01A9
 bra_D1F7:
 - - - - - - 0x015207 05:D1F7: C8        INY
@@ -6235,11 +6235,11 @@ bra_D1F7:
 ofs_006_D1FB_89:
 ; con_se_cb_89
 bra_D1FB_loop:
-- - - - - - 0x01520B 05:D1FB: B1 53     LDA (ram_0053_temp),Y
+- - - - - - 0x01520B 05:D1FB: B1 53     LDA (ram_0053_triangle_ptr),Y
 - - - - - - 0x01520D 05:D1FD: 30 F8     BMI bra_D1F7
 - - - - - - 0x01520F 05:D1FF: AA        TAX
 - - - - - - 0x015210 05:D200: C8        INY
-- - - - - - 0x015211 05:D201: B1 53     LDA (ram_0053_temp),Y
+- - - - - - 0x015211 05:D201: B1 53     LDA (ram_0053_triangle_ptr),Y
 - - - - - - 0x015213 05:D203: 9D 00 40  STA $4000,X
 - - - - - - 0x015216 05:D206: C8        INY
 - - - - - - 0x015217 05:D207: D0 F2     BNE bra_D1FB_loop   ; jmp
@@ -6248,13 +6248,13 @@ bra_D1FB_loop:
 
 ofs_006_D209_8C:
 ; con_se_cb_8C
-C - - - - - 0x015219 05:D209: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x015219 05:D209: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x01521B 05:D20B: 8D 57 01  STA ram_0157
 C - - - - - 0x01521E 05:D20E: C8        INY
-C - - - - - 0x01521F 05:D20F: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x01521F 05:D20F: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x015221 05:D211: 8D 4B 01  STA ram_014B
 C - - - - - 0x015224 05:D214: C8        INY
-C - - - - - 0x015225 05:D215: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x015225 05:D215: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x015227 05:D217: 8D 51 01  STA ram_0151
 C - - - - - 0x01522A 05:D21A: C8        INY
 C - - - - - 0x01522B 05:D21B: 4C ED C9  JMP loc_C9ED_read_next_byte
@@ -6263,7 +6263,7 @@ C - - - - - 0x01522B 05:D21B: 4C ED C9  JMP loc_C9ED_read_next_byte
 
 ofs_006_D21E_8D:
 ; con_se_cb_8D
-- - - - - - 0x01522E 05:D21E: B1 53     LDA (ram_0053_temp),Y
+- - - - - - 0x01522E 05:D21E: B1 53     LDA (ram_0053_triangle_ptr),Y
 - - - - - - 0x015230 05:D220: 8D 5D 01  STA ram_015D
 - - - - - - 0x015233 05:D223: C8        INY
 - - - - - - 0x015234 05:D224: 4C ED C9  JMP loc_C9ED_read_next_byte
@@ -6272,16 +6272,16 @@ ofs_006_D21E_8D:
 
 ofs_006_D227_8F:
 ; con_se_cb_8F
-C - - - - - 0x015237 05:D227: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x015237 05:D227: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x015239 05:D229: 8D 68 01  STA ram_0168
 C - - - - - 0x01523C 05:D22C: C8        INY
-C - - - - - 0x01523D 05:D22D: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x01523D 05:D22D: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x01523F 05:D22F: 8D 70 01  STA ram_0170
 C - - - - - 0x015242 05:D232: C8        INY
-C - - - - - 0x015243 05:D233: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x015243 05:D233: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x015245 05:D235: 8D 78 01  STA ram_0178
 C - - - - - 0x015248 05:D238: C8        INY
-C - - - - - 0x015249 05:D239: B1 53     LDA (ram_0053_temp),Y
+C - - - - - 0x015249 05:D239: B1 53     LDA (ram_0053_triangle_ptr),Y
 C - - - - - 0x01524B 05:D23B: 8D 7C 01  STA ram_017C
 C - - - - - 0x01524E 05:D23E: C8        INY
 C - - - - - 0x01524F 05:D23F: 4C ED C9  JMP loc_C9ED_read_next_byte
@@ -6299,20 +6299,20 @@ C - - - - - 0x015257 05:D247: 4C ED C9  JMP loc_C9ED_read_next_byte
 ofs_006_D24A_91:
 ; con_se_cb_91
 ; bzk garbage
-- - - - - - 0x01525A 05:D24A: B1 53     LDA (ram_0053_temp),Y
+- - - - - - 0x01525A 05:D24A: B1 53     LDA (ram_0053_triangle_ptr),Y
 - - - - - - 0x01525C 05:D24C: 8D 80 01  STA ram_0180
 - - - - - - 0x01525F 05:D24F: C8        INY
-- - - - - - 0x015260 05:D250: B1 53     LDA (ram_0053_temp),Y
+- - - - - - 0x015260 05:D250: B1 53     LDA (ram_0053_triangle_ptr),Y
 - - - - - - 0x015262 05:D252: 8D 88 01  STA ram_0188
 - - - - - - 0x015265 05:D255: C8        INY
-- - - - - - 0x015266 05:D256: B1 53     LDA (ram_0053_temp),Y
+- - - - - - 0x015266 05:D256: B1 53     LDA (ram_0053_triangle_ptr),Y
 - - - - - - 0x015268 05:D258: 8D 89 01  STA ram_0189
 - - - - - - 0x01526B 05:D25B: C8        INY
 - - - - - - 0x01526C 05:D25C: 4C ED C9  JMP loc_C9ED_read_next_byte
 
 
 
-tbl_D25F_lo:
+tbl_D25F_noise_commands_lo:
 ; see con_se_cb
 - D 2 - - - 0x01526F 05:D25F: 93        .byte < ( ofs_001_D294_80 - $01 )
 - D 2 - - - 0x015270 05:D260: AD        .byte < ( ofs_001_D2AE_81 - $01 )
@@ -6338,7 +6338,7 @@ tbl_D25F_lo:
 
 
 
-tbl_D274_hi:
+tbl_D274_noise_commands_hi:
 ; see con_se_cb
 - D 2 - - - 0x015284 05:D274: D2        .byte > ( ofs_001_D294_80 - $01 )
 - D 2 - - - 0x015285 05:D275: D2        .byte > ( ofs_001_D2AE_81 - $01 )
@@ -6398,14 +6398,14 @@ C - - - - - 0x0152A1 05:D291: 4C 70 CB  JMP loc_CB70_read_next_byte
 
 ofs_001_D294_80:
 ; con_se_cb_80
-C - - - - - 0x0152A4 05:D294: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x0152A4 05:D294: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x0152A6 05:D296: C8        INY
 C - - - - - 0x0152A7 05:D297: 8D EA 07  STA ram_07EA
-C - - - - - 0x0152AA 05:D29A: A5 55     LDA ram_0055_temp
+C - - - - - 0x0152AA 05:D29A: A5 55     LDA ram_0055_noise_ptr
 C - - - - - 0x0152AC 05:D29C: 18        CLC
 C - - - - - 0x0152AD 05:D29D: 69 02     ADC #< $0002
 C - - - - - 0x0152AF 05:D29F: 85 71     STA ram_0071
-C - - - - - 0x0152B1 05:D2A1: 85 55     STA ram_0055_temp
+C - - - - - 0x0152B1 05:D2A1: 85 55     STA ram_0055_noise_ptr
 C - - - - - 0x0152B3 05:D2A3: A5 56     LDA ram_0056_temp
 C - - - - - 0x0152B5 05:D2A5: 69 00     ADC #> $0002
 C - - - - - 0x0152B7 05:D2A7: 85 72     STA ram_0072
@@ -6419,7 +6419,7 @@ ofs_001_D2AE_81:
 C - - - - - 0x0152BE 05:D2AE: CE EA 07  DEC ram_07EA
 C - - - - - 0x0152C1 05:D2B1: F0 11     BEQ bra_D2C4
 C - - - - - 0x0152C3 05:D2B3: A5 71     LDA ram_0071
-C - - - - - 0x0152C5 05:D2B5: 85 55     STA ram_0055_temp
+C - - - - - 0x0152C5 05:D2B5: 85 55     STA ram_0055_noise_ptr
 C - - - - - 0x0152C7 05:D2B7: A5 72     LDA ram_0072
 C - - - - - 0x0152C9 05:D2B9: 85 56     STA ram_0056_temp
 C - - - - - 0x0152CB 05:D2BB: 4C 7A CB  JMP loc_CB7A_read_byte_from_new_location
@@ -6428,7 +6428,7 @@ C - - - - - 0x0152CB 05:D2BB: 4C 7A CB  JMP loc_CB7A_read_byte_from_new_location
 
 ofs_001_D2BE_82:
 ; con_se_cb_82
-- - - - - - 0x0152CE 05:D2BE: B1 55     LDA (ram_0055_temp),Y
+- - - - - - 0x0152CE 05:D2BE: B1 55     LDA (ram_0055_noise_ptr),Y
 - - - - - - 0x0152D0 05:D2C0: 8D AE 01  STA ram_01AE
 - - - - - - 0x0152D3 05:D2C3: C8        INY
 bra_D2C4:
@@ -6438,15 +6438,15 @@ C - - - - - 0x0152D4 05:D2C4: 4C 70 CB  JMP loc_CB70_read_next_byte
 
 ofs_001_D2C7_83_stop:
 ; con_se_cb_stop
-C - - - - - 0x0152D7 05:D2C7: EE E4 07  INC ram_07E4
-C - - - - - 0x0152DA 05:D2CA: 4C EB CC  JMP loc_CCEB
+C - - - - - 0x0152D7 05:D2C7: EE E4 07  INC ram_07E4_noise_on
+C - - - - - 0x0152DA 05:D2CA: 4C EB CC  JMP loc_CCEB_sfx_noise
 
 
 
 ofs_001_D2CD_84_jsr:
 ; con_se_cb_jsr
 C - - - - - 0x0152DD 05:D2CD: A6 68     LDX ram_0068
-C - - - - - 0x0152DF 05:D2CF: A5 55     LDA ram_0055_temp
+C - - - - - 0x0152DF 05:D2CF: A5 55     LDA ram_0055_noise_ptr
 C - - - - - 0x0152E1 05:D2D1: 18        CLC
 C - - - - - 0x0152E2 05:D2D2: 69 03     ADC #< $0003
 C - - - - - 0x0152E4 05:D2D4: 9D C6 07  STA ram_07C6,X
@@ -6457,12 +6457,12 @@ C - - - - - 0x0152EE 05:D2DE: E8        INX
 C - - - - - 0x0152EF 05:D2DF: 86 68     STX ram_0068
 ofs_001_D2E1_88_jmp:
 ; con_se_cb_jmp
-C - - - - - 0x0152F1 05:D2E1: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x0152F1 05:D2E1: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x0152F3 05:D2E3: AA        TAX
 C - - - - - 0x0152F4 05:D2E4: C8        INY
-C - - - - - 0x0152F5 05:D2E5: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x0152F5 05:D2E5: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x0152F7 05:D2E7: 85 56     STA ram_0056_temp
-C - - - - - 0x0152F9 05:D2E9: 86 55     STX ram_0055_temp
+C - - - - - 0x0152F9 05:D2E9: 86 55     STX ram_0055_noise_ptr
 C - - - - - 0x0152FB 05:D2EB: 4C 7A CB  JMP loc_CB7A_read_byte_from_new_location
 
 
@@ -6472,7 +6472,7 @@ ofs_001_D2EE_85_rts:
 C - - - - - 0x0152FE 05:D2EE: C6 68     DEC ram_0068
 C - - - - - 0x015300 05:D2F0: A6 68     LDX ram_0068
 C - - - - - 0x015302 05:D2F2: BD C6 07  LDA ram_07C6,X
-C - - - - - 0x015305 05:D2F5: 85 55     STA ram_0055_temp
+C - - - - - 0x015305 05:D2F5: 85 55     STA ram_0055_noise_ptr
 C - - - - - 0x015307 05:D2F7: BD D8 07  LDA ram_07D8,X
 C - - - - - 0x01530A 05:D2FA: 85 56     STA ram_0056_temp
 C - - - - - 0x01530C 05:D2FC: 4C 7A CB  JMP loc_CB7A_read_byte_from_new_location
@@ -6482,11 +6482,11 @@ C - - - - - 0x01530C 05:D2FC: 4C 7A CB  JMP loc_CB7A_read_byte_from_new_location
 ofs_001_D2FF_89:
 ; con_se_cb_89
 bra_D2FF_loop:
-- - - - - - 0x01530F 05:D2FF: B1 55     LDA (ram_0055_temp),Y
+- - - - - - 0x01530F 05:D2FF: B1 55     LDA (ram_0055_noise_ptr),Y
 - - - - - - 0x015311 05:D301: 30 31     BMI bra_D334
 - - - - - - 0x015313 05:D303: AA        TAX
 - - - - - - 0x015314 05:D304: C8        INY
-- - - - - - 0x015315 05:D305: B1 55     LDA (ram_0055_temp),Y
+- - - - - - 0x015315 05:D305: B1 55     LDA (ram_0055_noise_ptr),Y
 - - - - - - 0x015317 05:D307: 9D 00 40  STA $4000,X
 - - - - - - 0x01531A 05:D30A: C8        INY
 - - - - - - 0x01531B 05:D30B: D0 F2     BNE bra_D2FF_loop   ; jmp
@@ -6495,27 +6495,27 @@ bra_D2FF_loop:
 
 ofs_001_D30D_8A:
 ; con_se_cb_8A
-C - - - - - 0x01531D 05:D30D: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x01531D 05:D30D: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x01531F 05:D30F: 4A        LSR
 C - - - - - 0x015320 05:D310: 4A        LSR
 C - - - - - 0x015321 05:D311: 4A        LSR
 C - - - - - 0x015322 05:D312: 4A        LSR
 C - - - - - 0x015323 05:D313: 8D 22 01  STA ram_0122
-C - - - - - 0x015326 05:D316: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x015326 05:D316: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015328 05:D318: 29 0F     AND #$0F
 C - - - - - 0x01532A 05:D31A: 8D 31 01  STA ram_0131
 C - - - - - 0x01532D 05:D31D: C8        INY
-C - - - - - 0x01532E 05:D31E: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x01532E 05:D31E: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015330 05:D320: 4A        LSR
 C - - - - - 0x015331 05:D321: 4A        LSR
 C - - - - - 0x015332 05:D322: 4A        LSR
 C - - - - - 0x015333 05:D323: 4A        LSR
 C - - - - - 0x015334 05:D324: 8D 29 01  STA ram_0129
-C - - - - - 0x015337 05:D327: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x015337 05:D327: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015339 05:D329: 29 0F     AND #$0F
 C - - - - - 0x01533B 05:D32B: 8D 2A 01  STA ram_012A
 C - - - - - 0x01533E 05:D32E: C8        INY
-C - - - - - 0x01533F 05:D32F: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x01533F 05:D32F: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015341 05:D331: 8D 36 01  STA ram_0136
 bra_D334:
 C - - - - - 0x015344 05:D334: C8        INY
@@ -6525,7 +6525,7 @@ C - - - - - 0x015345 05:D335: 4C 70 CB  JMP loc_CB70_read_next_byte
 
 ofs_001_D338_8B:
 ; con_se_cb_8B
-C - - - - - 0x015348 05:D338: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x015348 05:D338: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x01534A 05:D33A: 8D B3 01  STA ram_01B3
 C - - - - - 0x01534D 05:D33D: C8        INY
 C - - - - - 0x01534E 05:D33E: 4C 70 CB  JMP loc_CB70_read_next_byte
@@ -6534,13 +6534,13 @@ C - - - - - 0x01534E 05:D33E: 4C 70 CB  JMP loc_CB70_read_next_byte
 
 ofs_001_D341_8C:
 ; con_se_cb_8C
-C - - - - - 0x015351 05:D341: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x015351 05:D341: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015353 05:D343: 8D 58 01  STA ram_0158
 C - - - - - 0x015356 05:D346: C8        INY
-C - - - - - 0x015357 05:D347: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x015357 05:D347: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015359 05:D349: 8D 4C 01  STA ram_014C
 C - - - - - 0x01535C 05:D34C: C8        INY
-C - - - - - 0x01535D 05:D34D: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x01535D 05:D34D: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x01535F 05:D34F: 8D 52 01  STA ram_0152
 C - - - - - 0x015362 05:D352: C8        INY
 C - - - - - 0x015363 05:D353: 4C 70 CB  JMP loc_CB70_read_next_byte
@@ -6550,10 +6550,10 @@ C - - - - - 0x015363 05:D353: 4C 70 CB  JMP loc_CB70_read_next_byte
 ofs_001_D356_91:
 ; con_se_cb_91
 ; bzk garbage
-- - - - - - 0x015366 05:D356: B1 55     LDA (ram_0055_temp),Y
+- - - - - - 0x015366 05:D356: B1 55     LDA (ram_0055_noise_ptr),Y
 - - - - - - 0x015368 05:D358: 8D 81 01  STA ram_0181
 - - - - - - 0x01536B 05:D35B: C8        INY
-- - - - - - 0x01536C 05:D35C: B1 55     LDA (ram_0055_temp),Y
+- - - - - - 0x01536C 05:D35C: B1 55     LDA (ram_0055_noise_ptr),Y
 - - - - - - 0x01536E 05:D35E: 8D 8A 01  STA ram_018A
 - - - - - - 0x015371 05:D361: C8        INY
 - - - - - - 0x015372 05:D362: 4C 70 CB  JMP loc_CB70_read_next_byte
@@ -6562,13 +6562,13 @@ ofs_001_D356_91:
 
 ofs_001_D365_92_loop:
 ; con_se_cb_loop
-C - - - - - 0x015375 05:D365: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x015375 05:D365: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015377 05:D367: 8D BD 01  STA ram_01BD
 C - - - - - 0x01537A 05:D36A: C8        INY
-C - - - - - 0x01537B 05:D36B: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x01537B 05:D36B: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x01537D 05:D36D: 85 5F     STA ram_005F_se_t01_data
 C - - - - - 0x01537F 05:D36F: C8        INY
-C - - - - - 0x015380 05:D370: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x015380 05:D370: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015382 05:D372: 85 60     STA ram_005F_se_t01_data + $01
 C - - - - - 0x015384 05:D374: C8        INY
 C - - - - - 0x015385 05:D375: A9 FF     LDA #$FF
@@ -6579,7 +6579,7 @@ C - - - - - 0x01538A 05:D37A: 4C 70 CB  JMP loc_CB70_read_next_byte
 
 ofs_001_D37D_93:
 ; con_se_cb_93
-C - - - - - 0x01538D 05:D37D: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x01538D 05:D37D: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x01538F 05:D37F: 8D 96 01  STA ram_0196
 C - - - - - 0x015392 05:D382: C8        INY
 C - - - - - 0x015393 05:D383: 4C 70 CB  JMP loc_CB70_read_next_byte
@@ -6588,14 +6588,14 @@ C - - - - - 0x015393 05:D383: 4C 70 CB  JMP loc_CB70_read_next_byte
 
 ofs_001_D386_94:
 ; con_se_cb_94
-C - - - - - 0x015396 05:D386: B1 55     LDA (ram_0055_temp),Y
+C - - - - - 0x015396 05:D386: B1 55     LDA (ram_0055_noise_ptr),Y
 C - - - - - 0x015398 05:D388: 8D 9B 01  STA ram_019B
 C - - - - - 0x01539B 05:D38B: C8        INY
 C - - - - - 0x01539C 05:D38C: 4C 70 CB  JMP loc_CB70_read_next_byte
 
 
 
-tbl_D38F_lo:
+tbl_D38F_sfx_noise_commands_lo:
 ; see con_se_cb
 - D 2 - - - 0x01539F 05:D38F: C2        .byte < ( ofs_002_D3C3_80 - $01 )
 - D 2 - - - 0x0153A0 05:D390: DC        .byte < ( ofs_002_D3DD_81 - $01 )
@@ -6621,7 +6621,7 @@ tbl_D38F_lo:
 
 
 
-tbl_D3A4_hi:
+tbl_D3A4_sfx_noise_commands_hi:
 ; see con_se_cb
 - D 2 - - - 0x0153B4 05:D3A4: D3        .byte > ( ofs_002_D3C3_80 - $01 )
 - D 2 - - - 0x0153B5 05:D3A5: D3        .byte > ( ofs_002_D3DD_81 - $01 )
@@ -6661,14 +6661,14 @@ C - - - - - 0x0153D0 05:D3C0: 4C FA CC  JMP loc_CCFA_read_next_byte
 
 ofs_002_D3C3_80:
 ; con_se_cb_80
-C - - - - - 0x0153D3 05:D3C3: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x0153D3 05:D3C3: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 C - - - - - 0x0153D5 05:D3C5: C8        INY
 C - - - - - 0x0153D6 05:D3C6: 8D EB 07  STA ram_07EB
-C - - - - - 0x0153D9 05:D3C9: A5 57     LDA ram_0057_temp
+C - - - - - 0x0153D9 05:D3C9: A5 57     LDA ram_0057_sfx_noise_ptr
 C - - - - - 0x0153DB 05:D3CB: 18        CLC
 C - - - - - 0x0153DC 05:D3CC: 69 02     ADC #< $0002
 C - - - - - 0x0153DE 05:D3CE: 85 73     STA ram_0073
-C - - - - - 0x0153E0 05:D3D0: 85 57     STA ram_0057_temp
+C - - - - - 0x0153E0 05:D3D0: 85 57     STA ram_0057_sfx_noise_ptr
 C - - - - - 0x0153E2 05:D3D2: A5 58     LDA ram_0058_temp
 C - - - - - 0x0153E4 05:D3D4: 69 00     ADC #> $0002
 C - - - - - 0x0153E6 05:D3D6: 85 74     STA ram_0074
@@ -6682,7 +6682,7 @@ ofs_002_D3DD_81:
 C - - - - - 0x0153ED 05:D3DD: CE EB 07  DEC ram_07EB
 C - - - - - 0x0153F0 05:D3E0: F0 11     BEQ bra_D3F3
 C - - - - - 0x0153F2 05:D3E2: A5 73     LDA ram_0073
-C - - - - - 0x0153F4 05:D3E4: 85 57     STA ram_0057_temp
+C - - - - - 0x0153F4 05:D3E4: 85 57     STA ram_0057_sfx_noise_ptr
 C - - - - - 0x0153F6 05:D3E6: A5 74     LDA ram_0074
 C - - - - - 0x0153F8 05:D3E8: 85 58     STA ram_0058_temp
 C - - - - - 0x0153FA 05:D3EA: 4C 04 CD  JMP loc_CD04_read_byte_from_new_location
@@ -6691,7 +6691,7 @@ C - - - - - 0x0153FA 05:D3EA: 4C 04 CD  JMP loc_CD04_read_byte_from_new_location
 
 ofs_002_D3ED_82:
 ; con_se_cb_82
-- - - - - - 0x0153FD 05:D3ED: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x0153FD 05:D3ED: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x0153FF 05:D3EF: 8D AF 01  STA ram_01AF
 - - - - - - 0x015402 05:D3F2: C8        INY
 bra_D3F3:
@@ -6701,7 +6701,7 @@ C - - - - - 0x015403 05:D3F3: 4C FA CC  JMP loc_CCFA_read_next_byte
 
 ofs_002_D3F6_83_stop:
 ; con_se_cb_stop
-C - - - - - 0x015406 05:D3F6: EE E5 07  INC ram_07E5
+C - - - - - 0x015406 05:D3F6: EE E5 07  INC ram_07E5_sfx_noise_on
 C - - - - - 0x015409 05:D3F9: A5 96     LDA ram_0096
 C - - - - - 0x01540B 05:D3FB: 8D 0E 40  STA $400E
 C - - - - - 0x01540E 05:D3FE: A9 03     LDA #$03
@@ -6713,7 +6713,7 @@ C - - - - - 0x015413 05:D403: 4C 66 CE  JMP loc_CE66
 ofs_002_D406_84_jsr:
 ; con_se_cb_jsr
 - - - - - - 0x015416 05:D406: A6 69     LDX ram_0069
-- - - - - - 0x015418 05:D408: A5 57     LDA ram_0057_temp
+- - - - - - 0x015418 05:D408: A5 57     LDA ram_0057_sfx_noise_ptr
 - - - - - - 0x01541A 05:D40A: 18        CLC
 - - - - - - 0x01541B 05:D40B: 69 03     ADC #< $0003
 - - - - - - 0x01541D 05:D40D: 9D C9 07  STA ram_07C9,X
@@ -6724,12 +6724,12 @@ ofs_002_D406_84_jsr:
 - - - - - - 0x015428 05:D418: 86 69     STX ram_0069
 ofs_002_D41A_88_jmp:
 ; con_se_cb_jmp
-- - - - - - 0x01542A 05:D41A: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x01542A 05:D41A: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x01542C 05:D41C: AA        TAX
 - - - - - - 0x01542D 05:D41D: C8        INY
-- - - - - - 0x01542E 05:D41E: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x01542E 05:D41E: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x015430 05:D420: 85 58     STA ram_0058_temp
-- - - - - - 0x015432 05:D422: 86 57     STX ram_0057_temp
+- - - - - - 0x015432 05:D422: 86 57     STX ram_0057_sfx_noise_ptr
 - - - - - - 0x015434 05:D424: 4C 04 CD  JMP loc_CD04_read_byte_from_new_location
 
 
@@ -6739,7 +6739,7 @@ ofs_002_D427_85_rts:
 - - - - - - 0x015437 05:D427: C6 69     DEC ram_0069
 - - - - - - 0x015439 05:D429: A6 69     LDX ram_0069
 - - - - - - 0x01543B 05:D42B: BD C9 07  LDA ram_07C9,X
-- - - - - - 0x01543E 05:D42E: 85 57     STA ram_0057_temp
+- - - - - - 0x01543E 05:D42E: 85 57     STA ram_0057_sfx_noise_ptr
 - - - - - - 0x015440 05:D430: BD DB 07  LDA ram_07DB,X
 - - - - - - 0x015443 05:D433: 85 58     STA ram_0058_temp
 - - - - - - 0x015445 05:D435: 4C 04 CD  JMP loc_CD04_read_byte_from_new_location
@@ -6749,11 +6749,11 @@ ofs_002_D427_85_rts:
 ofs_002_D438_89:
 ; con_se_cb_89
 bra_D438_loop:
-- - - - - - 0x015448 05:D438: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x015448 05:D438: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x01544A 05:D43A: 30 31     BMI bra_D46D
 - - - - - - 0x01544C 05:D43C: AA        TAX
 - - - - - - 0x01544D 05:D43D: C8        INY
-- - - - - - 0x01544E 05:D43E: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x01544E 05:D43E: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x015450 05:D440: 9D 00 40  STA $4000,X
 - - - - - - 0x015453 05:D443: C8        INY
 - - - - - - 0x015454 05:D444: D0 F2     BNE bra_D438_loop   ; jmp
@@ -6762,27 +6762,27 @@ bra_D438_loop:
 
 ofs_002_D446_8A:
 ; con_se_cb_8A
-C - - - - - 0x015456 05:D446: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x015456 05:D446: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 C - - - - - 0x015458 05:D448: 4A        LSR
 C - - - - - 0x015459 05:D449: 4A        LSR
 C - - - - - 0x01545A 05:D44A: 4A        LSR
 C - - - - - 0x01545B 05:D44B: 4A        LSR
 C - - - - - 0x01545C 05:D44C: 8D 23 01  STA ram_0123
-C - - - - - 0x01545F 05:D44F: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x01545F 05:D44F: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 C - - - - - 0x015461 05:D451: 29 0F     AND #$0F
 C - - - - - 0x015463 05:D453: 8D 32 01  STA ram_0132
 C - - - - - 0x015466 05:D456: C8        INY
-C - - - - - 0x015467 05:D457: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x015467 05:D457: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 C - - - - - 0x015469 05:D459: 4A        LSR
 C - - - - - 0x01546A 05:D45A: 4A        LSR
 C - - - - - 0x01546B 05:D45B: 4A        LSR
 C - - - - - 0x01546C 05:D45C: 4A        LSR
 C - - - - - 0x01546D 05:D45D: 8D 2B 01  STA ram_012B
-C - - - - - 0x015470 05:D460: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x015470 05:D460: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 C - - - - - 0x015472 05:D462: 29 0F     AND #$0F
 C - - - - - 0x015474 05:D464: 8D 2C 01  STA ram_012C
 C - - - - - 0x015477 05:D467: C8        INY
-C - - - - - 0x015478 05:D468: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x015478 05:D468: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 C - - - - - 0x01547A 05:D46A: 8D 37 01  STA ram_0137
 bra_D46D:
 C - - - - - 0x01547D 05:D46D: C8        INY
@@ -6792,7 +6792,7 @@ C - - - - - 0x01547E 05:D46E: 4C FA CC  JMP loc_CCFA_read_next_byte
 
 ofs_002_D471_8B:
 ; con_se_cb_8B
-C - - - - - 0x015481 05:D471: B1 57     LDA (ram_0057_temp),Y
+C - - - - - 0x015481 05:D471: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 C - - - - - 0x015483 05:D473: 8D B4 01  STA ram_01B4
 C - - - - - 0x015486 05:D476: C8        INY
 C - - - - - 0x015487 05:D477: 4C FA CC  JMP loc_CCFA_read_next_byte
@@ -6801,13 +6801,13 @@ C - - - - - 0x015487 05:D477: 4C FA CC  JMP loc_CCFA_read_next_byte
 
 ofs_002_D47A_8C:
 ; con_se_cb_8C
-- - - - - - 0x01548A 05:D47A: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x01548A 05:D47A: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x01548C 05:D47C: 8D 59 01  STA ram_0159
 - - - - - - 0x01548F 05:D47F: C8        INY
-- - - - - - 0x015490 05:D480: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x015490 05:D480: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x015492 05:D482: 8D 4D 01  STA ram_014D
 - - - - - - 0x015495 05:D485: C8        INY
-- - - - - - 0x015496 05:D486: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x015496 05:D486: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x015498 05:D488: 8D 53 01  STA ram_0153
 - - - - - - 0x01549B 05:D48B: C8        INY
 - - - - - - 0x01549C 05:D48C: 4C 70 CB  JMP loc_CB70_read_next_byte
@@ -6817,10 +6817,10 @@ ofs_002_D47A_8C:
 ofs_002_D48F_91:
 ; con_se_cb_91
 ; bzk garbage
-- - - - - - 0x01549F 05:D48F: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x01549F 05:D48F: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x0154A1 05:D491: 8D 82 01  STA ram_0182
 - - - - - - 0x0154A4 05:D494: C8        INY
-- - - - - - 0x0154A5 05:D495: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x0154A5 05:D495: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x0154A7 05:D497: 8D 8B 01  STA ram_018B
 - - - - - - 0x0154AA 05:D49A: C8        INY
 - - - - - - 0x0154AB 05:D49B: 4C FA CC  JMP loc_CCFA_read_next_byte
@@ -6829,13 +6829,13 @@ ofs_002_D48F_91:
 
 ofs_002_D49E_92_loop:
 ; con_se_cb_loop
-- - - - - - 0x0154AE 05:D49E: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x0154AE 05:D49E: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x0154B0 05:D4A0: 8D BE 01  STA ram_01BE
 - - - - - - 0x0154B3 05:D4A3: C8        INY
-- - - - - - 0x0154B4 05:D4A4: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x0154B4 05:D4A4: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x0154B6 05:D4A6: 85 61     STA ram_0061_se_t01_data
 - - - - - - 0x0154B8 05:D4A8: C8        INY
-- - - - - - 0x0154B9 05:D4A9: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x0154B9 05:D4A9: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x0154BB 05:D4AB: 85 62     STA ram_0061_se_t01_data + $01
 - - - - - - 0x0154BD 05:D4AD: C8        INY
 - - - - - - 0x0154BE 05:D4AE: A9 FF     LDA #$FF
@@ -6846,7 +6846,7 @@ ofs_002_D49E_92_loop:
 
 ofs_002_D4B6_93:
 ; con_se_cb_93
-- - - - - - 0x0154C6 05:D4B6: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x0154C6 05:D4B6: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x0154C8 05:D4B8: 8D 97 01  STA ram_0197
 - - - - - - 0x0154CB 05:D4BB: C8        INY
 - - - - - - 0x0154CC 05:D4BC: 4C FA CC  JMP loc_CCFA_read_next_byte
@@ -6855,14 +6855,14 @@ ofs_002_D4B6_93:
 
 ofs_002_D4BF_94:
 ; con_se_cb_94
-- - - - - - 0x0154CF 05:D4BF: B1 57     LDA (ram_0057_temp),Y
+- - - - - - 0x0154CF 05:D4BF: B1 57     LDA (ram_0057_sfx_noise_ptr),Y
 - - - - - - 0x0154D1 05:D4C1: 8D 9C 01  STA ram_019C
 - - - - - - 0x0154D4 05:D4C4: C8        INY
 - - - - - - 0x0154D5 05:D4C5: 4C FA CC  JMP loc_CCFA_read_next_byte
 
 
 
-tbl_D4C8_lo:
+tbl_D4C8_sfx_pulse_1_commands_lo:
 ; see con_se_cb
 - - - - - - 0x0154D8 05:D4C8: F1        .byte < ( ofs_004_D4F2_80 - $01 )
 - - - - - - 0x0154D9 05:D4C9: 0B        .byte < ( ofs_004_D50C_81 - $01 )
@@ -6888,7 +6888,7 @@ tbl_D4C8_lo:
 
 
 
-tbl_D4DD_hi:
+tbl_D4DD_sfx_pulse_1_commands_hi:
 ; see con_se_cb
 - - - - - - 0x0154ED 05:D4DD: D4        .byte > ( ofs_004_D4F2_80 - $01 )
 - - - - - - 0x0154EE 05:D4DE: D5        .byte > ( ofs_004_D50C_81 - $01 )
@@ -6916,14 +6916,14 @@ tbl_D4DD_hi:
 
 ofs_004_D4F2_80:
 ; con_se_cb_80
-- - - - - - 0x015502 05:D4F2: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x015502 05:D4F2: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x015504 05:D4F4: C8        INY
 - - - - - - 0x015505 05:D4F5: 8D EC 07  STA ram_07EC
-- - - - - - 0x015508 05:D4F8: A5 59     LDA ram_0059_temp
+- - - - - - 0x015508 05:D4F8: A5 59     LDA ram_0059_sfx_pulse_1_ptr
 - - - - - - 0x01550A 05:D4FA: 18        CLC
 - - - - - - 0x01550B 05:D4FB: 69 02     ADC #< $0002
 - - - - - - 0x01550D 05:D4FD: 85 75     STA ram_0075
-- - - - - - 0x01550F 05:D4FF: 85 59     STA ram_0059_temp
+- - - - - - 0x01550F 05:D4FF: 85 59     STA ram_0059_sfx_pulse_1_ptr
 - - - - - - 0x015511 05:D501: A5 5A     LDA ram_005A_temp
 - - - - - - 0x015513 05:D503: 69 00     ADC #> $0002
 - - - - - - 0x015515 05:D505: 85 76     STA ram_0076
@@ -6937,7 +6937,7 @@ ofs_004_D50C_81:
 - - - - - - 0x01551C 05:D50C: CE EC 07  DEC ram_07EC
 - - - - - - 0x01551F 05:D50F: F0 11     BEQ bra_D522
 - - - - - - 0x015521 05:D511: A5 75     LDA ram_0075
-- - - - - - 0x015523 05:D513: 85 59     STA ram_0059_temp
+- - - - - - 0x015523 05:D513: 85 59     STA ram_0059_sfx_pulse_1_ptr
 - - - - - - 0x015525 05:D515: A5 76     LDA ram_0076
 - - - - - - 0x015527 05:D517: 85 5A     STA ram_005A_temp
 - - - - - - 0x015529 05:D519: 4C 6F C5  JMP loc_C56F_read_byte_from_new_location
@@ -6946,7 +6946,7 @@ ofs_004_D50C_81:
 
 ofs_004_D51C_82:
 ; con_se_cb_82
-C - - - - - 0x01552C 05:D51C: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x01552C 05:D51C: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x01552E 05:D51E: 8D B0 01  STA ram_01B0
 C - - - - - 0x015531 05:D521: C8        INY
 bra_D522:
@@ -6956,7 +6956,7 @@ C - - - - - 0x015532 05:D522: 4C 65 C5  JMP loc_C565_read_next_byte
 
 ofs_004_D525_83_stop:
 ; con_se_cb_stop
-C - - - - - 0x015535 05:D525: EE E6 07  INC ram_07E6
+C - - - - - 0x015535 05:D525: EE E6 07  INC ram_07E6_sfx_pulse_1_on
 C - - - - - 0x015538 05:D528: A5 77     LDA ram_0077
 C - - - - - 0x01553A 05:D52A: 8D 02 40  STA $4002
 C - - - - - 0x01553D 05:D52D: A5 78     LDA ram_0078
@@ -6965,14 +6965,14 @@ C - - - - - 0x015541 05:D531: F0 05     BEQ bra_D538
 C - - - - - 0x015543 05:D533: 85 89     STA ram_0089
 C - - - - - 0x015545 05:D535: 8D 03 40  STA $4003
 bra_D538:
-C - - - - - 0x015548 05:D538: 4C 9A C7  JMP loc_C79A
+C - - - - - 0x015548 05:D538: 4C 9A C7  JMP loc_C79A_music_pulse_2
 
 
 
 ofs_004_D53B_84_jsr:
 ; con_se_cb_jsr
 C - - - - - 0x01554B 05:D53B: A6 6A     LDX ram_006A
-C - - - - - 0x01554D 05:D53D: A5 59     LDA ram_0059_temp
+C - - - - - 0x01554D 05:D53D: A5 59     LDA ram_0059_sfx_pulse_1_ptr
 C - - - - - 0x01554F 05:D53F: 18        CLC
 C - - - - - 0x015550 05:D540: 69 03     ADC #< $0003
 C - - - - - 0x015552 05:D542: 9D CC 07  STA ram_07CC,X
@@ -6983,12 +6983,12 @@ C - - - - - 0x01555C 05:D54C: E8        INX
 C - - - - - 0x01555D 05:D54D: 86 6A     STX ram_006A
 ofs_004_D54F_88_jmp:
 ; con_se_cb_jmp
-C - - - - - 0x01555F 05:D54F: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x01555F 05:D54F: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x015561 05:D551: AA        TAX
 C - - - - - 0x015562 05:D552: C8        INY
-C - - - - - 0x015563 05:D553: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x015563 05:D553: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x015565 05:D555: 85 5A     STA ram_005A_temp
-C - - - - - 0x015567 05:D557: 86 59     STX ram_0059_temp
+C - - - - - 0x015567 05:D557: 86 59     STX ram_0059_sfx_pulse_1_ptr
 C - - - - - 0x015569 05:D559: 4C 6F C5  JMP loc_C56F_read_byte_from_new_location
 
 
@@ -6998,7 +6998,7 @@ ofs_004_D55C_85_rts:
 C - - - - - 0x01556C 05:D55C: C6 6A     DEC ram_006A
 C - - - - - 0x01556E 05:D55E: A6 6A     LDX ram_006A
 C - - - - - 0x015570 05:D560: BD CC 07  LDA ram_07CC,X
-C - - - - - 0x015573 05:D563: 85 59     STA ram_0059_temp
+C - - - - - 0x015573 05:D563: 85 59     STA ram_0059_sfx_pulse_1_ptr
 C - - - - - 0x015575 05:D565: BD DE 07  LDA ram_07DE,X
 C - - - - - 0x015578 05:D568: 85 5A     STA ram_005A_temp
 C - - - - - 0x01557A 05:D56A: 4C 6F C5  JMP loc_C56F_read_byte_from_new_location
@@ -7007,7 +7007,7 @@ C - - - - - 0x01557A 05:D56A: 4C 6F C5  JMP loc_C56F_read_byte_from_new_location
 
 ofs_004_D56D_86:
 ; con_se_cb_86
-C - - - - - 0x01557D 05:D56D: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x01557D 05:D56D: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x01557F 05:D56F: 85 82     STA ram_0082
 C - - - - - 0x015581 05:D571: C8        INY
 C - - - - - 0x015582 05:D572: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7016,7 +7016,7 @@ C - - - - - 0x015582 05:D572: 4C 65 C5  JMP loc_C565_read_next_byte
 
 ofs_004_D575_87:
 ; con_se_cb_87
-- - - - - - 0x015585 05:D575: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x015585 05:D575: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x015587 05:D577: 8D AA 01  STA ram_01AA
 bra_D57A:
 - - - - - - 0x01558A 05:D57A: C8        INY
@@ -7027,11 +7027,11 @@ bra_D57A:
 ofs_004_D57E_89:
 ; con_se_cb_89
 bra_D57E_loop:
-- - - - - - 0x01558E 05:D57E: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x01558E 05:D57E: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x015590 05:D580: 30 F8     BMI bra_D57A
 - - - - - - 0x015592 05:D582: AA        TAX
 - - - - - - 0x015593 05:D583: C8        INY
-- - - - - - 0x015594 05:D584: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x015594 05:D584: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x015596 05:D586: 9D 00 40  STA $4000,X
 - - - - - - 0x015599 05:D589: C8        INY
 - - - - - - 0x01559A 05:D58A: D0 F2     BNE bra_D57E_loop   ; jmp
@@ -7040,27 +7040,27 @@ bra_D57E_loop:
 
 ofs_004_D58C_8A:
 ; con_se_cb_8A
-C - - - - - 0x01559C 05:D58C: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x01559C 05:D58C: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x01559E 05:D58E: 4A        LSR
 C - - - - - 0x01559F 05:D58F: 4A        LSR
 C - - - - - 0x0155A0 05:D590: 4A        LSR
 C - - - - - 0x0155A1 05:D591: 4A        LSR
 C - - - - - 0x0155A2 05:D592: 8D 24 01  STA ram_0124
-C - - - - - 0x0155A5 05:D595: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0155A5 05:D595: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x0155A7 05:D597: 29 0F     AND #$0F
 C - - - - - 0x0155A9 05:D599: 8D 33 01  STA ram_0133
 C - - - - - 0x0155AC 05:D59C: C8        INY
-C - - - - - 0x0155AD 05:D59D: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0155AD 05:D59D: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x0155AF 05:D59F: 4A        LSR
 C - - - - - 0x0155B0 05:D5A0: 4A        LSR
 C - - - - - 0x0155B1 05:D5A1: 4A        LSR
 C - - - - - 0x0155B2 05:D5A2: 4A        LSR
 C - - - - - 0x0155B3 05:D5A3: 8D 2D 01  STA ram_012D
-C - - - - - 0x0155B6 05:D5A6: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0155B6 05:D5A6: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x0155B8 05:D5A8: 29 0F     AND #$0F
 C - - - - - 0x0155BA 05:D5AA: 8D 2E 01  STA ram_012E
 C - - - - - 0x0155BD 05:D5AD: C8        INY
-C - - - - - 0x0155BE 05:D5AE: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0155BE 05:D5AE: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x0155C0 05:D5B0: 8D 38 01  STA ram_0138
 C - - - - - 0x0155C3 05:D5B3: C8        INY
 C - - - - - 0x0155C4 05:D5B4: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7069,7 +7069,7 @@ C - - - - - 0x0155C4 05:D5B4: 4C 65 C5  JMP loc_C565_read_next_byte
 
 ofs_004_D5B7_8B:
 ; con_se_cb_8B
-C - - - - - 0x0155C7 05:D5B7: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0155C7 05:D5B7: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x0155C9 05:D5B9: 8D B5 01  STA ram_01B5
 C - - - - - 0x0155CC 05:D5BC: C8        INY
 C - - - - - 0x0155CD 05:D5BD: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7078,13 +7078,13 @@ C - - - - - 0x0155CD 05:D5BD: 4C 65 C5  JMP loc_C565_read_next_byte
 
 ofs_004_D5C0_8C:
 ; con_se_cb_8C
-- - - - - - 0x0155D0 05:D5C0: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x0155D0 05:D5C0: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x0155D2 05:D5C2: 8D 5A 01  STA ram_015A
 - - - - - - 0x0155D5 05:D5C5: C8        INY
-- - - - - - 0x0155D6 05:D5C6: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x0155D6 05:D5C6: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x0155D8 05:D5C8: 8D 4E 01  STA ram_014E
 - - - - - - 0x0155DB 05:D5CB: C8        INY
-- - - - - - 0x0155DC 05:D5CC: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x0155DC 05:D5CC: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x0155DE 05:D5CE: 8D 54 01  STA ram_0154
 - - - - - - 0x0155E1 05:D5D1: C8        INY
 - - - - - - 0x0155E2 05:D5D2: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7093,7 +7093,7 @@ ofs_004_D5C0_8C:
 
 ofs_004_D5D5_8D:
 ; con_se_cb_8D
-- - - - - - 0x0155E5 05:D5D5: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x0155E5 05:D5D5: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x0155E7 05:D5D7: 8D 5E 01  STA ram_015E
 - - - - - - 0x0155EA 05:D5DA: C8        INY
 - - - - - - 0x0155EB 05:D5DB: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7102,7 +7102,7 @@ ofs_004_D5D5_8D:
 
 ofs_004_D5DE_8E:
 ; con_se_cb_8E
-C - - - - - 0x0155EE 05:D5DE: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0155EE 05:D5DE: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x0155F0 05:D5E0: 8D 65 01  STA ram_0165
 C - - - - - 0x0155F3 05:D5E3: C8        INY
 C - - - - - 0x0155F4 05:D5E4: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7111,16 +7111,16 @@ C - - - - - 0x0155F4 05:D5E4: 4C 65 C5  JMP loc_C565_read_next_byte
 
 ofs_004_D5E7_8F:
 ; con_se_cb_8F
-C - - - - - 0x0155F7 05:D5E7: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0155F7 05:D5E7: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x0155F9 05:D5E9: 8D 69 01  STA ram_0169
 C - - - - - 0x0155FC 05:D5EC: C8        INY
-C - - - - - 0x0155FD 05:D5ED: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x0155FD 05:D5ED: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x0155FF 05:D5EF: 8D 71 01  STA ram_0171
 C - - - - - 0x015602 05:D5F2: C8        INY
-C - - - - - 0x015603 05:D5F3: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x015603 05:D5F3: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x015605 05:D5F5: 8D 79 01  STA ram_0179
 C - - - - - 0x015608 05:D5F8: C8        INY
-C - - - - - 0x015609 05:D5F9: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x015609 05:D5F9: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x01560B 05:D5FB: 8D 7D 01  STA ram_017D
 C - - - - - 0x01560E 05:D5FE: C8        INY
 C - - - - - 0x01560F 05:D5FF: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7138,13 +7138,13 @@ ofs_004_D602_90:
 ofs_004_D60A_91:
 ; con_se_cb_91
 ; bzk garbage
-- - - - - - 0x01561A 05:D60A: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x01561A 05:D60A: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x01561C 05:D60C: 8D 83 01  STA ram_0183
 - - - - - - 0x01561F 05:D60F: C8        INY
-- - - - - - 0x015620 05:D610: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x015620 05:D610: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x015622 05:D612: 8D 8C 01  STA ram_018C
 - - - - - - 0x015625 05:D615: C8        INY
-- - - - - - 0x015626 05:D616: B1 59     LDA (ram_0059_temp),Y
+- - - - - - 0x015626 05:D616: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 - - - - - - 0x015628 05:D618: 8D 8D 01  STA ram_018D
 - - - - - - 0x01562B 05:D61B: C8        INY
 - - - - - - 0x01562C 05:D61C: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7153,13 +7153,13 @@ ofs_004_D60A_91:
 
 ofs_004_D61F_92_loop:
 ; con_se_cb_loop
-C - - - - - 0x01562F 05:D61F: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x01562F 05:D61F: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x015631 05:D621: 8D BF 01  STA ram_01BF
 C - - - - - 0x015634 05:D624: C8        INY
-C - - - - - 0x015635 05:D625: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x015635 05:D625: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x015637 05:D627: 85 63     STA ram_0063_se_t01_data
 C - - - - - 0x015639 05:D629: C8        INY
-C - - - - - 0x01563A 05:D62A: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x01563A 05:D62A: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x01563C 05:D62C: 85 64     STA ram_0063_se_t01_data + $01
 C - - - - - 0x01563E 05:D62E: C8        INY
 C - - - - - 0x01563F 05:D62F: A9 FF     LDA #$FF
@@ -7170,7 +7170,7 @@ C - - - - - 0x015644 05:D634: 4C 65 C5  JMP loc_C565_read_next_byte
 
 ofs_004_D637_93:
 ; con_se_cb_93
-C - - - - - 0x015647 05:D637: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x015647 05:D637: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x015649 05:D639: 8D 98 01  STA ram_0198
 C - - - - - 0x01564C 05:D63C: C8        INY
 C - - - - - 0x01564D 05:D63D: 4C 65 C5  JMP loc_C565_read_next_byte
@@ -7179,14 +7179,14 @@ C - - - - - 0x01564D 05:D63D: 4C 65 C5  JMP loc_C565_read_next_byte
 
 ofs_004_D640_94:
 ; con_se_cb_94
-C - - - - - 0x015650 05:D640: B1 59     LDA (ram_0059_temp),Y
+C - - - - - 0x015650 05:D640: B1 59     LDA (ram_0059_sfx_pulse_1_ptr),Y
 C - - - - - 0x015652 05:D642: 8D 9D 01  STA ram_019D
 C - - - - - 0x015655 05:D645: C8        INY
 C - - - - - 0x015656 05:D646: 4C 65 C5  JMP loc_C565_read_next_byte
 
 
 
-tbl_D649:
+tbl_D649_note_period_hi:
 - D 2 - - - 0x015659 05:D649: 06        .byte $06   ; 00 
 - - - - - - 0x01565A 05:D64A: 06        .byte $06   ; 01 
 - - - - - - 0x01565B 05:D64B: 05        .byte $05   ; 02 
@@ -7287,7 +7287,7 @@ tbl_D649:
 
 
 
-tbl_D6AA:
+tbl_D6AA_note_period_lo:
 - D 2 - - - 0x0156BA 05:D6AA: AE        .byte $AE   ; 00 
 - - - - - - 0x0156BB 05:D6AB: 4E        .byte $4E   ; 01 
 - - - - - - 0x0156BC 05:D6AC: F3        .byte $F3   ; 02 
@@ -7388,7 +7388,7 @@ tbl_D6AA:
 
 
 
-tbl_D70B_lo:
+tbl_D70B_music_pulse_1_lo:
 ; see con_music
 - D 2 - - - 0x01571B 05:D70B: 57        .byte < _off018_D757_00_story
 - D 2 - - - 0x01571C 05:D70C: 32        .byte < _off018_DC32_01_gameplay
@@ -7400,7 +7400,7 @@ tbl_D70B_lo:
 
 
 
-tbl_D712_hi:
+tbl_D712_music_pulse_1_hi:
 ; see con_music
 - D 2 - - - 0x015722 05:D712: D7        .byte > _off018_D757_00_story
 - D 2 - - - 0x015723 05:D713: DC        .byte > _off018_DC32_01_gameplay
@@ -7412,7 +7412,7 @@ tbl_D712_hi:
 
 
 
-tbl_D719_lo:
+tbl_D719_music_pulse_2_lo:
 ; see con_music
 - D 2 - - - 0x015729 05:D719: 94        .byte < _off019_D894_00_story
 - D 2 - - - 0x01572A 05:D71A: 2D        .byte < _off019_DD2D_01_gameplay
@@ -7424,7 +7424,7 @@ tbl_D719_lo:
 
 
 
-tbl_D720_hi:
+tbl_D720_music_pulse_2_hi:
 ; see con_music
 - D 2 - - - 0x015730 05:D720: D8        .byte > _off019_D894_00_story
 - D 2 - - - 0x015731 05:D721: DD        .byte > _off019_DD2D_01_gameplay
@@ -7436,7 +7436,7 @@ tbl_D720_hi:
 
 
 
-tbl_D727_lo:
+tbl_D727_music_triangle_lo:
 ; see con_music
 - D 2 - - - 0x015737 05:D727: 94        .byte < _off020_D994_00_story
 - D 2 - - - 0x015738 05:D728: 6A        .byte < _off020_DE6A_01_gameplay
@@ -7448,7 +7448,7 @@ tbl_D727_lo:
 
 
 
-tbl_D72E_hi:
+tbl_D72E_music_triangle_hi:
 ; see con_music
 - D 2 - - - 0x01573E 05:D72E: D9        .byte > _off020_D994_00_story
 - D 2 - - - 0x01573F 05:D72F: DE        .byte > _off020_DE6A_01_gameplay
@@ -7460,7 +7460,7 @@ tbl_D72E_hi:
 
 
 
-tbl_D735_lo:
+tbl_D735_music_noise_lo:
 ; see con_music
 - D 2 - - - 0x015745 05:D735: 3A        .byte < _off021_DA3A_00_story
 - D 2 - - - 0x015746 05:D736: D7        .byte < _off021_DED7_01_gameplay
@@ -7472,7 +7472,7 @@ tbl_D735_lo:
 
 
 
-tbl_D73C_hi:
+tbl_D73C_music_noise_hi:
 ; see con_music
 - D 2 - - - 0x01574C 05:D73C: DA        .byte > _off021_DA3A_00_story
 - D 2 - - - 0x01574D 05:D73D: DE        .byte > _off021_DED7_01_gameplay
