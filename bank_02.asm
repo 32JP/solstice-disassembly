@@ -47,13 +47,13 @@ C - - - - - 0x010080 04:8070: 20 7C 81  JSR sub_817C
 C - - - - - 0x010083 04:8073: A2 00     LDX #$00
 C - - - - - 0x010085 04:8075: 20 07 83  JSR sub_8307
 C - - - - - 0x010088 04:8078: A2 00     LDX #$00
-C - - - - - 0x01008A 04:807A: 20 04 84  JSR sub_8404
+C - - - - - 0x01008A 04:807A: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x01008D 04:807D: A2 01     LDX #$01
-C - - - - - 0x01008F 04:807F: 20 04 84  JSR sub_8404
+C - - - - - 0x01008F 04:807F: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x010092 04:8082: A2 02     LDX #$02
-C - - - - - 0x010094 04:8084: 20 04 84  JSR sub_8404
+C - - - - - 0x010094 04:8084: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x010097 04:8087: A2 03     LDX #$03
-C - - - - - 0x010099 04:8089: 20 04 84  JSR sub_8404
+C - - - - - 0x010099 04:8089: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x01009C 04:808C: 20 DA 87  JSR sub_87DA
 C - - - - - 0x01009F 04:808F: 20 5F 86  JSR sub_865F
 C - - - - - 0x0100A2 04:8092: 20 CC 86  JSR sub_86CC
@@ -572,16 +572,16 @@ tbl_8402_counter:
 
 
 
-sub_8404:
-C - - - - - 0x010414 04:8404: BD 52 84  LDA tbl_8452_ppu_lo,X
+sub_8404_draw_tilemap:
+C - - - - - 0x010414 04:8404: BD 52 84  LDA tbl_8452_tilemap_ppu_lo,X
 C - - - - - 0x010417 04:8407: 85 26     STA ram_0026_temp
-C - - - - - 0x010419 04:8409: BD 9D 84  LDA tbl_849D_ppu_hi,X
+C - - - - - 0x010419 04:8409: BD 9D 84  LDA tbl_849D_tilemap_ppu_hi,X
 C - - - - - 0x01041C 04:840C: 85 27     STA ram_0027_temp
-C - - - - - 0x01041E 04:840E: BD E8 84  LDA tbl_84E8_lo,X
+C - - - - - 0x01041E 04:840E: BD E8 84  LDA tbl_84E8_tilemap_data_lo,X
 C - - - - - 0x010421 04:8411: 85 22     STA ram_0022_temp
-C - - - - - 0x010423 04:8413: BD 33 85  LDA tbl_8533_hi,X
+C - - - - - 0x010423 04:8413: BD 33 85  LDA tbl_8533_tilemap_data_hi,X
 C - - - - - 0x010426 04:8416: 85 23     STA ram_0023_temp
-C - - - - - 0x010428 04:8418: BD C9 85  LDA tbl_85C9_counter,X
+C - - - - - 0x010428 04:8418: BD C9 85  LDA tbl_85C9_tilemap_rows,X
 C - - - - - 0x01042B 04:841B: 85 0D     STA ram_000D_temp
 bra_841D_loop:
 C - - - - - 0x01042D 04:841D: A0 00     LDY #$00
@@ -592,7 +592,7 @@ C - - - - - 0x010436 04:8426: 8D 06 20  STA $2006
 bra_8429_loop:
 C - - - - - 0x010439 04:8429: B1 22     LDA (ram_0022_temp),Y
 C - - - - - 0x01043B 04:842B: 18        CLC
-C - - - - - 0x01043C 04:842C: 7D 14 86  ADC tbl_8614,X
+C - - - - - 0x01043C 04:842C: 7D 14 86  ADC tbl_8614_tilemap_tile_offset,X
 C - - - - - 0x01043F 04:842F: 8D 07 20  STA $2007
 C - - - - - 0x010442 04:8432: C8        INY
 C - - - - - 0x010443 04:8433: 98        TYA
@@ -617,7 +617,7 @@ C - - - - - 0x010461 04:8451: 60        RTS
 
 
 
-tbl_8452_ppu_lo:
+tbl_8452_tilemap_ppu_lo:
 - D 0 - - - 0x010462 04:8452: 43        .byte < $2043   ; 00 
 - D 0 - - - 0x010463 04:8453: 51        .byte < $2051   ; 01 
 - D 0 - - - 0x010464 04:8454: A3        .byte < $22A3   ; 02 
@@ -696,7 +696,7 @@ tbl_8452_ppu_lo:
 
 
 
-tbl_849D_ppu_hi:
+tbl_849D_tilemap_ppu_hi:
 - D 0 - - - 0x0104AD 04:849D: 20        .byte > $2043   ; 00 
 - D 0 - - - 0x0104AE 04:849E: 20        .byte > $2051   ; 01 
 - D 0 - - - 0x0104AF 04:849F: 22        .byte > $22A3   ; 02 
@@ -775,7 +775,7 @@ tbl_849D_ppu_hi:
 
 
 
-tbl_84E8_lo:
+tbl_84E8_tilemap_data_lo:
 - D 0 - - - 0x0104F8 04:84E8: AF        .byte < _off010_8AAF_00   ; 
 - D 0 - - - 0x0104F9 04:84E9: DD        .byte < _off010_8BDD_01   ; 
 - D 0 - - - 0x0104FA 04:84EA: 09        .byte < _off010_8D09_02   ; 
@@ -854,7 +854,7 @@ tbl_84E8_lo:
 
 
 
-tbl_8533_hi:
+tbl_8533_tilemap_data_hi:
 - D 0 - - - 0x010543 04:8533: 8A        .byte > _off010_8AAF_00   ; 
 - D 0 - - - 0x010544 04:8534: 8B        .byte > _off010_8BDD_01   ; 
 - D 0 - - - 0x010545 04:8535: 8D        .byte > _off010_8D09_02   ; 
@@ -1012,7 +1012,7 @@ tbl_857E_tilemap_width:
 
 
 
-tbl_85C9_counter:
+tbl_85C9_tilemap_rows:
 - D 0 - - - 0x0105D9 04:85C9: 03        .byte $03   ; 00 
 - D 0 - - - 0x0105DA 04:85CA: 19        .byte $19   ; 01 
 - D 0 - - - 0x0105DB 04:85CB: 06        .byte $06   ; 02 
@@ -1091,7 +1091,7 @@ tbl_85C9_counter:
 
 
 
-tbl_8614:
+tbl_8614_tilemap_tile_offset:
 - D 0 - - - 0x010624 04:8614: 00        .byte $00   ; 00 
 - D 0 - - - 0x010625 04:8615: 00        .byte $00   ; 01 
 - D 0 - - - 0x010626 04:8616: 00        .byte $00   ; 02 
@@ -1177,7 +1177,7 @@ C - - - - - 0x010674 04:8664: A2 12     LDX #$12
 bra_8666_loop:
 C - - - - - 0x010676 04:8666: 46 0E     LSR ram_000E_temp
 C - - - - - 0x010678 04:8668: 90 50     BCC bra_86BA
-C - - - - - 0x01067A 04:866A: 20 04 84  JSR sub_8404
+C - - - - - 0x01067A 04:866A: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x01067D 04:866D: BD AE 86  LDA tbl_86C0_oam_index - $12,X
 C - - - - - 0x010680 04:8670: A8        TAY
 C - - - - - 0x010681 04:8671: BD B2 86  LDA tbl_86C4_spr_X - $12,X
@@ -1252,7 +1252,7 @@ bra_86D7_not_overflow:
 C - - - - - 0x0106E7 04:86D7: 85 0E     STA ram_000E_temp
 C - - - - - 0x0106E9 04:86D9: A2 0A     LDX #$0A
 bra_86DB_loop:
-C - - - - - 0x0106EB 04:86DB: 20 04 84  JSR sub_8404
+C - - - - - 0x0106EB 04:86DB: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x0106EE 04:86DE: E8        INX
 C - - - - - 0x0106EF 04:86DF: C6 0E     DEC ram_000E_temp
 C - - - - - 0x0106F1 04:86E1: D0 F8     BNE bra_86DB_loop
@@ -1385,7 +1385,7 @@ C - - - - - 0x0107EF 04:87DF: A2 09     LDX #$09
 loc_87E1_loop:
 C D 0 - - - 0x0107F1 04:87E1: A5 0E     LDA ram_000E_temp
 C - - - - - 0x0107F3 04:87E3: F0 09     BEQ bra_87EE
-C - - - - - 0x0107F5 04:87E5: 20 04 84  JSR sub_8404
+C - - - - - 0x0107F5 04:87E5: 20 04 84  JSR sub_8404_draw_tilemap
 C - - - - - 0x0107F8 04:87E8: CA        DEX
 C - - - - - 0x0107F9 04:87E9: 46 0E     LSR ram_000E_temp
 C - - - - - 0x0107FB 04:87EB: 4C E1 87  JMP loc_87E1_loop
@@ -2051,7 +2051,7 @@ C D 1 - I - 0x0125D8 04:A5C8: 48        PHA
 C D 1 - I - 0x0125D9 04:A5C9: 18        CLC
 C D 1 - I - 0x0125DA 04:A5CA: 69 16     ADC #$16
 C D 1 - I - 0x0125DC 04:A5CC: AA        TAX
-C D 1 - I - 0x0125DD 04:A5CD: 20 04 84  JSR sub_8404
+C D 1 - I - 0x0125DD 04:A5CD: 20 04 84  JSR sub_8404_draw_tilemap
 C D 1 - I - 0x0125E0 04:A5D0: 68        PLA
 C D 1 - I - 0x0125E1 04:A5D1: 48        PHA
 C D 1 - I - 0x0125E2 04:A5D2: AA        TAX
@@ -3181,9 +3181,9 @@ C D 1 - I - 0x013025 04:B015: 8C 06 20  STY $2006
 ; instead X = 00 from way back, so it currently reads from B058 up to C047
 C D 1 - I - 0x013028 04:B018: 20 F1 99  JSR sub_99F1_write_chr_to_ppu
 C D 1 - I - 0x01302B 04:B01B: A2 49     LDX #$49
-C D 1 - I - 0x01302D 04:B01D: 20 04 84  JSR sub_8404
+C D 1 - I - 0x01302D 04:B01D: 20 04 84  JSR sub_8404_draw_tilemap
 C D 1 - I - 0x013030 04:B020: A2 4A     LDX #$4A
-C D 1 - I - 0x013032 04:B022: 20 04 84  JSR sub_8404
+C D 1 - I - 0x013032 04:B022: 20 04 84  JSR sub_8404_draw_tilemap
 C D 1 - I - 0x013035 04:B025: A9 64     LDA #$64		;vertical position
 C D 1 - I - 0x013037 04:B027: 8D 00 02  STA ram_spr_Y
 C D 1 - I - 0x01303A 04:B02A: A9 28     LDA #$28		;which tile is over the tilemap as a sprite

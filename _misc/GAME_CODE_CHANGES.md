@@ -6,7 +6,7 @@ data). Keep it up to date whenever a patch is added, changed or removed.
 - Room data edits (bank 3 / `bank_FF.asm` room region) are *not* listed here.
 - Game **data tables** the editor rewrites outside the room region (no code changes):
   credit checkpoints `tbl_9674_credit_checkpoints` (bank 0, follows placed credits) and wall-climber routes
-  `tbl_E648_lo`/`tbl_E65A_hi` + route data `$E66C-$E6E3` (bank 3, repacked when routes are edited),
+  `tbl_E648_climber_route_lo`/`tbl_E65A_climber_route_hi` + route data `$E66C-$E6E3` (bank 3, repacked when routes are edited),
   and the key/detonator tables `tbl_9D42_exit_rules` (exits, `$9D42-$9D6E`, 11 entries) and `tbl_9DD3_object_rules`
   (objects, `$9DD3-$9DF7`, 9 entries) in bank 0 (Room/Objects tab "Hidden exits"/"Hidden objects";
   unused entries after the `$FF` end mark are filled with `$FF`).
@@ -81,7 +81,7 @@ room `$B2` until key `$D2` is picked up. Rooms with key-locked front exits: `$B2
 ### Fix
 
 A hidden front exit is marked with `$FE` (instead of the usual `$FF` for "no exit") in
-`ram_0772` (SW) / `ram_0774` (SE). The exit-graphics step then advances the tile counter by 4
+`ram_0772_SW_exit_state` (SW) / `ram_0774_SE_exit_state` (SE). The exit-graphics step then advances the tile counter by 4
 without drawing, so tile numbers are the same whether the exit is open or closed. Both `$FE` and
 `$FF` are negative, so every existing `BMI` check behaves as before; the values are only used during
 the room build (`sub_8E09` clears the buffer afterwards).
@@ -90,8 +90,8 @@ the room build (`sub_8E09` clears the buffer afterwards).
 
 | Bank 0 address | File offset | Original | Patched | Meaning |
 |---|---|---|---|---|
-| `$AA64` | `0x002A74` | `AD 72 07` (`LDA ram_0772`) | `20 D3 FC` (`JSR $FCD3`) | SW exit graphics step |
-| `$AA92` | `0x002AA2` | `AD 74 07` (`LDA ram_0774`) | `20 E5 FC` (`JSR $FCE5`) | SE exit graphics step |
+| `$AA64` | `0x002A74` | `AD 72 07` (`LDA ram_0772_SW_exit_state`) | `20 D3 FC` (`JSR $FCD3`) | SW exit graphics step |
+| `$AA92` | `0x002AA2` | `AD 74 07` (`LDA ram_0774_SE_exit_state`) | `20 E5 FC` (`JSR $FCE5`) | SE exit graphics step |
 | `$AD0C` | `0x002D1C` | `20 E4 9C` (`JSR sub_9CE4_check_hidden_exit`) | `20 B9 FC` (`JSR $FCB9`) | SE exit visibility check |
 | `$AD84` | `0x002D94` | `20 E4 9C` (`JSR sub_9CE4_check_hidden_exit`) | `20 C6 FC` (`JSR $FCC6`) | SW exit visibility check |
 | `$FCB9-$FCF6` | `0x007CC9-0x007D06` | 62 × `FF` (unused) | new code below | |
@@ -108,7 +108,7 @@ sub_FCB9_check_SE_exit:         ; replaces JSR sub_9CE4_check_hidden_exit at $AD
     JSR sub_9CE4_check_hidden_exit                ; Z = 1 if the exit is hidden
     BNE @done
     LDA #$FE                    ; hidden: remember it for sub_AA64_SW_SE_exit_tiles
-    STA ram_0774
+    STA ram_0774_SE_exit_state
     LDA #$00                    ; Z = 1 again for the caller's BEQ
 @done:
     RTS
@@ -117,13 +117,13 @@ sub_FCC6_check_SW_exit:         ; replaces JSR sub_9CE4_check_hidden_exit at $AD
     JSR sub_9CE4_check_hidden_exit
     BNE @done
     LDA #$FE
-    STA ram_0772
+    STA ram_0772_SW_exit_state
     LDA #$00
 @done:
     RTS
 
-sub_FCD3_SW_exit_tiles:         ; replaces LDA ram_0772 at $AA64
-    LDA ram_0772
+sub_FCD3_SW_exit_tiles:         ; replaces LDA ram_0772_SW_exit_state at $AA64
+    LDA ram_0772_SW_exit_state
     CMP #$FE
     BNE @done
     LDA ram_0000_t04            ; hidden exit: skip the 4 tiles it would have used
@@ -131,11 +131,11 @@ sub_FCD3_SW_exit_tiles:         ; replaces LDA ram_0772 at $AA64
     ADC #$04
     STA ram_0000_t04
 @done:
-    LDA ram_0772                ; same A and flags as the original LDA (for the BMI after it)
+    LDA ram_0772_SW_exit_state                ; same A and flags as the original LDA (for the BMI after it)
     RTS
 
-sub_FCE5_SE_exit_tiles:         ; replaces LDA ram_0774 at $AA92
-    LDA ram_0774
+sub_FCE5_SE_exit_tiles:         ; replaces LDA ram_0774_SE_exit_state at $AA92
+    LDA ram_0774_SE_exit_state
     CMP #$FE
     BNE @done
     LDA ram_0000_t04
@@ -143,13 +143,13 @@ sub_FCE5_SE_exit_tiles:         ; replaces LDA ram_0774 at $AA92
     ADC #$04
     STA ram_0000_t04
 @done:
-    LDA ram_0774
+    LDA ram_0774_SE_exit_state
     RTS
 ```
 
 Call sites in `bank_00.asm`: `JSR sub_9CE4_check_hidden_exit` -> `JSR sub_FCB9_check_SE_exit` at `$AD0C` and
-`JSR sub_FCC6_check_SW_exit` at `$AD84`; `LDA ram_0772` -> `JSR sub_FCD3_SW_exit_tiles` at `$AA64`;
-`LDA ram_0774` -> `JSR sub_FCE5_SE_exit_tiles` at `$AA92`. All replacements are 3 bytes, so no
+`JSR sub_FCC6_check_SW_exit` at `$AD84`; `LDA ram_0772_SW_exit_state` -> `JSR sub_FCD3_SW_exit_tiles` at `$AA64`;
+`LDA ram_0774_SE_exit_state` -> `JSR sub_FCE5_SE_exit_tiles` at `$AA92`. All replacements are 3 bytes, so no
 other code moves.
 
 ### Verification
@@ -191,7 +191,7 @@ teleport step. Nothing after `$896A` needs them earlier: the main loop waits for
 anyway, and the next stretch with the screen off (after the second frame's sprite 0 hit, `$8992`)
 is far away.
 
-The bonus / detonator flag write in the same bytes (`ram_079C` -> `con_bsw_set_bonus_picked_flag`,
+The bonus / detonator flag write in the same bytes (`ram_079C_picked_bonus` -> `con_bsw_set_bonus_picked_flag`,
 bank 2 `$8065`) **stays before** rendering is turned on: the flags are bits in CHR-RAM (`$1FC8+`) read
 and written through `$2006/$2007`, and a real PPU breaks `$2007` accesses while it renders.
 
@@ -215,14 +215,14 @@ The 57 bytes are three pieces, reordered from check, bonus, on to **bonus, on, c
 ```asm
 ; Special block check after the screen is back on -- see _misc/GAME_CODE_CHANGES.md #2
 ; bank 0, $8931 (after INC ram_07B7 at $892E); same instructions, new order
-    LDA ram_079C                ; was at $8948: bonus/detonator flag (uses $2007),
+    LDA ram_079C_picked_bonus                ; was at $8948: bonus/detonator flag (uses $2007),
     BEQ bra_8942                ;   still with the screen off
     SEC
     SBC #$C0
     JSR sub_inc_0x007E36_prg_bankswitch
     .byte con_bsw_set_bonus_picked_flag
     LDA #$00
-    STA ram_079C
+    STA ram_079C_picked_bonus
 bra_8942:
     LDA #> $2340                ; was at $8959: rendering back on
     STA $2006
@@ -236,7 +236,7 @@ bra_8942:
     LDX #$00
     JSR sub_9482_special_block_check                ; special block check for Shadax + its effect (no PPU access)
     CLC
-    LDA ram_0799_flag
+    LDA ram_0799_death_or_teleport
     BEQ bra_8965
     JSR sub_9694_check_death_or_teleport                ; dying / teleporting (no PPU access)
 bra_8965:

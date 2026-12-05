@@ -91,7 +91,7 @@ most. A room with fewer blocks can still shake when Shadax dies on a late escala
    screen is back on" turns rendering back on before the check instead of after (bank 0
    $8931-$8969, see GAME_CODE_CHANGES.md #2). With it the user's room has no shaking at all, also
    with 3 trolls, and the game keeps 30 fps. The bonus/detonator flag write in the same code
-   (ram_079C, a bit in CHR-RAM written with $2007) must stay before rendering is turned on: the
+   (ram_079C_picked_bonus, a bit in CHR-RAM written with $2007) must stay before rendering is turned on: the
    first version moved it after, and on a real Famicom / puNES detonators stopped working.
 
 Other things that look like limits

@@ -159,9 +159,12 @@ changes in the `.asm` files.
 **Progress (2026-12-05):** the real disassembly is converted to the export's marker format; tooling done
 (`_misc/tools/rename_labels.py`); first batch of editor labels done (`_misc/tools/renames/01_editor_tables.txt`,
 39 names: room loader, tile allocation, exit/object rules, teleporters, credits, demos, palettes, texts). Game fix
-code refers to labels as `{name@XXXX}`, so renames never break the export. Still to do for step 1: the remaining
-address-only names around the editor's PC breakpoints and bank-2 screen tables, and RAM names the editor pokes
-(`$07A2`, `$15`, `$2D/$31/$35`, ...).
+code refers to labels as `{name@XXXX}`, so renames never break the export. Second batch
+(`02_editor_ram_and_loop.txt`, 21 names): the RAM the editor reads and pokes (entry exit, exit states,
+death/teleport flag, picked bonus, demo number/command, held direction; `$15`, `$2D/$31/$35`, `ram_obj_id` were
+already named), the bank-2 tilemap drawer and its tables, the climber route pointers and three game-loop labels.
+**Step 1 is done.** Breakpoints in the middle of routines (`$8894`, `$A818`, ...) stay addresses; the routines
+around them are named.
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
@@ -215,6 +218,6 @@ phase 2 → the rest of phase 3, alongside the small editor items. Reasons:
   "stable tiles" fix keeps the counter in step (`GAME_CODE_CHANGES.md`).
 - **Manual-tile check:** trap at `sub_AB4F_build_block_tile` + probe up to `$AB5D`, built tile in RAM `$BD–$CC`.
 - **For the ASM export:** trigger staff-check operands are at bank 0 `$9CEA`/`$9CEF`/`$9D81`; climber routes are
-  `_off016_E66C_00` … `tbl_E65A_hi` in `bank_FF.asm` (shared routes point at one label); room data written with
+  `_off016_E66C_00` … `tbl_E65A_climber_route_hi` in `bank_FF.asm` (shared routes point at one label); room data written with
   `con_obj_id_*` names needs the "(unused)" constants in `bank_val.inc` uncommented.
 - **Still open:** exact meaning of object byte 3's direction bits; whether room IDs above `$FC` can be used.

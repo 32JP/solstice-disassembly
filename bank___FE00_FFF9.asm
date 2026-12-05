@@ -99,7 +99,7 @@ C - - - - - 0x007E98 01:FE88: 29 10     AND #$10
 C - - - - - 0x007E9A 01:FE8A: 09 02     ORA #con_prg_bank + $02
 C - - - - - 0x007E9C 01:FE8C: 85 FF     STA ram_prg_bank
 C - - - - - 0x007E9E 01:FE8E: 8D F8 FF  STA $FFF8
-- - - - - - 0x007EA1 01:FE91: AD A2 07  LDA ram_07A2
+- - - - - - 0x007EA1 01:FE91: AD A2 07  LDA ram_07A2_demo_number
 - - - - - - 0x007EA4 01:FE94: D0 0D     BNE bra_FEA3
 - - - - - - 0x007EA6 01:FE96: AE 8F 07  LDX ram_sfx_2
 - - - - - - 0x007EA9 01:FE99: 10 05     BPL bra_FEA0

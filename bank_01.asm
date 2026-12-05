@@ -119,7 +119,7 @@ C - - - - - 0x008074 02:8064: 60        RTS
 ofs_out_0x008075_12_set_bonus_picked_flag:
 ; con_bsw_set_bonus_picked_flag
 ; in
-    ; A from ram_079C, see 0x00095B
+    ; A from ram_079C_picked_bonus, see 0x00095B
 C - - - - - 0x008075 02:8065: 20 85 80  JSR sub_8085_calculate_bonus_ppu_addr
 C - - - - - 0x008078 02:8068: CD 07 20  CMP $2007   ; dummy read
 C - - - - - 0x00807B 02:806B: 0D 07 20  ORA $2007   ; actual read

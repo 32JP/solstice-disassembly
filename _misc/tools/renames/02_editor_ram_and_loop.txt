@@ -1,0 +1,32 @@
+# Phase 3, step 1, second batch (2026-12-05): RAM the editor reads/pokes, the bank-2 tilemap drawer the
+# Extras presents screen edits, the climber route pointers and game-loop places the editor stops at.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/02_editor_ram_and_loop.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# RAM (bank_ram.inc)
+bank_ram.inc  ram_0768        ram_0768_entry_exit          # exit Shadax entered the current room by
+bank_ram.inc  ram_0769        ram_0769_restart_entry_exit  # copied back to $0768 when he restarts the room
+bank_ram.inc  ram_0772        ram_0772_SW_exit_state       # $FF = no SW exit (key-exit fix: $FE = hidden)
+bank_ram.inc  ram_0774        ram_0774_SE_exit_state       # the same for the SE exit
+bank_ram.inc  ram_0799_flag   ram_0799_death_or_teleport   # non-zero: sub_9694 handles dying / teleporting
+bank_ram.inc  ram_079C        ram_079C_picked_bonus        # bonus object to record as picked ($FE = detonator)
+bank_ram.inc  ram_07A2        ram_07A2_demo_number         # title-screen gameplay demo playing (0 = none)
+bank_ram.inc  ram_07A3        ram_07A3_demo_command        # the demo's current direction command
+bank_ram.inc  ram_07B6        ram_07B6_held_direction      # the d-pad direction Shadax keeps walking in
+
+# bank 2: static screens drawn from tilemaps (presents screen, ...)
+bank_02.asm   sub_8404          sub_8404_draw_tilemap
+bank_02.asm   tbl_8452_ppu_lo   tbl_8452_tilemap_ppu_lo
+bank_02.asm   tbl_849D_ppu_hi   tbl_849D_tilemap_ppu_hi
+bank_02.asm   tbl_84E8_lo       tbl_84E8_tilemap_data_lo
+bank_02.asm   tbl_8533_hi       tbl_8533_tilemap_data_hi
+bank_02.asm   tbl_85C9_counter  tbl_85C9_tilemap_rows
+bank_02.asm   tbl_8614          tbl_8614_tilemap_tile_offset
+
+# bank 3: wall-climber routes
+bank_FF.asm   tbl_E648_lo     tbl_E648_climber_route_lo
+bank_FF.asm   tbl_E65A_hi     tbl_E65A_climber_route_hi
+
+# bank 0: game loop
+bank_00.asm   bra_891D_loop   bra_891D_sprite_0_delay_loop
+bank_00.asm   bra_8AF4        bra_8AF4_item_message_wait_loop
+bank_00.asm   bra_A4C9        bra_A4C9_start_jump
