@@ -36,9 +36,16 @@ data). Keep it up to date whenever a patch is added, changed or removed.
   `$8D45` (`$8D46`, starting lives) and `$812A` (`$812B`, lives after a continue); bank 2 `CMP #length` at `$BC1A`
   (`$BC1B`, cheat sequence length), `LDA #lives` at `$BC1E` (`$BC1F`) and `LDA #potions` at `$BC23` (`$BC24`), the
   cheat's lives and potions; bank 2 `LDA #` at `$B025`, `$B02A` and `$B034` in `ofs_out_0x013018_1B` (operands
-  `$B026` Y, `$B02B` tile, `$B035` X of the presents screen's sprite). The ASM export must write these values into `bank_00.asm`.
+  `$B026` Y, `$B02B` tile, `$B035` X of the presents screen's sprite). The ASM export writes these values into the original instruction lines (in place).
 - The editor's renderer patches its **emulator copy** only (never the saved ROM): `sub_9D6F` → `RTS` and
   `sub_9CE4` → a stub hiding a chosen set of exits, to draw objects/exits that change state see-through.
+- **In the disassembly** (File > Export to disassembly, `editor/src/core/asm_export.cpp`): each fix's code is an
+  `.if FIX_<NAME>` block in `bank_00.asm` between `; @soledit begin fix_<id>_<n> at <file offsets>` / `; @soledit end ...`
+  markers, with the fixed code (the ca65 source below, kept in `patches.cpp` as `asmBlocks`) and the original lines in
+  `.else`. The switches are in `bank_val.inc` (`; @soledit begin fix_switches`): `FIX_KEY_EXIT_TILES`,
+  `FIX_SPECIAL_TIMING`; 1 = fixed code, 0 = original code. The export assembles the result and checks it is the ROM
+  the editor saves, so the ca65 source and the patch bytes cannot drift apart unnoticed. In fix #2 the fixed code's
+  labels are `bra_8942_fix` / `bra_8965_fix` (the original lines keep `bra_8943` etc.).
 - Each patch is defined in `editor/src/core/patches.cpp` with its original and new bytes. The editor
   only applies a patch when every byte it touches still has the original value, so a modified
   disassembly is never overwritten blindly (Edit > Game fixes shows the state).
@@ -46,8 +53,8 @@ data). Keep it up to date whenever a patch is added, changed or removed.
 
 | # | Patch | Bank | Bytes changed | Applied | In disassembly |
 |---|-------|------|---------------|---------|----------------|
-| 1 | Stable tiles for key-locked exits | 0 (`bank_00.asm`) | 62 new + 12 at call sites | Automatically by the editor when a room needs it, or Edit > Game fixes | **Not yet** (ASM export, milestone 5) |
-| 2 | Special block check after the screen is back on | 0 (`bank_00.asm`) | 57 (reordered, `$8931-$8969`; version 2 since 2026-12-01) | Optional: Edit > Game fixes, or "Turn on the game fix" in the Special tab (can be turned off again) | **Not yet** (ASM export, milestone 5) |
+| 1 | Stable tiles for key-locked exits | 0 (`bank_00.asm`) | 62 new + 12 at call sites | Automatically by the editor when a room needs it, or Edit > Game fixes | By File > Export to disassembly: `.if FIX_KEY_EXIT_TILES` blocks (5) |
+| 2 | Special block check after the screen is back on | 0 (`bank_00.asm`) | 57 (reordered, `$8931-$8969`; version 2 since 2026-12-01) | Optional: Edit > Game fixes, or "Turn on the game fix" in the Special tab (can be turned off again) | By File > Export to disassembly: `.if FIX_SPECIAL_TIMING` block |
 
 ---
 
@@ -55,7 +62,8 @@ data). Keep it up to date whenever a patch is added, changed or removed.
 
 - **Patch id:** `key-exit-tiles` (`keyExitTilePatch()` in `editor/src/core/patches.cpp`)
 - **Added:** 2026-11-21
-- **Status:** written into the ROM by the editor on save when enabled; not yet in the `.asm` files.
+- **Status:** written into the ROM by the editor on save when enabled; written into `bank_00.asm` by File > Export to
+  disassembly (switch `FIX_KEY_EXIT_TILES` in `bank_val.inc`).
 
 ### Problem
 
@@ -158,7 +166,8 @@ same in both states for every key-locked room.
 - **Patch id:** `special-check-timing` (`specialTimingPatch()` in `editor/src/core/patches.cpp`)
 - **Added:** 2026-11-30; **changed** 2026-12-01 (version 2, see "History" below)
 - **Status:** optional; written into the ROM by the editor on save when enabled, and the original
-  bytes are written back when it is turned off again. Not yet in the `.asm` files.
+  bytes are written back when it is turned off again. Written into `bank_00.asm` by File > Export to disassembly
+  (switch `FIX_SPECIAL_TIMING` in `bank_val.inc`).
 
 ### Problem
 

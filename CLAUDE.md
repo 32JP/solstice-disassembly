@@ -14,6 +14,11 @@ Two things live here:
 
 Many `*.nes` files in the root are the user's test ROMs. Don't delete or overwrite them.
 
+These are **two git repositories**: the root one holds the disassembly, `_misc` docs and `FCEUX/movies`, and
+ignores `editor/`, which is its own repository (branch `main`). They are meant to become separate GitHub
+repositories. ROMs are never committed (`*.nes` is ignored), and no ROM may ship with the editor.
+Both repos use `* -text` in `.gitattributes`, so files are stored exactly as written.
+
 ## Commands
 
 ### Disassembly → ROM
@@ -68,6 +73,12 @@ Libraries, as split in `editor/CMakeLists.txt`:
     triggers (key/detonator rules), credits, demos, texts, extras and world map.
   - `patches.*` holds the optional game-code patches (see below). `lint.*` produces the Checks panel's room
     problems.
+  - `asm_export.*` / `asm_build.*` write a ROM's edits into the disassembly (File > Export to disassembly,
+    `soltool exportasm`). Room pointers, room data and climber routes are generated between
+    `; @soledit begin/end <name>` markers; every other changed byte is edited in place in its own line; game
+    fixes become `.if FIX_<NAME>` blocks with switches in `bank_val.inc` (`fix_switches` region). The result is
+    assembled in a temporary copy and must equal the ROM before any file is written. Don't hand-edit inside the
+    markers; test: `asm_export_assembles` (needs `SOLSTICE_DISASM`, default `..`).
 - **`solemu` (`src/emu`):** a headless NES (6502, scanline PPU with sprite-0 hit, mapper 7, no audio).
   - `emu::Nes` is a plain value type: copying it is a save state.
   - It has breakpoints by (bank, PC), `peek`/`poke` and direct PPU state access.

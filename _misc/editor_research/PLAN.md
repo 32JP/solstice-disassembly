@@ -57,8 +57,8 @@
 
 ## 3. Status (2026-12-05)
 
-The editor covers everything planned for ROM editing. Milestones 1-4 and 6 are done; 5 (export) and 7
-(packaging) are not. Details of each feature are in `editor/README.md`; game-code patches in `GAME_CODE_CHANGES.md`.
+The editor covers everything planned for ROM editing. Milestones 1-6 are done (5, export, as phase 1 below); 7
+(packaging) is not. Details of each feature are in `editor/README.md`; game-code patches in `GAME_CODE_CHANGES.md`.
 
 **Done:**
 - **Codec:** rooms ROM ⇄ model ⇄ JSON byte-identical, 269 reclaimable bytes, shared room data.
@@ -73,7 +73,8 @@ The editor covers everything planned for ROM editing. Milestones 1-4 and 6 are d
 - **Play-testing:** Run in emulator (F5) from any room.
 - **Optional game fixes:** stable tiles for key-locked exits, special-block timing v2 (confirmed on puNES and a
   real Famicom 2026-12-01).
-- **Tests:** 16 ctest suites, including FCEUX movie replays and emulator checks of game behaviour.
+- **Export to disassembly:** see phase 1.
+- **Tests:** 17 ctest suites, including FCEUX movie replays and emulator checks of game behaviour.
 
 **Dropped items** (decided 2026-12-05):
 - Canvas markers and dragging for exits: the world map's edit mode and the Exits section already do this.
@@ -101,13 +102,26 @@ State of the disassembly (label counts, 2026-12-05):
 | `bank___FE00_FFF9.asm` | 20 | 1 |
 | `bank_ram.inc` | ~1,680 | all but 77 |
 
-### Phase 0 — Version control (before anything else)
-The repository has **no commits**. Renaming hundreds of labels and generating asm are mass edits; they need a
+### Phase 0 — Version control (before anything else) — **done 2026-12-05**
+Two repositories now: the root (disassembly, `_misc`, `FCEUX/movies`; branch `master`) and `editor/` (branch
+`main`), each with a first commit. ROMs are ignored in both. Original reasoning: Renaming hundreds of labels and generating asm are mass edits; they need a
 baseline to diff against and to roll back to.
 - `.gitignore`: `editor/build/`, the user's test ROMs (`*_edited*.nes`, `*.deb`, …), assembler leftovers.
 - First commit: the original disassembly + editor + docs, exactly as now (assembles to the original SHA-1).
 
-### Phase 1 — Export edits to the disassembly (ROM → ASM)
+### Phase 1 — Export edits to the disassembly (ROM → ASM) — **done 2026-12-05**
+Implemented as File > Export to disassembly (`editor/src/core/asm_export.cpp`, `soltool exportasm`, test
+`asm_export_assembles`). As built:
+- Generated regions with markers: `room_pointers`, `room_data` (labels `room_data_XX`, notes from
+  `_misc/documentation/room data notes.txt`), `climber_routes`.
+- Every other changed byte (teleporters, credits, triggers, demos, texts, extras, staff-check operands, …) is
+  edited **in place** in its own `.byte`/`.word`/instruction-operand line; labels and comments stay. A changed
+  opcode or branch is refused.
+- Game fixes as `.if FIX_<NAME>` blocks with the original code in `.else`; switches in `bank_val.inc`.
+- The result is assembled in a temporary copy and must equal the editor's ROM before any file is written.
+- Verified on the original ROM (no-op after the first conversion) and five edited user ROMs.
+
+Original plan:
 Goal: Save writes the edits into the `.asm` files, and `assemble.bat` then produces **the same ROM byte for byte**
 as the editor's Save ROM.
 - **Anchor regions by marker comments, not label names** (`; @soledit begin rooms` … `; @soledit end rooms`).
@@ -175,7 +189,7 @@ phase 2 → the rest of phase 3, alongside the small editor items. Reasons:
 | Assembler | cc65 suite (ca65/ld65) — present for Windows; install `cc65` package on Linux/macOS; Lua 5.3 for `preparations.lua` |
 | Reference / debugging | FCEUX (present) with Lua scripts for room-warp and screenshot capture; Mesen as a second debugger |
 | Research scripts | Python 3 (present) |
-| Version control | Git — repository exists but has no commits yet (phase 0) |
+| Version control | Git — two repositories (root disassembly + docs, `editor/`), first commits 2026-12-05 |
 | CI (optional) | GitHub Actions matrix build for the three OSes |
 
 ## 6. Research notes kept from the milestone log
