@@ -1,0 +1,23 @@
+# Phase 3, area pass 4 (2026-12-05): keys/detonators/teleporters, special-block effects, credits, carrying.
+# The exit/object rule code (sub_9CE4, sub_9D6F) and the tables were named in batch 01 and are commented.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/07_keys_teleporters_blocks.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+
+# Special blocks under an object (sub_9482_special_block_check): types 0-3 escalators, 4 vanishes,
+# 5 appears, 6 large spikes, 7 teleporter.
+bank_00.asm  bra_950A        bra_950A_teleporter               # finds the room in tbl_9564 and teleports
+bank_00.asm  sub_9756        sub_9756_update_changing_block    # 4 frames after a type 4/5 block starts changing
+bank_00.asm  sub_96DF        sub_96DF_write_block_tiles        # the queued nametable update in $0772-$077F
+bank_ram.inc  ram_0771       ram_0771_block_change_timer       # 0 = no block changing
+bank_ram.inc  ram_079B_bits  ram_079B_vanished_blocks          # a bit per special block of the room (type 4)
+bank_ram.inc  ram_0780       ram_0780_appeared_blocks          # the same for type 5
+
+# Credits (continues)
+bank_00.asm  sub_957D        sub_957D_use_credit               # moves Shadax to a credit's checkpoint
+bank_ram.inc  ram_07B9       ram_07B9_used_credits
+
+# Carrying objects ($80-$BF), picking up bonus items ($C0 and up)
+bank_00.asm  sub_9310        sub_9310_pick_up_or_drop
+bank_ram.inc  ram_076C       ram_076C_carried_slot             # the slot of the object Shadax carries (0 = none)
+
+# Game loop
+bank_ram.inc  ram_076A_flag  ram_076A_resume_room              # $FF: back from the item screen; objects kept

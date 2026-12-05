@@ -557,7 +557,7 @@ C - - - - - 0x01821F 06:820F: C9 05     CMP #$05
 C - - - - - 0x018221 06:8211: D0 0E     BNE bra_8221
 C - - - - - 0x018223 06:8213: A5 0F     LDA ram_000F_temp
 C - - - - - 0x018225 06:8215: 46 0F     LSR ram_000F_temp
-C - - - - - 0x018227 06:8217: 2D 80 07  AND ram_0780
+C - - - - - 0x018227 06:8217: 2D 80 07  AND ram_0780_appeared_blocks
 C - - - - - 0x01822A 06:821A: D0 44     BNE bra_8260
 C - - - - - 0x01822C 06:821C: AD 81 07  LDA ram_potion_flag_green
 C - - - - - 0x01822F 06:821F: D0 56     BNE bra_8277
@@ -566,7 +566,7 @@ C - - - - - 0x018231 06:8221: C9 04     CMP #$04
 C - - - - - 0x018233 06:8223: D0 09     BNE bra_822E
 C - - - - - 0x018235 06:8225: A5 11     LDA ram_0011_temp
 C - - - - - 0x018237 06:8227: 46 11     LSR ram_0011_temp
-C - - - - - 0x018239 06:8229: 2D 9B 07  AND ram_079B_bits
+C - - - - - 0x018239 06:8229: 2D 9B 07  AND ram_079B_vanished_blocks
 C - - - - - 0x01823C 06:822C: D0 32     BNE bra_8260
 bra_822E:
 C - - - - - 0x01823E 06:822E: 88        DEY

@@ -2328,7 +2328,7 @@ C D 1 - I - 0x012834 04:A824: 85 23     STA ram_0023_temp
 C D 1 - I - 0x012836 04:A826: A9 00     LDA #$00
 C D 1 - I - 0x012838 04:A828: 20 E4 A5  JSR sub_A5E4_write_to_ppu
 C D 1 - I - 0x01283B 04:A82B: A2 01     LDX #con_tile_id + $01
-C D 1 - I - 0x01283D 04:A82D: AD B9 07  LDA ram_07B9
+C D 1 - I - 0x01283D 04:A82D: AD B9 07  LDA ram_07B9_used_credits
 C D 1 - I - 0x012840 04:A830: 49 FF     EOR #$FF
 C D 1 - I - 0x012842 04:A832: 2D 9F 07  AND ram_credits
 bra_A835_loop:

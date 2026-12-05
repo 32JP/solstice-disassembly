@@ -191,7 +191,12 @@ named all but the last).
 blocked-in-a-direction checks (directions 0-3 = +Y, +X, -Y, -X), the level mask, solid above/at Z/under an
 object, the walk animation tables and timer, the draw-order sort, and the intro/ending room loaders. Found:
 `$0772-$077F` (named for the SW/SE exit states at room load) is reused during play as a nametable update
-(`sub_96DF`). Still unnamed: `ram_0748_obj`, `sub_9756`, `sub_96DF`.
+(`sub_96DF_write_block_tiles`). Still unnamed: `ram_0748_obj`, `sub_9756_update_changing_block`, `sub_96DF_write_block_tiles`.
+**Area pass 4, keys/detonators/teleporters (2026-12-05):** `07_keys_teleporters_blocks.txt`, 12 names. The exit
+and object rules were already named and commented (batch 01). New: the special-block effects (teleporter branch,
+changing-block timer and update, vanished/appeared block bits per room), `sub_957D_use_credit` and the used-credit
+bits, `sub_9310_pick_up_or_drop` and the carried slot, and `ram_076A_resume_room` ($FF when the room is re-entered
+from the item screen, keeping its objects).
 - **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
   writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
   understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
