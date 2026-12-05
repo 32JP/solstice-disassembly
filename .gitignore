@@ -1,0 +1,24 @@
+# The editor is its own git repository (separate from the disassembly).
+/editor/
+
+# ROMs are never committed: the assembled ROM, the user's test ROMs and other dumps.
+*.nes
+*.nes.deb
+*.nl
+*.bak
+*.old
+
+# Assembler leftovers (assemble.bat / preparations.lua).
+copy_*
+*.o
+*.lst
+PRG_ROM.bin
+z_listing.asm
+z_debug.txt
+
+# FCEUX is a third-party tool; only the movies (used by the editor's demo tests) are kept.
+/FCEUX/*
+!/FCEUX/movies/
+
+# Archives that duplicate unpacked folders or hold bulky logs.
+*.zip

@@ -1,0 +1,119 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this repository is
+
+Two things live here:
+
+1. **A byte-exact disassembly of the NES game *Solstice*** (root folder: `bank_00.asm`, `bank_01.asm`,
+   `bank_02.asm`, `bank_FF.asm`, `bank_ram.inc`, `bank_val.inc`). It was made with the BZK 6502 disassembler.
+   Assembling it produces `_solstice.nes`. That ROM is also the input for the editor's tests.
+2. **`editor/`: a WYSIWYG room editor** written in C++17 with SDL2 and Dear ImGui. It edits the ROM directly
+   and renders every room by running the game's own code in a built-in emulator.
+
+Many `*.nes` files in the root are the user's test ROMs. Don't delete or overwrite them.
+
+## Commands
+
+### Disassembly → ROM
+
+```
+assemble.bat          # Windows; runs preparations.lua, ca65/ld65, checks size and SHA-1
+```
+
+`preparations.lua` strips the listing prefixes (for example `C - - - - - 0x00009C 00:C08C: A9 00`) before ca65
+sees the code. Write new asm as plain instructions. Comments marked `bzk` are the disassembler author's notes.
+`assemble.sh` expects a `../_scripts` folder that is not in this repo.
+
+### Editor (MSYS2 MinGW64; the tools are not on PATH by default)
+
+```bash
+cd editor
+export PATH=/c/msys64/mingw64/bin:$PATH
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug   # first configure downloads ImGui 1.91.8
+cmake --build build
+ctest --test-dir build --output-on-failure              # full suite, ~2 min
+ctest --test-dir build -R special_block_limits -V       # one test (names: grep add_test CMakeLists.txt)
+```
+
+- **Test ROM:** tests read the ROM from the `SOLSTICE_ROM` cache variable (default `../_solstice.nes`). A test
+  executable can also be run directly on another ROM, e.g. `build/objects_test.exe <rom>`, to check a patched
+  or edited copy.
+- **`demos_match_game`:** replays FCEUX movies from `FCEUX/movies/*.fm2`.
+- **`-DSOLSTICE_BUILD_EDITOR=OFF`:** builds only the libraries, `soltool` and the tests.
+
+### Running the editor
+
+`build/soledit.exe [rom] [--room XX] [--screenshot out.png] ...` (options are in `src/app/main.cpp`).
+
+- **Screenshots:** `--screenshot` with `--tab`, `--select`, `--map`, `--text`, `--extras` etc. renders a
+  specific UI state to a PNG without interaction. Use it to check UI changes.
+- **Scripted input:** `--events "frame op a b;..."` (`m x y` mouse, `d`/`u` button, `k`/`K` ImGui key, `t` types
+  a character) drives a UI flow before the screenshot.
+
+`soltool` (`src/tools/soltool.cpp`) has command-line checks: `roundtrip`, `jsontest`, `render`, `solvetiles`,
+`stats`, `climbcheck`, and others. They are listed in `editor/README.md`.
+
+## Editor architecture
+
+Libraries, as split in `editor/CMakeLists.txt`:
+
+- **`solcore` (`src/core`):** ROM access and the data model, with no UI.
+  - `Rom` reads and writes by (bank, CPU address). The ROM is 4 PRG banks of 32 KB (mapper 7 / AxROM,
+    CHR-RAM, no CHR-ROM).
+  - `roombank.*` / `room.*` decode the bank-3 room data into `RoomBank` / `Room` and encode it back. Encoding
+    an unchanged bank must be byte-identical (the `roundtrip_identical` and `json_roundtrip` tests check this).
+  - The other files cover game tables the editor also rewrites: objects, teleporters, climber routes,
+    triggers (key/detonator rules), credits, demos, texts, extras and world map.
+  - `patches.*` holds the optional game-code patches (see below). `lint.*` produces the Checks panel's room
+    problems.
+- **`solemu` (`src/emu`):** a headless NES (6502, scanline PPU with sprite-0 hit, mapper 7, no audio).
+  - `emu::Nes` is a plain value type: copying it is a save state.
+  - It has breakpoints by (bank, PC), `peek`/`poke` and direct PPU state access.
+  - It is *more lenient than hardware*: like FCEUX, it performs `$2007` accesses during rendering. It counts
+    them instead, in `PpuState::busyAccesses`. Code that is fine in this emulator can still break on a real
+    PPU, so check that counter when changing anything timing- or PPU-related.
+- **`solrender` (`src/render`):** `RoomRenderer` boots the game once and snapshots it at room entry
+  (`kRoomEntryPc`). It then loads any room through the game's own loader for pixel-exact images.
+  - `TileSolve` / `tile_solver` derives block tile numbers the way the original developers did, by letting
+    the game build the room.
+  - `testSpecialBlock` measures main-loop timing with Shadax on a special block.
+  - `demo_runner` plays the title-screen gameplay demos.
+- **`soldoc` (`src/app/document.*`):** `Document` holds the opened ROM (`base_`), the editable `RoomBank`,
+  undo/redo, and `rebuild()`.
+  - `rebuild()` = `buildBase()` (the opened ROM plus the enabled game patches) + encode the room bank into it
+    → `builtRom()`.
+  - Tests use `Document` directly.
+- **`soledit` (`src/app`):** the ImGui application. `EditorApp` is split across `editor_*.cpp` by feature
+  (panels, objects, world map, text, extras, demos, …). `widgets*` holds the shared controls; `iso.cpp` is the
+  isometric projection.
+
+The usual flow for an edit: a UI action → `Document::beginChange()` → change the `RoomBank` →
+`rebuild()` → `RoomRenderer` renders the built PRG → the canvas updates. What the canvas shows is what the
+game draws.
+
+## Rules for this project
+
+- **Every change to game *code* must be logged in `_misc/GAME_CODE_CHANGES.md`.** Each entry has: patch id,
+  bytes (original and patched, bank address and file offset), ca65 asm for the disassembly, verification, and
+  history. Game *data* tables the editor rewrites are listed at the top of that file.
+- **Game-code patches are optional and reversible.** Each one is a `CodePatch` in `core/patches.cpp`
+  (`patchState` / `applyPatch` / `revertPatch`), toggled under Edit > Game fixes and applied in
+  `Document::buildBase()`.
+  - When a patch's bytes change, keep the old version as its own `CodePatch`, so ROMs saved with it are
+    recognised and upgraded on open. `specialTimingPatchV1` is the example.
+- **Game behaviour must be checked in the emulator, not assumed.** The existing tests do this by building a
+  room into a ROM copy, poking RAM (for example `$07A2=0` and `$07B6=0` to leave title-demo mode, `$15` for the
+  current room, `$2D/$31/$35` for Shadax's X/Y/Z) and running frames.
+  - A patched ROM should also pass `demo_test`, `teleporter_test` and `objects_test` when run on it.
+  - FCEUX passing is not enough: the user also tests on puNES and a real Famicom.
+- **Where to find things:**
+  - Game-mechanics notes and limits: `_misc/documentation/`, e.g. `room data.txt` and
+    `special block limits.txt`.
+  - The editor plan: `_misc/editor_research/PLAN.md`.
+  - User-facing behaviour: `editor/README.md`. Keep it in sync when features change.
+- **ImGui:** widgets with the same label in one window need `PushID` scopes, or ImGui shows a conflicting-ID
+  error box.
+- **When generating C++ with shell heredocs or Python:** don't let `\n` turn into real newlines inside string
+  literals. Prefer the Edit tool for such changes.

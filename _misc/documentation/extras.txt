@@ -1,0 +1,47 @@
+Tools > Extras: what it edits
+=============================
+
+Used by the editor's Tools > Extras (editor/src/core/extras.*). Addresses are CPU addresses in the given
+32 KB PRG bank (bank_00.asm = bank 0, bank_02.asm = bank 2). Each group is only edited when the code
+around it still has the original bytes.
+
+Starting & continue item values (bank 0, instruction operands)
+  $8D1B  LDA #$02 in sub_8D17_set_default_player_stats: potions of each of the four kinds at a new game
+         (also when the title screen's gameplay demos start).
+  $8D46  LDA #$04 in the same routine: lives (hats) at a new game.
+  $814C  ADC #$02 in sub_8145_add_02_to_each_potion: added to each potion after a continue, capped at 4
+         (CMP #$05 / LDA #$04). The same routine runs when all six staff pieces are collected (JSR at $8858).
+  $812B  LDA #$03 after the continue screen (loc_80EF_loop): lives after a continue.
+  The editor keeps potions at 0-4 and lives at 1-99.
+
+Misc. palettes (bank 0, 32 bytes each as written to $3F00-$3F1F; byte 16 mirrors byte 0, the backdrop)
+  tbl_B7D9_palette_1  bytes 16-19 Shadax. The rest is replaced by each room's palette.
+  tbl_B7F9_palette_2  pause menu: map, hats, staff pieces, green boxes (background palettes), blue, purple,
+                      yellow and green potion (sprite palettes).
+  tbl_86D5            intro & ending rooms: room palette (0; 1-3 unused), demons, princess, Shadax,
+                      teleport magic (sprites).
+
+"CSG Imagesoft Inc. presents" screen (con_bsw_1B, bank 2 $B008)
+  Tiles: tbl_B058 = incbin/chr/02___B058_B2E7.chr, 41 tiles ($00-$28), uploaded to PPU $0000 (the routine
+  goes on uploading up to $C047 because X is 0, a bug noted in the disassembly; tiles past $28 are code).
+  Tilemaps via sub_8404 (tables tbl_8452_ppu_lo/tbl_849D_ppu_hi, tbl_84E8_lo/tbl_8533_hi, width tbl_857E,
+  rows tbl_85C9, tile offset tbl_8614, all 0 here):
+    entry $49  _off010_B2E8_49  12 x 4 at $216A (row 11, column 10)   "CSG Imagesoft Inc."
+    entry $4A  _off010_B318_4A   6 x 1 at $220D (row 16, column 13)   "presents"
+  The rest of the nametable is tile 0. Attributes: $23D8-$23DF = $05 (rows 12-13 sub-palette 1),
+  $23E0-$23E7 = $0A (rows 16-17 sub-palette 2), all other rows sub-palette 0.
+  A sprite over the tilemap (OAM entry 0, sprite palette 0), operands of LDA # in con_bsw_1B:
+    $B026  Y ($64; drawn one line lower, $EF and up hide it)
+    $B02B  tile ($28, from the same 41 tiles)
+    $B030  attributes ($00; not edited)
+    $B035  X ($8A)
+  Palettes (bank 0): tbl_BC30 first (also used by the game over and continue screens), tbl_BC50 once
+  "presents" has faded in.
+
+Pause menu cheat (bank 2, ofs_out_0x013BF7_25_enter_cheat)
+  $BC1B  CMP #$20: number of presses in the sequence.
+  $BC1F  LDA #$5A: lives set when it is entered (90).
+  $BC24  LDA #$04: each potion is set to this.
+  tbl_BC3F_cheat_combination  $BC3F: one byte per press, $00 = B, $01 = Start (32 in the original:
+         SSBBSSBBSSSBSBBBSSSBSBSSBSSBBSBS). The bytes after it ($BC5F on) are unused $FF, so the editor lets
+         the sequence grow to 64 presses ($BC3F-$BC7E) and fills unused entries with $FF.

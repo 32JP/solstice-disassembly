@@ -1,0 +1,180 @@
+*Invalid = crashes or freezes the game
+*The game only has one of each item, instead of reusing same item ID for all, for example, potions. 
+So if put multiple items in same room with same ID, and you pick one of them, all other duplicates dissapear.
+
+Sprite ID's
+
+00 Absolutely nothing (hurts player?)
+01 Troll that changes direction clock-wise when it reaches wall
+02 same as above but counter-clock wise
+03 Same as above but chooses direction at random
+04 Same as above but completely random
+05 Slime Ball that moves around randomly
+06 Moving thin platform 
+07 Floating block that falls you you stand on it
+08 Block that moves to celling and then to floor
+09 same as 06?
+0A ghost that moves randomly
+0B skeleton that moves randomly
+0C ghost that moves back and forth 
+0D Skeleton that moves back and forth 
+0E Troll that moves back and forth 
+0F ghost that chases you
+10 skeleton that chases you
+11 Troll that chases you
+12 Slime Ball that chases you
+13 Crystal ball
+14 spike ball that moves from celling to floor (~3 blocks)
+15 same as above but starts at one block higher?
+16 same as 08 but doesnt go all the way to the celling(1 blocks less)
+17 another spike ball
+18 another spike ball
+19 another spike ball
+1A same as 06?
+1b same as 13?
+1C Troll that moves counter-clock wise and climbs up walls (odd)
+1D same as above but ghost (odd)
+1e same as above but skeleton (odd)
+1f same as 1c but just moves forward (odd)
+20 ghost that moves counter-clock wise and climbs up walls
+21 same as 1e?
+22 same as 21
+23 same as 1D?
+24 same as 08 but doesnt go all the way to the celling(2 blocks less)
+25 Blasting bomb (two red balls that spin in-place)
+26 lanky three legged spider, moves randomly
+27 same as above but moves back and forth
+28 same as above but chases you
+29 Detonator #1				(Room E4)
+2A Triggered detonator #1	(Room E4)
+2B Detonator #2				(Room 46)
+2C Triggered detonator #2	(Room 46)
+2D Detonator #3				(Room FA)
+2E Triggered detonator #3	(Room FA)
+2F worm, moves randomly
+30 worm, moves back and forth 
+31 Worm, chases you
+32 Tusk Demon, moves radomly
+33 Tusk Demon, moves back and forth  
+34 Tusk Demon, chases you
+35 Leg monster, moves randomly
+36 Leg monster, moves back and forth
+37 Leg monster, chases you
+38 same as 1c?
+39 same as 1c?
+3A same as 1c?
+3b same as 1d?
+3c same as 1d?
+3d Ghost with odd movements
+3e Skeleton that moves in 3x3 circle and climbs up walls
+3f same as 3E?
+40 Lanky three legged spider that climbs up walls (odd)
+41 same as 1d?
+42 Invalid
+43 Invalid
+44 Invalid
+45 Invalid
+46 Invalid
+47 Invalid
+48 Invalid
+49 Invalid
+50 Invalid
+51 Invalid
+52 Invalid
+53 Invalid
+54 Invalid
+55 Invalid
+56 restarts the game
+57 Invalid
+58 Invalid
+59 Invalid
+5a Invalid
+5b Invalid
+5c Invalid
+5d weird thing that makes player float
+5e Invalid
+5f Invalid
+60 Invalid
+61 Invalid
+62 Invalid
+63 Invalid
+64 Invalid
+65 Invalid
+66 Invalid
+67 Invalid
+68 Invalid
+69 Invalid
+6a Invalid
+6b Invalid
+6c Invalid
+6d Invalid
+6e Invalid
+6f Invalid
+70 Invalid
+7f restarts game
+80 pick-able square block 1
+81 pick-able square block 2
+82 pick-able rounded block 1
+83 pick-able square block 3 (hollow)
+84 pick-able rounded block 2 (circle)
+85 - 94 extra life that acts like an block?
+95 magic boots that acts like pick-able block?
+96 - 99 key that acts like pick-able block?
+9A - 9F staff piece that acts like pick-able block?
+A0 - AF Potion that acts like an block?
+B0 - B7 credit that acts like an block? glitchy
+B8 - BC Leg monster that acts like an block?
+BD	Solstice dude that acts like an block?
+BE & BF same as B0
+C0 Hat 1
+C1 Hat 2
+C2 Hat 3
+C3 Hat 4
+C4 Hat 5
+C5 Hat 6
+C6 Hat 7
+C7 Hat 8
+C8 Hat 9
+C9 Hat 10
+CA Hat 11
+CB Hat 12
+CC Hat 13
+CD Hat 14
+CE Unused hat
+CF Unused hat
+D0 magic boots 
+D1 Key (top left) 		Room 0F
+D2 Key (top right) 		Room C7
+D3 Key (bottom left)	Room E2
+D4 Key (bottom right)	Room 77
+D5 Staff piece 1
+D6 Staff piece 2
+D7 Staff piece 3
+D8 Staff piece 4
+D9 Staff piece 5
+DA Staff piece 6
+DB yellow potion
+DC blue potion
+DD green potion
+DE blue potion
+DF blue potion
+E0 Purple potion
+E1 Blue potion
+E2 Yellow potion
+E3 blue potion
+E4 yellow potion
+E5 purple potion
+E6 yellow potion
+E7 green potion
+E8 yellow potion
+E9 purple potion
+EA yellow potion
+EB Credit (takes you to room 0D)
+EC Credit (takes you to room 42)
+ED Credit (takes you to room 25)
+EE Credit (takes you to room c9)
+EF Credit (takes you to room a8)
+F0 Credit (takes you to room 6D)
+F1 Credit (takes you to room 57)
+F2 Credit (takes you to room F0)
+F3 - FF buggy thing you can pick up(like key/extra life/credit etc) but has buggy graphics, and then does nothing or crashes the game

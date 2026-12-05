@@ -1,0 +1,51 @@
+Data from my manual randomizer hack
+
+ID New Item(s)							room off.	item off.		ID XY  Z P1 P2	Item(s) hex
+-- ---									-----		-----			-- -- -- -- --		
+0d Credit								189DA		189DF			EB 44 07 1B 29		
+0f Magic Boots 							18bc9		18BD8			D0 20 06 3A 2A	  	
+11 Staff 1								18C22		18c31			D5 A0 08 16 26	  	
+16 Blue Potion							18DB6		18dc0			DE 00 06 13 23	 	
+1c Detonator E4							190DC		190EB			29 C0 06 2A 1A	  	
+20 Detonator FA							193A0		193AA			2D 0A 01 26 16	 	
+25 Credit								19532		19537			ED 08 07 00 10		
+28 Staff 2								196C2		196D1			D6 C0 06 16 26	  	
+30 Key C7								19BB4		19bb9			D2 22 08 1C 2C	 	
+3c Blue Potion							1A014		1A023			E3 C2 16 11 21	 	
+3e Staff 3								1A105		1A10A			D7 00 06 16 26	  	
+3f Staff 3(duplicate)					1A121		1A126			same as above		
+36 Staff 3(duplicate)					19E73		19e78			same as above		
+42 Credit								1A1F8		1A1FD			EC 40 07 17 27		
+43 Hat									1A230		1A23F			C7 20 06 11 21	  	
+46 Yellow Potion						1A3FF		1A409			EA 04 01 28 38	  	
+50 Purple Potion						1A836		1A83B			E9 20 01 14 24	  	
+57 Credit								1AADD		1AAE2			F1 00 07 16 27		
+5e Staff 6								1ABE8		1ABED			DA 00 06 16 26	 	
+60 green Potion							1AC23		1ac28			DD 00 06 19 29	  	
+6d Credit								1ADFE		1ae03			F0 04 07 19 29		  
+77 Hat									1B008		1b00d			C6 00 06 11 21	  	
+80 Purple Potion						1B11C		1b121			E5 22 06 14 24	  	
+8f Key E2								1B3A4		1b3a9			D3 22 06 18 28	  	
+9b purple potion						1B4D7		1b4dc			E0 22 06 14 24	  		  	
+A1 Hat									1B572		1b577			C2 22 06 11 21	  	
+A3 hat, hat, staff 4					1B58E		1b593->			C0 c2 06 11 21 CD c4 06 11 21 D8 2c 08 16 26	  
+A8 Credit								1B783		1b788			EF 02 07 18 28				
+Ae hat									1BE0B		1be10			CC 82 07 11 21	  	
+B0 blue Potion							1BF0D		1bf17			E1 00 03 11 21	  	
+B4 Green Potion							1C166		1c16b			E7 02 07 2A 3A	  	
+Bf Staff 5								1C4C0		1c4c5			D9 00 02 16 26	 	
+C7 Detonator 46							1C95C		1c961			2B 00 05 2C 1C	 	
+C9 Credit								1CA3C		1ca41			EE 00 07 1C 2C	  	
+Ca Hat									1CAB8		1cabd			C8 27 06 11 21	  	
+Cb Yellow Potion						1CBDB		1cbe0			E8 00 06 28 38	  	
+Db purple potion						1D39F		1d3a4			DF 44 00 13 23	  	
+E2 hat 									1D78F		1d79e			C1 48 05 11 21	 	
+E3 Key 77					  			1D843		1d84d			D4 66 03 18 28		
+E4 yellow potion						1D874		1d87E			DB 00 04 28 38	 	
+E7 blue potion,	yellow potion			1D9E9		1d9f3->			DC 24 06 11 21 E2 28 06 28 38	  					
+E8 hat, hat, yellow potion				1DA29		1da2e->			C3 24 06 11 21 C4 26 06 11 21 E6 2C 06 28 38		
+Ec Hat									1DADE		1dae3			CB 84 07 11 21	  									
+F0 Credit 								1DD19		1dd1e			F2 44 07 14 24										  
+F7 Yellow Potion						1e158		1e167			E4 00 07 28 38	  									
+Fa Key 0F								1E486		1e490			D1 66 01 1C 2C	  									
+Fb hat, hat, hat					 	1E4C3		1e4c8->			C5 00 06 11 21 C9 22 06 11 21 CA 20 06 11 21 chang		

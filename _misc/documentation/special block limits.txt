@@ -1,0 +1,103 @@
+How many special blocks a room can have
+=======================================
+
+Found in the code and checked in the emulator (editor/tests/special_limits_test.cpp).
+The editor enforces these limits (core/room.hpp specialUsage / specialLimitProblems / specialFits).
+
+
+The per-frame check: bank 3 con_bsw_15 ($81FA, called from bank 0 sub_9482)
+---------------------------------------------------------------------------
+Every frame, for Shadax and for each object, the game looks through the room's special block
+data for the block it is standing on or touching. When the room is loaded, $1A/$1B is left
+pointing at the special block data:
+
+    byte 0      number of special blocks
+    then per block: graphics, XY, Z, type, 12 tile bytes          = 16 bytes
+                    disappearing ($04): 24 more tile bytes       = 40 bytes
+
+The blocks are read with LDA ($1A),Y, and Y is 8 bits. The scan reads a block's type byte at
+offset 1 + (size of all earlier blocks) + 3, and steps Y by 16 (or 40) per block. Once that
+offset is past 255, Y wraps around and the scan reads the first blocks again (16 blocks of
+16 bytes = exactly 256), so the later blocks are never found. A block that is never found has
+only its collision (the room loader builds it into $0300 without the index limit), so it acts
+as a plain solid block:
+  - an escalator does not move Shadax,
+  - large spikes do not kill (touching the top acts like a solid block),
+  - a disappearing block never disappears, an appearing block is solid from the start.
+
+  => The last block's type byte must be at offset 255 or less:
+     the sizes of all blocks before the last must add up to at most 251 bytes.
+     - At most 16 blocks when none of them are disappearing blocks.
+     - Each disappearing block before the last one takes 40 bytes instead of 16, so putting the
+       disappearing blocks last in the list lets more blocks fit. For example, 5 disappearing
+       and 5 appearing blocks: appearing first = 5*16 + 4*40 = 240 bytes (fits), disappearing
+       first = 5*40 + 4*16 = 264 (the last appearing block is never found).
+     - Objects in the room do not change this (checked with 0 and 3 trolls).
+
+Disappearing ($04) and appearing ($05) blocks: one bit each
+-----------------------------------------------------------
+The scan starts $11 (disappearing) and $0F (appearing) at $80 and shifts them right once for
+every block of that type (LDA, then LSR; the type byte is compared in full: CMP #$04 / #$05).
+On a touch, bank 0 $94AF / $94F2 stores the already shifted value shifted back (ASL) into:
+    $079B  disappearing blocks that are gone
+    $0780  appearing blocks that have appeared
+(both cleared when a room is entered, bank 0 $8E16/$8E19).
+
+The 8th block of a type shifts the bit out: its stored value is 0, so it never gets a bit.
+  - Disappearing: the 8th never counts as gone. It plays the disappearing animation but keeps
+    its collision: it stays solid.                      => at most 7 disappearing blocks.
+  - Appearing: the 8th never counts as appeared, so it appears again on every touch. The green
+    potion (flag $0781) makes the scan pick the first appearing block without a bit; once
+    blocks 1-7 have appeared it picks the 8th again every time and never reaches a 9th.
+                                                         => at most 8 appearing blocks.
+
+Time: the room shakes when Shadax stands on a special block late in the list
+---------------------------------------------------------------------------
+Symptoms: while Shadax rides an escalator (or dies on one), the game slows down, the whole
+picture jumps up and down and garbage sprites appear in the top-left corner. Not a count limit:
+it depends on where the block is in the list, what it does, and the room's graphics.
+
+The main loop runs at 30 fps. In its first frame (bank 0 $8890-$896A) it moves everything, then
+waits for the sprite 0 hit ($8916; sprite 0 is the fixed sprite at X 64, Y 193, tile $FF, under
+the room), turns rendering off ($8922) and, with the screen blank below the room, does:
+    sub_B979, copy and hide sprites                       about 2,000 cycles
+    sub_9482: the special block check for Shadax           (bank 3 con_bsw_15, see above)
+        - about 115 cycles for every block before the one he is on (the scan stops there;
+          when he is on none it reads them all)
+        - an escalator then moves him (sub_A37C / sub_997E)       about 1,300 cycles
+    sub_9694 while he dies or teleports ($0799 set)         about 3,200-4,200 cycles
+and then turns rendering back on with $2006 = $2340 ($8967).
+All of that has to be done before the NMI at line 241: the NMI handler then runs in the middle
+of it, and rendering comes back on after line 261, in the next frame, with $2006 pointing into
+the middle of the screen. That frame is drawn from the wrong place (the room jumps) and the
+sprites are shown at the wrong time (garbage); the main loop also loses a frame (slowdown).
+
+The time available starts at the sprite 0 hit: the first line where the sprite's 8x8 solid
+tile at X 64-71, lines 194-201 is over a non-transparent background pixel. That depends on what
+the room draws there (in a 7x7 room with a block at the front-left corner the hit is at line
+201, otherwise usually 195): about (241 - hit line) * 114 cycles = 4,500 to 5,200 cycles.
+
+Measured (tests/special_limits_test.cpp, RoomRenderer::testSpecialBlock): a 7x7 room with 16
+escalators on the checkerboard (like the user's room $45): Shadax on the 1st escalator ->
+rendering off for at most 3,006 cycles, fine; on the 16th -> 7,693 cycles, the picture shifts in
+37 of 56 main-loop passes. The same escalator moved to the front of the list: 3,036, fine.
+Objects add a little (sprites to copy and hide) and can kill Shadax on a block, which costs the
+most. A room with fewer blocks can still shake when Shadax dies on a late escalator.
+
+=> Put escalators and spikes first in the special block list (and disappearing blocks last).
+   The editor's Special tab: "Escalators and spikes first" reorders them, "Test in the emulator"
+   plays the room with Shadax on each escalator and spike and reports the ones that shake.
+=> Or fix it in the game code (optional): Edit > Game fixes > "Special block check after the
+   screen is back on" turns rendering back on before the check instead of after (bank 0
+   $8931-$8969, see GAME_CODE_CHANGES.md #2). With it the user's room has no shaking at all, also
+   with 3 trolls, and the game keeps 30 fps. The bonus/detonator flag write in the same code
+   (ram_079C, a bit in CHR-RAM written with $2007) must stay before rendering is turned on: the
+   first version moved it after, and on a real Famicom / puNES detonators stopped working.
+
+Other things that look like limits
+----------------------------------
+  - The rest of the frame: the game logic of one main-loop pass stays around 26,000-27,000 of
+    the 29,780 cycles in a frame; each special block adds only about 50 cycles there.
+  - Block tiles: special blocks use CHR tiles like normal blocks ($81-$FF, 127 tiles). Too many
+    different tiles wrap around and overwrite the wall and floor tiles; the editor already
+    shows this in the status bar ("block tiles N / 127") and in the room checks.

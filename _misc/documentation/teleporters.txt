@@ -1,0 +1,32 @@
+Teleporters: what the game's code allows
+(bank 0 $950A-$9563 and tbl_9564; each result was also played in the editor's emulator, see editor/tests/teleporter_test.cpp)
+
+How it works
+- Standing on a teleporter special block and pressing B searches the table for the CURRENT ROOM ID only. The position
+  of the block is never compared.
+- For each pair (8 bytes), the first entry's room is compared, then the second's. The first match wins, and Shadax is
+  sent to the OTHER entry of that pair: its room, X, Y, Z. No match: only the sound plays.
+- X = block's high nibble * 16 + 12, Y = block's low nibble * 16 + 12, Z = $10 + 8 * block Z (standing on the block).
+  Floor: Z $08. A normal block at Z n: $10 + 8 * n.
+- The table has room for 3 pairs; code follows it.
+
+1. One-way teleporter (no teleporter block in the destination): WORKS.
+   Arriving on the floor, on a normal block and on a stack of blocks all work. In the air Shadax falls down.
+   Inside a block he ends up inside it (use the height of the top). There is no way back unless the room has a block.
+
+2. Both teleporters of a pair in the same room: ONLY HALF.
+   The first entry always matches, so every teleporter in the room leads to the second entry's position. The room is
+   loaded again on the way. The second teleporter leads to itself, so there is no way back.
+
+3. Two teleporters in one room leading to different rooms: DOES NOT WORK.
+   The first pair of the room is used for both: with pairs 1-3 and 2-4, teleporters 1 and 2 both lead to room 2 (3).
+   The way back does work: 3 leads to 1, and 4 leads to 2. So room 3 -> room 1 is a working one-way teleporter.
+
+4. What Shadax collides with where he arrives (blocks probed by walking against them; items and enemies
+   played by arriving at them)
+- He is 24 units tall ($17 stored at $8E4C): 3 block Z levels. A block at his Z + 0, 1 or 2 stops him, at Z + 3 not.
+- Against blocks he is 8 units wide: on an odd half-block position he touches two blocks, at 12 units from a
+  block's middle he is clear of it.
+- Objects (sub_9A37): closer than 7 units on X and Y, so only on the same half-block position. Their heights are
+  in tbl_9CA3 (+1); IDs $80 and up are 8 units tall. An enemy there kills him on arrival.
+- From Z $46 up he leaves through a ceiling exit at once ($9844), so arrival Z is limited to 7 ($40).

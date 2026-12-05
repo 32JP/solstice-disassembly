@@ -1,0 +1,74 @@
+Gameplay demos explained.
+
+
+tbl_BAB2:
+Theres the starting rooms for each one, 6 plus one unused.
+
+tbl_BAB9:
+In which exit Shadax appears at, same order as above. Uses same format as keys/detonators:
+
+01 = bottom-left
+02 = bottom-right
+04 = top-right
+08 = top-left 
+
+tbl_BAC0_lo: & tbl_BAC7_hi:
+Pointers
+
+And below that are the input data for each demo, two bytes for each command.
+
+$FE = wait/stop, followed by how long to wait for.
+$FF = ends the sequence.
+
+Then either direction or button, using same format as "ram_buttons", followed by how long to travel into that direction before next command,
+the distance is reversed like on teleporters.
+
+Button values:
+Note, direction acts same as D-pad in-game.
+
+$01	right,	 to bottom right
+$02	left,	 to top left
+$04	down,	 to bottom left
+$08	up,	 to top right
+$10	start,	 start game?		(not tested what it actually does)
+$20	select,	 opens sub menu?	(not tested what it actually does)
+$40	B, 	 interact
+$80	A, 	 jump
+$C0	A+B,	 jump+interact
+
+The timing is bit annoying to deal with and explain, and if Shadax cant travel the distance, then he'll keep running into the wall/block/object forever.
+If Shadax dies, the room restarts(and music stops) and continues the sequence if Shadax hits the travel distance even if it goes completely wrong.
+
+A or B button commands dont need anything specif for their second byte, the boots room is the only time the original game had anything besides $00 for them, but from my testing it makes no difference what you type them as, and the other ones only uses $00 past the first one.
+
+
+Measured in the editor's emulator (sub_BBA0, played against all 6 original demos tick for tick:
+editor/tests/demo_test.cpp)
+
+The second byte of a direction is not a distance but a coordinate: the direction is held until Shadax's
+coordinate EQUALS it. Right ($01) and left ($02) compare Y (right does Y+2 a game tick), down ($04) and
+up ($08) compare X (down does X+2). The check comes before he moves. Example: 04 3C = walk down until X = $3C.
+
+Everything counts game ticks (one pass of the game loop, $888A), not frames: busy rooms take more
+than one frame per tick.
+
+- $FE n (wait): the tick it is read gives the PREVIOUS command's buttons once more, then n-1 ticks
+  nothing; the next command is read on the tick the count runs out. So after a walk Shadax takes one
+  more step, after a jump A is held for 2 ticks.
+- A, B, or any value with $40/$80 (also combined: $88 = jump while walking up): one tick, the next
+  command is read on the following tick. The second byte is not used.
+- $00 with a coordinate works like a direction that gives no buttons.
+- Every room entry (a new room, a restart after death, the end of an item's message) reads one more
+  command whose buttons are not used (loc_880A). Starting the demo reads the first one (sub_BA8F),
+  which is why the demos start with two waits: the first is skipped.
+- $FF ends the demo (and Start on the controller). During a demo the jump height is always $5F (as with
+  the magic boots).
+- The demos follow each other 6, 1, 2, 3, 4, 5 and play the same each time.
+- All input data has to fit in $BACE-$BB9F (210 bytes; the original uses all of it). Demo 7 shares demo 1's.
+
+- B only counts on the tick it is pressed (pressed now, not on the tick before: $89F4, $950E), so a held B
+  is the same as one tick of B.
+- A starts a jump whenever it is held while Shadax stands on something ($A4B1 -> $A4C9): holding A makes
+  him jump again as soon as he lands. One tick of A on each tick a jump starts does the same.
+- The editor's import keeps only those A/B ticks, leaves out walking into walls, and keeps a change only
+  if the demo still plays exactly the same (Shadax, where he faces, and the room's objects, tick for tick).

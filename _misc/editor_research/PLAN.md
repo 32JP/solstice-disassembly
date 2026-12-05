@@ -1,0 +1,199 @@
+# Solstice WYSIWYG Level Editor — Research Summary & Plan
+
+## 1. What I learned (verified against the ROM)
+
+### ROM / hardware
+- iNES mapper **7 (AxROM)**, 128 KB PRG, **CHR-RAM** (no CHR-ROM), single-screen mirroring.
+- 4 × 32 KB banks: `bank_00` (game logic, tables), `bank_01` (cutscene text, gfx), `bank_02` (music, pause screen, misc), `bank_FF` (PRG bank 3: **room data**).
+  The `$FE00–$FFF9` block (bankswitch trampolines, NMI, room-data readers) is duplicated in every bank.
+- The game always reads room data from bank 3 (`sub_inc_0x007ECF_prepare_room_data_pointers`, `read_byte_from_room_data_1/2` hard-code bank 3).
+
+### Room data (bank_FF)
+- Pointer tables: `tbl_out_0x018010_room_data_lo` / `_hi`, **253 room IDs ($00–$FC)**, 252 unique (A2 aliases room 00).
+- Data spans **$8388–$E56F (~25,060 bytes)**. Bank 3 has essentially **no free space** (longest $FF run = 8 bytes).
+  Reclaimable: unused early-room-00 (47 bytes after room 00) + garbage after room 45 (222 bytes).
+  Banks 01/02 have ~1.3 KB free each (would need code patches to use for rooms).
+- Layout (verified: a parser following the docs consumes every room byte-exactly — `room_parse_check.py`):
+  1. palette (3) + size (1)
+  2. sprite count (0–3) + 5 bytes each (id, XY half-steps, dir|Z, 2 palette bytes)
+  3. walls (4): NW pattern, NE pattern, NW gfx, NE gfx
+  4. floor (9): secondary type, primary type, 7 row masks
+  5. exits: mask byte + 2 bytes per exit (popcount of bits 0–5)
+  6. normal blocks: count + 4 bytes (auto, bit7 of byte 4 set) or 16 bytes (manual 12 tiles)
+  7. special blocks: count + 16 bytes, **type 4 (disappearing) = 40 bytes** (after-tiles, priority, before-tiles)
+- Things the docs don't cover (found in data/code):
+  - **Wall gfx bit 7** = suppress the decoration overlay (windows/torches are OR'ed onto the base wall in `sub_B0F2`/`sub_B12D`); low bits = wall set. This explains the $81…$96 values.
+  - **Special block type bit 6** (`$41`, `$43`, `$46` seen in 11 blocks, rooms `$50`, `$B1`, `$C8`) = **object priority**: objects are drawn over the block. The room loader keeps the full type in `$1C` and the behaviour in `$07` = type `AND #$BF`; with the bit set it skips `STA $0380,Y` (bank 0 `$A9BF`/`$AB37`/`$AB7A`), so the block's tiles never cover objects. Only for escalators, large spikes and teleporters: the per-frame scan compares the whole type with `$04`/`$05`, so a disappearing or appearing block with the bit breaks. Resolved 2026-12-01 (editor: "object priority" in the Special tab).
+  - **Disappearing block "priority" bytes** (the middle 12 of its 40): object depth of each tile shown after it disappears, written into the depth map at `$05D4` (bank 3 `sub_8304`). An object is drawn over a tile when its depth is at least the tile's: `$00` = always over, `$FF` = always behind. The originals have the depth of what is behind the block, filled in by the game's design helper (bank 0 `$A87C-$A882`); the editor regenerates them the same way, or keeps them `$00` with "object priority after touching".
+- Usage maxima in the original: 3 sprites, 33 normal blocks, 13 special blocks, 112 distinct object IDs.
+
+### Rendering is procedural (key finding for WYSIWYG)
+- Wall tiles are decompressed into RAM `$0200`, mirrored (`tbl_FD00_mirror`) for the NE wall, decorations OR'ed in, then uploaded to CHR-RAM.
+- Blocks are composited **in painter's order by read-modify-write of CHR-RAM** (`$2007` reads + mask/OR in `sub_A8E6`), allocating new tiles on the fly. This is why too many auto blocks "run out of tiles" and corrupt.
+- Block screen position (from `sub_8334`): `col = 2·(lo−hi) + tbl_8356[size]`, `row = lo + hi + tbl_836F[size] − z`, each block 4×3 tiles.
+
+**Conclusion:** re-implementing the renderer by hand would be large and never quite exact. The editor should render rooms by **running the game's own room-build code in an embedded NES emulator core** and reading back nametable + CHR-RAM + palette + OAM. That gives pixel-exact results, including tile-overflow glitches, and makes in-editor play-testing almost free.
+
+### Other room-related data (bank_00)
+- Teleporter pairs (`;Teleporters`), credit checkpoints (8), keys/detonators exit table, sprite show/hide table, 5- and 6-staff-piece checks (constants inside code), room size/PPU position table (`tbl_C12C`), intro/ending rooms (bank_FF `$E57F`, `$E598`), gameplay demo inputs (`tbl_BAB2`…).
+
+## 2. Architecture
+
+```
+┌───────────── Editor (UI) ──────────────┐
+│ Room browser / world map │ Iso canvas │ Properties │
+└───────────────┬──────────────────────────┘
+        Document model (rooms + global tables, undo/redo)
+        │                         │
+  Codec (ROM ⇄ model ⇄ ASM)   Render service
+                                └ NES core (6502 + PPU state + mapper 7)
+                                  runs game's room loader on a patched ROM image
+```
+
+- **Codec**: decode/encode rooms and bank_00 tables; re-pack bank 3 and regenerate pointer tables. Must round-trip the original ROM **byte-identically** (first milestone / regression test).
+- **Render service**: boot ROM once to a gameplay snapshot; per render: restore snapshot → patch PRG bank 3 with encoded room → set `ram_current_room` → call room loader → run until built → capture PPU. Results cached per room hash.
+- **Overlay layer**: iso grid, block/sprite/exit gizmos, hit-testing using the projection above; editing happens on the model, the emulator image is re-rendered (target < 50 ms).
+- **Outputs**: (a) patch `_solstice.nes` directly for quick tests, (b) write the room region of `bank_FF.asm` and bank_00 tables back as generated, commented ASM so the disassembly stays the source of truth and still builds with `assemble.bat/sh`.
+
+## 3. Status (2026-12-05)
+
+The editor covers everything planned for ROM editing. Milestones 1-4 and 6 are done; 5 (export) and 7
+(packaging) are not. Details of each feature are in `editor/README.md`; game-code patches in `GAME_CODE_CHANGES.md`.
+
+**Done:**
+- **Codec:** rooms ROM ⇄ model ⇄ JSON byte-identical, 269 reclaimable bytes, shared room data.
+- **Rendering:** built-in emulator runs the game's own loader for all 253 IDs (~13 ms/room); tile solver
+  reproduces all 297 original special blocks; exact CHR budget with automatic overflow handling.
+- **Room editing:** blocks, special blocks (incl. disappearing-block parts, object priority), objects, exits,
+  walls, floor, palette, size; multi-select, duplicate, draw order, undo/redo, copy/paste, checks (lint),
+  refusal of impossible edits (heights, Shadax on teleporter arrival, objects inside blocks).
+- **Global tables:** teleporters, credit checkpoints, keys/detonators/staff checks, climber routes, gameplay
+  demos (FCEUX .fm2 import), in-game texts, extras (potions, lives, palettes, presents screen, cheat).
+- **World map:** view and editing mode (link, move, resize, add/remove rooms).
+- **Play-testing:** Run in emulator (F5) from any room.
+- **Optional game fixes:** stable tiles for key-locked exits, special-block timing v2 (confirmed on puNES and a
+  real Famicom 2026-12-01).
+- **Tests:** 16 ctest suites, including FCEUX movie replays and emulator checks of game behaviour.
+
+**Dropped items** (decided 2026-12-05):
+- Canvas markers and dragging for exits: the world map's edit mode and the Exits section already do this.
+- Floor-row painting on the canvas: the Floor section works well as it is.
+- Tile picker for manual tiles: the automatic tiles are good; it would only help rooms packed more tightly than
+  the editor allows (original $DF). Not needed for now.
+- FCEUX side-by-side check of rendered rooms: the user's testing shows the editor matches FCEUX and real hardware.
+
+**Packaging (milestone 7), later:** no ROMs may ship with the editor, and the disassembly goes in a separate GitHub
+repository from the editor. Details to be decided when it becomes relevant.
+
+## 4. Next phases
+
+What is missing is the link to the disassembly: today the editor's output is only a ROM, so every edit is lost
+to the disassembly, and code changes made in the disassembly can't be combined with editor edits.
+
+State of the disassembly (label counts, 2026-12-05):
+
+| File | Code/table labels | Without a name (address only) |
+|---|---|---|
+| `bank_00.asm` (game logic) | 417 | 237 |
+| `bank_01.asm` (cut-scenes, gfx) | 64 | 16 |
+| `bank_02.asm` (music, pause, misc) | 347 | 60 |
+| `bank_FF.asm` (room data) | 16 + room labels | 5 |
+| `bank___FE00_FFF9.asm` | 20 | 1 |
+| `bank_ram.inc` | ~1,680 | all but 77 |
+
+### Phase 0 — Version control (before anything else)
+The repository has **no commits**. Renaming hundreds of labels and generating asm are mass edits; they need a
+baseline to diff against and to roll back to.
+- `.gitignore`: `editor/build/`, the user's test ROMs (`*_edited*.nes`, `*.deb`, …), assembler leftovers.
+- First commit: the original disassembly + editor + docs, exactly as now (assembles to the original SHA-1).
+
+### Phase 1 — Export edits to the disassembly (ROM → ASM)
+Goal: Save writes the edits into the `.asm` files, and `assemble.bat` then produces **the same ROM byte for byte**
+as the editor's Save ROM.
+- **Anchor regions by marker comments, not label names** (`; @soledit begin rooms` … `; @soledit end rooms`).
+  The first export finds each region by its CPU address (the listing prefix has it, e.g. `07:E648`), replaces it
+  with generated plain asm and inserts the markers; later exports replace between the markers. This keeps the
+  exporter independent of label renames in phase 3.
+- **Order** (each one verified by assembling and comparing with `builtRom()`):
+  1. Room data + pointer tables in `bank_FF.asm` (biggest and self-contained). Generated asm keeps the room
+     labels (`_off000_XXXX_NN` → stable names such as `room_data_NN`), shared rooms point at the same label, and
+     each room has readable comments (sizes, blocks, objects with `con_obj_id_*` names; the unused IDs in
+     `bank_val.inc` need uncommenting).
+  2. Climber routes (bank 3).
+  3. Bank 0/1/2 data tables: teleporters, credits, triggers + staff-check operands, demos, texts, extras.
+  4. Game-code patches as `.if` blocks with a switch per patch at the top of the file (e.g.
+     `PATCH_SPECIAL_TIMING = 1`), so they stay optional in the disassembly too; with all switches 0 the result is
+     the original ROM.
+- **Tests:** export the original ROM → assemble → original SHA-1; export edited test documents → assemble → equal
+  to `builtRom()`; run `demo_test`, `teleporter_test`, `objects_test` on the result.
+- Needs ca65/ld65 + Lua 5.3 at test time (in the repo for Windows); the test is skipped if they are missing.
+
+### Phase 2 — Work with the disassembly directly
+Goal: open the disassembly folder as a project, edit rooms, save back to `.asm`, and also allow hand-written code
+changes in the `.asm` files.
+- **Open:** assemble the project (ca65/ld65 with `--dbgfile`) into a temporary ROM and load that. **Save:** phase 1
+  export, then assemble again and check the result equals the editor's ROM; report any difference.
+- **Find tables by label instead of fixed address.** The editor hard-codes ~40 addresses (`$9D42`, `$9674`,
+  `$E648`, `$BAB2`, the patch sites, …). Once code is edited by hand, anything can move. Read the addresses from
+  the ld65 debug file by label name; keep the fixed addresses as the fallback for plain ROMs. This needs those
+  labels to have stable names first (start of phase 3).
+- A "Rebuild" button and a file watcher: when an `.asm` file changes outside the editor, reassemble and re-render.
+- Limits to state clearly: the emulator renderer and the tile solver depend on the game's loader code; hand
+  edits to that code are the user's responsibility (the emulator will still show what the code does).
+
+### Phase 3 — Improve the disassembly (ongoing, can be interleaved)
+- **First, the labels the editor depends on** (needed by phase 2): every table and patch site the editor reads or
+  writes, the room loader, special-block code, tile allocation, object/sprite tables. Most of this is already
+  understood and written down in the editor's code and `_misc/documentation/`; this step moves that knowledge
+  into the disassembly as names and comments.
+- **Then by area,** one subsystem per pass, each pass a commit that still assembles to the original SHA-1:
+  room loading & rendering → objects & collision → Shadax movement & physics → keys/detonators/teleporters →
+  cut-scenes & text → title/pause/menus → music & sound (bank 2) → NMI/bank switching.
+- **RAM:** name the variables per subsystem at the same time (`bank_ram.inc`; ~1,600 are address-only).
+- **Tooling:** a rename script (whole-word, across all `.asm`/`.inc` files, refuses collisions) that assembles and
+  checks the SHA-1 after each batch; the `.nl` files for FCEUX come from `preparations.lua` as now (Mesen labels
+  could be added).
+- Keep `bzk` comments; mark our comments so they can be told apart.
+
+### Recommended order
+Phase 0 → phase 1 (rooms, then routes, then tables, then patches) → phase 3's first step (editor labels) →
+phase 2 → the rest of phase 3, alongside the small editor items. Reasons:
+- Phase 1 gives the most value soonest: edits stop living only in ROM files, and it is mostly mechanical because
+  every encoder already exists and the check (assemble = editor's ROM) is exact.
+- Phase 2 needs phase 1's exporter and stable table labels; doing it earlier would mean hard-coded addresses
+  that break the first time code moves.
+- Full documentation of the disassembly has no end; doing it last lets it run in the background without blocking
+  anything, and the marker-based exporter means renames never break exports.
+
+## 5. Tools needed
+
+| Purpose | Tool |
+|---|---|
+| Editor language/UI (recommended) | C++17, **SDL2 + Dear ImGui (docking)**, CMake — native, fast emulator, one binary on Win/Linux/Mac |
+| Alternatives | Rust + egui/eframe; C# + Avalonia; (Python + PySide6 is quicker to write but too slow for play-testing) |
+| Libraries | nlohmann/json (project files), stb_image_write (exports), tinyfiledialogs or ImGui file dialog |
+| Assembler | cc65 suite (ca65/ld65) — present for Windows; install `cc65` package on Linux/macOS; Lua 5.3 for `preparations.lua` |
+| Reference / debugging | FCEUX (present) with Lua scripts for room-warp and screenshot capture; Mesen as a second debugger |
+| Research scripts | Python 3 (present) |
+| Version control | Git — repository exists but has no commits yet (phase 0) |
+| CI (optional) | GitHub Actions matrix build for the three OSes |
+
+## 6. Research notes kept from the milestone log
+
+- **Room-entry hook:** bank 0 `$8E3A`; the renderer boots once (~0.7 s), snapshots there, sets `ram_current_room`
+  ($15), swaps in the edited PRG and runs the loader; the capture is 4 frames after the screen turns on (sprites
+  are placed 3 frames late).
+- **Projection** (bank 0 `sub_ACA8`): `col = 2(lo−hi) + tbl_C0FA[size]`, `row = lo+hi + tbl_C113[size] − z + 4`;
+  object box `x = 8C+9+8(lo−hi)`, `y = 8R+28+4(lo+hi)−8z`.
+- **Tile solver:** the game passes each composited special-block tile (and disappearing blocks' after-tiles and
+  priorities) to the empty helper `sub_inc_0x007F0B` (`$FEFB`, called from `$A854/$A882/$A9A9/$AB64`) just before
+  reading the stored byte; trapping it reproduces all 297 originals, but only with key-locked exits revealed (the
+  renderer's private copy patches the exit-reveal table `$9D42` to status `$01`). Tile counter `ram_0000_t04` from
+  `$81`, allocation `sub_AC01`, overflow check at `$A81B`; 127 block tiles (`$81–$FF`) per room.
+- **Key-locked front exits** allocate 4 threshold tiles (`sub_AA64`) between normal and special blocks; the
+  "stable tiles" fix keeps the counter in step (`GAME_CODE_CHANGES.md`).
+- **Manual-tile check:** trap at `sub_AB4F` + probe up to `$AB5D`, built tile in RAM `$BD–$CC`.
+- **For the ASM export:** trigger staff-check operands are at bank 0 `$9CEA`/`$9CEF`/`$9D81`; climber routes are
+  `_off016_E66C_00` … `tbl_E65A_hi` in `bank_FF.asm` (shared routes point at one label); room data written with
+  `con_obj_id_*` names needs the "(unused)" constants in `bank_val.inc` uncommented.
+- **Still open:** exact meaning of object byte 3's direction bits; whether room IDs above `$FC` can be used.
