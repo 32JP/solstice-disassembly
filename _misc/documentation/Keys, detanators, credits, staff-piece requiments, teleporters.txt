@@ -104,6 +104,21 @@ Fourth byte values:
 note, these were tested on room with all three sprite slots used.
 ---
 
+How many rules the two tables can have (checked in the emulator, editor test rule_tables_longer):
+The original has 11 exit rules and 9 object rules, but the game has no limit. sub_9CE4_check_hidden_exit and
+sub_9D6F_hide_objects read 4 bytes at a time until the $FF end mark, and when the index passes 256 bytes they
+move the pointer to the next page (INC ram_0023_temp), so even a table of 200 rules works. What limits them is
+only the space: the code after each table (sub_9D6F_hide_objects, sub_9DF8_update_objects) has to move.
+Things to know when adding rules:
+- Exit rules: per room, only the first rule whose item state matches is used, for every exit of that room.
+- Object rules: every matching rule is used.
+- In the room with the 6 staff pieces check the exit rules are not read (the check decides instead).
+- In the room with the 5 staff pieces check: with the 5 pieces the object rules are not read; without them all
+  objects are hidden and the game then reads the rules from the second one on, which changes nothing (rules
+  only hide objects). This does not depend on how many rules there are.
+- Exit rules are only read when a room is built, object rules when you enter a room.
+---
+
 Staff piece requiment checks:
 
 Search for ";6 staff pieces check" in bank_00.asm).
