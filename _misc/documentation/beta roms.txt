@@ -1,0 +1,246 @@
+Solstice beta ROMs compared with the final game.
+
+Two beta ROMs were compared with the final game (the ROM this disassembly builds, _solstice.nes):
+
+- "common beta": "Solstice - The Quest for the Staff of Demnos (USA) (Beta) 1.nes"
+  Unknown beta, no information about it on the internet. Boots in emulators.
+- "NWC beta":    "Solstice - The Quest for the Staff of Demnos (USA) (Beta).nes"
+  "US prototype", label says it was shown at the Nintendo World Championships 1990.
+  FCEUX refuses it ("unknown ROM file format").
+
+Addresses are CPU addresses ($8000-$FFFF) in a bank. "F" is the final game (with its label from the disassembly),
+"B" is the beta. Room coordinates are written like the disassembly's room comments (X = high nibble, Y = low
+nibble).
+---
+
+1. The two files are the same beta
+
+Both files contain exactly the same 128 KB of game data; not one byte differs. The NWC beta is the plain PRG dump
+with no iNES header, which is why FCEUX does not load it. The "common beta" is that same dump with a 16-byte
+header added in front of it. So there is only one beta, and from here on it is just called "the beta".
+
+                    size      SHA-1 of the file                          CRC32 of the PRG data
+    final           131088    992DA7FAC9248204CDDCDF2E37412007359603BA   EDCF1B71
+    common beta     131088    D90BD877CF8504BA281A10756EC8DBD41EFE2175   5DC9BC41
+    NWC beta        131072    1CA6565D62E5A953BE3CD7A13925FECD2006A296   5DC9BC41  (the whole file is PRG)
+
+Headers:
+    final        4E 45 53 1A 08 00 70 00 00 00 00 00 00 00 00 00   iNES: 8 x 16 KB PRG, no CHR (CHR-RAM), mapper 7
+    common beta  4E 45 53 1A 08 00 70 08 10 00 00 07 00 00 00 01   NES 2.0: the same, plus submapper 1 (no bus
+                                                                   conflicts), 8 KB CHR-RAM, NTSC, standard
+                                                                   controllers
+
+The header is the only difference between the two beta files. To run the NWC dump, put the final game's 16-byte
+header (or the common beta's) in front of it.
+---
+
+2. How this was checked
+
+- All four 32 KB banks of the beta were compared with the final game's banks, byte by byte and then instruction by
+  instruction, using the disassembly to tell code from data. Code that only moved (so its JSR/JMP/table addresses
+  changed) was counted as the same. Every pointer table was checked by following both versions' pointers.
+- The room bank was decoded room by room (format in "room data.txt") and every field compared.
+- The main findings were checked in the editor's emulator: both ROMs were booted, Start was pressed, rooms
+  $38, $0A, $2D, $2E, $36, $D5, $FA and $18 were entered, and the ending's "The end" screen was run, with
+  screenshots of each. The beta was not played through, and was not tried on puNES or a Famicom.
+---
+
+3. Summary
+
+Most of the beta is the final game: the same engine, enemies, objects, sound and music, story screens and texts,
+gameplay demos, cheat code, and 245 of the 253 rooms unchanged. The differences:
+
+  a) The final game ignores Start on the title screen until the first gameplay demo has played. The beta lets you
+     start at once.
+  b) The beta has no ending credits. After "The end" it waits for the music to stop and goes back to the title.
+  c) The font: the final game added a comma tile. The title credits differ by one character on 7 lines.
+  d) 8 rooms are different: $0A, $18, $2D, $2E, $36, $38, $D5, $FA. Room $38 has no spikes in the beta.
+  e) Two stray pixels in Shadax's cut-scene portrait were removed in the final.
+  f) Small code clean-ups with no visible effect, an unused routine, and two bytes of RAM.
+  g) Unused space is filled with leftover data in the beta, and with $FF in the final.
+---
+
+4. Title screen: Start works at once in the beta
+
+Final ($8000-$80B7, bank 0): after the "presents" screen the game shows the title screen once
+(F $806F JSR sub_BD0E_title_screen), then enters the title loop. A new flag, ram_07BC_title_start_enabled, is
+0 at power-on and only set to 1 after the second title screen (F $809C). While it is 0 the title screen does not
+read Start (F $BDEA in sub_BDCF_title_wait). The title page also starts at 0 instead of 1 (F $803F LDA #$00, B
+$803F LDA #$01).
+
+So in the final game the first two title screens (the logo picture, then the "CSG Imagesoft" credits page)
+can't be skipped, and the first gameplay demo always plays before you can start. In the beta the title screen
+has no such flag and always reads Start, and the loop starts directly with the logo picture.
+
+Checked in the emulator with Start tapped from power-on: the beta started a game at frame 662; the final game
+showed both title screens and started the first gameplay demo (room $C5) at frame 1229.
+After that, both cycle through the same title pages with a gameplay demo after each.
+---
+
+5. The ending: no credits in the beta
+
+The final game's ending: "The end" screen with the rooms visited and percentage, a wait of 13 x 60 frames
+(about 13 seconds), then the ending credits scroll up the screen, and when the credits and music have ended, back
+to the title. The beta shows "The end" and then only waits for the music to stop before going back to the title
+(B $834A-$834F).
+
+What the beta does not have:
+- The scrolling code in bank 0 (F $835C-$83E8: the wait, loc_838A_scroll_ending_credits with its sprite-0 split).
+- Bank switch entry $26 (con_bsw_draw_credits_line). In the beta the table at $FF7B ends after entry $25
+  (the cheat code); $FFED-$FFEF is $FF.
+- In bank 1: ofs_out_0x00BE26_26_draw_credits_line and the credits text tbl_0x00BE86_ending_credits
+  (F $BE16-$C149, 820 bytes in the final, 266 in the beta).
+- The extra set-up at the end of the "The end" screen (F $BD5D-$BDBE, bank 1): attributes for the left column,
+  a column of blank tiles, sprite 0 for the split, a blank CHR tile.
+- NMI handler 06 (ofs_nmi_handler_B892_06_scroll). The beta's NMI table (B $BA08) has 6 handlers instead of 7;
+  "The end" waits with handler 01 instead of 06 (F $8371 LDX #$06, B LDX #$01).
+- RAM $07BB (ram_pos_Y_scroll), the credits scroll position.
+- Its own palette: the final game has tbl_BC70_the_end_palette. The beta uses the "presents" screen's palette
+  (tbl_BC50_presents_palette_after) for "The end". They only differ in background palette 1 and sprite palette 0,
+  which that screen does not use in the beta. The screen looks the same in both (checked in the emulator).
+- The final game clears both nametables before drawing "The end" (F $8344-$8357); the beta clears only the first.
+
+The text on "The end" is the same. Its letter tiles are numbered one higher in the final because of the font
+change (section 6).
+---
+
+6. Font and title credits
+
+The final game's font (tbl_9A0C_font_chr, bank 2) has one more tile than the beta's: tile $45 is a comma, and the
+blank tile moved from $45 to $46. Everything that uses tile numbers above $44 moved with it:
+- the font loader count: F $99CB LDX #$48, B LDX #$47 (both load one tile too many; see the bzk note there)
+- the logo CHR that follows the font: 16 bytes later in the final
+- the game over and continue screens fill the screen with the blank tile: F $BF25 / $BF61 LDA #$46, B #$45
+- "The end" text (bank 1, tbl_BDBF_the_end_screen_text): the big letters use tiles $49-$5E in the final,
+  $48-$5D in the beta.
+
+In "Solstice text table file.tbl" $45 is a comma; that is only true for the final game. In the beta $45 is a
+space.
+
+Title credits (bank 2, F tbl_A635_title_credits_lo, B $A625): the beta's lines end with byte $45, which in the
+beta is a blank tile. The final game dropped that byte. The text you see is the same. Lines with the extra
+byte:
+    Programmed by Mike Webb
+    Graphics by Mark Wilson
+    Music by Timothy Follin
+    M.Webb and M.Wilson
+    CSG Imagesoft Inc.
+    Software Creations Ltd.
+    Nintendo of America Inc.
+("Game designed by", "Copyright 1989" and "Licensed  by" have no extra byte.) In the final game the comma is used
+by the ending credits (for example "Richard Kay , England"), which the beta does not have; that is probably why
+it was added.
+---
+
+7. Rooms
+
+245 rooms are byte-for-byte the same, and so are the room pointer table layout (room $A2 shares room $00's
+data in both), the intro and ending cut-scene rooms, and the climber routes. The beta's room data is 17 bytes
+shorter, so everything after it in bank 3 is 17 bytes earlier, and the editor refuses to open the beta for that
+reason ("the room data is not where the original game has it").
+
+Screenshots of all 8 rooms are in "beta roms screenshots": "room XX beta.png", "room XX final.png" and
+"room XX - beta (left) vs final (right).png". They were taken in the editor's emulator 15 frames after the room
+was entered from the starting room, so Shadax is standing where that exit puts him, not where the game would.
+
+Room $0A (main castle, the first gameplay demo's room)
+    The final game has one special block, large spikes at X4 Y0 Z0 (graphics $0A, tiles $E1-$EC). The beta has
+    no special blocks in this room.
+
+Room $18
+    The same blocks, but normal blocks 5-8 (chimney base at X4 Y0 / X0 Y0, chimney at X4 Y0 Z3 / X0 Y0 Z3) have
+    manual tiles in the beta and automatic tiles in the final. The room looks the same in both.
+
+Room $2D (7 x 7, spikes floor)
+    The final game has a third object, pick-able square block 3 (hollow) at X/Y $0C, direction/Z $04,
+    palette $15 $25, and a 13th normal block, a square block at X0 Y6 Z1 (manual tiles). The beta has neither.
+    Normal block 10 (X6 Y4 Z1) has automatic tiles in the beta, and block 12 (X6 Y0 Z1) uses different manual
+    tiles; both follow from the extra block.
+
+Room $2E
+    Object 1 (pick-able square block 2 at X/Y $C6) has direction/Z $07 in the beta, $06 in the final.
+
+Room $36 (3 x 3, Gardens of Pain)
+    The final game has a third normal block, a square block at X2 Y0 Z0. The beta has only two.
+
+Room $38 (5 x 5, castle walls)
+    Beta: plain floor (secondary/primary tiles $00 $00, all rows $FF).
+    Final: a spike floor (primary $81 small spikes, secondary $08 small tiles, rows $00 $70 $70 $70 $00 $00 $00),
+    so only a 3 x 3 patch in the middle is safe. Seen in the emulator: the beta's room has no spikes.
+
+Room $D5 (7 x 6, Caves of Doomed Souls)
+    Normal block 17 is a square block at X3 Y4 Z0 in the final, X6 Y0 Z0 in the beta (with other tiles).
+
+Room $FA (detonator #3's room)
+    Beta: size $18 (3 x 3), four square blocks (X0 Y0, X0 Y1, X1 Y0, X2 Y2), detonators at X/Y $44.
+    Final: size $10 (5 x 5), three more square blocks (X3 Y2, X2 Y3, X3 Y3), detonators at X/Y $66.
+    The hole floor down to room $F7 is the same.
+---
+
+8. Graphics
+
+Shadax's cut-scene portrait (bank 1, incbin 01___9F9F_A78E.chr): one byte differs, F $A0DF $1F, B $6F. It is
+the top row of the portrait's tile $14: the beta has two stray pixels there, the final game does not.
+
+Floor graphics (bank 0, tbl_C0C0_floor_graphics_lo): the 12 floor tile sets are the same, but the beta stores 192
+bytes for each, the last 16 of them zeros, and copies all 192 (B $B145-$B15C). The final stores 176 bytes and
+fills the last 16 with zeros in code (F $B1A4 CPY #$B0 and the loop after it). This saves 192 bytes in the final;
+the floors look the same.
+
+Wall graphics, block graphics, wall tile sets, object sprites, item pictures and all other CHR data are the same.
+---
+
+9. RAM
+
+- The final game has two more variables, $07BB (ram_pos_Y_scroll, for the credits) and $07BC
+  (ram_07BC_title_start_enabled). The sound driver's RAM, which comes after them, is 2 bytes lower in the beta:
+  final $07BD-$07EC = beta $07BB-$07EA (for example ram_07E5_sfx_noise_on is $07E3 in the beta).
+- Power-on RAM clearing (bank 0 $8001 loop): the final game clears $0000-$07EF and leaves $07F0-$07FF alone
+  (F $8015 STA $06F0,X); the beta clears all of $0000-$07FF (B STA $0700,X).
+All other RAM addresses are the same.
+---
+
+10. Code changes with no visible effect
+
+- The final game merged "fill the nametables" and "hide all sprites" into one routine,
+  sub_B6CD_clear_nametables_and_hide_all_sprites (with sub_B6CF_fill_nametables_and_hide_all_sprites and
+  sub_B6F6_hide_all_sprites as entry points). The beta has two separate routines (B $B690 fill nametables with A,
+  B $B678 hide sprites), and every caller does LDA #$00 / JSR $B690 / JSR $B678. One real difference comes from
+  this: the beta's room loader (B $A6FA, F sub_A754_load_room) clears the nametables but does not hide the sprites.
+- When a room is entered, the final game selects bank 0 and nametable 0 explicitly (F $8800-$8809, a write to
+  $FFF8). The beta does not.
+- The beta has an unused routine at B $9159-$9170 (with B $91F0): it draws a dot on the pause screen map by
+  XOR-ing pixels, without the range checks the other map routines have. Nothing calls it. The final game removed it.
+- The beta's title screen clears the nametables and hides the sprites again when it ends (B $BD6E-$BD73).
+  The final does not.
+Everything else in bank 0 (enemy AIs and their handler table, physics, room loader, pause screen and map,
+potions, items, teleporters, key/detonator rules, credits, demos and their inputs, palettes) is the same
+code and data, only moved.
+---
+
+11. Unused space
+
+The final game fills unused space with $FF. The beta has leftover data there, which nothing reads:
+- bank 0: B $FCEA-$FCFF (a $FF/$7F/$00 pattern; F $FCB9-$FCFF is $FF)
+- bank 1: B $F667-$FCFF, about 1.7 KB: the same pattern, around $FA00-$FBFF a block of unknown data that was
+  not found anywhere else in either ROM, then $00 from $FD00. The final game has
+  about 1.3 KB free here ($F8EB-$FDFF, $FF).
+- bank 2: B $BC56-$C1E5, after the cheat code (the same pattern, then $00). In the final this is
+  $BC5F-$C1E5, all $FF; the bzk note there says part of it is read into CHR-RAM by the presents screen's
+  bug, so in the beta that bug uploads this pattern instead of $FF.
+- bank 3: B $FDEF-$FDFF is $00 (the 17 bytes the shorter room data left free).
+- The byte at $FFF8 (the bank switch write address): $00 in all four banks of the final; $00, $12, $10, $10 in
+  the beta's banks 0-3.
+---
+
+12. What is the same
+
+- The sound driver code, the song and sound effect tables and all music data (bank 2 $C1E6-$FDFF: same except
+  for the RAM addresses in section 9).
+- The cheat code (tbl_BC3F_cheat_combination and what it gives: 90 lives, all potions).
+- The six gameplay demos: starting rooms, entry exits and every input byte.
+- The story and cut-scene screens, portraits and texts (bank 1), the item pickup texts, game over and continue
+  texts, pause screen.
+- All 66 enemy handlers, the object tables and the other game tables the editor edits.
+- The $FE00-$FFF9 code shared by all banks. Only the addresses it points to moved: bank switch entries $19-$25
+  point 9-17 bytes lower in the beta, because of the font and room data changes.
