@@ -20,6 +20,17 @@ z_debug.txt
 # FCEUX is a third-party tool; only the movies (used by the editor's demo tests) are kept.
 /FCEUX/*
 !/FCEUX/movies/
+# Only the movies the tests use are kept; other recordings stay local.
+/FCEUX/movies/*
+!/FCEUX/movies/gameplaydemotest1.fm2
+!/FCEUX/movies/gameplaydemotest2.fm2
+!/FCEUX/movies/test2optimized.fm2
+!/FCEUX/movies/test2unoptimized.fm2
+!/FCEUX/movies/test3.fm2
+!/FCEUX/movies/test4optimized.fm2
+!/FCEUX/movies/test4unoptimized.fm2
+!/FCEUX/movies/test5.fm2
+!/FCEUX/movies/test9.fm2
 
 # Mesen is a third-party tool too.
 /Mesen*/
