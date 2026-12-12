@@ -3289,7 +3289,7 @@ room_data_45:
 ; note (original game): tbl_9DD3_object_rules (bank 0) hides the blasting bomb (object 1); the other two objects are left alone.
 ; note (original game): The second exit's position byte is $08: one step past the end of the wall wraps back to the start, one Z higher.
 ; note (original game): That exit is hidden until a detonator is hit (tbl_9D42_exit_rules); which detonator is set in tbl_9DD3_object_rules.
-; note (original game): The 222 unused bytes after this room look like block data but make no sense as a room (free space).
+; note (original game): The 222 unused bytes after this room are the block data of an unfinished room (escalators and disappearing blocks, no tile numbers); its start was overwritten (see Unused.txt).
     .byte $2A, $1A, $3A                 ; palette
     .byte $0F                           ; size: 3 x 6
 ; objects

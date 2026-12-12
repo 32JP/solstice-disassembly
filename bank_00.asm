@@ -527,9 +527,9 @@ C - - - - - 0x0003E1 00:83D1: 8D F8 FF  STA $FFF8
 C - - - - - 0x0003E4 00:83D4: 8D 06 20  STA $2006
 C - - - - - 0x0003E7 00:83D7: 8D 06 20  STA $2006
 C - - - - - 0x0003EA 00:83DA: A2 2D     LDX #$2D
-bra_83DC_garbage_loop:
+bra_83DC_delay_loop:
 C - - - - - 0x0003EC 00:83DC: CA        DEX
-C - - - - - 0x0003ED 00:83DD: D0 FD     BNE bra_83DC_garbage_loop
+C - - - - - 0x0003ED 00:83DD: D0 FD     BNE bra_83DC_delay_loop
 C - - - - - 0x0003EF 00:83DF: EA        NOP
 C - - - - - 0x0003F0 00:83E0: EA        NOP
 C - - - - - 0x0003F1 00:83E1: A5 FE     LDA ram_for_2001
@@ -1501,9 +1501,9 @@ bra_8988_loop:
 C - - - - - 0x000998 00:8988: 2C 02 20  BIT $2002
 C - - - - - 0x00099B 00:898B: 50 FB     BVC bra_8988_loop
 C - - - - - 0x00099D 00:898D: A2 06     LDX #$06
-bra_898F_garbage_loop:
+bra_898F_delay_loop:
 C - - - - - 0x00099F 00:898F: CA        DEX
-C - - - - - 0x0009A0 00:8990: D0 FD     BNE bra_898F_garbage_loop
+C - - - - - 0x0009A0 00:8990: D0 FD     BNE bra_898F_delay_loop
 C - - - - - 0x0009A2 00:8992: A9 00     LDA #$00
 C - - - - - 0x0009A4 00:8994: 8D 01 20  STA $2001
 C - - - - - 0x0009A7 00:8997: 20 79 B9  JSR sub_B979_write_sprite_chr
@@ -3449,7 +3449,8 @@ tbl_9564_teleporter_pairs:
 - D 0 - - - 0x00158A 00:957A: 1C        .byte $1C   ; Y pos
 - D 0 - - - 0x00158B 00:957B: 10        .byte $10   ; Z pos
 
-- - - - - - 0x00158C 00:957C: FF        .byte $FF   ; bzk garbage? possible usage at 0x001538
+- - - - - - 0x00158C 00:957C: FF        .byte $FF   ; end of table, read by the loop at 0x001542 when the room has no pair
+; (never in the original game: every room with a teleporter block is in this table)
 
 
 sub_957D_use_credit:
@@ -9566,9 +9567,9 @@ tbl_B7D9_palette_1:
 - D 1 - - - 0x0037E9 00:B7D9: 0F        .byte $0F, $16, $29, $20   ; default room palette
 - D 1 - - - 0x0037ED 00:B7DD: 0F        .byte $0F, $16, $22, $30   ; not used
 - D 1 - - - 0x0037F1 00:B7E1: 0F        .byte $0F, $20, $16, $26   ; not used
-- D 1 - - - 0x0037F5 00:B7E5: 0F        .byte $0F, $0F, $0F, $0F   ; not used
-; gets overridden by room data
-; I dont think last three are ever used outside of this
+- D 1 - - - 0x0037F5 00:B7E5: 0F        .byte $0F, $0F, $0F, $0F   ; used: all black, visible in nearly every screen
+; the room palette gets overridden by room data
+; palettes 1 and 2 are never visible; palette 3 (all black) is (checked in the emulator, see Unused.txt)
 
 - D 1 - - - 0x0037F9 00:B7E9: 0F        .byte $0F, $25, $13, $0F   ; Shadax palette
 - D 1 - - - 0x0037FD 00:B7ED: 0F        .byte $0F, $14, $25, $0F   ; default sprite 1 palette
@@ -9784,7 +9785,8 @@ loc_B961_continue_nmi_2:
 C D 1 - - - 0x003971 00:B961: 20 19 B8  JSR sub_B819_read_joy_regs
 C - - - - - 0x003974 00:B964: E6 20     INC ram_nmi_counter
 C - - - - - 0x003976 00:B966: E6 21     INC ram_frm_cnt
-; bzk garbage, useless checks
+; runs every NMI but has no effect: both branches and the NOPs all end up at bra_B976_play_sfx
+; (nothing is mapped at $4800 on this board)
 C - - - - - 0x003978 00:B968: AD 00 48  LDA $4800   ; wtf is that read for?
 C - - - - - 0x00397B 00:B96B: 29 3F     AND #$3F
 C - - - - - 0x00397D 00:B96D: F0 07     BEQ bra_B976_play_sfx
@@ -10369,9 +10371,9 @@ tbl_BC30_presents_palette_before:
 - D 1 - I - 0x003C40 00:BC30: 0F        .byte $0F, $00, $10, $20   ; outside tiles for the "lines"
 - D 1 - I - 0x003C44 00:BC34: 0F        .byte $0F, $2B, $24, $20   ; csg imagesoft inc palette
 - D 1 - I - 0x003C48 00:BC38: 0F        .byte $0F, $0F, $0F, $0F   ; "presents" pre-fade
-- D 1 - I - 0x003C4C 00:BC3C: 0F        .byte $0F, $0B, $0B, $0B   ; unused?
+- D 1 - I - 0x003C4C 00:BC3C: 0F        .byte $0F, $0B, $0B, $0B   ; unused (never visible)
 
-- D 1 - I - 0x003C50 00:BC40: 0F        .byte $0F, $20, $00, $10   ; unused?
+- D 1 - I - 0x003C50 00:BC40: 0F        .byte $0F, $20, $00, $10   ; used: sprites on the presents screen
 - D 1 - I - 0x003C54 00:BC44: 0F        .byte $0F, $0F, $0F, $0F   ; blank
 - D 1 - I - 0x003C58 00:BC48: 0F        .byte $0F, $0F, $0F, $0F   ; blank
 - D 1 - I - 0x003C5C 00:BC4C: 0F        .byte $0F, $0F, $0F, $0F   ; blank
@@ -10383,9 +10385,9 @@ tbl_BC50_presents_palette_after:
 - D 1 - I - 0x003C60 00:BC50: 0F        .byte $0F, $00, $10, $20   ; outside tiles for the "lines"
 - D 1 - I - 0x003C64 00:BC54: 0F        .byte $0F, $2B, $24, $20   ; csg imagesoft inc palette
 - D 1 - I - 0x003C68 00:BC58: 0F        .byte $0F, $2C, $0B, $0B   ; "presents" after fade
-- D 1 - I - 0x003C6C 00:BC5C: 0F        .byte $0F, $0B, $0B, $0B   ; unused?
+- D 1 - I - 0x003C6C 00:BC5C: 0F        .byte $0F, $0B, $0B, $0B   ; unused (never visible)
 
-- D 1 - I - 0x003C70 00:BC60: 0F        .byte $0F, $20, $00, $10   ; unused?
+- D 1 - I - 0x003C70 00:BC60: 0F        .byte $0F, $20, $00, $10   ; used: sprites on the presents screen
 - D 1 - I - 0x003C74 00:BC64: 0F        .byte $0F, $0F, $0F, $0F   ; blank
 - D 1 - I - 0x003C78 00:BC68: 0F        .byte $0F, $0F, $0F, $0F   ; blank
 - D 1 - I - 0x003C7C 00:BC6C: 0F        .byte $0F, $0F, $0F, $0F   ; blank
@@ -10396,7 +10398,7 @@ tbl_BC70_the_end_palette:
 ; palette for "the end" screen
 - D 1 - I - 0x003C80 00:BC70: 0F        .byte $0F, $00, $10, $20   ; "the end" & text
 - D 1 - I - 0x003C84 00:BC74: 0F        .byte $0F, $0F, $0F, $0F   ; blank
-- D 1 - I - 0x003C88 00:BC78: 0F        .byte $0F, $2C, $0B, $0B   ; unused?
+- D 1 - I - 0x003C88 00:BC78: 0F        .byte $0F, $2C, $0B, $0B   ; unused (never visible)
 - D 1 - I - 0x003C8C 00:BC7C: 0F        .byte $0F, $0B, $0B, $0B   ; blank
 
 - D 1 - I - 0x003C90 00:BC80: 0F        .byte $0F, $0F, $0F, $0F   ; blank
@@ -10414,7 +10416,7 @@ tbl_BC90_title_palette_2:
 - D 1 - - - 0x003CA8 00:BC98: 0F        .byte $0F, $19, $29, $39   ; second text row
 - D 1 - - - 0x003CAC 00:BC9C: 0F        .byte $0F, $16, $26, $36   ; third text row
 
-- D 1 - - - 0x003CB0 00:BCA0: 0F        .byte $0F, $20, $00, $10   ; unused?
+- D 1 - - - 0x003CB0 00:BCA0: 0F        .byte $0F, $20, $00, $10   ; unused (never visible)
 - D 1 - - - 0x003CB4 00:BCA4: 0F        .byte $0F, $0F, $0F, $0F   ; blank
 - D 1 - - - 0x003CB8 00:BCA8: 0F        .byte $0F, $0F, $0F, $0F   ; blank
 - D 1 - - - 0x003CBC 00:BCAC: 0F        .byte $0F, $0F, $0F, $0F   ; blank

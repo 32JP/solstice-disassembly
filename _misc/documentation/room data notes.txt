@@ -13,7 +13,7 @@
 45: tbl_9DD3_object_rules (bank 0) hides the blasting bomb (object 1); the other two objects are left alone.
 45: The second exit's position byte is $08: one step past the end of the wall wraps back to the start, one Z higher.
 45: That exit is hidden until a detonator is hit (tbl_9D42_exit_rules); which detonator is set in tbl_9DD3_object_rules.
-45: The 222 unused bytes after this room look like block data but make no sense as a room (free space).
+45: The 222 unused bytes after this room are the block data of an unfinished room (escalators and disappearing blocks, no tile numbers); its start was overwritten (see Unused.txt).
 46: tbl_9DD3_object_rules (bank 0) makes the detonators work: hitting one shows object 1 and hides object 2; object 3 is left alone.
 AC: 27 normal blocks. Special blocks 1-2 are escalators drawn as plain blocks.
 B2: The SE exit is revealed by a key. Entering before the key gave glitchy teleporter graphics in the original game:

@@ -1641,7 +1641,7 @@ tbl_897F_pause_chr:   ; tbl_895F_potion_bottle_chr continues here, up to 8990 (1
 - D 0 - - - 0x010A7F 04:8A6F: 80        .byte $80, $90, $AA, $2B, $1A, $02, $00, $00, $80, $90, $AA, $2B, $1A, $02, $00, $00   ; 
 
 
-; bzk garbage?
+; unused: 3 more tiles' worth of CHR; the loader at 0x0108E2 copies $897F-$8A7E and then $897F-$89BE again
 - - - - - - 0x010A8F 04:8A7F: 01        .byte $01, $09, $45, $4C, $D4, $40, $00, $00, $01, $09, $45, $4C, $D4, $40, $00, $00   ; 
 - - - - - - 0x010A9F 04:8A8F: 80        .byte $80, $A8, $91, $20, $19, $02, $00, $00, $80, $A8, $91, $20, $19, $02, $00, $00   ; 
 - - - - - - 0x010AAF 04:8A9F: 01        .byte $01, $15, $95, $8C, $84, $40, $00, $00, $01, $15, $95, $8C, $84, $40, $00, $00   ; 
@@ -2251,9 +2251,9 @@ _off012_A6E8_02_page_1:
 
 
 
-_off012_A786_03_unused_page_3:    ; bzk bug   
-; unused, removed third page
-; because of this sometimes on some emulators there is 1 frame odd flash
+_off012_A786_03_unused_page_3:
+; unused, removed third page: this pointer leads to code, not text. Pages 0 and 3 are never drawn
+; (ram_07A7_title_page is 0-2 and page 0 skips the credits); only the unused routine at 0x003D0D sets page 3
 ofs_out_0x012796_1C_draw_game_over_text:
 ; con_bsw_draw_game_over_text
 C D 1 - I - 0x012796 04:A786: A9 D5     LDA #< tbl_A7D5_game_over_text
@@ -2671,8 +2671,8 @@ _off014_AA38_1A_staff_piece:
 ; palette
 - D 1 - I - 0x012A61 04:AA51: 0F        .byte $0F, $16, $00, $21   ; top part
 - D 1 - I - 0x012A65 04:AA55: 0F        .byte $0F, $18, $28, $38   ; text
-- D 1 - I - 0x012A69 04:AA59: 0F        .byte $0F, $06, $16, $26   ; unused?
-- D 1 - I - 0x012A6D 04:AA5D: 0F        .byte $0F, $16, $26, $36   ; unused?
+- D 1 - I - 0x012A69 04:AA59: 0F        .byte $0F, $06, $16, $26   ; unused
+- D 1 - I - 0x012A6D 04:AA5D: 0F        .byte $0F, $16, $26, $36   ; unused
 
 
 ; hat & credit big picture
@@ -3243,6 +3243,7 @@ _off010_B318_4A_presents_word:
 
 
 ; bzk garbage
+; not part of the 6 x 1 tilemap; the read flag comes from the presents CHR over-read at 0x013028
 - D 1 - I - 0x01332E 04:B31E: 28        .byte $28   ; 
 
 
@@ -3709,7 +3710,8 @@ tbl_BC3F_cheat_combination:
 - D 1 - I - 0x013C6E 04:BC5E: 01        .byte $01   ; 1F Start
 
 
-; bzk garbage (fake read flags because of 0x013028)
+; padding; $BC5F-$C057 really is read: the presents screen uploads 256 tiles from $B058 because of the bug
+; at 0x013028, so these bytes go into CHR-RAM. Nothing reads $C058-$C1E5
 - D 1 - I - 0x013C6F 04:BC5F: FF        .byte $FF   ; 
 - D 1 - I - 0x013C70 04:BC60: FF        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; 
 - D 1 - I - 0x013C80 04:BC70: FF        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; 

@@ -1,0 +1,323 @@
+Unused and hidden room data in the original game.
+
+All 252 room data blocks in bank_FF were checked (every room ID; $A2 shares room $00's data), plus the unused
+early copy of room $00 that sits after room $00. Two things were looked for:
+
+1. Normal blocks and/or special blocks that share the exact same X/Y/Z position.
+2. Secondary floor bits that the game never draws.
+
+Coordinates are written like the disassembly comments: X = high nibble of the X/Y byte, Y = low nibble.
+Checked with the editor's built-in emulator (soltool render) on _solstice.nes, by patching copies of the ROM and
+comparing the rendered rooms.
+---
+
+1. Blocks in the same X/Y/Z position
+
+Only one room has this.
+
+Room $AE
+Normal block 1 (Escalator (NW/SW) graphics, automatic tiles) and special block 6 (escalator that pushes to NE,
+same graphics) are both at X2 Y0 Z5.
+
+    normal blocks:  .byte $03, $20, $05, $80            ; X 2 Y 0 Z 5, automatic tiles
+    special block 6: .byte $03, $20, $05, $03           ; X 2 Y 0 Z 5, escalator -> NE
+
+The normal block is not just a leftover. It is the room's only automatic-tile block, so the game builds its
+tiles first, at $81-$8C (the special blocks' own new tiles start at $8D). All eight escalator special blocks
+use manual tiles, and every one of $81-$8C appears in their tile lists. Changing the normal block's
+graphics from $03 to $00 garbles every escalator in the room. So the block is there to load the escalator
+graphics that the special blocks reuse, and the special block drawn on top of it hides it.
+Not tested: which of the two decides how Shadax is moved or blocked on that spot.
+
+No other room, and no pair of normal blocks or pair of special blocks, shares a position. No block is
+outside its room either.
+---
+
+2. Secondary floor tiles that are never seen
+
+The game only draws secondary floor tiles inside the room and not on its outer edge (see "room data.txt":
+the first row and the last line always look like the primary floor). Bits for tiles outside the room are
+never drawn and cannot be walked on.
+
+Only one room has bits set there.
+
+Room $E5 (size $13, 5 x 3)
+    .byte $8A, $06                      ; secondary: hole (exit to room $FC), primary: cave dot pattern
+    .byte $04, $44, $04, $FF, $00, $40, $00 ; secondary tiles
+
+Only bit $40 of the second byte is drawn: that is the hole in the room (the exit down to room $FC).
+Every other set bit is outside the 5 x 3 floor:
+    - bit $04 in bytes 1, 2 and 3 (6th tile of a 5-tile row),
+    - all of byte 4 ($FF) and bit $40 of byte 6 (rows past the 3rd).
+Clearing all of them (leaving only byte 2 = $40) renders the room pixel-identical, so they are unused.
+The hole is the only secondary tile in that room.
+
+No room has secondary bits on its outer edge, and no other room has bits outside its floor.
+---
+
+3. Other floor oddities (harmless, nothing visible)
+
+Rooms whose floor data defines a secondary floor type that no tile uses (all secondary bits are $00):
+    - $29, $2A, $2B, $2D, $33, $36, $40, $43, $47, $4B, $4D, $4E, $50, $52, $54, $55
+      (primary $81 spikes, secondary $00 basic tiles: the whole floor is spikes)
+    - $35 (primary $89 spikes, secondary $00 basic tiles)
+    - $A3 (primary $00 basic tiles, secondary $8A hole: no holes in the room)
+
+Room $31 has the same type for both floors ($03) with all secondary bits $00. Every other single-floor room
+uses $FF for all seven bytes; with both types the same the room looks the same either way.
+---
+
+4. Things the disassembly comments call "unused", "not used" or "garbage"
+
+Every comment in bank_00/01/02/FF.asm, bank___FE00_FFF9.asm and bank_val.inc that says "unused", "not used" or
+"garbage" (including "bzk garbage") was checked again. Some of these comments are old guesses, so each one
+was checked against the code:
+    - code: is there any label, pointer, jump or table index that can reach the bytes? Labels plus offsets
+      and raw $XXXX operands were all checked by script. Where a table is indexed, the code that sets the
+      index was checked for every value it can have.
+    - emulator: palettes were checked by running the original ROM and a copy with the palette's colours
+      changed through the same inputs, comparing every frame. The run covers: presents screen, title pages
+      0-2, all six title demos, Start, the whole story, gameplay, pause, the item pictures for boots, a key,
+      a staff piece, a hat and a credit, the ending (room $FE), the princess ending portrait, "The End"
+      and the return to the title.
+
+Addresses are bank:CPU address (bank 0 = bank_00.asm, 1 = bank_01.asm, 2 = bank_02.asm, 3 = bank_FF.asm),
+with the .nes file offset in brackets. "CDL" means the flags in the listing (the C/D columns), from the
+disassembler author's FCEUX logging.
+
+Verdicts:
+    UNUSED         nothing can reach it in the unmodified game.
+    USED           the comment is wrong: the game does use it.
+    NEVER REACHED  the code would use it, but no data in the original game makes that happen.
+    NOT PROVEN     no reference found, but this could not be ruled out completely.
+
+4.1 Code
+
+0:$8054-$8056 [0x64]  "bzk garbage (JSR $7066 ?)"  UNUSED
+    The bytes 20 66 70 (JSR $7066). The reset code reads $FF7A, which is $01 in bank 0, and BNE always
+    jumps over them. Nothing else points here.
+
+0:$83DC [0x3EC], 0:$898F [0x99F]  "garbage_loop"  USED
+    These are timing delay loops (LDX #n / DEX / BNE) before writes to $2001 / $2006. They run every
+    frame. Renamed to bra_83DC_delay_loop and bra_898F_delay_loop (_misc/tools/renames/26_delay_loops.txt).
+
+0:$8E9F-$8EB2 [0xEAF]  "bzk garbage"  UNUSED
+    A routine that writes a byte as two hex digits plus a blank tile to $2007, probably a debug display.
+    No reference.
+
+0:$8EB3-$8ED5 [0xEC3]  "bzk garbage"  UNUSED
+    A routine that turns X/Y in $13/$14 into a nametable address and writes it to $2006. No reference.
+
+0:$8F43-$8F58 [0xF53]  "bzk garbage"  UNUSED
+    In the map screen's exit reader, after a JMP and without a label: the map would have used
+    sub_9CE4_check_hidden_exit to leave out hidden exits. The code can never run, so the map does not hide
+    them.
+
+0:$A9AF-$A9B8 [0x29BF]  "bzk garbage"  UNUSED
+    Block tile code after JMP loc_A9B9_set_tile, without a label.
+
+0:$B853-$B860 [0x3863]  ofs_nmi_handler_B853_03_unused  UNUSED
+    NMI handler 3. ram_nmi_handler is only ever set to 0, 1, 2, 4, 5 or 6 (reset code, sub_B6A7 and every
+    LDX #n before JSR sub_B6BF_wait_for_nmi).
+
+0:$BE69 [0x3E79]  sub_BE69_RTS, "bzk garbage"  UNUSED
+    A lone RTS. The only JSR to it is inside the unused NMI handler 3.
+
+0:$B968-$B975 [0x3978]  "bzk garbage, useless checks" (LDA $4800...)  USED, but does nothing
+    Runs in every NMI. It reads $4800 (nothing is mapped there on this board), but both branches and the
+    three NOPs all end up at bra_B976_play_sfx, so the result is never used.
+
+0:$BC24-$BC2F [0x3C34]  "bzk garbage"  UNUSED
+    Copies tbl_BC30_presents_palette_before into the palette buffer. No reference.
+
+0:$BCFD-$BD0D [0x3D0D]  "bzk garbage"  UNUSED
+    A routine that shows the title screen with ram_07A7_title_page = 3, then sets it back to 0. No
+    reference. The game only uses title pages 0, 1 and 2 (see 4.3).
+
+0:$BFF2-$BFF4 [0x4002]  "bzk garbage" (LDX #$03 / BIT)  UNUSED
+    A second entry into sub_BFF5_fade_out with X = 3. No reference.
+
+0:$A080, $A0E0, $A0E6, $A0F2, $A10A, $A11C, $A128 [0x2090...]  handlers for objects $09, $35, $32, $26, $36,
+    $27, $0D ("bzk garbage", pointers marked "unused, index doesn't exist" in tbl_9EA3/tbl_9EE5)  UNUSED
+    Object IDs only come from room data (and from putting down a carried object, which keeps its ID). No room
+    places these IDs, so their handlers never run. They would work: each one sets an animation and jumps
+    to a movement routine that other objects use.
+
+1:$81BB [0x81CB]  RTS, "rts was never used"  NEVER REACHED
+    Reached only if the tile-mask search finds no match among the $EB masks. That does not happen in
+    the original game (CDL agrees).
+
+1:$81BC-$81CF [0x81CC]  "bzk garbage"  UNUSED
+    Development leftover: it writes a new 8-byte mask into the mask table in ROM, increments
+    tbl_F0EA_max_index (also in ROM) and on overflow jumps to $5006, where nothing is mapped on the cartridge.
+    It can only have worked on development hardware with RAM there. No reference.
+
+2:$CFA8, $D119, $D24A, $D356, $D48F, $D60A [0x14FB8...]  sound command $91 "pitch attack" for each channel
+    ("bzk garbage"; table entries "unused, index doesn't exist"; con_se_cb_91 "unused")  UNUSED
+    No music or sound effect data contains command $91 (the constant is commented out, and the
+    data has no raw $91 command). The RAM it would set ($017E-$018D) is still read by the driver.
+
+4.2 Data
+
+0:$9119-$911A, $911D-$911E, $9121-$9122, $9125-$9126 [0x1129...]  tbl_9117, "3rd and 4th bytes are unused"
+    UNUSED
+    The code reads only +0 and +1 of each 4-byte entry.
+
+0:$957C [0x158C]  $FF, "bzk garbage? possible usage at 0x001538"  NEVER REACHED
+    This is the end marker of tbl_9564_teleporter_pairs: the loop reads it after the last pair when the
+    current room is not in the table. All six rooms with teleporter blocks ($7B, $7C, $B2, $C3, $ED, $EE)
+    are in the table, so the original game never gets there. Not garbage: removing it would break the
+    loop for a teleporter in any other room.
+
+0:$B675 [0x3685]  $FE before tbl_B676_level_clear_masks, "bzk garbage"  UNUSED
+    The table is indexed with LDY from a Z value, which is never negative.
+
+0:$B6A5-$B6A6 [0x36B5]  end of tbl_B698_level_bits, "bzk garbage probably"  NOT PROVEN
+    Entries 13 and 14 of a table indexed by map Z (ram_07B5_map_z). CDL shows entries up to 12 being read.
+    It was not proven that no Z value can reach 13-14.
+
+0:$BA3D-$BA40, $BA42-$BA44 [0x3A4D]  bit table around tbl_BA41_10, "bzk garbage except 0x003A51"  UNUSED
+    Only $BA41 is used (BIT tbl_BA41_10 at $8BDC). No other reference.
+
+0:$BAB8, $BABF, $BAC6, $BACD [0x3AC8...]  demo 7 (room $F7, entering SW, inputs of demo 1)  UNUSED
+    The demo number runs 5, 6, 1, 2, ... 6 and wraps at 7 (CPX #$07 at $80A8), so demo 7 never plays.
+
+0:$FCB9-$FCFF [0x7CC9]  $FF bytes, "bzk garbage"  UNUSED
+    Free space before tbl_FD00_mirror. No reference.
+
+1:$8775 [0x8785]  $00 between tbl_876B and tbl_8776, "bzk garbage"  UNUSED
+    The static screen tables have 10 entries; the index never reaches an 11th.
+
+1:$8AD6 [0x8AE6]  $FF after the title screen attributes, "bzk garbage"  UNUSED
+    sub_870F reads 32 attribute bytes after $FD; then an $FF fills the rest with $55, anything else is 32
+    more bytes and the end. The title gives 64 bytes, so this $FF is never read.
+
+1:$F843-$F8EA [0xF853]  $23 bytes, "bzk garbage"  UNUSED
+    Starts exactly after the last tile mask ($F0EB + $EB * 8). This is room for 21 more masks: the space
+    the development routine at 1:$81BC would have written new masks into.
+
+1:$F8EB-$FDFF [0xF8FB]  $FF bytes, "bzk garbage"  UNUSED
+    Free space up to the $FE00 block.
+
+2:$8000-$806F [0x10010]  text, "bzk garbage"  UNUSED
+    "SOLSTICE V1.00 / COPYRIGHT 1989 / SOFTWARE CREATIONS LTD. / PHONE ENGLAND ON 010 44 61 236 1154", a
+    developer signature. Never read or shown.
+
+2:$8A7F-$8AAE [0x10A8F]  48 bytes after the pause graphics, "bzk garbage?"  UNUSED
+    These look like three more 8x8 tiles. The pause graphics loader copies $897F-$8A7E, then its second loop
+    starts again from Y = 0 and copies $897F-$89BE once more instead of going on to these bytes.
+
+2:$8BDA-$8BDC [0x10BEA]  $65 $71 $65 after the key-bit tilemap, "bzk garbage"  UNUSED
+    The key-bit tilemaps ($14/$15) are 3 x 3 and read 9 bytes from $8BD1. These 3 bytes would be a 4th row.
+
+2:$B31E [0x1332E]  $28 after the "presents" tilemap, "bzk garbage"  UNUSED as tilemap data
+    The tilemap ($4A) is 6 x 1, so this byte is not part of it. CDL marks it as read only because of the bug
+    below.
+
+2:$BC5F-$C1E5 [0x13C6F]  $FF bytes, "bzk garbage (fake read flags because of 0x013028)"
+    $BC5F-$C057: read. The presents screen uploads CHR with X = 0, which means 256 tiles from $B058
+    ($B058-$C057, through code and data), so these bytes really are copied into CHR-RAM. The "fake read"
+    flags are real reads, but of padding. Bytes after $C057 are UNUSED.
+
+2:$DBD6-$DBD9, $E195-$E1A5, $FD74-$FD90, $FDFF [0x15BE6, 0x161A5, 0x17D84, 0x17E0F]  music data, "bzk garbage"
+    UNUSED
+    Bytes after a con_se_cb_rts that no music pointer or call points to. $E195 and $FD74 look like leftover
+    note/length data.
+
+2:$E911-$E914, $E92F-$E932, $E9A7-$E9BB [0x16921, 0x1693F, 0x169B7]  sound effects $01 and $06
+    (con_sfx_01 "some sort of hit/contact/tap", con_sfx_06 "some sort of click")  UNUSED
+    Every sound effect the game requests is a constant: $00, $02, $03, $04, $05, $07, $08 and $09.
+
+$FF7A in each bank (bank 0 copy at [0x7F8A]), "bzk garbage, basically useless stuff"
+    Bank 0's copy ($01) is USED: the reset code reads it to skip the bytes at 0:$8054. The copies in
+    banks 1-3 ($00) are UNUSED, since that code only runs with bank 0 mapped.
+
+$FFF0-$FFF7 in each bank (bank 0 copy at [0x8000]), $FF bytes, "bzk garbage"  UNUSED
+
+$FFF8 in each bank (bank 0 copy at [0x8008]), $00, "bzk garbage"  USED as an address
+    Every bank switch writes to $FFF8 (STA/STX $FFF8). No code reads the byte. On a board with bus
+    conflicts its value would matter.
+
+$FFF9 in each bank (bank 0 copy at [0x8009]), the bank number, "bzk garbage"  UNUSED
+    No reference.
+
+3:$83BB-$83E9 [0x183CB]  47 bytes after room $00, "unused"  UNUSED
+    An early version of room $00 (one exit, to room $01). No room pointer points to it.
+
+3:$A311-$A3EE [0x1A321]  222 bytes after room $45, "unused"  UNUSED
+    No room pointer points into it.
+    It is not random: it is the end of a room (normal and special blocks), in the usual format. The start of
+    that room (palette, size, objects, walls, floor, exits) is missing:
+        01                      1 normal block
+        03 16 03 80             escalator graphics, X1 Y6 Z3, automatic tiles
+        09                      9 special blocks
+        03 00 03 00 +12x00      escalator -> SE, X0 Y0 Z3
+        03 10 03 00 +12x00      escalator -> SE, X1 Y0 Z3
+        03 20 03 00 +12x00      escalator -> SE, X2 Y0 Z3
+        03 06 03 02 +12x00      escalator -> NW, X0 Y6 Z3
+        03 16 03 02 +12x00      escalator -> NW, X1 Y6 Z3
+        03 26 03 02 +12x00      escalator -> NW, X2 Y6 Z3
+        00 02 03 04 +12x00      disappearing block, X0 Y2 Z3
+        then mostly $00, with two more disappearing blocks: 00 22 03 04 at $A39E (X2 Y2 Z3) and
+        00 14 03 04 at $A3C7 (X1 Y4 Z3)
+    So it was a room at least 3 x 7, everything at Z3: three escalators pushing SE at Y0, three pushing NW
+    at Y6, and disappearing blocks between them. It looks like a bridge puzzle, and no room in the game
+    has this layout. The normal block shares X1 Y6 Z3 with the middle NW escalator, the same trick as in
+    room $AE (section 1): it loads the escalator graphics the special blocks reuse.
+    It was never finished: every special block's tile numbers are $00, and special blocks always need
+    hand-set tiles.
+    The last two disappearing blocks are 39 and 41 bytes apart, not 16 like the other special blocks.
+    Either the format was different then, or the area after the seventh special block had already been
+    partly overwritten. It is not known which.
+    Probable origin (a guess, nothing confirms it): this spot once held a longer room. Its replacement
+    (room $45, 44 bytes at $A2E5-$A310) was shorter and overwrote only the start, so the old block data
+    stayed behind. The 47 bytes after room $00 are the same kind of leftover. Room $45 is 3 x 6, one row
+    short of this layout, so the leftover was probably a different room or an earlier, longer $45.
+
+Room $E5 hole exit, "its second byte is not used"  UNUSED, in every room
+    sub_980E_find_room_exits loads a hole or ceiling exit's second byte into Y and returns. The room
+    change ($87F9 onwards) overwrites Y (LDY #$03 in sub_B6CD) before ever reading it. So the second byte
+    of every hole and ceiling exit is ignored, not just $E5's.
+
+4.3 Title screen credits (bank 2)
+
+2:$A635 / $A638 lo, $A639 / $A63C hi [0x12645...]  entries 0 and 3 of the title credit page pointers,
+    "removed page, unused"  UNUSED
+    The credits are only drawn when ram_07A7_title_page is not 0 (BD39 BEQ), and the page is only ever 0, 1
+    or 2. Entry 0 points to the same text as entry 1 (page 2). Entry 3 points to $A786, which is the
+    game-over text routine's code, not text. Only the unused routine at 0:$BCFD would ever show page 3,
+    and it would draw that code as garbage text. The "1 frame odd flash" in the comment there cannot
+    come from this, because page 3 is never shown.
+
+4.4 Palettes (checked in the emulator as described at the top of section 4)
+
+0:$86D9-$86E4 [0x6E9]  intro/ending room, background palettes 1-3, "not used"  UNUSED
+    Never visible in the story or the ending.
+
+0:$B7DD-$B7E0, $B7E1-$B7E4 [0x37ED, 0x37F1]  default background palettes 1 and 2, "not used"  UNUSED
+
+0:$B7E5-$B7E8 [0x37F5]  default background palette 3 ($0F x 4), "not used"  USED
+    Visible in almost every screen: in all gameplay, the demos, the story, the item pictures and the
+    ending. Changing it changes the picture.
+
+0:$BC3C, $BC5C [0x3C4C, 0x3C6C]  presents screen background palette 3, "unused?"  UNUSED
+
+0:$BC40, $BC60 [0x3C50, 0x3C70]  presents screen sprite palette 0, "unused?"  USED
+    Visible on the presents screen (about 230 frames).
+
+0:$BC78 [0x3C88]  "The End" background palette 2, "unused?"  UNUSED
+
+0:$BCA0 [0x3CB0]  title page 2 sprite palette 0, "unused?"  UNUSED
+
+1:$8B33 [0x8B43]  princess ending portrait, sprite palette 3, "unused"  USED
+    Visible while the princess (jail bars) portrait is shown in the ending.
+
+2:$AA30-$AA37, $AA59-$AA60, $AA82-$AA89 [0x12A40, 0x12A69, 0x12A92]  background palettes 2-3 of the boots,
+    staff piece and hat/credit pictures, "unused" / "unused?"  UNUSED
+    Never visible in any of the item pictures.
+
+4.5 Not used in any room (bank_val.inc)
+
+con_obj_id_09, _0D, _26, _27, _32, _35, _36 (enemies) and con_obj_id_CE, _CF (hats 15 and 16)  UNUSED
+    No room places these objects, and object IDs only come from room data. Hats $CE/$CF would work like the
+    other hats: the pickup table sends $C0-$CF to the same hat handler.

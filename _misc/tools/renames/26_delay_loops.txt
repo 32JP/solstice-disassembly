@@ -1,0 +1,5 @@
+# 2026-12-12: the two "garbage" loops are timing delays (LDX #n / DEX / BNE) that run every frame before writes to
+# $2001; see _misc/documentation/Unused.txt section 4.1.
+# Applied with: python _misc/tools/rename_labels.py _misc/tools/renames/26_delay_loops.txt --also _misc/documentation _misc/editor_research _misc/GAME_CODE_CHANGES.md editor/src editor/tests editor/README.md
+bank_00.asm          bra_83DC_garbage_loop  bra_83DC_delay_loop
+bank_00.asm          bra_898F_garbage_loop  bra_898F_delay_loop

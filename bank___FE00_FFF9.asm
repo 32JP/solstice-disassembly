@@ -407,6 +407,7 @@ tbl_FF7B_hi:
 
 ; bzk garbage
 - - - - - - 0x008000 01:FFF0: FF        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; 
+; not garbage as an address: every bank switch writes to $FFF8 (no code reads the byte itself)
 - - - - - - 0x008008 01:FFF8: 00        .byte $00   ; 
 
 

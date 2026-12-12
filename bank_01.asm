@@ -445,6 +445,8 @@ C - - - - - 0x0081C9 02:81B9: D0 E1     BNE bra_819C_search_loop
 
 
 ; bzk garbage
+; development leftover, never reached: it would append the new mask to tbl_F0EB_tile_masks, increment
+; tbl_F0EA_max_index (both in ROM) and jump to $5006 if full; it can only have worked on development hardware
 - - - - - - 0x0081CC 02:81BC: A0 07     LDY #$07
 bra_81BE_loop:
 - - - - - - 0x0081CE 02:81BE: B9 AD 00  LDA ram_00AD,Y
@@ -1774,7 +1776,7 @@ _off003_8B17_0C_princess_ending:
 - D 0 - I - 0x008B37 02:8B27: 0F        .byte $0F, $0F, $1C, $2C   ; jail bars
 - D 0 - I - 0x008B3B 02:8B2B: 0F        .byte $0F, $00, $20, $11   ; eyes overlay
 - D 0 - I - 0x008B3F 02:8B2F: 0F        .byte $0F, $17, $28, $38   ; hair
-- D 0 - I - 0x008B43 02:8B33: 0F        .byte $0F, $00, $10, $0F   ; unused
+- D 0 - I - 0x008B43 02:8B33: 0F        .byte $0F, $00, $10, $0F   ; used: visible on the princess ending portrait
 
 
 ; Shadax
@@ -4118,6 +4120,7 @@ tbl_F0EB_tile_masks:
 
 
 ; bzk garbage
+; starts right after the last tile mask ($F0EB + $EB * 8): room for 21 more masks (see the leftover at 0x0081CC)
 - - - - - - 0x00F853 03:F843: 23        .byte $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23   ; 
 - - - - - - 0x00F860 03:F850: 23        .byte $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23   ; 
 - - - - - - 0x00F870 03:F860: 23        .byte $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23, $23   ; 
