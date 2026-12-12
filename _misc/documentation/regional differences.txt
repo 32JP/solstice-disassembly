@@ -1,0 +1,313 @@
+Solstice: the European and Japanese ROMs compared with the US game.
+
+Three ROMs were compared:
+
+- "US": the final US game, the ROM this disassembly builds (_solstice.nes).
+- "EU": "solE.nes", the European release (licensed by Nintendo, "Nintendo presents").
+- "JP": "solJ.nes", the Japanese release (Epic/Sony Records, CBS/Sony Group Inc.).
+
+There is no disassembly of the EU or JP game. Addresses are CPU addresses ($8000-$FFFF) in a 32 KB bank (bank 3 is
+"bank_FF"). "US" addresses come with their label from the disassembly; "EU" and "JP" addresses are where the same
+code or data is in those ROMs. Room coordinates are written like the disassembly's room comments (X = high nibble,
+Y = low nibble). Comparison screenshots are in "regional roms screenshots" (see section 12).
+---
+
+1. The files
+
+                 size      SHA-1 of the file                          CRC32 of the PRG data
+    US           131088    992DA7FAC9248204CDDCDF2E37412007359603BA   EDCF1B71
+    EU           131088    2931A37CFCAA7D2E4BAFD5A2FF7084E0C2A5212E   7CB0D70D
+    JP           131088    CAE41A59EEB280C9F48C484E82B35A7BBDB578D1   A91460B8
+
+All three have the same iNES header: 4E 45 53 1A 08 00 70 00 00 00 00 00 00 00 00 00 (8 x 16 KB PRG, no CHR ROM,
+mapper 7). The bank layout is the same in all three: bank 0 is the game logic, bank 1 the cut-scenes and sprites,
+bank 2 the title/text/sound bank, bank 3 the rooms, and $FE00-$FFF9 is the code shared by all four banks.
+
+The editor does not open either ROM: in the EU ROM the room data ends 20 bytes earlier (the intro cut-scene room is at
+bank 3 $E55B, not $E56F), and in the JP ROM the room pointer code at bank 3 $FECC is different (section 3).
+---
+
+2. How this was checked
+
+- Each 32 KB bank of EU and JP was aligned with the US bank (longest matching runs), and then compared instruction by
+  instruction against the disassembly listing: an instruction or table entry whose only change is an address that
+  moved with the code (JSR/JMP/branch targets, LDA #< / #> table addresses, pointer tables) was counted as the same.
+  What is left is listed below. The enemy handler table (66 handlers) and the item pickup handler table were compared
+  by following every pointer to its code.
+- Every room ($00-$FC) was decoded through bank 3's pointer tables with the editor's own room decoder and compared
+  field by field.
+- Every CHR file in incbin/chr was searched for in both ROMs.
+- Texts were decoded with "Solstice text table file.tbl".
+- In the editor's emulator (FCEUX-like, NTSC timing for all three ROMs): power-on to the title screens and gameplay
+  demos, starting a game, the intro, every room that differs (entered from the starting room by setting $15, then
+  60-150 frames later, so objects that move are not in the same place in all three), the pause screen, a game over
+  (lives set to 0, dying on room $38's spikes), and the ending (room $FE) with its credits. The ROMs were not played
+  through, and were not tried on puNES or a real console. The EU ROM was run at NTSC speed, not as a PAL console
+  runs it.
+---
+
+3. Summary
+
+EU (Europe, released by Nintendo):
+  a) New start-up: a "Copyright 1989 Software Creations Ltd. / Licensed by Nintendo." screen, then a Nintendo logo
+     "presents" screen instead of the CSG Imagesoft one.
+  b) The title credits page says "Copyright 1989 Software Creations Ltd. / Licensed by Nintendo." instead of
+     "CSG Imagesoft Inc. ... Licensed by Nintendo of America Inc.".
+  c) Start works on the title screen at once, like in the beta: the US flag that ignores Start until the first
+     gameplay demo is gone.
+  d) The ending credits are only "SOLSTICE / Produced by the Solstice Team": the Los Angeles and Tokyo associate
+     producers and the executive producers are removed.
+  e) Room $FC: two blocks removed. They cannot be seen, and Shadax cannot get into the gap they leave (tested by
+     the user).
+  h) Bug: the yellow potion in room $43 (object $E2) is drawn with the wrong colours and attributes when it is picked
+     up. One pointer in the item picture table is wrong (section 6). Seen in emulators and on a real PAL console
+     with a PAL cartridge.
+  f) RAM: the sound driver's variables are 9 bytes higher, and the power-on RAM clearing stops at $07BB.
+  g) Nothing was changed for 50 Hz: the music data, the sound driver and the game's speed constants are the same as in
+     the US game, so on a PAL console everything runs at 50/60 of the US speed.
+
+JP (Japan, Epic/Sony Records):
+  a) "EPIC/SONY RECORDS presents" in a thin font instead of the CSG Imagesoft logo; the title credits page says
+     "CBS/SONY GROUP INC. / Copyright 1989 / Software Creations Ltd." (no "Licensed by" lines).
+  b) All cut-scene texts (intro, ending) and the "The staff of Demnos has been restored" message are in Japanese
+     (kana). Item pickup texts, the pause screen, game over, continue, the title credits and the ending credits stay
+     in English.
+  c) The font has 64 kana tiles added, and tile $3F is a "/".
+  d) Bank switching is done in a different way (a write to a ROM byte that holds the same value, through a new
+     routine at $FE04), so all the shared $FE00-$FFF9 code is rewritten and every bank switch in the game calls it.
+  e) Rooms: $FA has 3 fewer blocks and its detonator is somewhere else, $2E's pick-able block is one step higher
+     (both as in the beta), and items are moved between rooms $F3, $F7 and $FB. Purple potion $E9 is a blue potion.
+  f) 23 rooms have automatic tiles for some blocks that have manual tiles in the US game (and so other tile numbers);
+     they look the same.
+  g) RAM: the sound driver's variables are 1 byte higher, $07BC/$07BD are used for the new bank switching and the
+     title Start flag, and the power-on clearing clears all of $0000-$07FF.
+
+Both: the engine, physics, enemy AIs, objects, keys/detonators/exit and object rules, teleporters, credit
+checkpoints, climber routes, gameplay demos, cheat code, music and sound effects, pause screen, and all graphics
+except the presents screen (both) and the font (JP) are the same as in the US game.
+---
+
+4. Start-up, presents screen and title screens
+
+US: after power-on, the CSG Imagesoft logo with "PRESENTS" (sub_BCB0_presents_screen), then the title screen pages.
+
+EU:
+- First a new screen: "Copyright 1989 / Software Creations Ltd. / Licensed by Nintendo." It is drawn by a new routine
+  in bank 2 (EU $A77D, the text at EU $A78A), reached through a new bank switch entry $27 (EU $FFF0: bank 2, $A77D).
+  In the US game that entry is $FF.
+- Then the presents screen shows the red Nintendo logo (it fades in from grey) with "PRESENTS". Its graphics
+  (tbl_B058_presents_chr) and tile map (_off010_B2E8_49_presents_company) are new; only 6 of the US presents
+  graphics' 41 tiles are anywhere in the EU ROM. The presents code in bank 0 (sub_BCB0_presents_screen) is longer
+  and uses RAM $07BC; the presents palettes (tbl_BC30 / tbl_BC50) are different.
+- The game over and continue screens load another palette table: EU $BC48, the one "The end" uses (US $BF33 and
+  $BF81 load tbl_BC30_presents_palette_before). The screens look the same.
+
+JP:
+- "EPIC/SONY RECORDS" in a thin font (new presents graphics: 27 of the 41 US presents tiles are anywhere in the JP
+  ROM) with the same cyan "PRESENTS".
+
+Title credits page (bank 2, tbl_A635_title_credits_lo):
+    US: CSG Imagesoft Inc. / Copyright 1989 / Software Creations Ltd. / Licensed  by / Nintendo of America Inc.
+    EU: Copyright 1989 / Software Creations Ltd. / Licensed by Nintendo.
+    JP: CBS/SONY GROUP INC. / Copyright 1989 / Software Creations Ltd.
+The other page ("Programmed by Mike Webb" ...) is the same in all three.
+
+Start on the title screen:
+- US: Start is ignored until the first gameplay demo has started (ram_07BC_title_start_enabled, set at $809C; read in
+  sub_BDCF_title_wait at $BDEA). The title page starts at 0.
+- EU: the flag is gone, as in the beta: the title loop (EU $8062-$80AA) starts with title page 1, does not show the
+  title screen once before the loop, and the title wait always reads Start. With Start pressed once a second from
+  power-on, the EU game started at frame 999, the US and JP games at frame 1358 (the room is entered).
+- JP: the flag is kept, but at RAM $07BD, and it is set to the demo number just before the demo starts (JP $80AC STX
+  $07BD) instead of to 1 after the title screen; the effect is the same as in the US game. JP also stores 2 instead of
+  0 in ram_07A6_skip_scene before the first title screen (JP $806A); the title screen does not read it, and the loop
+  sets it to 0 again, so this changes nothing.
+---
+
+5. Texts
+
+JP:
+- All cut-scene texts in bank 1 (tbl_87B2_cutscene_text_lo: the intro and the ending speech under the portraits) are
+  in Japanese, written with the new kana tiles; the text is shorter, so the bank 1 data after it moved. Example: the
+  intro's "Princess Eleanor is MINE." is "Elenoa wa tsurete iku zo" in kana.
+- "The staff of DEMNOS has been restored. Now you have to find the princess." (bank 2, shown after the fifth staff
+  piece) is in Japanese.
+- English in all three: the item pickup texts, "Game over / You visited ... rooms / You completed ... percent",
+  "You have x credits / Press start to continue", the pause screen, the title credits and the ending credits.
+- The JP ending credits write "tokyo" and "usa" in lower case (US "Tokyo", "USA"; bytes $38 and $39 $37 $25 changed to
+  $1E and $1F $1D $0B). The other lines are the same.
+- Item text $29 (object $E9) is "a blue potion" in JP, "a purple potion" in the US game (section 7).
+
+EU:
+- The ending credits text (bank 1 tbl_0x00BE86_ending_credits) ends after "SOLSTICE / Produced by the / Solstice
+  Team": 90 bytes instead of 458. The credits code is the same, so the scroll stops as soon as the text ends, with
+  these three lines in the middle of the screen, and the game waits there for the music to end and goes back to the
+  title. The data after the credits in bank 1 (sprite frame tables, sprite graphics) is about 368 bytes earlier.
+- All other texts are the same as in the US game.
+
+Ending credits, US (the same in JP except "tokyo" / "usa"):
+    SOLSTICE / Produced by the / Solstice Team / Associate Producers / Los Angeles / Jeff Benjamin / Larry Castro /
+    Associate Producers / Tokyo / Yuji Takahashi / Ryotaro Hasegawa / Cozy Watanabe / Executive producers /
+    Richard Kay , England / Shigeo Maruyama , Japan / Hiroaki Ishikawa , USA
+---
+
+6. Font and graphics
+
+JP font (tbl_9A0C_font_chr, bank 2):
+- The font loader count is $87 (JP $99A0 LDX #$87; US $99CB LDX #$48), so 63 more tiles are loaded: tiles $47-$86
+  are the kana (the "The end" screen's big letters, which come after the font, moved up by $3F: US $49-$5E,
+  JP $88-$9D, bank 1 tbl_BDBF_the_end_screen_text).
+- Tile $3F is a "/" (used in "EPIC/SONY" and "CBS/SONY"). In the US font it is a circled symbol.
+- The other 70 tiles of the US font are the same.
+
+Both: the presents screen graphics are new (section 4).
+
+EU bug, the yellow potion of room $43:
+- When an item is picked up, its picture screen takes the attributes and palette from the item background table
+  (bank 2 tbl_A8DC_item_bg_data_lo / tbl_A90F_item_bg_data_hi, EU $A968 / $A99B, one entry per object $C0-$F2).
+- In the EU ROM this data moved $8C bytes later, and every pointer was moved with it except the high byte of entry
+  $22 (object $E2, con_obj_id_potion_yellow_01): it is $AA instead of $A9, so the entry points to EU $AAF7, 256 bytes
+  past the yellow potion's data at EU $A9F7. The other five yellow potion entries ($1B, $24, $26, $28, $2A) point to
+  $A9F7.
+- So for that one potion the screen gets 25 attribute bytes and a 16-byte palette from unrelated data: the bottle
+  is drawn in red/pink and dark colours with blocks of wrong attributes, and the text "a yellow potion" is red. The
+  picture tiles and the text are right; the potion's effect is not affected.
+- Object $E2 is only in room $43, so this is the only potion that shows it. It was seen in emulators and on a real
+  PAL console with a PAL cartridge, and reproduced in the editor's emulator by setting ram_078A_picked_item to $E2
+  (screenshot "yellow potion E2 picked up - US, EU, JP.png"). The US and JP games draw it correctly.
+- The fix for the EU ROM is one byte: EU bank 2 $A99B + $22 = $A9BD, $AA -> $A9 (file offset $129CD).
+  With that byte changed (in a copy) the picture is drawn like the US one, in the editor's emulator.
+
+Everything else is the same as in the US game: every other file in incbin/chr (portraits, title logo, sprites,
+item pictures, scene sprites, icons, wall/floor graphics in bank 3) is in both ROMs byte for byte, and the wall,
+floor, block and exit graphics tables in bank 0 have the same data.
+---
+
+7. Rooms and objects
+
+EU: room $FC is the only room that differs.
+    US: square block columns at X3 Y0 (Z 0-3), X3 Y1 (Z 0-5) and X4 Y0 (Z 0-1).
+    EU: the X3 Y0 column has only Z 2-3; the two blocks under them are removed. This cannot be seen: the background
+    of the room is pixel for pixel the same as in the US game (the X3 Y1 column is in front of the gap), and the user
+    tested that Shadax cannot get into the gap. All other 252 rooms, the climber routes and the cut-scene rooms are
+    byte for byte the same; the room data is 20 bytes shorter, so the intro/ending cut-scene rooms and everything
+    after them in bank 3 are 20 bytes earlier.
+
+JP: 27 rooms differ.
+- Room $FA (detonator #3's room, 5 x 5): only the square blocks at X0 Y0, X0 Y1, X1 Y0 and X2 Y2 (the US game also
+  has X3 Y2, X2 Y3, X3 Y3), and the detonator (objects $2D/$2E) at X/Y $44 instead of $66. These blocks and the
+  detonator position are the beta's (see "beta roms.txt"); the room size ($10, 5 x 5) is the US one.
+- Room $2E: object 1 (pick-able square block 2 at X/Y $C6) has direction/Z $07 instead of $06, as in the beta.
+  Room $2E is byte for byte the beta's room.
+- Items moved between rooms $F3, $F7 and $FB:
+                US                                         JP
+    $F3    (no items)                                 potion $E9 at X/Y $02, potion $EA at X/Y $0A
+    $F7    staff piece 6 ($DA) at X/Y $00             hat 13 ($CC) at X/Y $08
+    $FB    hat 13 ($CC) at X/Y $00,                   staff piece 6 ($DA) at X/Y $00
+           potions $E9 at X/Y $22, $EA at X/Y $20
+  The other objects in these rooms are the same.
+- Object $E9 is a blue potion in JP: its pickup handler (bank 0 tbl_93D8_lo / tbl_940B_hi entry $E9) is the blue
+  potion's (ofs_005_9468_potion_blue), its pickup text is "a blue potion" (item text $29), and its palette in room
+  $F3 is $13 $23, like the other blue potions (US: $14 $24 in room $FB, a purple potion). The US game has three
+  purple potions ($E0, $E5, $E9) and five blue ones; JP has two purple and six blue.
+- 23 rooms have the same blocks but other tile data: $07, $0A, $0B, $0E, $19, $1F, $22, $27, $28, $43, $65, $8A,
+  $A8, $A9, $AB, $AC, $C4, $C5, $CE, $D9, $E2, $E4 and $F3. In these rooms some normal blocks that
+  have manual tiles in the US game have automatic tiles in JP, so the game makes more tiles and the later manual
+  and special block tile numbers are higher (often by $10; for example room $0A's spikes are tiles $F1-$FC instead of
+  $E1-$EC). The rooms were rendered in the emulator: the backgrounds of all 27 rooms are pixel for pixel the same as
+  in the US game, except room $FA. The JP room data is 672 bytes shorter.
+- All other rooms, the room pointer table layout, the cut-scene rooms and the climber routes are the same as in the
+  US game.
+
+Rooms that the beta has different ($0A, $18, $2D, $36, $38, $D5) are the US version in both EU and JP.
+---
+
+8. Bank switching (JP)
+
+US: a bank is selected by writing its number to $FFF8 (STA ram_prg_bank / STA $FFF8), a byte that holds $00. On
+hardware with bus conflicts (the ROM drives the data bus at the same time) the written value would be ANDed with $00.
+
+JP: every bank switch calls a new routine at $FE04 in the shared code:
+    FE00: AND #$10 / ORA #$02     (entry used by the music calls: bank 2, keep the nametable bit)
+    FE04: STX $07BC / TAX / STA $FF / STA $FE11,X / LDX $07BC / RTS
+    FE11: .byte $00, $01, $02, ... $13
+It writes the value to a byte of the table at $FE11 that holds the same value, so there is no bus conflict. X is
+saved in RAM $07BC (the NMI handler also saves and restores $07BC). The routine and table are 37 bytes at the start of
+the shared code, so all of $FE00-$FFF9 moved by $25 bytes (reset vector $FE25, NMI $FE8A), and every
+"STA ram_prg_bank / STA $FFF8" in the game is "JSR $FE04" in JP (for example the ending, the room start, saving the
+room RAM to CHR). The bank switch table (tbl_FF7B) has the same entries.
+
+EU uses the US method. The only change in the EU shared code: the reset waits for 3 vblanks instead of 6
+(EU $FE03 LDX #$02, US LDX #$05).
+---
+
+9. RAM
+
+US: ... $07BB ram_pos_Y_scroll, $07BC ram_07BC_title_start_enabled, $07BD-$07EC sound driver, $07FD-$07FF NMI jump.
+
+EU:
+- $07BC is used by the new presents screen; the title Start flag is gone.
+- The sound driver's RAM is 9 bytes higher: US $07BD-$07EC = EU $07C6-$07F5 (for example ram_07E5_sfx_noise_on is
+  $07EE). $07BD-$07C5 are not used.
+- Power-on clearing (bank 0 $8001 loop): EU clears $0000-$07BB (EU $8015 STA $06BC,X; US STA $06F0,X clears up to
+  $07EF). So the EU game does not clear its sound RAM ($07C6-$07F5) at power-on.
+
+JP:
+- $07BC: X saved by the bank switch routine (section 8).
+- $07BD: the title Start flag (US $07BC).
+- The sound driver's RAM is 1 byte higher: US $07BD-$07EC = JP $07BE-$07ED.
+- Power-on clearing: JP clears all of $0000-$07FF (JP $8015 STA $0700,X), like the beta.
+---
+
+10. Other code changes (no visible effect)
+
+JP:
+- The unused routine that the beta has, a pause-map dot drawn by XOR-ing pixels without range checks, is still in
+  the JP game (JP $91D1, with JP $9268); nothing calls it. The US and EU games do not have it.
+- In sub_AB4F_build_block_tile, the path that the US disassembly marks as never run (US $AB5A-$AB69) has 3 more
+  bytes in JP: INC $70B9 (JP $AB85), a write to an address with nothing there.
+- The credits scroll's split delay is longer: US $83DA LDX #$2D, JP LDX #$33.
+- The IRQ vector points to $FE4B (the moved US $FE26).
+EU:
+- In the NMI's sprite CHR code (US $B989-$B98E, bra_B97F_write_tiles) "LDA #$00 / STA ram_07B7_sprite_chr_ready /
+  TAX" is "LDX #$00 / STX $07B7" (EU $B97A), one byte shorter, with the same result.
+Both:
+- The enemy stubs in bank 0 ($9FDA-$A15A) are in another order and the enemy handler table points to them; all 66
+  enemy handlers run the same animation and AI routines as in the US game.
+- The cut-scene and scene sprite tables in banks 1 and 2 moved with the texts and graphics around them.
+---
+
+11. What is the same
+
+In both EU and JP, compared with the US game:
+- The game engine: room loader, physics, Shadax's controls, collision, objects, all 66 enemy AIs, potions, items
+  (except JP's $E9), special blocks, death and teleporting, the pause screen and map.
+- The game tables: key/detonator exit rules and object rules, the staff piece checks, teleporter pairs, credit
+  checkpoints, starting lives, the cheat code, and the six gameplay demos (rooms, entry exits and inputs).
+- The sound driver code, the song and sound effect tables and all music data (bank 2 $C1E6 onwards; only the RAM
+  addresses in section 9 differ). No tempo or pitch changes for PAL in the EU ROM.
+- All graphics except the presents screen (both) and the font (JP), and the EU's wrong picture colours for one
+  yellow potion (section 6).
+- The game over, continue and pause screens look the same (checked in the emulator).
+---
+
+12. Screenshots
+
+In "regional roms screenshots", taken in the editor's emulator. Each picture has one panel per ROM, left to right
+in the order of the file name.
+
+    presents - US, EU copyright screen, EU presents, JP.png
+    title credits - US, EU, JP.png
+    intro text - US, JP, US, JP.png             two intro texts, US and JP
+    ending text - US, EU, JP.png                 the ending speech under Shadax's portrait
+    ending credits - US, EU, JP.png              the credits scrolling; EU stops with the three lines it has
+    room FA - US, EU, JP.png                     JP: 3 fewer blocks, the detonator moved
+    room 2E - US, EU, JP.png                     JP: the pick-able block one step higher
+    room F3 - US, EU, JP.png                     JP: two potions added
+    room F7 - US, EU, JP.png                     JP: hat 13 instead of staff piece 6
+    room FB - US, EU, JP.png                     JP: staff piece 6 instead of hat 13 and two potions
+    room FC - US, EU, JP.png                     EU: two hidden blocks removed; looks the same
+    yellow potion E2 picked up - US, EU, JP.png  EU: the room $43 potion's picture with wrong colours
+
+The room pictures were taken some frames after entering the room from the starting room, so Shadax stands where
+that exit puts him and enemies are not in the same places in all three panels.
