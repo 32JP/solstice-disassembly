@@ -5,8 +5,18 @@
 
 
 
+; ROM SIZE
+;; 0 = the original 128 KB ROM (4 banks, ld65.cfg; byte-identical to the game).
+;; 1 = the expanded 256 KB ROM (8 banks, ld65_256k.cfg; banks 4-7 are bank_04.asm-bank_07.asm). The game still uses
+;;     mapper 7 (AxROM), which selects 8 banks with bits 0-2 of the bank write, so the bank switch code works as is.
+;;     The build scripts (assemble.bat, _misc/tools/*.py) read this line to pick the linker config, the bank
+;;     files and the header's PRG size, and name the result _solstice_256k.nes.
+EXPANDED_ROM                            = 0
+
+
+
 ; MISC
-con_prg_bank                            = $00 ; 
+con_prg_bank                            = $00 ;
 con_tile_id                             = $00 ; 
 con_room_id                             = $00 ; 
 

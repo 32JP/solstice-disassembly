@@ -32,6 +32,13 @@ sees the code. Write new asm as plain instructions. Comments marked `bzk` are th
 `assemble.sh` expects a `../_scripts` folder that is not in this repo; use `python _misc/tools/assemble.py
 [--check] [--out file.nes]` instead on any OS (temporary copy, nothing left behind; `--check` compares the SHA-1).
 
+- **Expanded 256 KB ROM:** `EXPANDED_ROM = 1` in `bank_val.inc` (or `assemble.py --size 256`) adds banks 4-7
+  (`bank_04.asm`-`bank_07.asm`, `ld65_256k.cfg`, `header_256k.bin`) and writes `_solstice_256k.nes`, never
+  `_solstice.nes`. The expansion is one-way, but the editor must keep working with the original 128 KB ROM and
+  disassembly. Plan, status and constraints: `_misc/documentation/expanded rom.txt`.
+- **Running `assemble.bat` from Git Bash** also hangs in its SHA-1 step (Git's `find` comes first on PATH): run it
+  from PowerShell (`cmd /c "assemble.bat < nul"` after removing `Env:NoDefaultCurrentDirectoryInExePath`).
+
 - **Running `assemble.bat` from Claude's shells:** they set `NoDefaultCurrentDirectoryInExePath`, so cmd can't
   find the bundled `ca65.exe`, and the failed build overwrites `_solstice.nes`. Unset that variable first, and
   back up `_solstice.nes` before running. It ends with a 30-second `timeout` (or `pause` on errors), so run it in

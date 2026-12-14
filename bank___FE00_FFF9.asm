@@ -1,4 +1,5 @@
-;; $FE00-$FFF9 is in every bank (included by each bank file), so it works whichever bank is mapped:
+;; $FE00-$FFF9 is in every bank (included by each bank file), so it works whichever bank is mapped (AxROM can
+;; power up in any bank; in the expanded 256 KB ROM banks 4-7 include it too):
 ;;   - RESET, the NMI entry (maps bank 0 and jumps to the handler in ram_nmi_handler)
 ;;   - sub_inc_0x007E36_prg_bankswitch: JSR to it with a con_bsw_* byte after the JSR; it maps the bank from
 ;;     tbl_FF7B_prg_bank, calls the routine, maps the old bank back and returns after that byte
@@ -278,6 +279,8 @@ tbl_inc_0x007F8A:   ; link from bank 00 only
     .byte $00
 .elseif con_include_bank = $03
     .byte $00
+.else
+    .byte $00   ;; banks 4-7 of the expanded ROM (EXPANDED_ROM = 1)
 .endif
 
 
@@ -425,6 +428,8 @@ tbl_FF7B_hi:
     .byte $02
 .elseif con_include_bank = $03
     .byte $03
+.else
+    .byte con_include_bank   ;; banks 4-7 of the expanded ROM (EXPANDED_ROM = 1)
 .endif
 
 

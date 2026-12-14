@@ -8,6 +8,10 @@ local files_list = {
     "bank_01.asm",
     "bank_02.asm",
     "bank_FF.asm",
+    "bank_04.asm",   -- expanded 256 KB ROM only (EXPANDED_ROM = 1)
+    "bank_05.asm",   -- expanded 256 KB ROM only (EXPANDED_ROM = 1)
+    "bank_06.asm",   -- expanded 256 KB ROM only (EXPANDED_ROM = 1)
+    "bank_07.asm",   -- expanded 256 KB ROM only (EXPANDED_ROM = 1)
     "bank_ram.inc",
     "bank_val.inc",
 }

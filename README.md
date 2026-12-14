@@ -25,6 +25,9 @@ inside this folder as `editor/` to use the two together:
 - **Windows:** run `assemble.bat`. It writes `_solstice.nes` and checks its size and SHA-1.
 - **Any OS:** `python _misc/tools/assemble.py --check` (Python 3). It needs ca65, ld65 and Lua 5.3: the bundled
   Windows files, or `apt install cc65 lua5.3` / `brew install cc65 lua`.
+- **256 KB ROM:** `EXPANDED_ROM = 1` in `bank_val.inc` (or `assemble.py --size 256`) builds an expanded 256 KB
+  mapper 7 ROM, `_solstice_256k.nes`, with 4 more banks (`bank_04.asm`-`bank_07.asm`). See
+  `_misc/documentation/expanded rom.txt`.
 
 `preparations.lua` strips the listing columns (for example `C - - - - - 0x00009C 00:C08C: A9 00`) before ca65 reads
 the code, so new code can be written as plain instructions.
@@ -37,6 +40,7 @@ the code, so new code can be written as plain instructions.
 | `bank_01.asm` | Visited rooms and bonuses, sprite placement, cut-scenes, ending |
 | `bank_02.asm` | Pause screen, CHR data and loaders, music and sound driver and song data |
 | `bank_FF.asm` | Room data (between `; @soledit` markers, written by the editor), climber routes |
+| `bank_04.asm`-`bank_07.asm` | Banks 4-7 of the expanded 256 KB ROM (`EXPANDED_ROM = 1`; free space for now) |
 | `bank___FE00_FFF9.asm` | Code present in every bank: reset, NMI entry, bank switching |
 | `bank_ram.inc`, `bank_val.inc` | RAM names and constants (the editor adds `FIX_*` switches here when it exports game fixes) |
 | `_misc/documentation` | How the room data, objects, exits, teleporters, demos and texts work |

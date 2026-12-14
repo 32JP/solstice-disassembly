@@ -5,16 +5,17 @@ usage: python _misc/tools/make_labels.py [--dir <disassembly>] [--out <file.mlb>
 
 Assembles a temporary copy of the disassembly (preparations.lua, ca65 -g, ld65 --dbgfile, as assemble.bat does),
 reads every label and RAM name from the ld65 debug file and writes them in Mesen 2's label format:
-    NesPrgRom:<PRG offset>:<label>          code and data labels (offset in the 128 KB PRG ROM)
+    NesPrgRom:<PRG offset>:<label>          code and data labels (offset in the PRG ROM, 128 KB or 256 KB)
     NesInternalRam:<address>:<name>[:also ...]   ram_* names below $0800
 Mesen 1's importer reads the same file too (Mesen 2 also still reads Mesen 1's P:/R: lines).
 
 Mesen keeps one label per name, and names that look like addresses repeat in every bank (each bank is mapped at
-$8000-$FFFF, and the $FE00-$FFF9 block is in all four), so a name that is defined more than once gets the bank as
+$8000-$FFFF, and the $FE00-$FFF9 block is in all of them), so a name that is defined more than once gets the bank as
 a suffix: bra_8F1B_b00, bra_8F1B_b02. Mesen also keeps one label per address: when several RAM names share an
 address, the first one in bank_ram.inc is the label and the others go into its comment.
 
-The output defaults to _solstice.mlb next to the disassembly, the name Mesen looks for next to _solstice.nes.
+The output defaults to _solstice.mlb next to the disassembly, the name Mesen looks for next to _solstice.nes
+(_solstice_256k.mlb with EXPANDED_ROM = 1 in bank_val.inc, for _solstice_256k.nes).
 With --rom, the tool first checks that the assembled ROM is byte-identical to that file, so the labels match it.
 """
 import argparse
@@ -27,9 +28,9 @@ import tempfile
 
 sys.dont_write_bytecode = True  # no __pycache__ in the repository
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from rename_labels import find_tool  # noqa: E402
+from rename_labels import BANK_IDS, build_layout, find_tool, is_expanded, read, with_header  # noqa: E402
 
-BANK_INDEX = {'00': 0, '01': 1, '02': 2, 'FF': 3}
+BANK_INDEX = {b: i for i, b in enumerate(BANK_IDS)}  # 00, 01, 02, FF (bank 3), then 04-07 in the 256 KB ROM
 NAME_OK = re.compile(r'^[@_a-zA-Z][@_a-zA-Z0-9]*$')
 
 
@@ -56,12 +57,12 @@ def assemble_with_debug(src_dir):
                 sys.exit(f'{" ".join(os.path.basename(c) for c in cmd)} failed:\n{r.stdout[-2000:]}{r.stderr[-2000:]}')
 
         run(lua, 'preparations.lua')
-        for b in ('00', '01', '02', 'FF'):
+        banks, cfg, header = build_layout(is_expanded(read(os.path.join(work, 'bank_val.inc'))))
+        for b in banks:
             run(ca65, '-U', '-g', f'copy_bank_{b}.asm')
-        run(ld65, '-C', 'ld65.cfg', '-o', 'PRG_ROM.bin', '--dbgfile', 'labels.dbg',
-            'copy_bank_00.o', 'copy_bank_01.o', 'copy_bank_02.o', 'copy_bank_FF.o')
-        with open(os.path.join(work, 'header.bin'), 'rb') as h, open(os.path.join(work, 'PRG_ROM.bin'), 'rb') as p:
-            rom = h.read() + p.read()
+        run(ld65, '-C', cfg, '-o', 'PRG_ROM.bin', '--dbgfile', 'labels.dbg', *(f'copy_bank_{b}.o' for b in banks))
+        with open(os.path.join(work, header), 'rb') as h, open(os.path.join(work, 'PRG_ROM.bin'), 'rb') as p:
+            rom = with_header(h.read(), p.read())
         with open(os.path.join(work, 'labels.dbg'), encoding='utf-8', errors='replace') as f:
             return rom, f.read()
     finally:
@@ -104,7 +105,8 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--rom', help='check that the assembled ROM equals this file first')
     a = ap.parse_args()
-    out = a.out or os.path.join(a.dir, '_solstice.mlb')
+    expanded = is_expanded(read(os.path.join(a.dir, 'bank_val.inc')))
+    out = a.out or os.path.join(a.dir, '_solstice_256k.mlb' if expanded else '_solstice.mlb')
 
     rom, dbg = assemble_with_debug(a.dir)
     if a.rom:
@@ -113,7 +115,7 @@ def main():
                 sys.exit(f'the disassembly does not assemble to {a.rom}; labels not written')
     bank_of_scope, syms = parse_dbg(dbg)
 
-    # Code and data labels: every bank is 32 KB at $8000-$FFFF, in file order 00, 01, 02, FF in the PRG ROM.
+    # Code and data labels: every bank is 32 KB at $8000-$FFFF, in file order 00, 01, 02, FF (then 04-07) in the PRG ROM.
     prg = []  # (offset, name, bank)
     for s in syms:
         if s.get('type') != 'lab' or 'val' not in s:

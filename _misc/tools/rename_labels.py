@@ -4,7 +4,7 @@
 usage: python _misc/tools/rename_labels.py <renames.txt> [--dir <disassembly>] [--also <path>...] [--dry-run]
 
 renames.txt has one rename per line:   <file> <old name> <new name>     (# starts a comment)
-  <file> is where the name is defined: bank_00.asm, bank_01.asm, bank_02.asm, bank_FF.asm,
+  <file> is where the name is defined: bank_00.asm, bank_01.asm, bank_02.asm, bank_FF.asm, bank_04.asm-bank_07.asm,
   bank___FE00_FFF9.asm, bank_ram.inc or bank_val.inc.
 
 What it does:
@@ -27,7 +27,8 @@ import subprocess
 import sys
 import tempfile
 
-BANKS = ['bank_00.asm', 'bank_01.asm', 'bank_02.asm', 'bank_FF.asm']
+BANKS = ['bank_00.asm', 'bank_01.asm', 'bank_02.asm', 'bank_FF.asm',
+         'bank_04.asm', 'bank_05.asm', 'bank_06.asm', 'bank_07.asm']
 SHARED = ['bank___FE00_FFF9.asm', 'bank_ram.inc', 'bank_val.inc']
 SOURCES = BANKS + SHARED
 TEXT_EXT = {'.md', '.txt', '.cpp', '.hpp', '.h', '.lua', '.inc', '.asm'}
@@ -45,6 +46,37 @@ def read(path):
 def write(path, text):
     with open(path, 'wb') as f:
         f.write(text.encode('utf-8'))
+
+
+# Bank files in PRG ROM order (bank_FF.asm is bank 3). The original ROM has the first 4; with EXPANDED_ROM = 1 in
+# bank_val.inc the build has all 8 (256 KB, ld65_256k.cfg).
+BANK_IDS = ['00', '01', '02', 'FF', '04', '05', '06', '07']
+EXPANDED_LINE = re.compile(r'^EXPANDED_ROM[ \t]*=[ \t]*(\d+)', re.M)
+
+
+def is_expanded(bank_val_text):
+    """True if bank_val.inc's text sets EXPANDED_ROM = 1 (the 256 KB build)."""
+    m = EXPANDED_LINE.search(bank_val_text)
+    return bool(m and int(m.group(1)))
+
+
+def set_expanded(bank_val_text, on):
+    """bank_val.inc's text with EXPANDED_ROM set to 1 or 0."""
+    if not EXPANDED_LINE.search(bank_val_text):
+        sys.exit('bank_val.inc has no EXPANDED_ROM line')
+    return EXPANDED_LINE.sub(lambda m: m.group(0)[:m.start(1) - m.start(0)] + ('1' if on else '0'), bank_val_text, count=1)
+
+
+def build_layout(expanded):
+    """(bank ids to assemble, linker config, iNES header file) for the 128 KB or the 256 KB build."""
+    return (BANK_IDS, 'ld65_256k.cfg', 'header_256k.bin') if expanded else (BANK_IDS[:4], 'ld65.cfg', 'header.bin')
+
+
+def with_header(header, prg):
+    """The iNES header followed by `prg`; fails if the header's PRG size does not match."""
+    if header[4] * 0x4000 != len(prg):
+        sys.exit(f'the header says {header[4] * 16} KB of PRG ROM, ld65 wrote {len(prg) // 1024} KB')
+    return header + prg
 
 
 def find_tool(d, name):
@@ -81,13 +113,12 @@ def assemble(src_dir, texts):
                 sys.exit(f'{" ".join(os.path.basename(c) for c in cmd)} failed:\n{r.stdout[-2000:]}{r.stderr[-2000:]}')
 
         run(lua, 'preparations.lua')
-        for b in ('FE00_FFF9', '00', '01', '02', 'FF'):
-            if b == 'FE00_FFF9':
-                continue  # included by every bank
+        banks, cfg, header = build_layout(is_expanded(read(os.path.join(work, 'bank_val.inc'))))
+        for b in banks:  # bank___FE00_FFF9.asm is included by every bank
             run(ca65, '-U', f'copy_bank_{b}.asm')
-        run(ld65, '-C', 'ld65.cfg', '-o', 'PRG_ROM.bin', 'copy_bank_00.o', 'copy_bank_01.o', 'copy_bank_02.o', 'copy_bank_FF.o')
-        with open(os.path.join(work, 'header.bin'), 'rb') as h, open(os.path.join(work, 'PRG_ROM.bin'), 'rb') as p:
-            return h.read() + p.read()
+        run(ld65, '-C', cfg, '-o', 'PRG_ROM.bin', *(f'copy_bank_{b}.o' for b in banks))
+        with open(os.path.join(work, header), 'rb') as h, open(os.path.join(work, 'PRG_ROM.bin'), 'rb') as p:
+            return with_header(h.read(), p.read())
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

@@ -1,0 +1,78 @@
+Expanded 256 KB ROM (AOROM-size mapper 7)
+==========================================
+
+The original game is 128 KB of PRG ROM on mapper 7 (ANROM / AxROM): 4 banks of 32 KB, one mapped at $8000-$FFFF at
+a time, no CHR-ROM. Mapper 7 also comes in a 256 KB size (AOROM): the bank write's bits 0-2 pick one of 8 banks. The
+expanded ROM uses that size, so game tables that have no room to grow can move into banks 4-7 and free space in banks
+0 and 3.
+
+The expansion is one-way: a ROM or disassembly is not shrunk back to 128 KB. The editor keeps working on the original
+128 KB ROM and the original disassembly (with their current limits); the 256 KB size is an option.
+
+
+Why the game runs unchanged on 256 KB
+-------------------------------------
+
+- Every bank switch builds the value as (ram_prg_bank AND $10) OR bank and writes it to $FFF8 (bit 4 = which
+  nametable is shown). Bank numbers 4-7 fit in bits 0-2; no write in the game sets bit 2 or 3 by accident.
+  sub_inc_0x007E36_prg_bankswitch takes the bank from tbl_FF7B_prg_bank, so a routine in bank 4-7 only needs an
+  entry there.
+- The $FE00-$FFF9 block (bank___FE00_FFF9.asm: reset, NMI entry, bank switch, room data readers, music calls) and the
+  vectors are in every bank, banks 4-7 included. AxROM can power up in any bank, and the NMI or a nested bank switch
+  can happen while bank 4-7 is mapped. The block is byte-identical in all 8 banks except two marker bytes: $FF7A
+  ($01 in bank 0, $00 elsewhere, read only by bank 0) and $FFF9 (the bank's number), neither of them executed.
+- The iNES header differs only in byte 4 (PRG size in 16 KB units): $08 -> $10 (header_256k.bin).
+
+
+Bus conflicts
+-------------
+
+All bank writes go to $FFF8, which holds $00. ANROM has no bus conflicts, so that works; on a board with bus
+conflicts every switch would select bank 0. Emulators normally run mapper 7 without bus conflicts (Mesen only adds
+them for NES 2.0 submapper 2), and the EverDrive N8 PRO runs 256 KB mapper 7 games on a Famicom: those are the targets. Reproduction boards are not a target.
+If that changes, the Japanese version's routine is the model: it writes to a table of bytes that hold their own
+value (regional differences.txt, point 8).
+
+
+Building
+--------
+
+EXPANDED_ROM in bank_val.inc picks the size:
+    0  the original 128 KB ROM: bank_00/01/02/FF.asm, ld65.cfg, header.bin -> _solstice.nes (byte-identical)
+    1  256 KB: also bank_04.asm-bank_07.asm, ld65_256k.cfg, header_256k.bin -> _solstice_256k.nes
+assemble.bat, _misc/tools/assemble.py, make_labels.py (_solstice_256k.mlb) and rename_labels.py read that line.
+`python _misc/tools/assemble.py --size 256` builds the 256 KB ROM without editing bank_val.inc; `--check` needs the
+128 KB build. The 256 KB ROM never overwrites _solstice.nes, which the editor's tests use.
+
+ca65 note: each bank file sets .org $8000 for the listing, and absolute mode carries into the bank's $FE00 segment.
+Banks 0-3 fill up to $FE00 exactly, so that works by itself; bank_04-07.asm start their $FE00 segment with .org $FE00.
+
+
+Plan
+----
+
+Phase 0 (done 2026-12-14): an empty 256 KB build. Banks 0-3 are byte-identical to the original; banks 4-7 hold only
+    the $FE00 block and the vectors (32256 free bytes each). Checked: the editor's emulator (which powers up in the
+    last bank, here bank 7) runs the 128 KB and 256 KB ROMs frame-identically for 20000 frames (title, all gameplay
+    demos, starting a game); asm_export_assembles and asm_project_opens pass. Tested by hand (2026-12-14): FCEUX
+    plays the 100% TAS movie to the ending; puNES runs the title sequence, intro scene and first room; a Famicom with
+    the EverDrive N8 PRO played through the game (about 98% completion), game over and continue included.
+Phase 1: the editor opens, edits, saves and exports 256 KB ROMs and disassemblies (Rom's bank count from the header,
+    asm_build / asm_project / layout per bank 0-7, the ld65 config and header the export uses), with nothing moved
+    yet. "Expand to 256 KB" is a one-way action; every test passes on both sizes.
+Phase 2: move tables to bank 4, each with the routine that reads it (code in bank 0 cannot read bank 4), one at a
+    time, each logged in GAME_CODE_CHANGES.md with an .if switch in the disassembly:
+      1. climber routes (bank 3: con_bsw_climber_route_step's routine $E5F2 and tbl_E648/tbl_E65A + data up to $E6E3;
+         it already runs through the bank switch, so only its tbl_FF7B_prg_bank entry changes bank)
+      2. teleporter pairs (tbl_9564_teleporter_pairs and its lookup in bank 0)
+      3. exit and object rules (tbl_9D42_exit_rules, tbl_9DD3_object_rules, sub_9CE4_check_hidden_exit,
+         sub_9D6F_hide_objects; the bonus-picked check in bank 1 stays reachable through the bank switch, which saves
+         and restores the bank on the stack, and object removal stays in bank 0)
+      4. gameplay demos (tbl_BAB2... and the input $BACE-$BB9F, sub_BA8F_start_demo and sub_BBE2_read_demo_command)
+    The shared block has room for 2 more tbl_FF7B_prg_bank entries ($FFF0-$FFF7) and cannot grow (bank 3 is full),
+    so bank 4 gets one entry: a dispatcher that picks the routine by a number.
+    None of these runs every frame except the climber step, which already goes through the bank switch, so frame
+    timing is unchanged; still check demo_test, demos_match_game and the special block timing test.
+Phase 3: use the freed space: the climber area in bank 3 becomes room data space (about 240 bytes; room pointers are
+    16-bit, so the encoder can use a second region), and the editor's limits for rules, teleporters and demos go up.
+Phase 4: test on puNES and the Famicom after phases 2 and 3.

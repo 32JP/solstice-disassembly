@@ -52,6 +52,21 @@ set "file_diff=0"
 
 
 
+:: ROM size: EXPANDED_ROM = 1 in bank_val.inc builds the 256 KB ROM (banks 4-7 added, ld65_256k.cfg,
+:: header_256k.bin) as "%file_name%_256k.nes", so the original 128 KB ROM is never overwritten by it.
+set "ld65_config=ld65.cfg"
+set "header_file=header.bin"
+set "extra_banks="
+findstr /R /B /C:"EXPANDED_ROM *= *1" bank_val.inc > nul && (
+    set "file_name=%file_name%_256k"
+    set "file_size=262160"
+    set "ld65_config=ld65_256k.cfg"
+    set "header_file=header_256k.bin"
+    set "extra_banks=04 05 06 07"
+)
+
+
+
 :: MAIN SCRIPT (start)
 
 :: EnableDelayedExpansion = for checking SHA-1 checksum
@@ -75,30 +90,41 @@ if %fast_assembly% equ 1 (
     ca65 -U copy_bank_01.asm
     ca65 -U copy_bank_02.asm
     ca65 -U copy_bank_FF.asm
+    for %%B in (%extra_banks%) do ca65 -U copy_bank_%%B.asm
 ) else (
     ca65 -U -l copy_bank_00.lst -g copy_bank_00.asm
     ca65 -U -l copy_bank_01.lst -g copy_bank_01.asm
     ca65 -U -l copy_bank_02.lst -g copy_bank_02.asm
     ca65 -U -l copy_bank_FF.lst -g copy_bank_FF.asm
+    for %%B in (%extra_banks%) do ca65 -U -l copy_bank_%%B.lst -g copy_bank_%%B.asm
 )
+
+:: object files of the extra banks, for ld65
+set "extra_objects="
+for %%B in (%extra_banks%) do set "extra_objects=!extra_objects! copy_bank_%%B.o"
 
 :: assemble code into binaries
 if %fast_assembly% equ 1 (
-    ld65 -C ld65.cfg -o PRG_ROM.bin ^
+    ld65 -C %ld65_config% -o PRG_ROM.bin ^
         copy_bank_00.o ^
         copy_bank_01.o ^
         copy_bank_02.o ^
-        copy_bank_FF.o
+        copy_bank_FF.o ^
+        !extra_objects!
 ) else (
-    ld65 -C ld65.cfg -o PRG_ROM.bin --dbgfile %debug_name% ^
+    ld65 -C %ld65_config% -o PRG_ROM.bin --dbgfile %debug_name% ^
         copy_bank_00.o ^
         copy_bank_01.o ^
         copy_bank_02.o ^
-        copy_bank_FF.o
+        copy_bank_FF.o ^
+        !extra_objects!
 )
 
 :: join header, PRG and CHR (if exists) into a single ROM file
-copy /B header.bin + PRG_ROM.bin %file_name%.nes > nul
+copy /B %header_file% + PRG_ROM.bin %file_name%.nes > nul
+
+:: preparations.lua names the FCEUX RAM labels after _solstice.nes; the 256 KB ROM needs its own copy
+if not "%file_name%.nes"=="_solstice.nes" copy /Y _solstice.nes.ram.nl %file_name%.nes.ram.nl > nul
 
 :: join listing files into a single file
 if %fast_assembly% equ 0 (

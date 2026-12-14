@@ -4,6 +4,9 @@ This file lists every change the level editor makes to Solstice's **game code** 
 data). Keep it up to date whenever a patch is added, changed or removed.
 
 - Room data edits (bank 3 / `bank_FF.asm` room region) are *not* listed here.
+- **Expanded 256 KB ROM** (`EXPANDED_ROM = 1`, `_misc/documentation/expanded rom.txt`): so far it adds banks 4-7
+  (each `$FF` + the `$FE00-$FFF9` block + vectors) and sets header byte 4 to `$10`; banks 0-3 are unchanged. Code
+  moved into bank 4 in later phases gets its own entries in the table below.
 - Game **data tables** the editor rewrites outside the room region (no code changes):
   credit checkpoints `tbl_9674_credit_checkpoints` (bank 0, follows placed credits) and wall-climber routes
   `tbl_E648_climber_route_lo`/`tbl_E65A_climber_route_hi` + route data `$E66C-$E6E3` (bank 3, repacked when routes are edited),
