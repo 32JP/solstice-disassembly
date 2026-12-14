@@ -36,6 +36,9 @@ sees the code. Write new asm as plain instructions. Comments marked `bzk` are th
   (`bank_04.asm`-`bank_07.asm`, `ld65_256k.cfg`, `header_256k.bin`) and writes `_solstice_256k.nes`, never
   `_solstice.nes`. The expansion is one-way, but the editor must keep working with the original 128 KB ROM and
   disassembly. Plan, status and constraints: `_misc/documentation/expanded rom.txt`.
+- **Expanded ROM code:** the bank 0/3 call-stubs (`fix_expanded_*` blocks), the bank switch entries and
+  `bank_04.asm`'s code are the editor's `expanded` patch. After changing them, run `python _misc/tools/make_expanded_patch.py`
+  (rewrites `editor/src/core/expanded_patch.inc`) and the `expanded_rom` test. Bank 4's tables are an export region.
 - **Running `assemble.bat` from Git Bash** also hangs in its SHA-1 step (Git's `find` comes first on PATH): run it
   from PowerShell (`cmd /c "assemble.bat < nul"` after removing `Env:NoDefaultCurrentDirectoryInExePath`).
 

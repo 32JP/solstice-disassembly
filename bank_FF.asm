@@ -9205,6 +9205,11 @@ tbl_0x01E598_final_cutscene_room_data:
 
 ofs_out_0x01E602_1A_climber_route_step:
 ; con_bsw_climber_route_step
+; @soledit begin fix_expanded_6 at 01E602-01E658
+;; expanded ROM: the climber route step and its routes are in bank 4 (ofs_816F_climber_route_step) (_misc/documentation/expanded rom.txt)
+.if EXPANDED_ROM
+    .res $56, $FF
+.else
 C - - - - - 0x01E602 07:E5F2: BC 50 07  LDY ram_0750_obj_route_or_timer,X
 C - - - - - 0x01E605 07:E5F5: B9 48 E6  LDA tbl_E648_climber_route_lo,Y
 C - - - - - 0x01E608 07:E5F8: 85 26     STA ram_0026_temp
@@ -9257,6 +9262,8 @@ C - - - - - 0x01E653 07:E643: 98        TYA
 C - - - - - 0x01E654 07:E644: 9D 64 07  STA ram_0764_obj_route_step,X
 bra_E647_RTS:
 C - - - - - 0x01E657 07:E647: 60        RTS
+.endif
+; @soledit end fix_expanded_6
 
 
 

@@ -3371,6 +3371,19 @@ C - - - - - 0x001525 00:9515: AD 99 07  LDA ram_0799_death_or_teleport
 C - - - - - 0x001528 00:9518: D0 1F     BNE bra_9539_no_teleport
 C - - - - - 0x00152A 00:951A: A9 00     LDA #con_sfx_teleport
 C - - - - - 0x00152C 00:951C: 8D 8E 07  STA ram_sfx_1
+; @soledit begin fix_expanded_1 at 00152F-001574
+;; expanded ROM: the teleporter table and this lookup are in bank 4 (sub_80E4_teleport) (_misc/documentation/expanded rom.txt)
+.if EXPANDED_ROM
+    LDY #con_b4_teleport
+    JSR sub_inc_0x007E36_prg_bankswitch
+    .byte con_bsw_bank_4
+    RTS
+    .res $13, $FF
+bra_9539_no_teleport:   ;; the branches above still come here
+    CLC
+    RTS
+    .res $29, $FF
+.else
 C - - - - - 0x00152F 00:951F: A2 00     LDX #$00
 bra_9521_loop:
 C - - - - - 0x001531 00:9521: A5 15     LDA ram_current_room
@@ -3408,6 +3421,8 @@ C - - - - - 0x00156D 00:955D: 85 15     STA ram_current_room
 C - - - - - 0x00156F 00:955F: EE 99 07  INC ram_0799_death_or_teleport
 C - - - - - 0x001572 00:9562: 38        SEC
 C - - - - - 0x001573 00:9563: 60        RTS
+.endif
+; @soledit end fix_expanded_1
 
 
 
@@ -4754,6 +4769,16 @@ sub_9CE4_check_hidden_exit:
 ; this code below is check if player has all staff pieces,
 ; if player doesnt have all of them, it hides the exit,
 ; if player has all of them, the exit is revealed
+; @soledit begin fix_expanded_2 at 001CF4-001D52
+;; expanded ROM: this check and the exit rules are in bank 4 (sub_8015_check_hidden_exit) (_misc/documentation/expanded rom.txt)
+.if EXPANDED_ROM
+    STY ram_0008_t04_save_Y
+    LDY #con_b4_check_hidden_exit
+    JSR sub_inc_0x007E36_prg_bankswitch
+    .byte con_bsw_bank_4
+    RTS
+    .res $55, $FF
+.else
 C - - - - - 0x001CF4 00:9CE4: 48        PHA
 C - - - - - 0x001CF5 00:9CE5: 84 08     STY ram_0008_t04_save_Y
 C - - - - - 0x001CF7 00:9CE7: A5 15     LDA ram_current_room
@@ -4821,6 +4846,8 @@ bra_9D3D_exit_hidden:
 C - - - - - 0x001D4D 00:9D3D: A4 08     LDY ram_0008_t04_save_Y
 C - - - - - 0x001D4F 00:9D3F: A9 FF     LDA #$FF
 C - - - - - 0x001D51 00:9D41: 60        RTS
+.endif
+; @soledit end fix_expanded_2
 
 
 
@@ -4896,6 +4923,18 @@ tbl_9D42_exit_rules:
 ; 5 staff pieces check
 
 sub_9D6F_hide_objects:
+; @soledit begin fix_expanded_3 at 001D7F-001DE3
+;; expanded ROM: the object rules and this loop are in bank 4 (sub_8073_hide_objects) (_misc/documentation/expanded rom.txt)
+.if EXPANDED_ROM
+    LDA ram_076A_resume_room
+    BNE bra_9D7A_RTS
+    LDY #con_b4_hide_objects
+    JSR sub_inc_0x007E36_prg_bankswitch
+    .byte con_bsw_bank_4
+bra_9D7A_RTS:
+    RTS
+    .res $58, $FF
+.else
 C - - - - - 0x001D7F 00:9D6F: AD 6A 07  LDA ram_076A_resume_room
 C - - - - - 0x001D82 00:9D72: D0 5E     BNE bra_9DD2_RTS
 C - - - - - 0x001D84 00:9D74: A9 D3     LDA #< tbl_9DD3_object_rules
@@ -4961,6 +5000,8 @@ bra_9DCF_not_overflow:
 C - - - - - 0x001DDF 00:9DCF: 4C 93 9D  JMP loc_9D93_loop
 bra_9DD2_RTS:
 C - - - - - 0x001DE2 00:9DD2: 60        RTS
+.endif
+; @soledit end fix_expanded_3
 
 
 
@@ -9962,6 +10003,15 @@ tbl_out_0x003A98_nmi_handler_hi:
 
 
 sub_BA8F_start_demo:
+; @soledit begin fix_expanded_4 at 003A9F-003AC2
+;; expanded ROM: the demo tables and this start are in bank 4 (sub_8129_start_demo) (_misc/documentation/expanded rom.txt)
+.if EXPANDED_ROM
+    LDY #con_b4_start_demo
+    JSR sub_inc_0x007E36_prg_bankswitch
+    .byte con_bsw_bank_4
+    JMP bra_BC07_use_command
+    .res $1A, $FF
+.else
 C - - - - - 0x003A9F 00:BA8F: AE A2 07  LDX ram_07A2_demo_number
 C - - - - - 0x003AA2 00:BA92: BD B1 BA  LDA tbl_BAB2_demo_starting_room - $01,X
 C - - - - - 0x003AA5 00:BA95: 85 15     STA ram_current_room
@@ -9975,6 +10025,8 @@ C - - - - - 0x003AB8 00:BAA8: 85 4E     STA ram_004D_t01_data + $01
 C - - - - - 0x003ABA 00:BAAA: A9 00     LDA #$00
 C - - - - - 0x003ABC 00:BAAC: 8D A5 07  STA ram_07A5_demo_input_counter
 C - - - - - 0x003ABF 00:BAAF: 4C E2 BB  JMP loc_BBE2_read_demo_command
+.endif
+; @soledit end fix_expanded_4
 
 
 
@@ -10299,6 +10351,15 @@ sub_BBE2_read_demo_command:
 loc_BBE2_read_demo_command:
 ; in
     ; ram_004D_t01_data
+; @soledit begin fix_expanded_5 at 003BF2-003C17
+;; expanded ROM: the demo input and this reader are in bank 4 (sub_8149_read_demo_command) (_misc/documentation/expanded rom.txt)
+.if EXPANDED_ROM
+    LDY #con_b4_read_demo_command
+    JSR sub_inc_0x007E36_prg_bankswitch
+    .byte con_bsw_bank_4
+    JMP bra_BC07_use_command
+    .res $1C, $FF
+.else
 C D 1 - - - 0x003BF2 00:BBE2: A0 00     LDY #$00
 C - - - - - 0x003BF4 00:BBE4: B1 4D     LDA (ram_004D_t01_data),Y
 C - - - - - 0x003BF6 00:BBE6: C9 FE     CMP #$FE
@@ -10321,6 +10382,8 @@ C - - - - - 0x003C11 00:BC01: 85 4D     STA ram_004D_t01_data
 C - - - - - 0x003C13 00:BC03: 90 02     BCC bra_BC07_use_command
 ; if overflow
 C - - - - - 0x003C15 00:BC05: E6 4E     INC ram_004D_t01_data + $01
+.endif
+; @soledit end fix_expanded_5
 bra_BC07_use_command:
 C - - - - - 0x003C17 00:BC07: AD A3 07  LDA ram_07A3_demo_command
 bra_BC0A_store_buttons:

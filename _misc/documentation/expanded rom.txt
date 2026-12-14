@@ -24,6 +24,49 @@ Why the game runs unchanged on 256 KB
 - The iNES header differs only in byte 4 (PRG size in 16 KB units): $08 -> $10 (header_256k.bin).
 
 
+Bank 4
+------
+
+$8000  sub_8000_bank_4_dispatch: con_bsw_bank_4 (bank switch entry $27, at $FFF0) runs the routine con_b4_* in Y.
+       The bank switch passes A and Y through (it keeps A in ram_004A_bsw_save_A) and keeps the carry.
+$8015  sub_8015_check_hidden_exit     <- bank 0 sub_9CE4 (stub stores the caller's Y in ram_0008, LDY #0)
+$8073  sub_8073_hide_objects          <- bank 0 sub_9D6F (after its ram_076A_resume_room check), with its own copy
+       $80D3 sub_80D3_remove_object      of sub_9E92_remove_object
+$80E4  sub_80E4_teleport              <- bank 0 $951F (the lookup in sub_9482_special_block_check; returns C)
+$8129  sub_8129_start_demo            <- bank 0 sub_BA8F, falls into:
+$8149  sub_8149_read_demo_command     <- bank 0 sub_BBE2 up to bra_BC07_use_command, where bank 0 goes on
+$816F  ofs_816F_climber_route_step    <- bank 3 $E5F2 (con_bsw_climber_route_step now maps bank 4)
+$81C5  free up to $8200
+$8200  the tables, written by the editor (region "bank4_tables" of bank_04.asm):
+         $8200 tbl_8200_exit_rules            63 entries + $FF   (was 11, bank 0 $9D42)
+         $8300 tbl_8300_object_rules          63 entries + $FF   (was 9, bank 0 $9DD3)
+         $8400 tbl_8400_staff_checks          6 staff pieces room and exit bit, 5 staff pieces room (were CMP #
+                                              operands at bank 0 $9CEA, $9CEF and $9D81)
+         $8410 tbl_8410_teleporter_pairs      31 pairs + $FF     (was 3, bank 0 $9564); the lookup steps X by 8,
+                                              so the end mark must be at X < 256
+         $8510 demo rooms, $8517 exits, $851E/$8525 input pointers (7 each)
+         $8530 tbl_8530_demo_input            2048 bytes         (was 210, bank 0 $BACE)
+         $8D30/$8D42 climber route pointers (18 each)
+         $8D54 tbl_8D54_climber_route_data    428 bytes          (was 120, bank 3 $E66C)
+$8F00  free up to $FE00 (28416 bytes)
+
+The old entry points stay at their addresses as call-stubs (the rest of each old routine is $FF), so no other code
+moves and every caller works unchanged. In banks 0 and 3 the old tables are left as they were: copies nothing reads
+(the editor does not write them any more). The code bytes are the editor's "expanded" patch
+(_misc/GAME_CODE_CHANGES.md #3, editor/src/core/expanded_patch.inc, made by _misc/tools/make_expanded_patch.py).
+
+The moved code is the original instruction for instruction (only table addresses differ, and the staff piece checks
+read tbl_8400_staff_checks instead of CMP # operands), so the game plays the same: the same state on every pass of
+the main loop (loc_884A_main_loop). Compare runs per main-loop tick, not per frame.
+
+Timing: every call through the bank switch costs about 160 cycles. A room load makes about 12 of them (4 exit
+checks, the object rules, each with its bonus checks), about 1900 cycles (6% of a frame) more than the original.
+When the original finished a room load just before a frame boundary, the expanded ROM finishes one frame later
+(the walkthrough movie's first room, room $00 at frame 33234). Gameplay does not change, but a movie that feeds
+input by frame (FCEUX .fm2, a TAS made on the 128 KB ROM) then gives every later tick the input of one frame later,
+and desyncs. Movies recorded on the 256 KB ROM itself are not affected.
+
+
 Bus conflicts
 -------------
 
@@ -62,8 +105,15 @@ Phase 1 (done 2026-12-14): the editor opens, edits, saves and exports 256 KB ROM
     makes the same bytes as the 256 KB build; the editor's assembler follows EXPANDED_ROM; the export turns it on for a
     256 KB ROM and refuses a 128 KB ROM for a 256 KB disassembly; project labels cover banks 0-7 (the layout map only
     0-3, which have the original addresses). Tests: expanded_rom, and the main tests again on the expanded test ROM.
-Phase 2: move tables to bank 4, each with the routine that reads it (code in bank 0 cannot read bank 4), one at a
-    time, each logged in GAME_CODE_CHANGES.md with an .if switch in the disassembly:
+Phase 2 (done 2026-12-14): the tables and their routines are in bank 4 (see "Bank 4" above). One patch for all four
+    (the 256 KB ROM always has them there), tied to EXPANDED_ROM in the disassembly. The editor finds each table by
+    triggerSites() / teleporterSite() / demoSites() / routeSites() and writes bank 4's table region on export; a
+    256 KB ROM saved before is moved when opened. Checked: expandRom() equals the 256 KB build; the original and the
+    expanded ROM play the same tick for tick through the demos and a new game; a 63rd rule, a 31st teleporter pair
+    and demo input deep in the pool work in the game. Room loads are a little slower (see "Timing" above): frame-exact
+    movies made on the 128 KB ROM can desync. Tested by hand (2026-12-15): a
+    Famicom with the EverDrive N8 PRO played the game to 100%; the only noticeable difference is a slightly longer
+    pause at teleporters' room changes. puNES: a quick test. Was planned as:
       1. climber routes (bank 3: con_bsw_climber_route_step's routine $E5F2 and tbl_E648/tbl_E65A + data up to $E6E3;
          it already runs through the bank switch, so only its tbl_FF7B_prg_bank entry changes bank)
       2. teleporter pairs (tbl_9564_teleporter_pairs and its lookup in bank 0)
@@ -75,6 +125,9 @@ Phase 2: move tables to bank 4, each with the routine that reads it (code in ban
     so bank 4 gets one entry: a dispatcher that picks the routine by a number.
     None of these runs every frame except the climber step, which already goes through the bank switch, so frame
     timing is unchanged; still check demo_test, demos_match_game and the special block timing test.
-Phase 3: use the freed space: the climber area in bank 3 becomes room data space (about 240 bytes; room pointers are
-    16-bit, so the encoder can use a second region), and the editor's limits for rules, teleporters and demos go up.
+Phase 3: use the freed space. Bank 3: $E5F2-$E6E3 (242 bytes: the old climber code, now $FF, and the old route
+    copy) can become room data space (room pointers are 16-bit, so the encoder can use a second region). Bank 0:
+    the old code (now $FF: $9526-$9538, $953B-$9563, $9CED-$9D41, $9D7B-$9DD2, $BA98-$BAB1, $BBEB-$BC06) and the old
+    table copies ($9564-$957C, $9D42-$9D6E, $9DD3-$9DF7, $BAB2-$BB9F). The editor's limits for rules, teleporters,
+    demos and routes went up already in phase 2.
 Phase 4: test on puNES and the Famicom after phases 2 and 3.

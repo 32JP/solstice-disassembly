@@ -368,8 +368,14 @@ tbl_FF7B_hi:
 - D 3 - - - 0x007FD6 01:FFC6: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FD7 01:FFC7: 7C A5     .word ofs_out_0x01258C_19_draw_item_picture - $01
 ; 1A (4E)
+.if EXPANDED_ROM
+;; expanded ROM: the climber route step is in bank 4 (_misc/documentation/expanded rom.txt)
+    .byte con_prg_bank + $04
+    .word ofs_816F_climber_route_step - $01
+.else
 - D 3 - - - 0x007FD9 01:FFC9: 03        .byte con_prg_bank + $03   ; 
 - - - - - - 0x007FDA 01:FFCA: F2 E5     .word ofs_out_0x01E602_1A_climber_route_step - $01
+.endif
 ; 1B (51)
 - D 3 - - - 0x007FDC 01:FFCC: 02        .byte con_prg_bank + $02   ; 
 - - - - - - 0x007FDD 01:FFCD: 08 B0     .word ofs_out_0x013018_1B_load_presents_tiles - $01
@@ -408,8 +414,17 @@ tbl_FF7B_hi:
 - - - - - - 0x007FFE 01:FFEE: 16 BE     .word ofs_out_0x00BE26_26_draw_credits_line - $01
 
 
+.if EXPANDED_ROM
+; 27 (75)
+;; expanded ROM: bank 4's routines, the one in Y (con_b4_*; _misc/documentation/expanded rom.txt)
+    .byte con_prg_bank + $04
+    .word sub_8000_bank_4_dispatch - $01
+; bzk garbage
+    .byte $FF, $FF, $FF, $FF, $FF
+.else
 ; bzk garbage
 - - - - - - 0x008000 01:FFF0: FF        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; 
+.endif
 ; not garbage as an address: every bank switch writes to $FFF8 (no code reads the byte itself)
 - - - - - - 0x008008 01:FFF8: 00        .byte $00   ; 
 

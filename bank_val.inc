@@ -80,7 +80,15 @@ con_bsw_draw_scene_sprite                              = $22 * $03 ; 66
 con_bsw_draw_the_end_screen                              = $23 * $03 ; 69 
 con_bsw_draw_staff_pieces_screen                              = $24 * $03 ; 6C 
 con_bsw_enter_cheat                     = $25 * $03 ; 6F 
-con_bsw_draw_credits_line                              = $26 * $03 ; 72 
+con_bsw_draw_credits_line                              = $26 * $03 ; 72
+con_bsw_bank_4                          = $27 * $03 ; 75 ;; expanded ROM only: bank 4, routine con_b4_* in Y
+
+;; bank 4's routines (EXPANDED_ROM = 1; sub_8000_bank_4_dispatch)
+con_b4_check_hidden_exit                = $00 ; 
+con_b4_hide_objects                     = $01 ; 
+con_b4_teleport                         = $02 ; 
+con_b4_start_demo                       = $03 ; 
+con_b4_read_demo_command                = $04 ;  
 
 
 
