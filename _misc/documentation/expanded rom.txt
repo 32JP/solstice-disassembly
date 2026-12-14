@@ -57,9 +57,11 @@ Phase 0 (done 2026-12-14): an empty 256 KB build. Banks 0-3 are byte-identical t
     demos, starting a game); asm_export_assembles and asm_project_opens pass. Tested by hand (2026-12-14): FCEUX
     plays the 100% TAS movie to the ending; puNES runs the title sequence, intro scene and first room; a Famicom with
     the EverDrive N8 PRO played through the game (about 98% completion), game over and continue included.
-Phase 1: the editor opens, edits, saves and exports 256 KB ROMs and disassemblies (Rom's bank count from the header,
-    asm_build / asm_project / layout per bank 0-7, the ld65 config and header the export uses), with nothing moved
-    yet. "Expand to 256 KB" is a one-way action; every test passes on both sizes.
+Phase 1 (done 2026-12-14): the editor opens, edits, saves and exports 256 KB ROMs and disassemblies, with nothing
+    moved yet. Rom takes its bank count from the header; core/expand.* (File > Expand ROM to 256 KB, soltool expand)
+    makes the same bytes as the 256 KB build; the editor's assembler follows EXPANDED_ROM; the export turns it on for a
+    256 KB ROM and refuses a 128 KB ROM for a 256 KB disassembly; project labels cover banks 0-7 (the layout map only
+    0-3, which have the original addresses). Tests: expanded_rom, and the main tests again on the expanded test ROM.
 Phase 2: move tables to bank 4, each with the routine that reads it (code in bank 0 cannot read bank 4), one at a
     time, each logged in GAME_CODE_CHANGES.md with an .if switch in the disassembly:
       1. climber routes (bank 3: con_bsw_climber_route_step's routine $E5F2 and tbl_E648/tbl_E65A + data up to $E6E3;
