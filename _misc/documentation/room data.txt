@@ -4,7 +4,7 @@ So this is how room data works and is laid out:
 
 In bank_FF is where all the rooms are (search for ";room data").
 Its worth noting that in the original game, room ID A2 does not exist, theres also one unused room(that gets skipped over and has no ID), theres also large chuck of seemingly garbage data in the middle.
-Intro and ending have their own room. 
+Intro and ending have their own room. They are not in the pointer tables: bank_00 "sub_A73E_load_intro_room" and "sub_A749_load_ending_room" have their addresses. Same data format, but the palette is replaced by bank_00 "tbl_86D5_intro_ending_room_palette" (shared by both) and objects are never shown (the ending has three left over from room E2). In the editor they are the rooms "Intro" and "Ending".
 For keys, detanators, credits etc see "Solstice dissembly JP32's notes slash directory.txt", their location and explanations how they work are within "bank_00".
 
 I've commented out some rooms in bank_FF, but not all of them because that would take forever, but with this documentation you can decode them yourself ;).

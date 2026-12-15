@@ -9033,175 +9033,66 @@ room_data_FC:
 ; special blocks
     .byte $00                           ; how many
 
-; @soledit end room_data
-
-
-; note, palette is overridden by "tbl_86D5:" in bank_00
 tbl_0x01E57F_intro_cutscene_room_data:
-- D 3 - I - 0x01E57F 07:E56F: 0F        .byte $0F, $0F, $0F   ; room palette
-- D 3 - I - 0x01E582 07:E572: 00        .byte $00   ; room size
-; sprites
-- D 3 - I - 0x01E583 07:E573: 00        .byte $00   ; how many
+; intro cut-scene room (its palette is not used: bank 0 $86D5 replaces it)
+    .byte $0F, $0F, $0F                 ; palette
+    .byte $00                           ; size: 7 x 7
+; objects
+    .byte $00                           ; how many
 ; walls
-- D 3 - I - 0x01E584 07:E574: 00        .byte $00   ; NW wall pattern
-- D 3 - I - 0x01E585 07:E575: 00        .byte $00   ; NE wall pattern
-- D 3 - I - 0x01E586 07:E576: 0C        .byte $0C   ; NW wall graphics
-- D 3 - I - 0x01E587 07:E577: 0C        .byte $0C   ; NE wall graphics
-; floors
-- D 3 - I - 0x01E588 07:E578: 03        .byte $03   ; secondary floor tiles
-- D 3 - I - 0x01E589 07:E579: 03        .byte $03   ; primary floor tiles
-; secondary floor tiles
-- D 3 - I - 0x01E58A 07:E57A: FF        .byte $FF   ; secondary X floor tiles
-- D 3 - I - 0x01E58B 07:E57B: FF        .byte $FF   ; 
-- D 3 - I - 0x01E58C 07:E57C: FF        .byte $FF   ; 
-- D 3 - I - 0x01E58D 07:E57D: FF        .byte $FF   ; 
-- D 3 - I - 0x01E58E 07:E57E: FF        .byte $FF   ; 
-- D 3 - I - 0x01E58F 07:E57F: FF        .byte $FF   ; 
-- D 3 - I - 0x01E590 07:E580: FF        .byte $FF   ; 
+    .byte $00, $00                      ; NW, NE pattern
+    .byte $0C, $0C                      ; NW, NE graphics: Gardens of pain, cut trees / Gardens of pain, cut trees
+; floor
+    .byte $03, $03                      ; secondary, primary tiles: Dot pattern / Dot pattern
+    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF ; secondary tiles, X rows 1-7
 ; exits
-- D 3 - I - 0x01E591 07:E581: 06        .byte $06   ; exit(s) position(s)
-
-- D 3 - I - 0x01E592 07:E582: 01        .byte $01   ; 
-- - - - - - 0x01E593 07:E583: FE        .byte $FE   ; points to final cut-scene room
-
-- D 3 - I - 0x01E594 07:E584: 00        .byte $00   ; 
-- - - - - - 0x01E595 07:E585: FE        .byte $FE   ; 
-; Normal blocks
-- D 3 - I - 0x01E596 07:E586: 00        .byte $00   ; how many
+    .byte $06                           ; NE SE
+    .byte $01, $FE                      ; NE: Z 0 along 1, to room $FE
+    .byte $00, $FE                      ; SE: Z 0 along 0, to room $FE
+; normal blocks
+    .byte $00                           ; how many
 ; special blocks
-- D 3 - I - 0x01E597 07:E587: 00        .byte $00   ; how many
+    .byte $00                           ; how many
 
-
-
-; oddly enough copy of room E2, until block data.
-; note, palette is overridden by "tbl_86D5:" in bank_00
 tbl_0x01E598_final_cutscene_room_data:
-- D 3 - I - 0x01E598 07:E588: 14        .byte $14, $04, $24   ; room palette
-- D 3 - I - 0x01E59B 07:E58B: 00        .byte $00   ; room size
-
-- D 3 - I - 0x01E59C 07:E58C: 03        .byte $03   ; how many
-- D 3 - I - 0x01E59D 07:E58D: 1B        .byte con_obj_id_1B   ; 
-- D 3 - I - 0x01E59E 07:E58E: 43        .byte $43   ; sprite X/Y position
-- D 3 - I - 0x01E59F 07:E58F: 05        .byte $05   ; sprite direction and Z-position
-- D 3 - I - 0x01E5A0 07:E590: 38        .byte $38, $28   ; palette
-- D 3 - I - 0x01E5A2 07:E592: 1A        .byte con_obj_id_1A   ; 
-- D 3 - I - 0x01E5A3 07:E593: 48        .byte $48   ; sprite X/Y position
-- D 3 - I - 0x01E5A4 07:E594: 04        .byte $04   ; sprite direction and Z-position
-- D 3 - I - 0x01E5A5 07:E595: 15        .byte $15, $25   ; palette
-- D 3 - I - 0x01E5A7 07:E597: D3        .byte con_obj_id_key_bottom_left   ; 
-- D 3 - I - 0x01E5A8 07:E598: 48        .byte $48   ; sprite X/Y position
-- D 3 - I - 0x01E5A9 07:E599: 05        .byte $05   ; sprite direction and Z-position
-- D 3 - I - 0x01E5AA 07:E59A: 18        .byte $18, $28   ; palette
+; ending cut-scene room (its palette is not used: bank 0 $86D5 replaces it)
+; note (original game): Oddly enough a copy of room $E2 up to the normal blocks, with its three objects. The cut-scene never shows
+; note (original game): them; the editor leaves them out when it saves.
+    .byte $14, $04, $24                 ; palette
+    .byte $00                           ; size: 7 x 7
+; objects
+    .byte $03                           ; how many
+    .byte $1B, $43, $05, $38, $28       ; 1: Crystal ball with slight Z-gravity (snaps back) (ID, X/Y, direction/Z, palette)
+    .byte $1A, $48, $04, $15, $25       ; 2: moving thin platform (with z-gravity) (ID, X/Y, direction/Z, palette)
+    .byte $D3, $48, $05, $18, $28       ; 3: Key (bottom left) (ID, X/Y, direction/Z, palette)
 ; walls
-- D 3 - I - 0x01E5AC 07:E59C: 6A        .byte $6A   ; NW wall pattern
-- D 3 - I - 0x01E5AD 07:E59D: DC        .byte $DC   ; NE wall pattern
-- D 3 - I - 0x01E5AE 07:E59E: 08        .byte $08   ; NW wall graphics
-- D 3 - I - 0x01E5AF 07:E59F: 08        .byte $08   ; NE wall graphics
-; floors
-- D 3 - I - 0x01E5B0 07:E5A0: 04        .byte $04   ; secondary floor tiles
-- D 3 - I - 0x01E5B1 07:E5A1: 04        .byte $04   ; primary floor tiles
-; secondary floor tiles
-- D 3 - I - 0x01E5B2 07:E5A2: FF        .byte $FF   ; secondary X floor tiles
-- D 3 - I - 0x01E5B3 07:E5A3: FF        .byte $FF   ; 
-- D 3 - I - 0x01E5B4 07:E5A4: FF        .byte $FF   ; 
-- D 3 - I - 0x01E5B5 07:E5A5: FF        .byte $FF   ; 
-- D 3 - I - 0x01E5B6 07:E5A6: FF        .byte $FF   ; 
-- D 3 - I - 0x01E5B7 07:E5A7: FF        .byte $FF   ; 
-- D 3 - I - 0x01E5B8 07:E5A8: FF        .byte $FF   ; 
-
-- D 3 - I - 0x01E5B9 07:E5A9: 02        .byte $02   ; exit(s) position(s)
-
-- D 3 - I - 0x01E5BA 07:E5AA: 00        .byte $00   ; Z, X/Y position
-- - - - - - 0x01E5BB 07:E5AB: FE        .byte $FE   ; destination room ID, points to itself lol
-; Normal blocks
-- D 3 - I - 0x01E5BC 07:E5AC: 0B        .byte $0B   ; how many
-
-- D 3 - I - 0x01E5BD 07:E5AD: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5BE 07:E5AE: 04        .byte $04   ; X/Y position
-- D 3 - I - 0x01E5BF 07:E5AF: 00        .byte $00   ; Z position
-- D 3 - I - 0x01E5C0 07:E5B0: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5C1 07:E5B1: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5C2 07:E5B2: 04        .byte $04   ; X/Y position
-- D 3 - I - 0x01E5C3 07:E5B3: 01        .byte $01   ; Z position
-- D 3 - I - 0x01E5C4 07:E5B4: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5C5 07:E5B5: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5C6 07:E5B6: 04        .byte $04   ; X/Y position
-- D 3 - I - 0x01E5C7 07:E5B7: 02        .byte $02   ; Z position
-- D 3 - I - 0x01E5C8 07:E5B8: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5C9 07:E5B9: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5CA 07:E5BA: 06        .byte $06   ; X/Y position
-- D 3 - I - 0x01E5CB 07:E5BB: 00        .byte $00   ; Z position
-- D 3 - I - 0x01E5CC 07:E5BC: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5CD 07:E5BD: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5CE 07:E5BE: 06        .byte $06   ; X/Y position
-- D 3 - I - 0x01E5CF 07:E5BF: 01        .byte $01   ; Z position
-- D 3 - I - 0x01E5D0 07:E5C0: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5D1 07:E5C1: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5D2 07:E5C2: 06        .byte $06   ; X/Y position
-- D 3 - I - 0x01E5D3 07:E5C3: 02        .byte $02   ; Z position
-- D 3 - I - 0x01E5D4 07:E5C4: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5D5 07:E5C5: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5D6 07:E5C6: 11        .byte $11   ; X/Y position
-- D 3 - I - 0x01E5D7 07:E5C7: 00        .byte $00   ; Z position
-- D 3 - I - 0x01E5D8 07:E5C8: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5D9 07:E5C9: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5DA 07:E5CA: 11        .byte $11   ; X/Y position
-- D 3 - I - 0x01E5DB 07:E5CB: 01        .byte $01   ; Z position
-- D 3 - I - 0x01E5DC 07:E5CC: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5DD 07:E5CD: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5DE 07:E5CE: 12        .byte $12   ; X/Y position
-- D 3 - I - 0x01E5DF 07:E5CF: 00        .byte $00   ; Z position
-- D 3 - I - 0x01E5E0 07:E5D0: 80        .byte $80   ; tile setting
-
-- D 3 - I - 0x01E5E1 07:E5D1: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5E2 07:E5D2: 21        .byte $21   ; X/Y position
-- D 3 - I - 0x01E5E3 07:E5D3: 00        .byte $00   ; Z position
-- D 3 - I - 0x01E5E4 07:E5D4: 00        .byte $00   ; tile setting
-
-- D 3 - I - 0x01E5E5 07:E5D5: C9        .byte $C9   ; top row
-- D 3 - I - 0x01E5E6 07:E5D6: CA        .byte $CA   ; 
-- D 3 - I - 0x01E5E7 07:E5D7: ED        .byte $ED   ; 
-- D 3 - I - 0x01E5E8 07:E5D8: EE        .byte $EE   ; 
-
-- D 3 - I - 0x01E5E9 07:E5D9: 85        .byte $85   ; middle row
-- D 3 - I - 0x01E5EA 07:E5DA: 86        .byte $86   ; 
-- D 3 - I - 0x01E5EB 07:E5DB: 87        .byte $87   ; 
-- D 3 - I - 0x01E5EC 07:E5DC: EF        .byte $EF   ; 
-
-- D 3 - I - 0x01E5ED 07:E5DD: 89        .byte $89   ; lowest row
-- D 3 - I - 0x01E5EE 07:E5DE: 8A        .byte $8A   ; 
-- D 3 - I - 0x01E5EF 07:E5DF: 8B        .byte $8B   ; 
-- D 3 - I - 0x01E5F0 07:E5E0: 8C        .byte $8C   ; 
-
-- D 3 - I - 0x01E5F1 07:E5E1: 02        .byte $02   ; graphics
-- D 3 - I - 0x01E5F2 07:E5E2: 22        .byte $22   ; X/Y position
-- D 3 - I - 0x01E5F3 07:E5E3: 00        .byte $00   ; Z position
-- D 3 - I - 0x01E5F4 07:E5E4: 00        .byte $00   ; tile setting
-
-- D 3 - I - 0x01E5F5 07:E5E5: F0        .byte $F0   ; top row
-- D 3 - I - 0x01E5F6 07:E5E6: F1        .byte $F1   ; 
-- D 3 - I - 0x01E5F7 07:E5E7: F2        .byte $F2   ; 
-- D 3 - I - 0x01E5F8 07:E5E8: F3        .byte $F3   ; 
-
-- D 3 - I - 0x01E5F9 07:E5E9: E5        .byte $E5   ; middle row
-- D 3 - I - 0x01E5FA 07:E5EA: 86        .byte $86   ; 
-- D 3 - I - 0x01E5FB 07:E5EB: 87        .byte $87   ; 
-- D 3 - I - 0x01E5FC 07:E5EC: EF        .byte $EF   ; 
-
-- D 3 - I - 0x01E5FD 07:E5ED: 89        .byte $89   ; lowest row
-- D 3 - I - 0x01E5FE 07:E5EE: 8A        .byte $8A   ; 
-- D 3 - I - 0x01E5FF 07:E5EF: 8B        .byte $8B   ; 
-- D 3 - I - 0x01E600 07:E5F0: 8C        .byte $8C   ; 
+    .byte $6A, $DC                      ; NW, NE pattern
+    .byte $08, $08                      ; NW, NE graphics: Stonehenge gardens / Stonehenge gardens
+; floor
+    .byte $04, $04                      ; secondary, primary tiles: Dot pattern (outline) / Dot pattern (outline)
+    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF ; secondary tiles, X rows 1-7
+; exits
+    .byte $02                           ; SE
+    .byte $00, $FE                      ; SE: Z 0 along 0, to room $FE
+; normal blocks
+    .byte $0B                           ; how many
+    .byte $02, $04, $00, $80            ; 1: Marshmallow block, X 0 Y 4 Z 0
+    .byte $02, $04, $01, $80            ; 2: Marshmallow block, X 0 Y 4 Z 1
+    .byte $02, $04, $02, $80            ; 3: Marshmallow block, X 0 Y 4 Z 2
+    .byte $02, $06, $00, $80            ; 4: Marshmallow block, X 0 Y 6 Z 0
+    .byte $02, $06, $01, $80            ; 5: Marshmallow block, X 0 Y 6 Z 1
+    .byte $02, $06, $02, $80            ; 6: Marshmallow block, X 0 Y 6 Z 2
+    .byte $02, $11, $00, $80            ; 7: Marshmallow block, X 1 Y 1 Z 0
+    .byte $02, $11, $01, $80            ; 8: Marshmallow block, X 1 Y 1 Z 1
+    .byte $02, $12, $00, $80            ; 9: Marshmallow block, X 1 Y 2 Z 0
+    .byte $02, $21, $00, $00            ; 10: Marshmallow block, X 2 Y 1 Z 0, tiles:
+    .byte $C9, $CA, $ED, $EE, $85, $86, $87, $EF, $89, $8A, $8B, $8C
+    .byte $02, $22, $00, $00            ; 11: Marshmallow block, X 2 Y 2 Z 0, tiles:
+    .byte $F0, $F1, $F2, $F3, $E5, $86, $87, $EF, $89, $8A, $8B, $8C
 ; special blocks
-- D 3 - I - 0x01E601 07:E5F1: 00        .byte $00   ; how many
+    .byte $00                           ; how many
+
+; @soledit end room_data
 
 
 

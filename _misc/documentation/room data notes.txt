@@ -1,7 +1,7 @@
 ; Notes about individual rooms of the original game.
 ; The editor's ASM export puts each note above its room in bank_FF.asm (generated room data),
 ; so notes stay in the disassembly when the room data is regenerated.
-; Format: room ID (hex), a colon, the note. A room can have several lines.
+; Format: room ID (hex), a colon, the note. A room can have several lines. FD = the intro room, FE = the ending room.
 ; Most of these were comments by bzk and the disassembly's author in the original bank_FF.asm.
 
 00: The 47 unused bytes after this room are an early version of room $00 with only one exit, to room $01.
@@ -22,3 +22,5 @@ B2: exits" fix (GAME_CODE_CHANGES.md) keeps them in place.
 E0: The objects are hidden until Shadax has 5 staff pieces (sub_9D6F_hide_objects).
 E5: The secondary floor rows have stray bits outside the room (hidden, unused).
 E5: The hole exit leads to room $FC; its second byte is not used.
+FE: Oddly enough a copy of room $E2 up to the normal blocks, with its three objects. The cut-scene never shows
+FE: them; the editor leaves them out when it saves.

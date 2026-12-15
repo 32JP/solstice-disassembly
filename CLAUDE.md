@@ -92,6 +92,9 @@ Libraries, as split in `editor/CMakeLists.txt`:
     CHR-RAM, no CHR-ROM).
   - `roombank.*` / `room.*` decode the bank-3 room data into `RoomBank` / `Room` and encode it back. Encoding
     an unchanged bank must be byte-identical (the `roundtrip_identical` and `json_roundtrip` tests check this).
+    The intro and ending rooms are in it too, as IDs `kIntroRoom` ($FD) and `kEndingRoom` ($FE): loops over real room
+    IDs stop at `RoomBankLayout::kRoomCount`, loops over everything with room data at `kRoomSlots`. `Document::open`
+    drops the ending's unused objects, so an unedited ROM it builds differs there (`tests/ending_objects.hpp`).
   - The other files cover game tables the editor also rewrites: objects, teleporters, climber routes,
     triggers (key/detonator rules), credits, demos, texts, extras and world map.
   - `patches.*` holds the optional game-code patches (see below). `lint.*` produces the Checks panel's room

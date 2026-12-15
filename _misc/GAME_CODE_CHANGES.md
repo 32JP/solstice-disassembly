@@ -40,13 +40,17 @@ data). Keep it up to date whenever a patch is added, changed or removed.
 - **Operands of existing instructions** the editor rewrites (values only, the code is unchanged):
   `CMP #room` at `$9D81` (5 staff pieces room, `sub_9D6F_hide_objects`), `CMP #room` at `$9CEA` and `CMP #exit` at
   `$9CEF` (6 staff pieces room and exit, `sub_9CE4_check_hidden_exit`), all bank 0. `$FF` as the room turns a check off
-  (room IDs end at `$FC`). Tools > Extras: bank 0 `LDA #potions` at `$8D1A` (operand `$8D1B`, starting potions),
+  (room IDs end at `$FC`). Bank 0 `LDA #<` / `LDA #>` at `$A73E`/`$A742` (operands `$A73F`, `$A743`; the intro room's
+  address, `sub_A73E_load_intro_room`) and `$A749`/`$A74D` (`$A74A`, `$A74E`; the ending room's,
+  `sub_A749_load_ending_room`): these two rooms are packed with the others in bank 3 `$8388-$E5F1` and move when rooms
+  before them change size (in the disassembly the operands are labels, so only the listing bytes change). Tools > Extras: bank 0 `LDA #potions` at `$8D1A` (operand `$8D1B`, starting potions),
   `ADC #potions` at `$814B` (`$814C`, added after a continue and when all staff pieces are found), `LDA #lives` at
   `$8D45` (`$8D46`, starting lives) and `$812A` (`$812B`, lives after a continue); bank 2 `CMP #length` at `$BC1A`
   (`$BC1B`, cheat sequence length), `LDA #lives` at `$BC1E` (`$BC1F`) and `LDA #potions` at `$BC23` (`$BC24`), the
   cheat's lives and potions; bank 2 `LDA #` at `$B025`, `$B02A` and `$B034` in `ofs_out_0x013018_1B_load_presents_tiles` (operands
   `$B026` Y, `$B02B` tile, `$B035` X of the presents screen's sprite). The ASM export writes these values into the original instruction lines (in place).
-- The editor's renderer patches its **emulator copy** only (never the saved ROM): `sub_9D6F_hide_objects` → `RTS` and
+- The editor's renderer patches its **emulator copy** only (never the saved ROM): for the Intro and Ending rooms, one room
+  pointer and the room's 3 palette bytes; `sub_9D6F_hide_objects` → `RTS` and
   `sub_9CE4_check_hidden_exit` → a stub hiding a chosen set of exits, to draw objects/exits that change state see-through.
 - **In the disassembly** (File > Export to disassembly, `editor/src/core/asm_export.cpp`): each fix's code is an
   `.if FIX_<NAME>` block in `bank_00.asm` between `; @soledit begin fix_<id>_<n> at <file offsets>` / `; @soledit end ...`
