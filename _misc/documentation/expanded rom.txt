@@ -81,6 +81,31 @@ Side effect, not visible: bank 2's con_bsw_17 copies its own code $A57C-$B57B in
 garbage tiles, so the operand shows up as CHR $1031 ($05 instead of $03); the tile is overwritten before it is shown.
 
 
+More rooms
+----------
+
+Not done, only researched (2026-12-15, in the editor's emulator on a patched copy of the 256 KB ROM). The game has 253
+room IDs ($00-$FC). ID $A2 shares room $00's data, so one more room is available there without any code change. Above $FC:
+
+$FD  Crashes as the game is: there is no pointer for it ($FECC/$FED1 read past the tables). Works with:
+       - longer pointer tables. The two tables are back to back and code follows them (bank 3 $81FA), so at least the
+         high byte table has to move, and the operand at $FED2 (the $FE00 block, in every bank) with it. Tested with both
+         tables moved to $E600/$E700 in the second room data region (operands $FECD and $FED2).
+       - bank 0 $90C3 (CMP #$FD, the pause map skips exits to $FD and up) and $8BA8 (LDA #$FD, "no previous room" when
+         the map is drawn): both $FD -> $FE. With $FD left there, the room is missing from its neighbour's map, and
+         the map is drawn in the wrong place.
+     Then entering, leaving, the visited flag and the pause map all work the same as for any other room.
+$FE  Not a room: entering it ends the game (bank 0 $87FB, $80F2). Room $F3's NW exit leads there.
+$FF  With longer tables it can be entered and left, but $FF also means "no exit" in the pause map (room $FF is never drawn
+     next to another room, and the map in and around it is wrong) and "end of table" in the exit rules, object rules and
+     teleporter pairs, so it can have none of those. Best left unused.
+
+So 254 rooms is the practical limit. More would need a room ID larger than a byte: ram_current_room, the exits'
+destination bytes, the rule, teleporter, credit and demo tables, the pause map's drawn-rooms table ($0300, 256 bytes) and
+the visited flags (256 bits at CHR $1FD0-$1FEF) all use one byte. A new room also adds 0.2% to the percentage,
+which is (rooms + 5 x items) / 512, so a complete game shows more than 100%.
+
+
 Bus conflicts
 -------------
 

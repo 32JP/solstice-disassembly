@@ -19,6 +19,21 @@ climbers and as a timer otherwise), `tbl_9C62` (animation), `tbl_9BE0` (flags), 
 Every placeable object was tested in an empty room: all load and show their sprites (graphics are not
 room-specific).
 
+### The direction nibble (high nibble of byte 3)
+
+It is the direction the object starts with, stored in `ram_obj_direction_1` as nibble + `$80` (`$9B45`):
+
+- **Bits 4-5 of the byte (`$10`/`$20`)**: the direction 0-3. Walkers start with it (and it picks their picture), and
+  climbers also use it to choose the first route entry. Random walkers, chasers and turning trolls replace it as soon as
+  they pick a new direction. Up/down movers, items, pick-up blocks and detonators overwrite it with "not moving" (`$80`).
+- **Bits 6-7 (`$40`/`$80`)**: ignored. They land in `$04`/`$08` of `ram_obj_direction_1`, and all code that uses the
+  direction masks it with `$03`. The original rooms never set them.
+- The other bits of `ram_obj_direction_1` are set by the game, not by the room data: `$80` not moving, `$40` standing on
+  an object, `$20` something stands on it (detonators and sinking blocks check it).
+- **Blasting bomb `$25`**: never moves, but its direction is not cleared, so `sub_997E_carry_and_push_objects` treats it
+  as walking that way and carries what lies on it: a pick-up block dropped on it slides off in the bomb's direction
+  (checked in the emulator for all four). The original bombs (rooms `$45` and `$D2`) have direction 0, SE.
+
 ## Movement types (handlers `tbl_9EA3/9EE5`)
 
 | Type | IDs | Behaviour |
@@ -33,7 +48,7 @@ room-specific).
 | Up/down mover | spike balls `$14 $15 $17 $18 $19`, blocks `$08 $16 $24` | Moves between two Z limits (below), ignores direction |
 | Falls when stood on | `$07` (block), `$09` (unused: back-and-forth platform) | Sinks while the player stands on it, disappears below Z 7 |
 | Pushable | `$13` crystal ball, `$1B` (same, snaps to a block level first) | Moves when pushed |
-| Spins in place | `$25` blasting bomb | Animation only |
+| Spins in place | `$25` blasting bomb | Animation only, but carries objects on it in its direction (above) |
 | Detonators | `$29/$2B/$2D` (+ triggered `$2A/$2C/$2E`) | Static; tied to the key/detonator tables |
 
 ### Up/down movers (`$A046`): Z limits

@@ -371,4 +371,9 @@ phase 2 → the rest of phase 3, alongside the small editor items. Reasons:
 - **For the ASM export:** trigger staff-check operands are at bank 0 `$9CEA`/`$9CEF`/`$9D81`; climber routes are
   `_off016_E66C_00` … `tbl_E65A_climber_route_hi` in `bank_FF.asm` (shared routes point at one label); room data written with
   `con_obj_id_*` names needs the "(unused)" constants in `bank_val.inc` uncommented.
-- **Still open:** exact meaning of object byte 3's direction bits; whether room IDs above `$FC` can be used.
+- **Object byte 3's direction bits** (resolved 2026-12-15): bits 4-5 are the starting direction, bits 6-7 are ignored
+  (`OBJECTS.md`, "The direction nibble").
+- **Room IDs above `$FC`** (resolved 2026-12-15): not usable as the game is. `$FD` works once the pointer tables are moved
+  and two pause map bytes changed; `$FE` is the ending; `$FF` plays but breaks the pause map and cannot have rules. So 254
+  rooms at most without rewriting the 8-bit room ID (`_misc/documentation/expanded rom.txt`, "More rooms"). The editor
+  does not offer this.

@@ -47,6 +47,7 @@ Then 5 bytes for each sprite:
 1. Sprite ID (refer to bank_val.inc)
 2. Sprites X/Y position(one bit for each), these are in half-steps compared to blocks in the room!
 3. Sprite direction and Z position(one bit for each), Z is also half-step!
+   Direction is the one the sprite starts with: 0 SE, 1 SW, 2 NW, 3 NE. Values 4-F work the same as 0-3 (upper two bits are ignored).
 4. & 5. is the palette, last one is always black/$0F!
 ---
 
