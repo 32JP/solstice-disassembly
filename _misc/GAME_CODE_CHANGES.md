@@ -402,6 +402,8 @@ The dispatcher and the moved routines are in `bank_04.asm` (`sub_8000_bank_4_dis
   second region draws the same as in the first (`expanded_rom` test).
 - By hand (2026-12-15, version 1): a Famicom with the EverDrive N8 PRO played the game to 100%, puNES a quick test.
   The pause at teleporters' room changes is a little longer; otherwise no difference.
+- By hand (2026-12-15, version 2): on the Famicom with the EverDrive N8 PRO and in puNES, the key and credit pictures
+  show normally, and nothing else differed.
 
 ### History
 

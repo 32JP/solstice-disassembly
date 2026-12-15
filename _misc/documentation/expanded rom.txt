@@ -147,4 +147,5 @@ Phase 3 (done 2026-12-15): the key and credit pictures to bank 5, so bank 3 $E5F
     Still unused (free for later): bank 0's old code (now $FF: $9526-$9538, $953B-$9563, $9CED-$9D41,
     $9D7B-$9DD2, $BA98-$BAB1, $BBEB-$BC06) and old table copies ($9564-$957C, $9D42-$9D6E, $9DD3-$9DF7,
     $BAB2-$BB9F); bank 4 $81C5-$81FF and $8F00-$FDFF; bank 5 $8000-$E6E3; banks 6 and 7.
-Phase 4: test on puNES and the Famicom after phases 2 and 3.
+Phase 4 (done 2026-12-15): tested on puNES and the Famicom with the EverDrive N8 PRO after phases 2 and 3 (see
+    phase 2 above; after phase 3 the key and credit pictures show normally and nothing else differed).
