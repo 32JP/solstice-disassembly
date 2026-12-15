@@ -51,8 +51,8 @@ $8200  the tables, written by the editor (region "bank4_tables" of bank_04.asm):
 $8F00  free up to $FE00 (28416 bytes)
 
 The old entry points stay at their addresses as call-stubs (the rest of each old routine is $FF), so no other code
-moves and every caller works unchanged. In banks 0 and 3 the old tables are left as they were: copies nothing reads
-(the editor does not write them any more). The code bytes are the editor's "expanded" patch
+moves and every caller works unchanged. In bank 0 the old tables are left as they were: copies nothing reads (the
+editor does not write them any more). Bank 3's old routes are part of its second room data region (see below). The code bytes are the editor's "expanded" patch
 (_misc/GAME_CODE_CHANGES.md #3, editor/src/core/expanded_patch.inc, made by _misc/tools/make_expanded_patch.py).
 
 The moved code is the original instruction for instruction (only table addresses differ, and the staff piece checks
@@ -65,6 +65,20 @@ When the original finished a room load just before a frame boundary, the expande
 (the walkthrough movie's first room, room $00 at frame 33234). Gameplay does not change, but a movie that feeds
 input by frame (FCEUX .fm2, a TAS made on the 128 KB ROM) then gives every later tick the input of one frame later,
 and desyncs. Movies recorded on the 256 KB ROM itself are not affected.
+
+
+Bank 3 and bank 5
+-----------------
+
+The key and credit pictures (bank 3 $E6E4-$FDFF) are in bank 5 at the same addresses. Bank 2's picture loader reads
+them through sub_inc_0x007F31_read_byte_from_bank with LDA #bank ($A5AC), now LDA #$05 (fix_expanded_7). It reads $DB
+tiles, to $FEF3, so the credit picture's last tiles come from the $FE00 block, the same bytes in bank 5 as in bank 3.
+Bank 3 $E5F2-$FDFF (the old climber code and routes and the pictures, 6158 bytes) is the second room data region
+(room_data_2 in fix_expanded_6 of bank_FF.asm): 31221 bytes of room data instead of 25063. The editor packs each room
+into the first region with room for it.
+
+Side effect, not visible: bank 2's con_bsw_17 copies its own code $A57C-$B57B into CHR $1000-$1FFF at the title as
+garbage tiles, so the operand shows up as CHR $1031 ($05 instead of $03); the tile is overwritten before it is shown.
 
 
 Bus conflicts
@@ -125,9 +139,12 @@ Phase 2 (done 2026-12-14): the tables and their routines are in bank 4 (see "Ban
     so bank 4 gets one entry: a dispatcher that picks the routine by a number.
     None of these runs every frame except the climber step, which already goes through the bank switch, so frame
     timing is unchanged; still check demo_test, demos_match_game and the special block timing test.
-Phase 3: use the freed space. Bank 3: $E5F2-$E6E3 (242 bytes: the old climber code, now $FF, and the old route
-    copy) can become room data space (room pointers are 16-bit, so the encoder can use a second region). Bank 0:
-    the old code (now $FF: $9526-$9538, $953B-$9563, $9CED-$9D41, $9D7B-$9DD2, $BA98-$BAB1, $BBEB-$BC06) and the old
-    table copies ($9564-$957C, $9D42-$9D6E, $9DD3-$9DF7, $BAB2-$BB9F). The editor's limits for rules, teleporters,
-    demos and routes went up already in phase 2.
+Phase 3 (done 2026-12-15): the key and credit pictures to bank 5, so bank 3 $E5F2-$FDFF (6158 bytes) is a second
+    room data region (see "Bank 3 and bank 5"; planned as only the 242 bytes of the old climber code and routes).
+    The editor's room data space goes from 25063 to 31221 bytes. 256 KB ROMs saved with phase 2's version are
+    upgraded when opened. Checked: expandRom() equals the 256 KB build; the pictures draw the same; a room in the
+    second region draws the same as in the first; the title is the same frame by frame.
+    Still unused (free for later): bank 0's old code (now $FF: $9526-$9538, $953B-$9563, $9CED-$9D41,
+    $9D7B-$9DD2, $BA98-$BAB1, $BBEB-$BC06) and old table copies ($9564-$957C, $9D42-$9D6E, $9DD3-$9DF7,
+    $BAB2-$BB9F); bank 4 $81C5-$81FF and $8F00-$FDFF; bank 5 $8000-$E6E3; banks 6 and 7.
 Phase 4: test on puNES and the Famicom after phases 2 and 3.

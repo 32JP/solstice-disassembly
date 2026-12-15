@@ -2042,7 +2042,14 @@ C D 1 - I - 0x0125B8 04:A5A8: A2 DB     LDX #$DB
 bra_A5AA_loop:
 C D 1 - I - 0x0125BA 04:A5AA: A0 00     LDY #$00
 bra_A5AC_loop:
+; @soledit begin fix_expanded_7 at 0125BC-0125BE
+;; expanded ROM: the key and credit pictures are in bank 5 (_misc/documentation/expanded rom.txt)
+.if EXPANDED_ROM
+    LDA #con_prg_bank + $05
+.else
 C D 1 - I - 0x0125BC 04:A5AC: A9 03     LDA #con_prg_bank + $03
+.endif
+; @soledit end fix_expanded_7
 C D 1 - I - 0x0125BE 04:A5AE: 20 21 FF  JSR sub_inc_0x007F31_read_byte_from_bank
 C D 1 - I - 0x0125C1 04:A5B1: 8D 07 20  STA $2007
 C D 1 - I - 0x0125C4 04:A5B4: C8        INY
