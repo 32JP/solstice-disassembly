@@ -53,6 +53,9 @@ It is the direction the object starts with, stored in `ram_obj_direction_1` as n
 
 ### Up/down movers (`$A046`): Z limits
 
+The values of the original game. Tools > Edit objects changes those of the spike balls, what hats and potions are, and
+climbers' graphics (`../documentation/object edits.txt`).
+
 | ID | Bottom Z | Top Z | Range |
 |---|---|---|---|
 | `$14` spike ball | `$10` (16) | `$24` (36) | 2.5 levels |

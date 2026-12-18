@@ -1,0 +1,67 @@
+Objects the editor can change for the whole game (Tools > Edit objects, editor/src/core/object_edits.cpp)
+=====================================================================================================
+
+All addresses are CPU addresses in the original ROM. Other objects cannot be changed.
+
+
+1. Moving spike balls: $14, $15, $17, $18, $19
+----------------------------------------------
+Each has its own handler in bank 0: LDA #highest Z / LDY #lowest Z / BNE bra_A046_up_down_ai.
+
+  ID    handler   highest (operand)   lowest (operand)
+  $14   $A018     $24 ($A019)         $10 ($A01B)
+  $15   $A01E     $38 ($A01F)         $20 ($A021)
+  $17   $A024     $20 ($A025)         $10 ($A027)
+  $18   $A02A     $30 ($A02B)         $20 ($A02D)
+  $19   $A030     $40 ($A031)         $30 ($A033)
+
+The moving blocks $24 ($A036), $16 ($A03C) and $08 ($A042) use the same code. The editor shows their range but does not
+change it.
+
+- Z 8 is the floor, 8 per block level.
+- The ball goes up to the highest Z, and down to one below the lowest Z, where it turns.
+- A ball placed outside its range moves into it first.
+- The editor allows 8 to 128 ($80, the highest level room data can place an object at), lowest below highest. Nothing in
+  the original goes above 64 ($40).
+
+
+2. Hats and potions: $C0-$CF, $DB-$EA
+-------------------------------------
+What an ID is comes from these tables, all indexed by ID - $C0 (the tilemap tables by $16 + ID - $C0):
+
+                                  hat               green     yellow    purple    blue
+  what it gives (code address - 1), bank 0 tbl_93D8 lo / tbl_940B hi
+                                  $9455             $945F     $9462     $9465     $9468
+  picture in the room, bank 0 tbl_9BAD
+                                  $20               $1C or $1D
+  big picture tilemap, bank 2 tbl_84E8 lo / tbl_8533 hi
+                                  $ACA8             $AD38
+  its place on the screen, bank 2 tbl_8452 lo / tbl_849D hi
+                                  $20CB             $20AB
+  its colours, bank 2 tbl_A8DC lo / tbl_A90F hi
+                                  $AA61             $A942     $A96B     $A994     $A9BD
+  its text, bank 2 tbl_AA8A lo / tbl_AABD hi
+                                  "an extra life"   "a green potion" and so on
+
+- The colours in the room are part of each room's data, not of the item. The editor can change them in every room where
+  the item is placed.
+- "Already collected" is kept per ID, whatever the ID is.
+- The tiles of the big picture are chosen by the ID, not by the tables above. A hat ID made a potion, or the reverse,
+  needs game fix #4 (_misc/GAME_CODE_CHANGES.md). The editor adds and removes it by itself.
+- Texts and colours no item uses any more stay in the ROM, so the item can be brought back.
+
+
+3. Wall climbers: $1C-$23, $38-$41
+----------------------------------
+The graphics are chosen by the handler (bank 0 tbl_9EE5 lo / tbl_9EA3 hi, address - 1) and the first animation frame
+(bank 0 tbl_9C62, indexed by ID - 1):
+
+  graphics    handler   first frame
+  Troll       $9FE0     $0C
+  Ghost       $9FE6     $29
+  Skeleton    $9FEC     $31
+  Spider      $9FDA     $60
+
+- The route belongs to the ID (tbl_9C21_climber_route) and stays.
+- All four are equally high and walk the same way: only the picture changes.
+- The game has no climbing handler for the other enemies. Each would need 6 bytes of new code in bank 0, which is full.

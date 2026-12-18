@@ -37,6 +37,11 @@ data). Keep it up to date whenever a patch is added, changed or removed.
   presents screen tilemaps `_off010_B2E8_49_presents_company` (`$B2E8-$B317`) and `_off010_B318_4A_presents_word` (`$B318-$B31D`) and the cheat
   sequence `tbl_BC3F_cheat_combination` (`$BC3F`, up to 64 entries; unused entries up to `$BC7E` are `$FF`, which
   the original already has there).
+  Objects (Tools > Edit objects; `documentation/object edits.txt`): hats and potions in bank 0 `tbl_93D8`/`tbl_940B`
+  (what they give) and `tbl_9BAD` (picture in the room), bank 2 `tbl_8452`/`tbl_849D` and `tbl_84E8`/`tbl_8533` entries
+  `$16`-`$48` (big picture's place and tilemap), `tbl_A8DC`/`tbl_A90F` (its colours) and `tbl_AA8A`/`tbl_AABD` (its text);
+  climber graphics in bank 0 `tbl_9EE5`/`tbl_9EA3` (handlers) and `tbl_9C62` (first animation frame). Only the entries of
+  `$C0-$CF`, `$DB-$EA` and `$1C-$23`, `$38-$41` change. The ASM export writes changed pointers as labels.
 - **Operands of existing instructions** the editor rewrites (values only, the code is unchanged):
   `CMP #room` at `$9D81` (5 staff pieces room, `sub_9D6F_hide_objects`), `CMP #room` at `$9CEA` and `CMP #exit` at
   `$9CEF` (6 staff pieces room and exit, `sub_9CE4_check_hidden_exit`), all bank 0. `$FF` as the room turns a check off
@@ -48,15 +53,16 @@ data). Keep it up to date whenever a patch is added, changed or removed.
   `$8D45` (`$8D46`, starting lives) and `$812A` (`$812B`, lives after a continue); bank 2 `CMP #length` at `$BC1A`
   (`$BC1B`, cheat sequence length), `LDA #lives` at `$BC1E` (`$BC1F`) and `LDA #potions` at `$BC23` (`$BC24`), the
   cheat's lives and potions; bank 2 `LDA #` at `$B025`, `$B02A` and `$B034` in `ofs_out_0x013018_1B_load_presents_tiles` (operands
-  `$B026` Y, `$B02B` tile, `$B035` X of the presents screen's sprite). The ASM export writes these values into the original instruction lines (in place).
+  `$B026` Y, `$B02B` tile, `$B035` X of the presents screen's sprite). Tools > Edit objects: bank 0 `LDA #highest` / `LDY #lowest` of the moving spike
+  balls at `$A018` (`$14`), `$A01E` (`$15`), `$A024` (`$17`), `$A02A` (`$18`) and `$A030` (`$19`). The ASM export writes these values into the original instruction lines (in place).
 - The editor's renderer patches its **emulator copy** only (never the saved ROM): for the Intro and Ending rooms, one room
   pointer and the room's 3 palette bytes; `sub_9D6F_hide_objects` → `RTS` and
   `sub_9CE4_check_hidden_exit` → a stub hiding a chosen set of exits, to draw objects/exits that change state see-through.
 - **In the disassembly** (File > Export to disassembly, `editor/src/core/asm_export.cpp`): each fix's code is an
-  `.if FIX_<NAME>` block in `bank_00.asm` between `; @soledit begin fix_<id>_<n> at <file offsets>` / `; @soledit end ...`
+  `.if FIX_<NAME>` block in `bank_00.asm` (#4: `bank_02.asm`) between `; @soledit begin fix_<id>_<n> at <file offsets>` / `; @soledit end ...`
   markers, with the fixed code (the ca65 source below, kept in `patches.cpp` as `asmBlocks`) and the original lines in
   `.else`. The switches are in `bank_val.inc` (`; @soledit begin fix_switches`): `FIX_KEY_EXIT_TILES`,
-  `FIX_SPECIAL_TIMING`; 1 = fixed code, 0 = original code. The export assembles the result and checks it is the ROM
+  `FIX_SPECIAL_TIMING`, `FIX_ITEM_PICTURE_TILES`; 1 = fixed code, 0 = original code. The export assembles the result and checks it is the ROM
   the editor saves, so the ca65 source and the patch bytes cannot drift apart unnoticed. In fix #2 the fixed code's
   labels are `bra_8942_fix` / `bra_8965_fix` (the original lines keep `bra_8943_check_reload` etc.).
 - Each patch is defined in `editor/src/core/patches.cpp` with its original and new bytes. The editor
@@ -69,6 +75,7 @@ data). Keep it up to date whenever a patch is added, changed or removed.
 | 1 | Stable tiles for key-locked exits | 0 (`bank_00.asm`) | 62 new + 12 at call sites | Automatically by the editor when a room needs it, or Edit > Game fixes | By File > Export to disassembly: `.if FIX_KEY_EXIT_TILES` blocks (5) |
 | 2 | Special block check after the screen is back on | 0 (`bank_00.asm`) | 57 (reordered, `$8931-$8969`; version 2 since 2026-12-01) | Optional: Edit > Game fixes, or "Turn on the game fix" in the Special tab (can be turned off again) | By File > Export to disassembly: `.if FIX_SPECIAL_TIMING` block |
 | 3 | Expanded ROM: tables and their code in bank 4, pictures in bank 5 | 0, 2, 4 and the `$FE00` block of all 8 | 832 (call-stubs, the pictures' bank, 2 bank switch entries x 8, bank 4's code; version 2 since 2026-12-15) | One-way: File > Expand ROM to 256 KB (and on opening a 256 KB ROM from before it) | Already in the disassembly: `EXPANDED_ROM` switch, `fix_expanded_1`-`7` blocks, `bank_04.asm`, `bank_05.asm` |
+| 4 | Big picture tiles by picture | 2 (`bank_02.asm`) | 22 (`$A592-$A5A7`, same size) | Automatically by the editor when a hat ID is made a potion or the reverse (Tools > Edit objects); taken out when none is | By File > Export to disassembly: `.if FIX_ITEM_PICTURE_TILES` block |
 
 ---
 
@@ -415,6 +422,69 @@ The dispatcher and the moved routines are in `bank_04.asm` (`sub_8000_bank_4_dis
   patch (`$FF`), the pictures stayed in bank 3. `expandedCodePatchV1()` (version 2 without bank 2's byte) recognises
   such ROMs, and `upgradeExpandedRom()` moves the pictures when they are opened.
 - **Version 2** (2026-12-15): the pictures in bank 5, bank 3 `$E5F2-$FDFF` room data.
+
+---
+
+## 4. Big picture tiles by picture
+
+- **Patch id:** `item-picture-tiles` (`itemPictureTilesPatch()` in `editor/src/core/patches.cpp`), switch
+  `FIX_ITEM_PICTURE_TILES`.
+- **Where:** bank 2 `$A592-$A5A7` (file offset `0x0125A2-0x0125B7`), in `ofs_out_0x01258C_19_draw_item_picture`.
+
+### Problem
+
+The screen shown when an item is picked up loads one of two tile sets: hats, magic boots and keys (`tbl_0x01E6F4`) or
+potions, staff pieces and credits (`tbl_0x01F154`). The game picks it by the item's number: below `$D5` the first,
+from there on the second. A hat ID (`$C0-$CF`) that was made a potion, or a potion ID (`$DB-$EA`) made a hat, would get
+the right tilemap with the wrong tiles.
+
+### Fix
+
+Pick the tile set by the tilemap the item uses. The tilemaps of hats, boots and keys lie before the potions'
+(`$AD38`), those of staff pieces and credits after it, so the high byte of the item's entry in
+`tbl_8533_tilemap_data_hi` tells them apart. The result is the same as the original code's for every item that was not
+changed. X and Y, which the new code uses, are loaded again right after it. The editor applies it only when needed and
+only when the tilemaps are still on those pages (`canMix()` in `core/object_edits.cpp`).
+
+### Bytes
+
+```
+original  A9 E4 85 22 A9 E6 85 23 68 48 C9 15 90 08 A9 44 85 22 A9 F1 85 23
+patched   68 AA 48 A0 E4 BD 49 85 C9 AD A9 E6 90 04 A0 44 A9 F1 84 22 85 23
+```
+
+### New code (ca65 syntax, for the disassembly)
+
+```
+    PLA                         ; item ID - $C0
+    TAX
+    PHA
+    LDY #< tbl_0x01E6F4_key_icon    ; hats, magic boots, keys
+    LDA tbl_8533_tilemap_data_hi + $16,X
+    CMP #> _off010_AD38_31_item_potion    ; their tilemaps come before the potions'
+    LDA #> tbl_0x01E6F4_key_icon
+    BCC bra_A5A4_fix
+    LDY #< tbl_0x01F154_credit_icon    ; potions, staff pieces, credits
+    LDA #> tbl_0x01F154_credit_icon
+bra_A5A4_fix:
+    STY ram_0022_temp
+    STA ram_0023_temp
+```
+
+### Verification
+
+`editor/tests/object_edits_test.cpp`, in the emulator (also on the 256 KB ROM): `$DB`, `$C0`, `$CF`, `$DD` and `$EA`
+each made a green, yellow, purple and blue potion and a hat are picked up in a room. The big picture is the same, pixel
+for pixel, as the original item's, with the same number of `$2007` accesses during rendering, and the right potion or
+life is given. With the fix on, a hat, the boots, a key, a staff piece, a potion and a credit that were not changed show
+the same picture as before. `asm_export_assembles` assembles the block.
+`demo_test` and `teleporter_test` pass on a ROM with the fix and many object edits; `objects_test` too, except its check
+of the original `$19` height, which that ROM changes. The user tested it on puNES (2026-12-19);
+not tested on a real Famicom yet.
+
+### History
+
+- 2026-12-18: first version.
 
 ---
 

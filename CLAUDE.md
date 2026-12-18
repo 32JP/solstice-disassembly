@@ -75,7 +75,7 @@ ctest --test-dir build -R special_block_limits -V       # one test (names: grep 
 
 `build/soledit.exe [rom] [--room XX] [--screenshot out.png] ...` (options are in `src/app/main.cpp`).
 
-- **Screenshots:** `--screenshot` with `--tab`, `--select`, `--map`, `--text`, `--extras` etc. renders a
+- **Screenshots:** `--screenshot` with `--tab`, `--select`, `--map`, `--text`, `--extras`, `--edit-objects` etc. renders a
   specific UI state to a PNG without interaction. Use it to check UI changes.
 - **Scripted input:** `--events "frame op a b;..."` (`m x y` mouse, `d`/`u` button, `k`/`K` ImGui key, `t` types
   a character) drives a UI flow before the screenshot.
@@ -96,7 +96,8 @@ Libraries, as split in `editor/CMakeLists.txt`:
     IDs stop at `RoomBankLayout::kRoomCount`, loops over everything with room data at `kRoomSlots`. `Document::open`
     drops the ending's unused objects, so an unedited ROM it builds differs there (`tests/ending_objects.hpp`).
   - The other files cover game tables the editor also rewrites: objects, teleporters, climber routes,
-    triggers (key/detonator rules), credits, demos, texts, extras and world map.
+    triggers (key/detonator rules), credits, demos, texts, extras, world map and
+    what hats/potions, spike balls and climbers are (`object_edits.*`).
   - `patches.*` holds the optional game-code patches (see below). `lint.*` produces the Checks panel's room
     problems.
   - `asm_export.*` / `asm_build.*` write a ROM's edits into the disassembly (File > Export to disassembly,
