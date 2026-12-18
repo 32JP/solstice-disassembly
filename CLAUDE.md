@@ -54,7 +54,10 @@ sees the code. Write new asm as plain instructions. Comments marked `bzk` are th
   `_misc/tools/renames/`). It writes only if the ROM stays byte-identical. Keep the address in new names
   (`tbl_9D42_exit_rules`). Afterwards, check that any editor UI text showing a renamed label still fits.
 
-### Editor (MSYS2 MinGW64; the tools are not on PATH by default)
+### Editor (MSYS2; the tools are not on PATH by default)
+
+CI and the releases are built with MSYS2's UCRT64 environment (MSYS2 has deprecated MINGW64). This computer still has only
+the MINGW64 packages, which also work; with UCRT64 installed, use `/c/msys64/ucrt64/bin` and a new build folder.
 
 ```bash
 cd editor
